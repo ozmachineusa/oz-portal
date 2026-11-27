@@ -203,13 +203,13 @@ async function npForm(d){const mm=Nameplate.matchModel(d.model,MODELS),hit=await
    <div class="two"><label>Customer<select name="company_id" required><option value="">Choose…</option>${cs.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></label><label>Install date<input name="install_date" type="date"></label></div>
    <label>Location in the shop<input name="location_note" placeholder="e.g. Line 1"></label>
    <div class="acts"><button class="btn">Save machine</button>${isStaff()?'<a class="btn ghost" href="#companies">New customer…</a>':''}</div>`}</form>`;
-  $('#npm').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),np={};
+  $('#npm').onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector('button');if(btn.disabled)return;btn.disabled=true;btn.textContent='Saving…';const f=Object.fromEntries(new FormData(e.target)),np={};
     for(const [k] of NPF){if(f['np_'+k])np[k]=f['np_'+k];delete f['np_'+k]}
     np.model=d.model||null;np.serial_number=f.serial_no;np.production_year=d.production_year||f.production_year||null;
     const row={model_id:f.model_id,serial_no:f.serial_no.trim(),production_year:+f.production_year||null,nameplate:np};
     let id;if(hit){await q(sb.from('machines').update(row).eq('id',hit.id),'Save machine');id=hit.id}
     else{for(const k of ['install_date','location_note'])row[k]=f[k]||null;row.company_id=f.company_id;row.installed_by=f.install_date?me.id:null;
-      const r=await q(sb.from('machines').insert(row).select('id,company_id').single(),'Save machine');id=r.id;hit={id,company_id:r.company_id}}
+      const {data:r,error:ie}=await sb.from('machines').insert(row).select('id,company_id').single();if(ie){if(ie.code==='23505'){const ex=await findSerial(row.serial_no);toast('This serial no. is already registered');if(ex){location.hash='machine-'+ex.id;return}}btn.disabled=false;btn.textContent='Save machine';fail(ie,'Save machine');return}id=r.id;hit={id,company_id:r.company_id}}
     if(NP?.blob){const cid=hit.company_id||(await q(sb.from('machines').select('company_id').eq('id',id).single(),'Machine')).company_id;
       const path=`${cid}/${id}/nameplate-${Date.now()}.jpg`;const {error}=await sb.storage.from('machine-photos').upload(path,NP.blob,{contentType:'image/jpeg'});
       if(error)fail(error,'Nameplate photo');else{await q(sb.from('machine_photos').insert({machine_id:id,storage_path:path,caption:'Nameplate',uploaded_by:me.id}),'Photo');await q(sb.from('machines').update({nameplate_path:path}).eq('id',id),'Machine')}}
