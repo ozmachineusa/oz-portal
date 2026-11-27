@@ -20,7 +20,7 @@ async function shrink(file,max=1600){
   return {blob,b64}}
 async function read(sb,b64){
   const {data,error}=await sb.functions.invoke('read-nameplate',{body:{image:b64,media_type:'image/jpeg'}});
-  if(error){let m=error.message;try{const j=await error.context.json();m=j.error+(j.detail?' – '+j.detail:'')}catch(e){}throw new Error(m)}
+  if(error){let m=error.message;try{const j=await error.context.json();m=j.error+(j.detail?' – '+j.detail:'')}catch(e){}if(/credit balance/i.test(m))m='the reading service has no credit left (Anthropic console → Billing)';throw new Error(m)}
   return data}
 const year=s=>{const m=String(s||'').match(/(19|20)\d\d/);return m?+m[0]:null};
 window.Nameplate={matchModel,shrink,read,year};
