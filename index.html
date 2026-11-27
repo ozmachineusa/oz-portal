@@ -84,7 +84,7 @@ function renderLogin(msg){$('#nav').innerHTML='';$('#who').innerHTML='';
   ${msg?`<div class="msg">${esc(msg)}</div>`:''}
   <form id="lf" class="card"><label>Email<input id="em" type="email" required autocomplete="email" placeholder="you@company.com"></label>
   <div class="acts"><button class="btn" id="lb">Send sign-in link</button></div><p class="mu sm" id="lm"></p></form>
-  <p class="mu sm">No account yet? Ask your Oz Machine USA contact or email <a href="mailto:support@ozmachineusa.com">support@ozmachineusa.com</a> (support@ozmachineusa.com).</p></div>`;
+  <p class="mu sm">No account yet? Ask your Oz Machine USA contact or email <a href="mailto:support@ozmachineusa.com">support@ozmachineusa.com</a>.</p></div>`;
   $('#lf').onsubmit=async e=>{e.preventDefault();const em=$('#em').value.trim();if(!/^\S+@\S+\.\S+$/.test(em))return;$('#lb').disabled=true;
     const {error}=await sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname+location.hash}});
     $('#lb').disabled=false;$('#lm').textContent=error?(/not allowed|signups|not found/i.test(error.message)?'This email is not registered yet. Please contact Oz Machine USA.':error.message):'Check your inbox for the sign-in link (also the spam folder).'}}
