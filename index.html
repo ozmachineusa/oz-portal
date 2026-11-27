@@ -58,6 +58,7 @@ html.tonb{--bg:#2B3036;--hd:#22262B;--panel:#343A41;--panel2:#3E454D;--line:#4A5
 <div id="toast" role="status"></div>
 <script src="lib/supabase.js"></script>
 <script src="lib/qrcode.js"></script>
+<script src="np.js"></script>
 <script>
 {
 const SB_URL='https://lbrsglqayujvdrzmuork.supabase.co',SB_KEY='sb_publishable_ZV9IN2neqajAupBhi6GjBQ_GySCykxf';
@@ -91,7 +92,7 @@ function renderLogin(msg){$('#nav').innerHTML='';$('#who').innerHTML='';
     $('#lb').disabled=false;$('#lm').textContent=error?(/not allowed|signups|not found/i.test(error.message)?'This email is not registered yet. Please contact Oz Machine USA.':/rate limit/i.test(error.message)?'Too many sign-in emails in a short time. Use the link in the latest email you received, or try again in about an hour.':error.message):'Check your inbox for the sign-in link (also the spam folder).'}}
 async function loadMe(){const {data:{session}}=await sb.auth.getSession();user=session?.user||null;if(!user){me=null;return}
   const {data,error}=await sb.from('profiles').select('*, companies(name)').eq('id',user.id).maybeSingle();if(error)fail(error,'Profile');me=data||{id:user.id,role:'customer'}}
-function chrome(){const L=[['home',isTeam()?'Dashboard':'My machines']];if(isTeam())L.push(['scan','Scan QR'],['companies','Customers'],['requests','Requests'],['reports','Service reports']);else L.push(['requests','My requests'],['reports','Service reports']);if(isStaff())L.push(['docs','Documents'],['users','Users']);
+function chrome(){const L=[['home',isTeam()?'Dashboard':'My machines']];if(isTeam())L.push(['scan','Nameplate'],['companies','Customers'],['requests','Requests'],['reports','Service reports']);else L.push(['requests','My requests'],['reports','Service reports']);if(isStaff())L.push(['docs','Documents'],['users','Users']);
   const cur=location.hash.slice(1).split('-')[0]||'home';$('#nav').innerHTML=L.map(([h,t])=>`<a href="#${h}" class="${cur===h?'on':''}">${t}</a>`).join('');
   $('#who').innerHTML=`<span>${esc(me.full_name||user.email)}${me.companies?.name?' · '+esc(me.companies.name):''} <span class="pill">${esc(me.role)}</span></span><button class="btn ghost sm" id="out">Sign out</button>`;
   $('#out').onclick=async()=>{await sb.auth.signOut();location.hash='';renderLogin('You are signed out.')}}
@@ -126,6 +127,7 @@ const mcard=m=>`<a class="mc" href="#machine-${m.id}"><img src="${mImg(m.model_i
 /* ---------- machine page ---------- */
 async function byQr(code){const m=await q(sb.from('machines').select('id').eq('qr_code',code).maybeSingle(),'Machine');if(!m){app.innerHTML=`<div class="empty">No machine found for this QR code${isTeam()?'. Register it from the customer page.':' in your account.'}</div>`;return}location.replace('#machine-'+m.id)}
 const inRange=(s,a,b)=>!s||((!a||s>=a)&&(!b||s<=b));
+const npRows=n=>{if(!n)return'';return [['voltage','Voltage']].filter(([k])=>n[k]).map(([k,t])=>`<tr><th>${t}</th><td>${esc(n[k])}</td></tr>`).join('')};
 async function machinePage(id){
   const m=await q(sb.from('machines').select('*, companies(name)').eq('id',id).maybeSingle(),'Machine');if(!m){app.innerHTML='<div class="empty">Machine not found.</div>';return}
   const [docs,hist,reps,photos]=await Promise.all([
@@ -137,8 +139,8 @@ async function machinePage(id){
   const R=reps.map(r=>r.service_reports).filter(Boolean).sort((a,b)=>b.report_no-a.report_no);
   app.innerHTML=`<p class="mu sm"><a href="${isTeam()?'#company-'+m.company_id:'#home'}">← ${esc(m.companies?.name||'Back')}</a></p>
    <div class="two" style="align-items:start;gap:20px"><div><div class="rule"></div><h1>${esc(mName(m.model_id))}</h1><p class="lede">${esc(MB[m.model_id]?.c||'')}</p>
-    <table><tr><th>Serial no.</th><td>${esc(m.serial_no||'—')}</td></tr><tr><th>Installed</th><td>${fmtD(m.install_date)}</td></tr><tr><th>Location</th><td>${esc(m.location_note||'—')}</td></tr><tr><th>Status</th><td>${esc(m.status)}</td></tr></table>
-    <div class="acts">${isTeam()?`<a class="btn" href="#report-new-${m.company_id}-${m.id}">New service report</a><button class="btn ghost" id="edm">Edit machine</button><a class="btn ghost" href="#label-${m.id}">QR label</a>`:`<a class="btn" href="#newreq-${m.id}">Request service or parts</a>`}</div><div id="edbox"></div></div>
+    <table><tr><th>Serial no.</th><td>${esc(m.serial_no||'—')}</td></tr>${m.production_year?`<tr><th>Production year</th><td>${m.production_year}</td></tr>`:''}<tr><th>Installed</th><td>${fmtD(m.install_date)}</td></tr>${npRows(m.nameplate)}<tr><th>Location</th><td>${esc(m.location_note||'—')}</td></tr><tr><th>Status</th><td>${esc(m.status)}</td></tr></table>
+    <div class="acts">${isTeam()?`<a class="btn" href="#report-new-${m.company_id}-${m.id}">New service report</a><button class="btn ghost" id="edm">Edit machine</button>`:`<a class="btn" href="#newreq-${m.id}">Request service or parts</a>`}</div><div id="edbox"></div></div>
     <div><img src="${mImg(m.model_id)}" alt="" style="width:100%;border-radius:10px;background:#101114" onerror="this.remove()"></div></div>
    <h2>Documents</h2>${D.length?`<div class="scroll"><table><tr><th>Document</th><th>Type</th><th>Language</th><th>Version</th><th></th></tr>${D.map(d=>`<tr><td>${esc(d.title)}</td><td>${esc(lab(d.kind))}</td><td>${esc(d.lang.toUpperCase())}</td><td>${esc(d.version||'')}</td><td><button class="btn sm" data-doc="${d.id}">Download</button></td></tr>`).join('')}</table></div>`:'<div class="empty">Documents for this machine will appear here.</div>'}
    <h2>Service reports</h2>${R.length?`<div class="scroll"><table><tr><th>Report</th><th>Type</th><th>Date</th><th></th></tr>${R.map(r=>`<tr><td><a href="#report-${r.id}">${SR(r.report_no)}</a> ${r.status==='draft'?'<span class="pill draft">draft</span>':''}</td><td>${esc(lab(r.visit_type))}</td><td>${fmtD(r.visit_date)}</td><td>${r.pdf_path?`<button class="btn ghost sm" data-pdf="${esc(r.pdf_path)}">PDF</button>`:''}</td></tr>`).join('')}</table></div>`:'<div class="empty">No service reports yet.</div>'}
@@ -170,19 +172,48 @@ async function labelPage(id){const m=await q(sb.from('machines').select('*, comp
 async function teamHome(){const [drafts,reqs]=await Promise.all([
    q(sb.from('service_reports').select('id,report_no,visit_type,visit_date,companies(name)').eq('status','draft').order('created_at',{ascending:false}).limit(20),'Drafts'),
    q(sb.from('requests').select('id,kind,subject,status,created_at,companies(name),machine_id').in('status',['new','in_progress','waiting_customer']).order('created_at',{ascending:false}).limit(20),'Requests')]);
-  app.innerHTML=`<div class="rule"></div><h1>Dashboard</h1><div class="acts"><a class="btn" href="#scan">Scan machine QR</a><a class="btn ghost" href="#companies">Customers</a></div>
+  app.innerHTML=`<div class="rule"></div><h1>Dashboard</h1><div class="acts"><a class="btn" href="#scan">Photograph nameplate</a><a class="btn ghost" href="#companies">Customers</a></div>
    <h2>Open requests</h2>${reqs.length?reqTable(reqs):'<div class="empty">No open requests.</div>'}
    <h2>Draft service reports</h2>${drafts.length?`<table>${drafts.map(r=>`<tr><td><a href="#report-${r.id}">${SR(r.report_no)}</a></td><td>${esc(r.companies?.name)}</td><td>${esc(lab(r.visit_type))}</td><td>${fmtD(r.visit_date)}</td></tr>`).join('')}</table>`:'<div class="empty">No drafts.</div>'}`}
-let stream=null;
-async function scanPage(){app.innerHTML=`<div class="rule"></div><h1>Scan machine QR</h1><p class="lede">Point the camera at the QR label on the machine. You can also type the code or serial number.</p>
-  <video id="vid" playsinline muted></video><p class="mu sm" id="sm"></p>
-  <form id="cf" class="card" style="max-width:480px"><label>QR code or serial no.<input id="code" autocomplete="off"></label><div class="acts"><button class="btn">Open machine</button></div></form>`;
-  $('#cf').onsubmit=async e=>{e.preventDefault();const v=$('#code').value.trim();if(!v)return;const r=await q(sb.from('machines').select('id').or(`qr_code.eq.${v},serial_no.eq.${v}`).limit(1),'Find');r.length?location.hash='machine-'+r[0].id:toast('No machine with this code')};
-  if(!('BarcodeDetector'in window)){$('#sm').textContent='This browser cannot read QR codes from the camera. Use the phone camera app on the label, or type the code.';$('#vid').remove();return}
-  try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});const v=$('#vid');v.srcObject=stream;await v.play();const det=new BarcodeDetector({formats:['qr_code']});
-    const tick=async()=>{if(!document.body.contains(v)){stream.getTracks().forEach(t=>t.stop());return}try{const c=await det.detect(v);if(c.length){const t=c[0].rawValue,m=t.match(/#m-([\w-]+)/);stream.getTracks().forEach(x=>x.stop());location.hash=m?'m-'+m[1]:'m-'+t;return}}catch(e){}requestAnimationFrame(tick)};tick()}
-  catch(e){$('#sm').textContent='Camera not available ('+e.message+'). Type the code instead.'}}
-window.addEventListener('hashchange',()=>{if(stream&&!location.hash.startsWith('#scan'))stream.getTracks().forEach(t=>t.stop())});
+/* ---------- nameplate photo → machine (replaces QR scan) ---------- */
+let NP=null;
+async function scanPage(){NP=null;app.innerHTML=`<div class="rule"></div><h1>Machine nameplate</h1><p class="lede">Take a photo of the nameplate. Model, serial no., production date and voltage are read automatically; check them, then open or register the machine.</p>
+  <div class="card" style="max-width:640px"><label class="btn" style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;width:auto">Take / choose photo<input id="npf" type="file" accept="image/*" capture="environment" hidden></label>
+   <p class="mu sm" id="nps"></p><img id="npi" alt="" style="display:none;width:100%;max-height:340px;object-fit:contain;border-radius:8px;background:var(--hd);margin-top:8px"></div>
+  <div id="npo"></div>
+  <form id="cf" class="card" style="max-width:640px;margin-top:16px"><label>No photo? Find by serial no.<input id="code" autocomplete="off" placeholder="e.g. 029/200069"></label><div class="acts"><button class="btn ghost">Find machine</button></div></form>`;
+  $('#cf').onsubmit=async e=>{e.preventDefault();const v=$('#code').value.trim();if(!v)return;const r=await findSerial(v);r?location.hash='machine-'+r.id:toast('No machine with this serial no.')};
+  $('#npf').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('#npo').innerHTML='';$('#nps').textContent='Preparing photo…';
+    try{const {blob,b64}=await Nameplate.shrink(f);const u=URL.createObjectURL(blob);$('#npi').src=u;$('#npi').style.display='block';
+      $('#nps').textContent='Reading the nameplate…';const d=await Nameplate.read(sb,b64);NP={blob,d};
+      $('#nps').textContent=d.readable===false?'Could not read a nameplate in this photo. Try again closer, without glare, or fill in the fields below.':'Read. Check the fields below.';
+      npForm(d)}catch(err){$('#nps').textContent='Reading failed: '+err.message+'. You can fill in the fields by hand.';NP={blob:NP?.blob,d:{}};npForm({})}}}
+async function findSerial(v){const k=String(v).trim();if(!k)return null;const r=await q(sb.from('machines').select('id,serial_no,model_id,company_id,companies(name)').ilike('serial_no',k.replace(/[%_]/g,'\\$&')).limit(1),'Find');return r[0]||null}
+const NPF=[['voltage','Voltage']];
+async function npForm(d){const mm=Nameplate.matchModel(d.model,MODELS),hit=await findSerial(d.serial_number);
+  const cs=hit?[]:await q(sb.from('companies').select('id,name').order('name'),'Customers');
+  $('#npo').innerHTML=`<form class="card" id="npm" style="max-width:640px;margin-top:16px">
+   ${hit?`<div class="empty" style="margin:0 0 12px">This serial no. is already registered: <b>${esc(mName(hit.model_id))}</b> at <b>${esc(hit.companies?.name||'')}</b>. <a href="#machine-${hit.id}">Open machine →</a></div>`:''}
+   <label>Model${d.model?` <span class="mu sm">(plate: ${esc(d.model)})</span>`:''}<select name="model_id" required><option value="">Choose…</option>${MODELS.map(x=>`<option value="${x.id}" ${mm&&x.id===mm.id?'selected':''}>${esc(x.n)} – ${esc(x.c)}</option>`).join('')}</select></label>
+   <div class="two"><label>Serial no.<input name="serial_no" value="${esc(d.serial_number||'')}" required></label><label>Production year<input name="production_year" inputmode="numeric" value="${Nameplate.year(d.production_year)||''}"></label></div>
+   <label>Voltage<input name="np_voltage" value="${esc(d.voltage||'')}" placeholder="e.g. 400V AC 3P 1N PE"></label>
+   ${d.notes?`<p class="mu sm">Note from the reader: ${esc(d.notes)}</p>`:''}
+   ${hit?`<div class="acts"><button class="btn">Update this machine with these values</button></div>`:`
+   <h3 style="margin-top:14px">Register the machine</h3>
+   <div class="two"><label>Customer<select name="company_id" required><option value="">Choose…</option>${cs.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></label><label>Install date<input name="install_date" type="date"></label></div>
+   <label>Location in the shop<input name="location_note" placeholder="e.g. Line 1"></label>
+   <div class="acts"><button class="btn">Save machine</button>${isStaff()?'<a class="btn ghost" href="#companies">New customer…</a>':''}</div>`}</form>`;
+  $('#npm').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),np={};
+    for(const [k] of NPF){if(f['np_'+k])np[k]=f['np_'+k];delete f['np_'+k]}
+    np.model=d.model||null;np.serial_number=f.serial_no;np.production_year=d.production_year||f.production_year||null;
+    const row={model_id:f.model_id,serial_no:f.serial_no.trim(),production_year:+f.production_year||null,nameplate:np};
+    let id;if(hit){await q(sb.from('machines').update(row).eq('id',hit.id),'Save machine');id=hit.id}
+    else{for(const k of ['install_date','location_note'])row[k]=f[k]||null;row.company_id=f.company_id;row.installed_by=f.install_date?me.id:null;
+      const r=await q(sb.from('machines').insert(row).select('id,company_id').single(),'Save machine');id=r.id;hit={id,company_id:r.company_id}}
+    if(NP?.blob){const cid=hit.company_id||(await q(sb.from('machines').select('company_id').eq('id',id).single(),'Machine')).company_id;
+      const path=`${cid}/${id}/nameplate-${Date.now()}.jpg`;const {error}=await sb.storage.from('machine-photos').upload(path,NP.blob,{contentType:'image/jpeg'});
+      if(error)fail(error,'Nameplate photo');else{await q(sb.from('machine_photos').insert({machine_id:id,storage_path:path,caption:'Nameplate',uploaded_by:me.id}),'Photo');await q(sb.from('machines').update({nameplate_path:path}).eq('id',id),'Machine')}}
+    toast('Saved');location.hash='machine-'+id}}
 
 async function companies(){const cs=await q(sb.from('companies').select('*, machines(count)').order('name'),'Customers');
   app.innerHTML=`<div class="rule"></div><h1>Customers</h1><input id="fs" placeholder="Search customer…" style="max-width:420px">
