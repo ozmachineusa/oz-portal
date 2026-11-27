@@ -178,12 +178,12 @@ async function teamHome(){const [drafts,reqs]=await Promise.all([
 /* ---------- nameplate photo → machine (replaces QR scan) ---------- */
 let NP=null;
 async function scanPage(){NP=null;app.innerHTML=`<div class="rule"></div><h1>Machine nameplate</h1><p class="lede">Take a photo of the nameplate. Model, serial no., production date and voltage are read automatically; check them, then open or register the machine.</p>
-  <div class="card" style="max-width:640px"><label class="btn" style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;width:auto">Take / choose photo<input id="npf" type="file" accept="image/*" capture="environment" hidden></label>
+  <div class="card" style="max-width:640px"><div class="acts" style="margin-top:0"><label class="btn" style="display:inline-flex;align-items:center;cursor:pointer;width:auto">Take photo<input id="npf" type="file" accept="image/*" capture="environment" hidden></label><label class="btn ghost" style="display:inline-flex;align-items:center;cursor:pointer;width:auto">Choose from gallery<input id="npg" type="file" accept="image/*" hidden></label></div>
    <p class="mu sm" id="nps"></p><img id="npi" alt="" style="display:none;width:100%;max-height:340px;object-fit:contain;border-radius:8px;background:var(--hd);margin-top:8px"></div>
   <div id="npo"></div>
   <form id="cf" class="card" style="max-width:640px;margin-top:16px"><label>No photo? Find by serial no.<input id="code" autocomplete="off" placeholder="e.g. 029/200069"></label><div class="acts"><button class="btn ghost">Find machine</button></div></form>`;
   $('#cf').onsubmit=async e=>{e.preventDefault();const v=$('#code').value.trim();if(!v)return;const r=await findSerial(v);r?location.hash='machine-'+r.id:toast('No machine with this serial no.')};
-  $('#npf').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('#npo').innerHTML='';$('#nps').textContent='Preparing photo…';
+  $('#npf').onchange=$('#npg').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('#npo').innerHTML='';$('#nps').textContent='Preparing photo…';
     try{const {blob,b64}=await Nameplate.shrink(f);const u=URL.createObjectURL(blob);$('#npi').src=u;$('#npi').style.display='block';
       $('#nps').textContent='Reading the nameplate…';const d=await Nameplate.read(sb,b64);NP={blob,d};
       $('#nps').textContent=d.readable===false?'Could not read a nameplate in this photo. Try again closer, without glare, or fill in the fields below.':'Read. Check the fields below.';
