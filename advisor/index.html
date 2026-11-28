@@ -191,6 +191,23 @@ header .bar{justify-content:space-between;flex-wrap:nowrap;padding-top:10px;padd
 @media(max-width:640px){.menu nav a{padding:0 12px;min-height:42px;font-size:12px}header .bar .btn.sm{padding:6px 10px}}
 .ptag{margin-left:12px;padding:9px 0 9px 12px;border-left:1px solid #3a3c43;font:700 12px/1 Roboto,system-ui,sans-serif;letter-spacing:.24em;color:#B9BCC4;white-space:nowrap}
 @media(max-width:560px){.ptag{display:none}}
+.lyt-side .li .ln{display:flex;align-items:center;gap:6px;min-width:0}.lyt-side .li .ln b{overflow:hidden;text-overflow:ellipsis}
+.lyt-side .lx{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:#2D2F35;display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .12s,background .12s}
+.lyt-side .lx svg{width:13px;height:13px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round}
+.lyt-side .li.sel .lx{opacity:1;pointer-events:auto}.lyt-side .lx:hover,.lyt-side .lx:focus-visible{background:var(--red);border-color:var(--red)}
+@media(hover:hover){.lyt-side .li:hover .lx{opacity:1;pointer-events:auto}}
+.mp-wrap{margin:12px 0}.mp-lab{font-size:14px;color:var(--mute);margin-bottom:4px}.mp-lab small{font-size:12px;opacity:.8;margin-left:4px}
+.mpick>summary{list-style:none;cursor:pointer;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:11px 12px;color:#fff;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mpick>summary::-webkit-details-marker{display:none}.mpick>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg) translateY(-3px);flex:none}
+.mpick[open]>summary{border-color:#6b6e78}.mpick[open]>summary::after{transform:rotate(-135deg) translateY(-3px)}
+.mp-body{margin-top:6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:8px}
+.mp-body input[type=search]{padding:8px 10px;font-size:15px}
+.mp-list{max-height:300px;overflow:auto;margin:8px 0;padding-right:4px}
+.mp-g{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding:10px 4px 4px;border-bottom:1px solid var(--line)}
+.mp-o{display:flex;align-items:center;gap:10px;padding:8px 4px;font-size:15px;color:#fff;cursor:pointer;border-radius:4px}.mp-o:hover{background:#24262b}
+.mp-o input{width:18px;height:18px;padding:0;flex:none;accent-color:var(--red)}
+.mp-o[hidden],.mp-g[hidden]{display:none}
+.mp-foot{display:flex;gap:8px;flex-wrap:wrap}.mp-foot .btn:first-child{flex:1}
 </style>
 </head>
 <body>
@@ -250,12 +267,12 @@ header .bar{justify-content:space-between;flex-wrap:nowrap;padding-top:10px;padd
         <label class="fld">Zoom<span class="zb"><button class="tbn sq" id="zOut" aria-label="Zoom out">−</button><button class="tbn" id="zFit">Fit</button><button class="tbn sq" id="zIn" aria-label="Zoom in">+</button></span></label><span id="zLab" hidden></span></div></div>
       <a class="tg tpdf" href="#report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg><span>Plan &amp; site <br>requirements (PDF)</span></a>
     </div>
-    <p class="tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg><span>Drag a machine to move it. Point at it (or tap it) to see <b>Rotate</b> and <b>Remove</b> on the machine. Each turn is 90°; switch to photos to see which way a machine faces.</span></p>
+    <p class="tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg><span>Drag a machine to move it. Point at it (or tap it) to see <b>Rotate</b> and <b>Remove</b> on the machine, or remove it from the list on the right. Each turn is 90°; switch to photos to see which way a machine faces.</span></p>
     <div id="lytNote" class="lyt-note"></div><div class="floor" id="floorWrap"><svg id="floor" role="img" aria-label="Shop floor plan"></svg></div>
     <p class="help">Each machine is a rectangle to scale (length × depth from its technical sheet); Show photos puts the machine photo inside its footprint. Planning blocks (profile rack, benches, storage) are typical sizes you can move or remove. Footprints come from the technical sheets; our team confirms the final layout, utilities and foundations before installation.</p></div>
     <aside class="side lyt-side">
       <h3>On this floor</h3><div id="lytList"></div>
-      <label style="margin-top:12px">Add a machine<select id="addM"></select></label>
+      <div class="mp-wrap"><div class="mp-lab">Add machines <small>tick one or more</small></div><details class="mpick" id="addMp"><summary><span id="addMs">Choose machines…</span></summary><div class="mp-body"><input type="search" id="addMq" placeholder="Search model" aria-label="Search machines to add"><div class="mp-list" id="addMl"></div><div class="mp-foot"><button type="button" class="btn sm" id="addMgo" disabled>Add to the plan</button><button type="button" class="btn ghost sm" id="addMclr">Clear</button></div></div></details></div>
       <label>Add a planning block<select id="addB"><option value="">Choose…</option><option value="rack">Profile rack (20 × 4 ft)</option><option value="bench">Assembly bench (12 × 5 ft)</option><option value="glaze">Glazing / packing area (12 × 8 ft)</option><option value="store">Finished goods storage (16 × 8 ft)</option></select></label>
       <div class="acts" style="margin-top:12px"><button class="btn sm" id="sampleA">Sample: Aluminum Set 4</button><button class="btn ghost sm" id="sampleP">Sample: PVC Set 4</button><button class="btn ghost sm" id="sampleC">Sample: Aluminum Set 5 (CNC aluminum line</button><button class="btn ghost sm" id="fromQ">Use my quote list</button><button class="btn ghost sm" id="toQ">Add this plan to my quote list</button></div>
       <div id="lytSum" style="margin-top:14px"></div>
@@ -767,16 +784,24 @@ function drawL(){
   s.innerHTML=`<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#E31F26"/></marker></defs>`+g;
   fixCtl();
   // side list & summary
-  $('#lytList').innerHTML=L.items.map(it=>{const d=dims(it);return`<div class="li ${it.k===selK?'sel':''}" data-k="${it.k}"><b>${esc(d.nm)}</b><span>${(d.l/12).toFixed(1)} × ${(d.w/12).toFixed(1)} ft${o.has(it.k)||out.has(it.k)?' ⚠':''}</span></div>`}).join('')||'<p class="help">Empty floor.</p>';
+  $('#lytList').innerHTML=L.items.map(it=>{const d=dims(it);return`<div class="li ${it.k===selK?'sel':''}" data-k="${it.k}"><div class="ln"><b>${esc(d.nm)}</b><button type="button" class="lx" data-x="${it.k}" title="Remove from plan" aria-label="Remove ${esc(d.nm)} from the plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><span>${(d.l/12).toFixed(1)} × ${(d.w/12).toFixed(1)} ft${o.has(it.k)||out.has(it.k)?' ⚠':''}</span></div>`}).join('')||'<p class="help">Empty floor.</p>';
   $('#lytList').querySelectorAll('.li').forEach(e=>e.onclick=()=>{selK=e.dataset.k;drawL()});
+  $('#lytList').querySelectorAll('.lx').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const k=b.dataset.x;L.items=L.items.filter(i=>i.k!==k);if(selK===k)selK=null;saveL();drawL()});
   const mA=L.items.filter(i=>!BLK[i.id]).reduce((a,i)=>{const d=dims(i);return a+d.l*d.w},0)/144,zA=L.items.filter(i=>!BLK[i.id]).reduce((a,i)=>{const d=dims(i);return a+(d.l+2*L.clr)*(d.w+2*L.clr)},0)/144,F=L.w*L.d;
   $('#lytSum').innerHTML=`<div class="ans"><div><span>Floor</span><b>${F.toLocaleString()} sq ft</b></div><div><span>Machine footprints</span><b>${Math.round(mA).toLocaleString()} sq ft</b></div><div><span>With working zones</span><b>${Math.round(zA).toLocaleString()} sq ft (${Math.round(zA/F*100)}%)</b></div></div>`+
    (o.size?`<p class="warn">Working zones overlap: move the items marked ⚠ apart.</p>`:'')+(out.size?`<p class="warn">Some items are outside the floor.</p>`:'')+(!o.size&&!out.size?`<p class="help">No overlaps. Leave clear aisles for forklifts and long profiles.</p>`:'');
 }
 {
- const sel=$('#addM');sel.innerHTML='<option value="">Choose…</option>'+CATS.map(c=>{const l=M.filter(m=>m.c===c&&FP[m.id]);return l.length?`<optgroup label="${esc(c)}">${l.map(m=>`<option value="${m.id}">${esc(m.n)}</option>`).join('')}</optgroup>`:''}).join('');
+ const pick=$('#addMp'),pl=$('#addMl'),go=$('#addMgo'),pq=$('#addMq');
+ pl.innerHTML=CATS.map(c=>{const l=M.filter(m=>m.c===c&&FP[m.id]).sort(gridSort);return l.length?`<div class="mp-g">${esc(c)}</div>`+l.map(m=>`<label class="mp-o"><input type="checkbox" value="${m.id}"><span>${esc(m.n)}</span></label>`).join(''):''}).join('');
+ const picked=()=>[...pl.querySelectorAll('input:checked')].map(i=>i.value);
+ const updPick=()=>{const n=picked().length;go.disabled=!n;go.textContent=n?`Add ${n} machine${n>1?'s':''} to the plan`:'Add to the plan';$('#addMs').textContent=n?n+' selected':'Choose machines…'};
+ const filtPick=()=>{const q=pq.value.trim().toLowerCase();pl.querySelectorAll('.mp-o').forEach(o=>o.hidden=!!q&&!o.textContent.toLowerCase().includes(q));pl.querySelectorAll('.mp-g').forEach(g=>{let n=g.nextElementSibling,any=false;while(n&&!n.classList.contains('mp-g')){if(!n.hidden)any=true;n=n.nextElementSibling}g.hidden=!any})};
+ pl.onchange=updPick;pq.oninput=filtPick;
+ $('#addMclr').onclick=()=>{pl.querySelectorAll('input:checked').forEach(i=>i.checked=false);pq.value='';filtPick();updPick()};
  const free=(id)=>{const f=FP[id],c=L.clr,R=L.items.map(it=>{const d=dims(it);return{x:it.x,y:it.y,l:d.l,w:d.w,m:d.blk?0:c}});for(let y=24;y+f[1]<=L.d*12;y+=24)for(let x=24;x+f[0]<=L.w*12;x+=24){if(R.every(b=>{const g=Math.max(c,b.m);return x>=b.x+b.l+g||b.x>=x+f[0]+g||y>=b.y+b.w+g||b.y>=y+f[1]+g}))return[x,y]}return[24,24]};
- sel.onchange=()=>{if(!sel.value)return;const id=sel.value;const[px,py]=free(id);L.items.push(mk(id,px,py));selK=L.items[L.items.length-1].k;sel.value='';const k=L.items.filter(i=>i.id===id).length,q=quote.find(x=>x.id===id);if(!q)quote.push({id,qty:1,note:''});else if(q.qty<k)q.qty=k;save();counts();L.qs=qsig();saveL();toast(byId[id].n+' added to the plan and your quote list');drawL()};
+ const addOne=id=>{const[px,py]=free(id);L.items.push(mk(id,px,py));selK=L.items[L.items.length-1].k;const k=L.items.filter(i=>i.id===id).length,q=quote.find(x=>x.id===id);if(!q)quote.push({id,qty:1,note:''});else if(q.qty<k)q.qty=k};
+ go.onclick=()=>{const ids=picked();if(!ids.length)return;ids.forEach(addOne);save();counts();L.qs=qsig();saveL();$('#addMclr').onclick();pick.open=false;toast(ids.length===1?byId[ids[0]].n+' added to the plan and your quote list':ids.length+' machines added to the plan and your quote list');drawL()};
  $('#addB').onchange=e=>{if(!e.target.value)return;L.items.push(mk(e.target.value,24,24));selK=L.items[L.items.length-1].k;e.target.value='';saveL();drawL()};
  $('#sampleA').onclick=()=>loadSetLayout('alu4');$('#sampleP').onclick=()=>loadSetLayout('pvc4');$('#sampleC').onclick=()=>loadSetLayout('alu5');$('#fromQ').onclick=()=>fromQuote();$('#toQ').onclick=syncPlanToQuote;
  const rot=()=>{const it=L.items.find(i=>i.k===selK);if(!it){toast('Select an item first');return}it.rot=(it.rot+90)%360;saveL();drawL()};
