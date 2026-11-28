@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OZ Machine Advisor</title>
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a shipped sales tool from Oz Machine USA — calm, exact, industrial.
+   IDEA: the shop floor plan — each process step is a station on the line.
+   PICTURE: the working advisor itself, then the recommended line as stations with machine photos.
+   COLOUR and TYPE: site brand — ground #1A1B1F, panels #202126, red #E31F26, grey #B9BCC4; Roboto.
+   LAYOUT: top bar with four views; one column questionnaire; cards grid; compare table; quote list with site prep. */
+:root{color-scheme:dark;--bg:#1A1B1F;--panel:#202126;--panel2:#2D2F35;--line:#3A3C43;--ink:#fff;--mute:#B9BCC4;--red:#E31F26;--ok:#5fc98a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Roboto,system-ui,Arial,sans-serif;overflow-x:clip}
+a{color:#fff}
+button{font:inherit;cursor:pointer}
+.proto{background:#2a1416;color:#f3c6c8;font-size:13px;text-align:center;padding:6px 16px}
+header{position:sticky;top:0;z-index:20;background:rgba(26,27,31,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:12px max(4vw,16px);flex-wrap:wrap}
+.logo{font-weight:900;letter-spacing:.02em;font-size:20px;white-space:nowrap}.logo span{color:var(--mute);font-weight:700}
+nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+nav a{text-decoration:none;color:var(--mute);padding:10px 12px;border-radius:6px;font-weight:500;font-size:15px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+nav a.on{color:#fff;background:var(--panel2)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.pill{background:var(--red);color:#fff;border-radius:99px;font-size:12px;padding:1px 7px;font-weight:700}
+.call{white-space:nowrap;font-weight:700;color:#fff;text-decoration:none;border:1px solid var(--line);padding:10px 14px;border-radius:6px;font-size:14px}
+main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px) 80px}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:0 0 10px;font-weight:900;text-wrap:balance}
+h2{font-size:24px;margin:0 0 12px;font-weight:700}
+.lede{color:var(--mute);max-width:64ch;margin:0 0 24px}
+.rule{width:72px;height:4px;background:var(--red);margin:0 0 16px}
+.view{display:none}.view.on{display:block}
+.btn{border:0;border-radius:6px;padding:12px 18px;min-height:44px;font-weight:700;background:var(--red);color:#fff}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:#fff}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
+[hidden]{display:none!important}
+.capbox{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}.capbox svg{width:100%;height:auto}.capbox svg text{font-size:11px;fill:var(--mute)}.capbox .gl{stroke:var(--line);stroke-width:1}.capside{display:grid;gap:8px}.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mute)}.leg i{display:inline-block;width:14px;height:3px;margin-right:5px;vertical-align:middle}.capv{margin:0}
+@media(max-width:700px){.capbox{grid-template-columns:1fr}}
+.meet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}.meet form,.meet .sum{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;display:grid;gap:12px}.meet pre{white-space:pre-wrap;font:14px/1.5 Roboto,system-ui,sans-serif;margin:0;max-height:70vh;overflow:auto}.staffnote{border:1px dashed var(--line);border-radius:8px;padding:10px 14px;color:var(--mute);font-size:14px}.conf{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+@media(max-width:860px){.meet{grid-template-columns:1fr}}
+.btn.sm{padding:8px 12px;min-height:38px;font-size:14px}
+.btn:disabled{opacity:.4;cursor:default}
+/* advisor */
+.adv{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:start}
+.qcard{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(18px,3vw,30px)}
+.steps{display:flex;gap:6px;margin-bottom:18px}.steps i{flex:1;height:4px;border-radius:2px;background:var(--panel2)}.steps i.d{background:var(--red)}
+.qn{color:var(--mute);font-size:14px;margin:0 0 4px}
+.qt{font-size:22px;font-weight:700;margin:0 0 6px;line-height:1.25}
+.qh{color:var(--mute);font-size:15px;margin:0 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--panel2);border:1px solid transparent;color:#fff;border-radius:8px;padding:14px;min-height:44px}
+.opt b{display:block;font-weight:700}.opt small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.opt.sel{border-color:var(--red);background:#33262a}
+.opt .box{flex:none;width:20px;height:20px;border:2px solid var(--mute);border-radius:4px;margin-top:2px}
+.opt.radio .box{border-radius:50%}
+.opt.sel .box{border-color:var(--red);background:radial-gradient(var(--red) 45%,transparent 50%)}
+.opt:not(.radio).sel .box{background:var(--red);box-shadow:inset 0 0 0 3px #33262a}
+.qnav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px}
+.side h3{margin:0 0 10px;font-size:16px}
+.ans{display:grid;gap:8px;font-size:14px}.ans div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:6px}.ans span{color:var(--mute)}.ans b{text-align:right;font-weight:500}
+.help{margin-top:16px;font-size:14px;color:var(--mute)}
+/* result line */
+.line{display:grid;gap:14px;margin-top:10px}
+.station{display:grid;grid-template-columns:56px minmax(0,210px) minmax(0,1fr);gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.num{width:44px;height:44px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-weight:900;font-size:18px}
+.st-op{font-weight:700}.st-op small{display:block;color:var(--mute);font-weight:400;font-size:14px}
+.pick{display:grid;grid-template-columns:170px minmax(0,1fr);gap:14px;align-items:center}
+.pick img{width:170px;height:92px;object-fit:cover;border-radius:6px;background:#111}
+.pick .nm{font-weight:900;font-size:18px}.pick .sb{color:var(--mute);font-size:14px;line-height:1.35}
+.why{font-size:14px;color:var(--mute);margin-top:4px}
+.alt{font-size:14px;margin-top:6px}.alt a{color:#fff;cursor:pointer;text-decoration:underline}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.note{font-size:14px;color:var(--mute);background:var(--panel);border:1px dashed var(--line);border-radius:8px;padding:10px 14px}
+.resbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 6px}
+/* machines */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+.chip{background:var(--panel2);border:1px solid transparent;color:#fff;border-radius:99px;padding:8px 14px;min-height:40px;font-size:14px}
+.chip.on{border-color:var(--red);background:#33262a}
+.search{flex:1 1 220px;max-width:320px;background:var(--panel);border:1px solid var(--line);color:#fff;border-radius:99px;padding:10px 16px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:16/8;object-fit:cover;background:#111;display:block}
+.card .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cat{color:var(--red);font-size:12px;font-weight:700;letter-spacing:.04em}
+.card h3{margin:0;font-size:20px;font-weight:900}.card .sb{color:var(--mute);font-size:14px;line-height:1.35;margin:0}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0}.kp div{background:var(--panel2);border-radius:6px;padding:8px}.kp b{display:block;font-size:16px;line-height:1.25;overflow-wrap:anywhere}.kp span{font-size:12px;color:var(--mute);line-height:1.25;display:block}
+.card .acts{margin-top:auto}
+.on-list{background:var(--ok)!important;color:#0d2a18!important;border-color:transparent!important}
+.empty{text-align:center;color:var(--mute);padding:48px 16px;background:var(--panel);border-radius:10px;border:1px dashed var(--line)}
+/* detail dialog */
+dialog{background:var(--panel);color:#fff;border:1px solid var(--line);border-radius:12px;padding:0;max-width:760px;width:calc(100% - 24px)}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+.dl img{width:100%;max-height:300px;object-fit:cover;display:block;background:#111}
+.dl .in{padding:20px 22px 24px}
+.dl ul{margin:8px 0 14px;padding-left:20px;color:#e6e7ea}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.specs div{background:var(--panel2);border-radius:6px;padding:8px 10px}.specs span{display:block;font-size:12px;color:var(--mute)}
+.x{position:absolute;right:10px;top:10px;background:rgba(0,0,0,.6);border:0;color:#fff;width:40px;height:40px;border-radius:50%;font-size:20px}
+/* compare */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:620px}
+th,td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;font-size:15px}
+thead th{font-size:18px;font-weight:900}
+thead img{width:100%;max-width:200px;height:84px;object-fit:cover;border-radius:6px;display:block;margin-bottom:6px;background:#111}
+tbody th{color:var(--mute);font-weight:500;width:150px;font-size:14px}
+tr.diff td{background:rgba(227,31,38,.07)}
+/* quote */
+.qgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;align-items:start}
+.qi{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.qi img{width:96px;height:56px;object-fit:cover;border-radius:6px;background:#111}
+.qty{display:flex;align-items:center;gap:6px}.qty button{width:36px;height:36px;border-radius:6px;border:1px solid var(--line);background:var(--panel2);color:#fff}
+.prep{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;margin-top:16px}
+.prep .row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}.prep .row b{white-space:nowrap}
+form{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:20px;display:grid;gap:12px}
+label{font-size:14px;color:var(--mute);display:grid;gap:4px}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);color:#fff;border-radius:6px;padding:11px 12px;font:16px Roboto,system-ui,sans-serif;width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chk{display:flex;gap:10px;align-items:flex-start;color:var(--mute);font-size:14px}.chk input{width:20px;height:20px;flex:none;margin-top:2px}
+.sent{background:var(--panel);border:1px solid var(--ok);border-radius:10px;padding:20px}
+.sent pre{white-space:pre-wrap;background:var(--bg);border-radius:6px;padding:14px;font-size:13px;line-height:1.5;max-height:420px;overflow:auto;color:#e6e7ea}
+.contact{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;gap:8px}
+.contact a{background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:12px 16px;border-radius:99px;box-shadow:0 6px 20px rgba(0,0,0,.5);font-size:14px}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#fff;color:#111;padding:10px 16px;border-radius:8px;font-weight:500;opacity:0;transition:opacity .2s;pointer-events:none;z-index:40}
+.toast.on{opacity:1}
+.lyt{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
+.lyt-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px}.lyt-bar label{width:130px}.lyt-bar input{padding:8px 10px}
+.floor{background:#141519;border:1px solid var(--line);border-radius:10px;padding:10px;overflow:auto;max-height:78vh;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.floor svg{width:100%;height:auto;display:block;user-select:none;-webkit-user-select:none}.floor .it{touch-action:none;cursor:grab}
+.zbar{display:flex;gap:6px;align-items:center;margin:0 0 8px}.zbar .btn{min-width:44px}.zbar span{color:var(--mute);font-size:13px;margin-left:4px}
+.lyt-side .li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer}.lyt-side .li.sel b{color:var(--red)}.lyt-side .li span{color:var(--mute);font-size:12px;white-space:nowrap}
+.warn{color:#ff8a8e;font-size:14px}
+.lyt-note:empty{display:none}.lyt-note{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 10px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;font-size:14px;color:var(--mute)}
+@media(max-width:900px){.lyt{grid-template-columns:minmax(0,1fr)}}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}.thumbs img{width:88px;height:66px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.prow{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;display:grid;gap:10px}
+.prow .top{display:grid;grid-template-columns:minmax(0,1fr) 90px 40px;gap:10px;align-items:end}
+.prow .rm{width:40px;height:44px;border-radius:6px;border:1px solid var(--line);background:var(--panel2);color:#fff}
+.sent .thumbs img{width:110px;height:82px}
+footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 16px 90px}
+@media(max-width:900px){.adv,.qgrid{grid-template-columns:minmax(0,1fr)}.station{grid-template-columns:44px minmax(0,1fr)}.station .pickw{grid-column:1/-1}}
+@media(max-width:600px){header{position:static}.bar{gap:6px;padding-top:10px;padding-bottom:6px}.call{display:none}nav{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto}nav a{padding:8px 10px;font-size:14px;white-space:nowrap;flex:none}.contact a{padding:10px 14px;font-size:13px}main{padding-bottom:110px}.pick{grid-template-columns:90px minmax(0,1fr)}.pick img{width:90px;height:52px}.pick{grid-template-columns:90px minmax(0,1fr)}.pick img{width:90px;height:52px}.two{grid-template-columns:1fr}.qi{grid-template-columns:72px minmax(0,1fr)}.qi img{width:72px;height:44px}.qi .qty{grid-column:1/-1}}
+@media(prefers-reduced-motion:no-preference){.station{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
+.paper{background:#fff;color:#1A1B1F;border-radius:10px;padding:clamp(16px,3vw,36px);margin-top:12px}
+.paper a{color:#C4141B}.paper h3{margin:26px 0 10px;font-size:20px}.paper .mu{color:#6b6e76;font-size:13px}
+.paper .ph{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;background:#1A1B1F;color:#fff;margin:calc(-1*clamp(16px,3vw,36px));margin-bottom:0;padding:18px clamp(16px,3vw,36px);border-radius:10px 10px 0 0;border-bottom:4px solid #E31F26}
+.paper .lg{font-weight:900;font-size:22px;letter-spacing:.02em}.paper .lg span{color:#B9BCC4}.paper .pt{display:flex;flex-direction:column;text-align:right}.paper .pt span{color:#B9BCC4;font-size:13px}
+.paper .pm{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:26px}.paper .pm span,.paper .tots span{display:block;font-size:12px;color:#6b6e76}
+.rt{width:100%;border-collapse:collapse;font-size:14px}.rt th{background:#1A1B1F;color:#fff;text-align:left;padding:8px;font-size:13px;white-space:nowrap}.rt td{padding:8px;border-bottom:1px solid #e3e4e8;vertical-align:top}.rt .rn{text-align:right;white-space:nowrap}.rt .nt{font-size:12px;color:#C4141B;margin-top:4px}
+.tots{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:14px}.tots>div{border:1px solid #e3e4e8;border-top:3px solid #E31F26;border-radius:6px;padding:10px 12px}.tots b{font-size:22px;display:block}.tots b.sm{font-size:14px}.tots small{color:#6b6e76;font-size:12px;display:block;margin-top:4px}
+.paper .pl{border:1px solid #e3e4e8;border-radius:6px;padding:10px;background:#fff}.paper .wn{color:#C4141B;font-size:14px}.paper .fn{font-size:12px;color:#6b6e76;margin-top:18px}
+.paper .scroll{overflow-x:auto}@media(max-width:600px){.paper .pt{text-align:left}}.rt{min-width:760px}
+.sets{display:grid;gap:16px;margin-top:14px}.set{background:var(--panel,#202126);border:1px solid #2d2f35;border-radius:10px;padding:clamp(14px,2.5vw,24px)}
+.set .sh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end}.set h3{margin:0;font-size:24px}.sk{display:flex;gap:18px;flex-wrap:wrap}.sk b{display:block;font-size:20px}.sk span{font-size:12px;color:var(--mute)}
+.sm-list{list-style:none;padding:0;margin:16px 0 8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;counter-reset:n}.sm-list li{counter-increment:n}
+.chip{width:100%;display:flex;gap:10px;align-items:center;background:#1A1B1F;border:1px solid #2d2f35;border-radius:8px;padding:6px 10px 6px 6px;color:#fff;text-align:left;cursor:pointer;min-height:56px;font:inherit}.chip:hover,.chip:focus-visible{border-color:#E31F26}
+.chip img{width:56px;height:42px;object-fit:cover;border-radius:4px;flex:none;background:#101114}.chip b{display:block;font-size:14px}.chip small{color:var(--mute);font-size:12px}
+.chip span::before{content:counter(n,decimal-leading-zero);color:#E31F26;font-weight:900;font-size:12px;display:block}
+</style>
+</head>
+<body>
+<div class="proto">Prototype for Oz Machine USA review. Requests are not sent; recommendation rules are a draft.</div>
+<header><div class="bar">
+  <div class="logo">OZ MACHINE <span>USA</span></div>
+  <nav>
+    <a href="#advisor" data-v="advisor">Advisor</a>
+    <a href="#machines" data-v="machines">Machines</a>
+    <a href="#compare" data-v="compare">Compare <span class="pill" id="nC">0</span></a>
+    <a href="#sets" data-v="sets">Shop sets</a><a href="../" style="margin-left:auto">Customer login</a>
+    <a href="#layout" data-v="layout">Layout</a>
+    <a href="#parts" data-v="parts">Spare parts</a>
+    <a href="#quote" data-v="quote">Quote list <span class="pill" id="nQ">0</span></a>
+    <a href="#meeting" data-v="meeting" id="navMeet" hidden>Meeting</a>
+  </nav>
+  <a class="call" href="tel:+18333900060">Call +1 833-390-0060</a>
+</div></header>
+
+<main>
+<section class="view" id="v-advisor">
+  <div class="rule"></div>
+  <h1>Find the right machines for your shop</h1>
+  <p class="lede">Answer six short questions. We map each step of your process to an OZ MACHINE model, then you can compare, adjust and send the list to our sales team for a quote.</p>
+  <div id="advBody"></div>
+</section>
+
+<section class="view" id="v-machines">
+  <div class="rule"></div>
+  <h1>All machines</h1>
+  <p class="lede">Values from each machine's technical sheet. Add up to four machines to compare, or add them to your quote list.</p>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="view" id="v-compare">
+  <div class="rule"></div>
+  <h1>Compare machines</h1>
+  <p class="lede">Rows that differ between machines are highlighted.</p>
+  <div id="cmp"></div>
+</section>
+
+<section class="view" id="v-layout">
+  <div class="rule"></div>
+  <h1>Plan your shop layout</h1>
+  <p class="lede">Machines are drawn to scale from the footprint on each technical sheet. Drag a machine to move it, double-click or use Rotate to turn it, and keep the dashed working zones clear of each other. Use + and − to zoom; drag the empty floor to scroll.</p>
+  <div class="lyt">
+    <div class="lyt-main"><div class="lyt-bar">
+      <label>Floor width (ft)<input id="shW" type="number" min="20" max="400" step="1"></label>
+      <label>Floor depth (ft)<input id="shD" type="number" min="20" max="400" step="1"></label>
+      <label>Working zone (in)<input id="clr" type="number" min="0" max="120" step="6"></label>
+      <button class="btn ghost sm" id="vw">Show photos</button><button class="btn ghost sm" id="rot">Rotate selected</button><button class="btn ghost sm" id="del">Remove selected</button><a class="btn sm" href="#report">Plan &amp; site requirements (PDF)</a>
+    </div>
+    <div id="lytNote" class="lyt-note"></div><div class="zbar"><button class="btn ghost sm" id="zOut" aria-label="Zoom out">−</button><button class="btn ghost sm" id="zFit">Fit</button><button class="btn ghost sm" id="zIn" aria-label="Zoom in">+</button><span id="zLab"></span></div><div class="floor" id="floorWrap"><svg id="floor" role="img" aria-label="Shop floor plan"></svg></div>
+    <p class="help">Each machine is a rectangle to scale (length × depth from its technical sheet); Show photos puts the machine photo inside its footprint. Planning blocks (profile rack, benches, storage) are typical sizes you can move or remove. Footprints come from the technical sheets; our team confirms the final layout, utilities and foundations before installation.</p></div>
+    <aside class="side lyt-side">
+      <h3>On this floor</h3><div id="lytList"></div>
+      <label style="margin-top:12px">Add a machine<select id="addM"></select></label>
+      <label>Add a planning block<select id="addB"><option value="">Choose…</option><option value="rack">Profile rack (20 × 4 ft)</option><option value="bench">Assembly bench (12 × 5 ft)</option><option value="glaze">Glazing / packing area (12 × 8 ft)</option><option value="store">Finished goods storage (16 × 8 ft)</option></select></label>
+      <div class="acts" style="margin-top:12px"><button class="btn sm" id="sampleA">Sample: Aluminum Set 4</button><button class="btn ghost sm" id="sampleP">Sample: PVC Set 4</button><button class="btn ghost sm" id="sampleC">Sample: Aluminum Set 5 (CNC aluminum line</button><button class="btn ghost sm" id="fromQ">Use my quote list</button><button class="btn ghost sm" id="toQ">Add this plan to my quote list</button></div>
+      <div id="lytSum" style="margin-top:14px"></div>
+    </aside>
+  </div>
+</section>
+
+<section class="view" id="v-parts">
+  <div class="rule"></div>
+  <h1>Order spare parts</h1>
+  <p class="lede">Already running an OZ MACHINE? Send us the machine's nameplate and a photo of the part you need. Our service team identifies the exact part and replies with price and lead time.</p>
+  <div class="qgrid">
+    <form id="pf" novalidate>
+      <h2 style="margin:0">1. Your machine</h2>
+      <div class="two"><label>Machine model*<select name="model" required><option value="">Choose…</option>__OPTS__<option>Other / not listed</option></select></label><label>Serial number*<input name="serial" required placeholder="On the nameplate"></label></div>
+      <label>Photo of the nameplate*<input type="file" accept="image/*" name="plate" id="plate"></label>
+      <div class="thumbs" id="plateT"></div>
+      <h2 style="margin:8px 0 0">2. Parts you need</h2>
+      <div id="rows"></div>
+      <button type="button" class="btn ghost sm" id="addRow" style="justify-self:start">+ Add another part</button>
+      <label>How urgent is it?<select name="urg"><option>Machine is down</option><option selected>Needed within 2 weeks</option><option>Spare for stock</option></select></label>
+      <h2 style="margin:8px 0 0">3. Contact and shipping</h2>
+      <div class="two"><label>Name*<input name="name" required autocomplete="name"></label><label>Company*<input name="company" required autocomplete="organization"></label></div>
+      <div class="two"><label>Email*<input name="email" type="email" required autocomplete="email"></label><label>Phone*<input name="phone" type="tel" required autocomplete="tel"></label></div>
+      <label>Shipping address<textarea name="addr" rows="3" placeholder="Street, city, state / province, ZIP, country"></textarea></label>
+      <p id="perr" style="color:#ff8a8e;margin:0;font-size:14px"></p>
+      <button class="btn">Send to service team</button>
+      <p class="help" style="margin:0">Requests go to support@ozmachineusa.com. For a machine that is down, also call +1 833-390-0060.</p>
+    </form>
+    <aside id="pside"><div class="side"><h3>Where is the nameplate?</h3><p class="help" style="margin:0 0 10px">The silver nameplate shows the model, serial number and year. It is usually on the electrical cabinet door or the back of the machine frame. A clear, straight-on photo is enough.</p>
+      <h3>Good part photos</h3><ul class="help" style="margin:0;padding-left:18px"><li>The whole part, plus a close-up of any number stamped on it</li><li>Where it sits on the machine</li><li>Something for scale, like a tape measure</li></ul></div></aside>
+  </div>
+</section>
+
+<section class="view" id="v-quote">
+  <div class="rule"></div>
+  <h1>Your quote list</h1>
+  <p class="lede">Adjust quantities, add notes and send the list to sales. A specialist replies with pricing, lead time and installation details.</p>
+  <div class="qgrid">
+    <div><div id="qList"></div><div id="prep"></div></div>
+    <div id="qForm"></div>
+  </div>
+</section>
+<section class="view" id="v-sets">
+  <div class="rule"></div>
+  <h1>Turnkey shop sets</h1>
+  <p class="lede">Ready-made window and door production lines from our Shop Sets, sized by output per shift. Add a whole set to your quote list, plan it on your floor, then swap any machine you like.</p>
+  <div class="acts" id="setTabs"></div><p class="help" id="setNote"></p>
+  <div id="setList" class="sets"></div>
+  <p class="help">Capacity, operators and floor area are typical values from the Shop Sets pages on ozmachineusa.com; your output depends on profile system and product mix. <a href="https://www.ozmachineusa.com/shop-sets" target="_blank" rel="noopener">See Shop Sets on our website</a>.</p>
+</section>
+
+<section class="view" id="v-report">
+  <div class="rule"></div>
+  <h1>Plan &amp; site requirements</h1>
+  <p class="lede">Your machines with their electrical and compressed-air needs from each technical sheet, the totals, and your shop layout, in one document to share with your team and electrician.</p>
+  <div class="acts" id="rpActs"><button class="btn" id="pdfBtn" hidden>Download PDF</button><button class="btn ghost" id="rpCopy">Copy as text</button><a class="btn ghost" href="#quote">Quote list</a><a class="btn ghost" href="#layout">Layout</a></div>
+  <p class="help" id="rpMsg" aria-live="polite"></p>
+  <div id="rp" class="paper"></div>
+</section>
+
+<section class="view" id="v-meeting">
+  <div class="rule"></div>
+  <h1>Sales meeting</h1>
+  <p class="lede">For the Oz Machine USA salesperson. Take notes while you walk the customer through the advisor, machines, layout and quote list; the summary builds itself from everything on screen.</p>
+  <p class="staffnote">Prototype: this view opens from the link #meeting. In the live version it sits behind a staff login and customers never see it. Notes stay in this browser only.</p>
+  <div class="meet"><form id="mf" onsubmit="return false"></form><div class="sum"><h2 style="margin:0">Meeting summary</h2><pre id="mSum"></pre><div class="acts"><button class="btn" id="mCopy">Copy summary</button><button class="btn ghost" id="mNew">Start a new meeting</button></div><div id="mConf"></div><p class="help" style="margin:0">Paste the summary into the email to sales@ozmachineusa.com and the customer, or into the CRM. This prototype sends nothing.</p></div></div>
+</section>
+</main>
+
+<dialog id="dlg"><div class="dl" id="dlgBody"></div></dialog>
+<div class="contact"><a href="tel:+18333900060">Call a specialist · 833-390-0060</a></div>
+<div class="toast" id="toast"></div>
+<footer>Oz Machine USA · Sales, installation and service in North America · 2690 West 3rd Court, Hialeah, FL 33010 · +1 833-390-0060 · sales@ozmachineusa.com</footer>
+
+<script>
+{
+const M=[
+{id:'VEGA_II',n:'VEGA II',c:'Saws',s:'Automatic Single Head Saw Ø 16"',mat:['alu','pvc'],ops:['cut'],k:[['16"','Saw blade'],['45–135°','Cutting angles'],['Hydro-pneumatic','Cutting stroke'],['2.2 kW','Saw motor']],f:['Hydro-pneumatic cutting stroke','Automatic saw cover','Pneumatic vertical and horizontal clamps','Impact-resistant cast core','Conveyor, single-phase (optional)'],p:'2.2 kW / 3 HP · 8 A',kw:2.2,v:'220V 3P, 60 Hz',a:'0.9 CFM · 100 psi',cfm:.9,d:'28 x 50 x 58" · 265 lb'},
+{id:'METEOR_420',n:'METEOR 420',c:'Saws',s:'Automatic Upcut Saw Ø 16"',mat:['alu','pvc'],ops:['cut'],k:[['16"','Upcut saw blade'],['0–135°','Cutting angles'],['4 HP','Saw motor, 15 A'],['2+2','Horizontal + vertical clamps']],f:['Any angle 0°–135°, pin-lock stops at 0°, 22.5°, 45°, 60°, 67.5°, 75°, 90° … 135°','Table saw function at 0°','Hydro-pneumatic cutting, adjustable speed','Mobile miter increases cutting capacity','Safety-sensor guard cover','Conveyor, chip vacuum (optional)'],p:'3 kW / 4 HP · 15 A',kw:3,v:'220V 3P, 60 Hz',a:'1.3 CFM · 100 psi',cfm:1.3,d:'34 x 43 x 57" · 555 lb'},
+{id:'METEOR_600',n:'METEOR 600',c:'Saws',s:'Automatic Upcut Saw Ø 24"',mat:['alu','pvc'],ops:['cut'],k:[['24"','Upcut saw blade'],['22.5–157.5°','Cutting angles'],['4 HP','Saw motor, 13 A'],['Auto','Guard controlled by the panel']],f:['Any angle 22.5°–157.5°, pin-lock stops at 22.5°, 45°, 60°, 67.5°, 75°, 90° … 157.5°','Automatic guard controlled by the panel','Hydro-pneumatic cutting, adjustable stroke speed','Mobile miter increases cutting capacity','Pneumatic vertical and horizontal clamps','Conveyor, chip vacuum (optional)'],p:'3 kW / 4 HP · 13 A',kw:3,v:'220V 3P, 60 Hz',a:'2.0 CFM · 100 psi',cfm:2,d:'36 x 48 x 66" · 730 lb'},
+{id:'LEO_X',n:'LEO X',c:'Saws',s:'Automatic Radial Single Head Saw Ø 22" – 2 Axis Servo',mat:['alu','pvc'],ops:['cut'],wide:1,k:[['22"','Radial saw blade'],['90–150°','Servo angle positioning'],['2 axes','Servo-controlled'],['3 kW','Saw motor']],f:['Radial cut for wide profiles','Hydro-pneumatic cutting feed','Digital saw stroke adjustment','Works from cutting lists, barcode printer','Pneumatic vertical and horizontal clamps','Secure two-hand start'],p:'3 kW saw motor',kw:3,v:'220V 3P, 60 Hz',a:'100 psi',d:''},
+{id:'LEOplus',n:'LEOplus',c:'Saws',s:'Automatic Cutting Machine with Auto-Feeder',mat:['alu','pvc'],ops:['cut'],k:[['22"','Saw blade'],['45–157.5°','Servo angle positioning'],['236.2"','Max. profile loading length'],['295 ft/min','Gripper X-axis speed']],f:['Servo-controlled robotic loading gripper','Servo head positioning 45°–157.5°','Slicing mode at any angle','Output conveyor with manual gauge','Industrial touchscreen PC, Ethernet / USB','Profile height measurement (optional)'],p:'3 kW / 4 HP saw motor',kw:3,v:'220V 3P, 60 Hz',a:'2.2 CFM · 100 psi',cfm:2.2,d:'451 x 75 x 63" · 2,536 lb'},
+{id:'GEMINI_II_A',n:'GEMINI II A',c:'Saws',s:'Double Head Saw Ø 16" – Semi-Automatic Digital',mat:['alu','pvc'],ops:['cut'],len:179.1,k:[['16"','Saw blades (2)'],['45–135°','Cutting angles'],['24–179.1"','Cutting length'],['49 ft/min','X-axis speed']],f:['Electronic X-axis positioning','Smart touchscreen control panel','Hydro-pneumatic cutting feed','Pneumatic vertical and horizontal clamps','Chip vacuum (optional)'],p:'2 × 2.2 kW / 3 HP',kw:4.4,v:'220V 3P, 60 Hz',a:'1.8 CFM · 100 psi',cfm:1.8,d:'203 x 62 x 56" · 1,382 lb'},
+{id:'GEMINI_IV_SA',n:'GEMINI IV SA',c:'Saws',s:'Double Head Saw Ø 18" – Semi-Automatic, 1 Axis Servo',mat:['alu','pvc'],ops:['cut'],len:159.1,k:[['18"','Saw blades (2)'],['90 / 135°','Inward tilt option'],['45 / 90°','Outward tilt option'],['159.1"','Max. cutting length']],f:['Servo controlled X axis, 131 ft/min','Hydro-pneumatic head tilt','2 automatic intermediate supports','Roller conveyor on moving head','Ethernet / USB data transfer','Pneumatic vertical and horizontal clamps'],p:'2 × 2.2 kW / 3 HP',kw:4.4,v:'220V 3P, 60 Hz',a:'4.2 CFM · 100 psi',cfm:4.2,d:'303 x 68 x 67" · 2,480 lb'},
+{id:'GEMINI_V_SA',n:'GEMINI V SA',c:'Saws',s:'Double Head Saw Ø 22" – Semi-Automatic, 1 Axis Servo',mat:['alu','pvc'],ops:['cut'],len:198.8,k:[['22"','Saw blades (2)'],['90 / 135°','Inward tilt option'],['22.5 / 45 / 90°','Outward tilt option'],['198.8"','Max. cutting length']],f:['Servo controlled X axis, slicing mode','Hydro-pneumatic head tilt','2 automatic intermediate supports','Smart touchscreen panel PC','Ethernet / USB data transfer','Pneumatic vertical and horizontal clamps'],p:'2 × 3 kW / 4 HP',kw:6,v:'220V 3P, 60 Hz',a:'3.5 CFM · 100 psi',cfm:3.5,d:'343 x 64 x 77" · 3,462 lb'},
+{id:'GEMINI_V_R',n:'GEMINI V R',c:'Saws',s:'Double Head Saw Ø 22" – Full Automation, 3 Axis Servo',mat:['alu','pvc'],ops:['cut'],len:198.8,k:[['22"','Saw blades (2)'],['22.5–135°','Servo angle positioning'],['3 axes','Servo-controlled'],['198.8"','Max. cutting length']],f:['Servo head tilt at any angle','Cutting lists, barcode printer','2 automatic intermediate supports','Industrial PC with touchscreen HMI','Pneumatic vertical and horizontal clamps','Ethernet / USB, remote access'],p:'2 × 3 kW / 4 HP',kw:6,v:'220V 3P, 60 Hz',a:'2.5 CFM · 100 psi',cfm:2.5,d:'343 x 64 x 77" · 3,528 lb'},
+{id:'GEMINI_X',n:'GEMINI X',c:'Saws',s:'Radial Double Head Saw Ø 22" – Full Automation, 3 Axis Servo',mat:['alu','pvc'],ops:['cut'],len:236.2,wide:1,k:[['22"','Radial saw blades (2)'],['90–150°','Servo angle positioning'],['236.2"','Max. cutting length'],['131 ft/min','X-axis speed']],f:['Radial cut for wide profiles','Profile height measurement (optional)','3 automatic intermediate supports','Slicing mode, digital stroke adjustment','Smart touchscreen panel PC','Ethernet / USB, remote access'],p:'2 × 3 kW / 4 HP',kw:6,v:'220V 3P, 60 Hz',a:'5.3 CFM · 100 psi',cfm:5.3,d:'356 x 54 x 87" · 4,410 lb'},
+{id:'DELTA_D',n:'DELTA D',c:'Saws',s:'Automatic Straight Cutting & Drilling Machine Ø 20"',mat:['alu'],ops:['cut'],k:[['20"','Saw blade'],['0.008"','Cutting accuracy'],['3/16"','Min. cutting length'],['158"','Heavy-duty conveyor']],f:['Cutting and drilling in one pass','15" touchscreen, cutting lists','Conveyor carries up to 1,100 lb','10.6" waste length','Tapping (optional)','Safety-sensor guard cover'],p:'5.5 kW saw motor',kw:5.5,v:'220V 3P, 60 Hz',a:'1.3 CFM · 100 psi',cfm:1.3,d:'261 x 53 x 57"'},
+{id:'ALCOR_I',n:'ALCOR I',c:'CNC centers',s:'CNC Profile Cutting Center (3 Axis)',mat:['alu','pvc'],ops:['cut'],k:[['22"','Saw blade'],['30–150°','Cutting angles'],['10 profiles','Loading magazine'],['24\' 7"','Max. profile length']],f:['Servo-controlled cutting and rotation axes','Automatic loading magazine for batch cutting','Guard cabin with automatic lubrication','Automatic chip discharge conveyor','Barcode printer for part labeling','15" industrial touchscreen PC with OZ MACHINE Softcut','Imports optimized cutting lists via Ethernet / USB'],p:'6.75 kW / 17.7 A',kw:6.75,v:'220V 3P, 60 Hz',a:'',d:'510 x 117 x 96" · 6,834 lb'},
+{id:'ALCOR_II_C',n:'ALCOR II C',c:'CNC centers',s:'CNC Profile Machining and Cutting Center (8 Servo Axis, 7 Machining Axis)',mat:['alu'],ops:['cut','machine'],k:[['8 servo axes','Fully servo-driven'],['7 spindles','Machining units'],['30–150°','Cutting angles'],['295.3"','Max. loading length']],f:['Milling and drilling on 4 + 3 surfaces, tapping (optional)','Upper spindles 0° / 45°, frontal spindles 45° / 135°','10-profile automatic loading magazine','Gripper robot with servo positioning','FANUC control, 15" industrial touchscreen PC','Guard cabin and automatic chip conveyor'],p:'32 kW / 84 A',kw:32,v:'220V 3P, 60 Hz',a:'8.8 CFM · 100 psi',cfm:8.8,d:'603 x 120 x 96" · 8,580 lb'},
+{id:'ALCOR_II_R',n:'ALCOR II R',c:'CNC centers',s:'CNC PVC / Vinyl Profile Machining and Cutting Center (8 Servo Axis, 14 Machining Axis)',mat:['pvc'],ops:['cut','machine','weep'],k:[['14 axes','Machining axes'],['13 spindles','Fan-cooled spindles'],['30–150°','Cutting angles'],['10 profiles','Loading magazine']],f:['Milling and drilling on 4 + 3 surfaces, tapping (optional)','Handle hole drilling motor','Weep hole milling on the line','10-profile automatic loading magazine','FANUC control, 15" industrial touchscreen PC','Guard cabin and automatic chip conveyor'],p:'50.45 kW',kw:50.45,v:'220V 3P, 60 Hz',a:'8.8 CFM · 100 psi',cfm:8.8,d:'603 x 120 x 96" · 8,580 lb'},
+{id:'ALCOR_IV',n:'ALCOR IV',c:'CNC centers',s:'CNC Profile Machining and 4 Axis Cutting Center',mat:['alu','pvc'],ops:['cut','machine'],wide:1,k:[['0–180°','Cutting angles'],['8 spindles','Machining units'],['12.6"','Max. profile width'],['315"','Max. loading length']],f:['Milling and drilling on 4 surfaces, tapping (optional)','4-axis saw unit: cutting and end milling','4-profile loading conveyor (up to 10 optional)','Up to 5 additional spindles (optional)','FANUC control, 15" industrial touchscreen PC','Accepts optimized cutting and machining lists'],p:'43 kW / 113 A',kw:43,v:'220V 3P, 60 Hz',a:'15 CFM · 100 psi',cfm:15,d:'654 x 119 x 104" · 12,125 lb'},
+{id:'GARNET_Mini',n:'GARNET Mini',c:'Machining centers',s:'3 Axis NC Compact Profile Machining Center',mat:['alu','pvc'],ops:['machine'],k:[['3 spindles','Top, bottom, side'],['18,000 rpm','Spindle speed'],['13.8"','X-axis travel'],['10"','HMI touchscreen']],f:['Parametric templates: no CAM knowledge needed','Right and left profile gauge','4 pneumatic clamps (2 top, 2 front)','Laser positioning pointer','10" HMI touchscreen, USB data transfer','Guard cabin, automatic lubrication'],p:'12 kW / 31 A',kw:12,v:'220V, 60 Hz',a:'1.5 CFM · 100 psi',cfm:1.5,d:'114 x 92 x 80" · 1,764 lb'},
+{id:'GARNET_XS4',n:'GARNET XS4',c:'Machining centers',s:'CNC Profile Machining Center (4 Axis)',mat:['alu','pvc'],ops:['machine'],k:[['0–180°','Spindle angle'],['5.6 kW','Spindle, 20,000 rpm'],['8 tools','Linear tool magazine'],['118"','X-axis travel']],f:['Machines aluminum, PVC / vinyl and light steel','Machining capacity 12.6" x 10.0"','Liquid-cooled HSK F50 spindle','Automatic tool measuring','FANUC CNC control, CamQuix CAM included','Automatic clamp positioning on X axis'],p:'8 kW / 21 A',kw:8,v:'220V 3P, 60 Hz',a:'100 psi',d:'209 x 103 x 92" (layout plan)'},
+{id:'GARNET_8000',n:'GARNET 8000',c:'Machining centers',s:'CNC Profile Machining Center (4 Axis)',mat:['alu'],ops:['machine'],k:[['315"','X-axis travel'],['8 kW','Spindle, 24,000 rpm'],['20 tools','Rotary magazine'],['0–180°','Spindle angle']],f:['Machining capacity 22.8" x 11.4"','8 clamps standard (10 max.), automatic positioning','Machines light steel profiles up to 3/16" (5 mm)','7" saw blade in the tool magazine','FANUC CNC control, 15" HMI, remote access','Full guard cabin, automatic lubrication'],p:'18.3 kW / 48 A',kw:18.3,v:'220V 3P, 60 Hz',a:'100 psi',d:'453 x 120 x 138" (layout plan)'},
+{id:'GARNET_5X',n:'GARNET 5X',c:'Machining centers',s:'CNC Profile Machining Center (5 Axis)',mat:['alu'],ops:['machine'],k:[['5 axes','A 0–180° · C 0–360°'],['11 kW','Spindle, 24,000 rpm'],['20+1 tools','Umbrella magazine'],['315"','X-axis travel (std.)']],f:['Machining capacity 20.3" x 14.6"','Liquid-cooled HSK F63 spindle','16" saw blade in the tool magazine','Longer X axis on request','Automatic tool measuring and clamp positioning','FANUC CNC control'],p:'50 kW',kw:50,v:'220V 3P, 60 Hz',a:'100 psi',d:''},
+{id:'GALAXY_I',n:'GALAXY I',c:'Copy routers',s:'Copy Router',mat:['alu','pvc'],ops:['route'],k:[['14,000 rpm','Spindle speed'],['10 × 5"','X × Z travel'],['3/16"','Milling cutter included'],['0.2 CFM','Air use']],f:['Pneumatic clamps','Cooling system and profile gauge','3/16" milling cutter included','Custom templates (optional)','Single-phase version (optional)'],p:'1.1 kW',kw:1.1,v:'220V 3P, 60 Hz',a:'0.2 CFM · 100 psi',cfm:.2,d:'100 x 28 x 57" · 301 lb'},
+{id:'GALAXY_IV',n:'GALAXY IV',c:'Copy routers',s:'Copy Router (3 Motors)',mat:['alu'],ops:['route'],k:[['3 motors','1.1 kW'],['3 holes','Handle hole drilling'],['12,000 rpm','Spindle speed'],['0.3 CFM','Air use']],f:['Multi-tool handle hole drilling head','Channels without template using gauges','3/16" and 5/16" milling cutters','Custom templates (optional)'],p:'3 × 1.1 kW',kw:3.3,v:'220V 3P, 60 Hz',a:'0.3 CFM · 100 psi',cfm:.3,d:'111 x 57 x 72" · 640 lb'},
+{id:'GALAXY_III',n:'GALAXY III',c:'Copy routers',s:'Copy Router with Triple Handle Hole Drilling and Weep Holes',mat:['pvc'],ops:['route','weep'],k:[['3 motors','Independent'],['31,000 rpm','Weep hole unit'],['Multi angle','Weep holes'],['0.3 CFM','Air use']],f:['Weep holes at various angles and sizes','Triple handle hole drilling head','Pneumatic clamps, profile gauge','Custom templates (optional)','Single-phase version (optional)'],p:'',v:'220V 3P, 60 Hz',a:'0.3 CFM · 100 psi',cfm:.3,d:'99.4 x 39.4 x 57.7" · 320 lb'},
+{id:'APEX_I_A',n:'APEX I A',c:'Corner crimping',s:'Automatic Hydraulic Aluminum Corner Crimping Machine with Rising Miter',mat:['alu'],ops:['crimp'],k:[['4 blades','Crimping set'],['Hydraulic','High, consistent force'],['2 tables','Double-sided conveyor'],['2,000 psi','Oil pressure']],f:['Rigid steel plate construction','Quick crimping blade adjustment per profile','Automatic centering with the rising miter','Crimps wide and tall profiles','3/16" and 9/32" crimping sets included','Crimping sets for custom profiles (optional)'],p:'1.5 kW / 2 HP · 9 A',kw:1.5,v:'220V 3P, 60 Hz',a:'100 psi',d:'83 x 58 x 57" · 1,322 lb'},
+{id:'APEX_II',n:'APEX II',c:'Corner crimping',s:'Automatic Hydraulic Double Head Aluminum Corner Crimping Machine',mat:['alu'],ops:['crimp'],k:[['2 heads','Double-head crimping'],['137 13/16"','Max. frame length'],['2,175 psi','Oil pressure'],['2 stage','Hydraulic pressure']],f:['Two-stage hydraulic pressure','Batch assembly without size changes','Adjustable clamping for wide profiles','Manual positioning, automatic cycle','3/16" and 9/32" crimping sets (2 pcs each)','Crimping sets for custom profiles (optional)'],p:'3 kW / 4 HP · 15 A',kw:3,v:'220V 3P, 60 Hz',a:'100 psi',d:'168 x 36 x 47" · 2,183 lb'},
+{id:'APEX_AUTO',n:'APEX AUTO',c:'Corner crimping',s:'Automatic Servo Controlled Aluminum Corner Press',mat:['alu'],ops:['crimp'],k:[['12 axes','Servo-controlled'],['Recipe','Profile learning mode'],['7.5 kW','20 A @ 220V'],['9 13/16"','Max. profile height']],f:['Independent servo crimping blades','Servo pressing axis prevents over-pressing','Optional second pressing step','Reference image guides profile orientation','Automatic centering block and clamp'],p:'7.5 kW / 20 A',kw:7.5,v:'220V 3P, 60 Hz',a:'1.2 CFM · 100 psi',cfm:1.2,d:'2,328 lb'},
+{id:'APEX_IV',n:'APEX IV',c:'Corner crimping',s:'Automatic Hydraulic Four Head Aluminum Corner Crimping Machine',mat:['alu'],ops:['crimp'],k:[['4 heads','All corners at once'],['78.7 × 133.9"','Max. frame size'],['8 + 8 blades','3/16" and 9/32" sets'],['49 ft/min','Positioning speed']],f:['Servo positioning on X and Y','Two-stage hydraulic pressure','Min. frame 19.7" x 19.7"','12" touchscreen control','Safety barrier around the work area','Barcode reader (optional)'],p:'8.4 kW',kw:8.4,v:'220V 3P, 60 Hz',a:'2.1 CFM · 100 psi',cfm:2.1,d:'162 x 87 x 114" (layout plan)'},
+{id:'ORION_II_SN',n:'ORION II SN',c:'PVC / vinyl',s:'Automatic Double Head Seamless-Standard PVC / Vinyl Welding Machine',mat:['pvc'],ops:['weld'],k:[['2 heads','Seamless / standard'],['133 7/8"','Max. welding length'],['30–180°','Single-head angles'],['660 °F','Max. welding temperature']],f:['Batch welding without size changes','Easy Teflon replacement system','Temperature up to 660 °F, electronic thermostat','Digital welding time and heating control','Automatic start and finish of the cycle'],p:'4.5 kW / 23 A',kw:4.5,v:'220V 1P, 60 Hz',a:'1.3 CFM · 100 psi',cfm:1.3,d:'162 x 33 x 59" · 1,556 lb'},
+{id:'ORION_IV',n:'ORION IV',c:'PVC / vinyl',s:'Automatic Four Head PVC / Vinyl Welding Machine',mat:['pvc'],ops:['weld'],k:[['4 heads','All corners at once'],['104 × 162"','Max. frame size'],['7.9"','Max. profile height'],['0.008"','Welding seam']],f:['Automatic frame output unit','Safety barrier around the working area','Touchscreen, remote access, on-screen alarms','Quick-change welding molds','Barcode reader','Ethernet / USB data transfer','Gasket pressing (optional)'],p:'',v:'220V 3P, 60 Hz',a:'100 psi',d:'Min. frame 13.8 x 15.7"'},
+{id:'SIRIUS',n:'SIRIUS',c:'PVC / vinyl',s:'Automatic Four Head Welding and Cleaning Line (3 Axis)',mat:['pvc'],ops:['weld','clean'],k:[['4 heads','Welding unit'],['11 blades','Automatic cleaning'],['1,000 profiles','Program memory'],['104 × 162"','Max. frame size']],f:['Welder and cleaner talk to each other in real time','Automatic profile rotation and frame output','Profile cooling station','Separate blades for white and colored profiles','Touchscreen with profile recognition','12" external cleaning saw'],p:'20.85 kW',kw:20.85,v:'220V 3P, 60 Hz',a:'6.3 CFM · 100 psi',cfm:6.3,d:''},
+{id:'ORBIT_III',n:'ORBIT III',c:'PVC / vinyl',s:'Semi-Automatic PVC / Vinyl Corner and Surface Cleaning Machine (Single Cutter Set)',mat:['pvc'],ops:['clean'],k:[['45°','Miter centering'],['1 set','Cutter set'],['2.2 kW','Cutting motor'],['3,000 rpm','Motor speed']],f:['Hydro-pneumatic motion','Pneumatic blade change system','Pneumatic clamps','Additional cutter sets, single-phase (optional)'],p:'2.2 kW',kw:2.2,v:'220V 3P, 60 Hz',a:'2.5 CFM · 100 psi',cfm:2.5,d:'33 x 41 x 55" · 250 lb'},
+{id:'ORBIT_V',n:'ORBIT V',c:'PVC / vinyl',s:'Automatic PVC / Vinyl Corner and Surface Cleaning Machine (4 Surfaces)',mat:['pvc'],ops:['clean'],k:[['4 surfaces','Top, bottom, in, out'],['11 blades','Cleaning blades'],['1,000 profiles','Program memory'],['104 × 162"','Max. frame size']],f:['Touchscreen with profile recognition','Two independent cleaning units','12" external cleaning saw, 6,000 rpm','Batch cleaning, adjustable axis speeds','On-screen alarms and warnings','11 cleaning blades, 1,000-profile memory'],p:'10 kW',kw:10,v:'220V 3P, 60 Hz',a:'3.3 CFM · 100 psi',cfm:3.3,d:''},
+{id:'OMEGA',n:'OMEGA',c:'PVC / vinyl',s:'Automatic Triple Weep Slot Milling Machine',mat:['pvc'],ops:['weep'],k:[['3 spindles','High-frequency'],['18,000 rpm','Spindle speed'],['5/16"','Milling bit shank'],['a+b','Adjustable travel']],f:['Weep slots on 3 axes, different angles and sizes','Slot length easy to adjust','Rotary mechanism sets motor travel','Button-activated safety clamps','3 pcs 3/16" (5 mm) milling bits included'],p:'3 × 0.55 kW',kw:1.65,v:'220V 1P, 60 Hz',a:'0.3 CFM · 100 psi',cfm:.3,d:'33 x 35 x 57"'},
+{id:'VEGA_I_400',n:'VEGA I 400',c:'Saws',s:'Portable Miter Saw Ø 16"',mat:['alu','pvc'],ops:['cut'],k:[['16"','Saw blade'],['45–135°','Fixed angles'],['9 stops','Fixed angles'],['2 HP','Saw motor']],f:['Fixed angles 45°, 60°, 67.5°, 75°, 90° … 135°','Double-spring system and saw barrier','Profile gauge included','Second clamp, stand, conveyor (optional)'],p:'2 HP saw motor',v:'220V 3P, 60 Hz',a:'',d:'27 x 31 x 31" · 124 lb'},
+{id:'VEGA_II_M',n:'VEGA II M',c:'Saws',s:'Manual Single Head Saw Ø 16"',mat:['alu','pvc'],ops:['cut'],k:[['16"','Saw blade'],['45–135°','Cutting angles'],['Manual','Cutting with handle'],['2.2 kW','Saw motor']],f:['Manual cutting with handle','Double-spring system and saw cover','Pneumatic vertical and horizontal clamps','Cutting speed set to the profile','Conveyor, single-phase (optional)'],p:'2.2 kW / 3 HP · 8 A',kw:2.2,v:'220V 3P, 60 Hz',a:'0.9 CFM · 100 psi',cfm:.9,d:'28 x 32 x 59" · 223 lb'},
+{id:'METEOR_500',n:'METEOR 500',c:'Saws',s:'Automatic Upcut Saw Ø 20"',mat:['alu','pvc'],ops:['cut'],k:[['20"','Upcut saw blade'],['0–135°','Cutting angles'],['4 HP','Saw motor, 15 A'],['2+2','Horizontal + vertical clamps']],f:['Cuts at any angle from 0° to 135°','Table saw function at 0°','Hydro-pneumatic cutting, adjustable speed','Mobile miter increases cutting capacity','Pneumatic vertical and horizontal clamps','Safety-sensor guard cover','Conveyor, chip vacuum (optional)'],p:'3 kW / 4 HP · 15 A',kw:3,v:'220V 3P, 60 Hz',a:'1.3 CFM · 100 psi',cfm:1.3,d:'36 x 46 x 58" · 591 lb'},
+{id:'METEOR_700',n:'METEOR 700',c:'Saws',s:'Automatic Upcut Saw Ø 28"',mat:['alu','pvc'],ops:['cut'],k:[['28"','Upcut saw blade'],['15–165°','Cutting angles'],['5.4 HP','Saw motor (4 kW)'],['Digital','Miter angle display']],f:['Any angle 15°–165°, pin-lock stops at 15°, 22.5°, 45° … 157.5°, 165°','Hydro-pneumatic cutting, adjustable speed','Mobile miter increases cutting capacity','Pneumatic vertical and horizontal clamps','Safety-sensor guard cover','Chip / dust vacuum ready'],p:'4 kW / 5.4 HP · 11.6 A',kw:4,v:'220V 3P, 60 Hz',a:'2.0 CFM · 100 psi',cfm:2,d:'158 x 52 x 71" · 926 lb'},
+{id:'LEO_R',n:'LEO R',c:'Saws',s:'Automatic Single Head Saw Ø 22" – 2 Axis Servo Controlled',mat:['alu','pvc'],ops:['cut'],len:132,k:[['22"','Saw blade'],['45–157.5°','Servo angle positioning'],['2 axes','Servo-controlled'],['132"','Max. cutting length']],f:['Servo-controlled digital length stop','Hydro-pneumatic cutting feed','Digital saw stroke adjustment','Works from cutting lists, barcode printer','Pneumatic vertical and horizontal clamps','Secure two-hand start'],p:'',v:'220V 3P, 60 Hz',a:'1.1 CFM · 100 psi',cfm:1.1,d:'168 x 75 x 63" · 970 lb'},
+{id:'GEMINI_VI',n:'GEMINI VI',c:'Saws',s:'Double Head Saw Ø 24" – Full Automation, 3 Axis Servo',mat:['alu','pvc'],ops:['cut'],len:198.8,k:[['24"','Saw blades (2)'],['22.5–135°','Servo angle positioning'],['18.9–198.8"','Cutting length'],['131 ft/min','X-axis speed']],f:['Profile height measurement (optional)','Slicing mode','2 automatic intermediate supports','Smart touchscreen panel PC','Ethernet / USB, remote access','Pneumatic vertical and horizontal clamps'],p:'2 × 3 kW / 4 HP',kw:6,v:'220V 3P, 60 Hz',a:'3.4 CFM · 100 psi',cfm:3.4,d:'343 x 64 x 77" · 4,410 lb'},
+{id:'DELTA_III',n:'DELTA III',c:'Saws',s:'Automatic Profile Slicing Machine Ø 20"',mat:['alu','pvc'],ops:['cut'],k:[['20"','Upcut saw blade'],['3/16"','Min. cutting length'],['29.5"','Max. per cycle'],['Servo','Automatic feeding']],f:['Servo-driven automatic feeding','Automatic clamping system','Digital stroke distance, adjustable speed','Safety-sensor guard cover','Two 74.8" conveyors, cooling system','Chip vacuum (optional)'],p:'5.5 kW / 7.4 HP · 11 A',kw:5.5,v:'220V 3P, 60 Hz',a:'1.4 CFM · 100 psi',cfm:1.4,d:'245 x 49 x 51" · 1,810 lb'},
+{id:'ALCOR_V',n:'ALCOR V',c:'CNC centers',s:'CNC Profile Machining and 5 Axis Cutting Center',mat:['alu','pvc'],ops:['cut','machine'],wide:1,k:[['0–180°','Horizontal saw rotation'],['0–180°','Vertical rotation'],['12 servo axes','Servo axes'],['8 spindles','Machining units']],f:['Milling and drilling on 4 surfaces, tapping (optional)','5-axis saw unit for compound cuts','4-profile loading conveyor (up to 10 optional)','Up to 5 additional spindles (optional)','FANUC control, 15" industrial touchscreen PC','Accepts optimized cutting and machining lists'],p:'43.5 kW / 114 A',kw:43.5,v:'220V 3P, 60 Hz',a:'15 CFM · 100 psi',cfm:15,d:'654 x 119 x 104" · 12,125 lb'},
+{id:'GARNET_Mini_DS',n:'GARNET Mini with Digital Stop',c:'Machining centers',s:'Semi-Automatic Servo-Controlled Profile Gauge',mat:['alu','pvc'],ops:['machine'],k:[['118"','Digital stop travel (XL)'],['3 spindles','Top, bottom, side'],['18,000 rpm','Spindle speed'],['10"','HMI touchscreen']],f:['Servo-controlled digital stop','Parametric templates: no CAM knowledge needed','Right and left profile gauge','4 pneumatic clamps (2 top, 2 front)','Laser positioning pointer','10" HMI touchscreen, USB data transfer'],p:'12 kW',kw:12,v:'220V, 60 Hz',a:'1.5 CFM · 100 psi',cfm:1.5,d:'290" long · 92" wide with control arm (75" without)'},
+{id:'GARNET_Mini_CP',n:'GARNET Mini with COMET Plus',c:'Machining centers',s:'Semi-Automatic Servo-Controlled Profile Feeding',mat:['alu','pvc'],ops:['machine'],k:[['157.5"','Feeder travel (XL)'],['3 spindles','Top, bottom, side'],['18,000 rpm','Spindle speed'],['10"','HMI touchscreen']],f:['Servo-controlled feeder, set on screen','Gripper adjusted by two handwheels','Sensor-triggered profile gripping','Five standard operations on the screen','Profile gauge, 4 pneumatic clamps','10" HMI touchscreen, USB data transfer'],p:'12 kW',kw:12,v:'220V, 60 Hz',a:'1.5 CFM · 100 psi',cfm:1.5,d:'369" long · 92" wide with control arm (75" without)'},
+{id:'GARNET_XS',n:'GARNET XS',c:'Machining centers',s:'CNC Profile Machining Center (3 + 1 Axis)',mat:['alu'],ops:['machine'],k:[['118"','X-axis travel'],['5.5 kW','Spindle, 24,000 rpm'],['8+1 tools','Tool magazine'],['0 · 90 · 180°','Spindle positions']],f:['Milling, drilling, tapping and end milling','Machining capacity 12.6" x 10.0"','Automatic clamp positioning on X axis','6" saw blade in the tool magazine','FANUC CNC control, 15" HMI, Ethernet / USB','Full guard cabin, automatic lubrication'],p:'8.46 kW / 22 A',kw:8.46,v:'220V 3P, 60 Hz',a:'100 psi',d:'209 x 80 x 85" (layout plan)'},
+{id:'GARNET_PORTA',n:'GARNET PORTA',c:'Machining centers',s:'Door Leaf Machining Center (4 Axis)',mat:['alu'],ops:['machine'],k:[['141.7"','Max. door length'],['55.1"','Max. door width'],['4 axes','Servo spindle'],['FANUC','CNC control']],f:['Door leaf height up to 5.9", surface width up to 7.9"','Servo robot loading and referencing','Input conveyor right, output conveyor left','Vertical pneumatic door clamping','FANUC control with preset operations','Second side: flip on ball conveyor, robot re-references'],p:'4.5 kW spindle · 18,000 rpm',v:'220V 3P, 60 Hz',a:'1.4 CFM · 100 psi',cfm:1.4,d:'326 x 109 x 82" · 3,384 lb'},
+{id:'LEPUS_II',n:'LEPUS II',c:'Panel routers',s:'CNC Router for ACM Panels (3 Axis)',mat:['alu'],ops:[],k:[['157.5"','X travel (II L: 275.6")'],['63"','Y-axis travel'],['2.5 sec','Tool change'],['4 spindles','Fan-cooled']],f:['Vacuum table with independent zones','Pneumatic reference stops on X and Y','Automatic tool length measurement','Dust extractor included','Double-station work (II L)','Ethernet / USB, remote access'],p:'3 kW spindle · 18,000 rpm',v:'220V 3P, 60 Hz',a:'',d:''},
+{id:'LEPUS_X',n:'LEPUS X',c:'Panel routers',s:'CNC ACM Panel Processing Machine (3 Axis)',mat:['alu'],ops:[],k:[['157.5 × 63"','Max. panel size'],['9.5 kW','Spindle, 24,000 rpm'],['5 tools','Automatic magazine'],['180 ft/min','X / Y positioning']],f:['Zoned vacuum table, 2 × 7.5 kW vacuum motors','VELA dust extraction, 412 CFM','Automatic tool length measurement','15" HMI touchscreen, USB and network transfer','Laser safety barrier, X and Y reference stops'],p:'38 kW',kw:38,v:'220V 3P, 60 Hz',a:'100 psi',d:'196 x 167 x 138" (layout plan)'},
+{id:'GALAXY_II',n:'GALAXY II',c:'Copy routers',s:'Copy Router with Triple Handle Hole Drilling',mat:['alu','pvc'],ops:['route'],k:[['3 holes','Handle holes at once'],['15,350 rpm','Router speed'],['Triple','Drill bit head']],f:['Multi-tool handle hole drilling head','Pneumatic clamps','Triple drill bit kit included','Channels without template using gauges','Custom templates (optional)'],p:'1.1 kW + 0.55 kW',kw:1.65,v:'220V 3P, 60 Hz',a:'0.2 CFM · 100 psi',cfm:.2,d:'99.4 x 33.9 x 57.1" · 280 lb'},
+{id:'POLAR_IV',n:'POLAR IV',c:'End milling & notching',s:'Automatic End Milling Machine',mat:['alu'],ops:['endmill'],k:[['6 5/16"','Max. cutter diameter'],['8 1/4"','Max. milling width'],['Hydro pneumatic','Motion']],f:['Hydro-pneumatic motion','Pneumatic blade replacement','Safety-sensor guard cover','Profile support conveyor, blade station','Cooling system'],p:'2.2 kW / 3 HP',kw:2.2,v:'220V 3P, 60 Hz',a:'1.1 CFM · 100 psi',cfm:1.1,d:'38 x 25 x 43" · 250 lb'},
+{id:'POLAR_V',n:'POLAR V',c:'End milling & notching',s:'Automatic End Milling Machine',mat:['alu'],ops:['endmill'],k:[['10 5/8"','Max. cutter diameter'],['10 13/16"','Max. milling width'],['Graded','Miter for angled milling']],f:['Hydro-pneumatic motion','Graded miter for angled end milling','Blade adapter and holding station','Safety-sensor guard cover','Cooling system'],p:'2.2 kW / 3 HP',kw:2.2,v:'220V 3P, 60 Hz',a:'1.2 CFM · 100 psi',cfm:1.2,d:'53 x 55 x 48" · 400 lb'},
+{id:'SPICA',n:'SPICA',c:'End milling & notching',s:'V Cut & 90° Notching Machine',mat:['alu'],ops:['endmill'],k:[['2 × 20"','Saw blades'],['V + 90°','V cut and notching'],['3 kW','Saw motors']],f:['Hydro-pneumatic cutting motion','Adjustable blade stroke speed','Two-hand start for safety','Stops, clamps and conveyors for each job','Cooling system'],p:'2 × 3 kW / 4 HP',kw:6,v:'220V 3P, 60 Hz',a:'1.9 CFM · 100 psi',cfm:1.9,d:'46 x 45 x 78" · 1,190 lb'},
+{id:'SPICA_F_AUTO',n:'SPICA F AUTO',c:'End milling & notching',s:'4 Axis Servo Controlled Automatic Curtain Wall Notching Machine',mat:['alu'],ops:['endmill'],k:[['4 servo axes','Servo-driven axes'],['22"','Saw blade'],['11.8 × 11.8"','Max. profile size'],['45–180°','Cutting angle']],f:['Saw tilt 45°–135°, max. cutting depth 6.9"','Miter angle 45°–135° with digital display','Inverter-controlled 3 kW (4 HP) saw motor, 3,000 rpm','Omron motion control, 10" touchscreen','Adjustable horizontal and vertical clamps','Multi-profile clamp and square (optional)'],p:'3 kW / 4 HP saw motor',v:'220V 3P, 60 Hz',a:'0.5 CFM · 100 psi',cfm:.5,d:'102.1 x 88.9 x 80.9"'},
+{id:'APEX_I_MULTI',n:'APEX I MULTI',c:'Corner crimping',s:'Automatic Hydraulic Multiple Aluminum Corner Crimping Machine with Rising Miter',mat:['alu'],ops:['crimp'],k:[['3 sets','Crimping sets'],['2,175 psi','Max. oil pressure'],['5.9"','Max. profile height'],['Hydraulic','Operating system']],f:['Steel plate construction for high pressure','Hydraulic operating system','Easy blade distance adjustment','Crimps wide and tall profiles','Crimping sets for custom profiles (optional)'],p:'2.2 kW / 3 HP · 5.8 A',kw:2.2,v:'220V 3P, 60 Hz',a:'0.07 CFM · 100 psi',cfm:.07,d:'74.4 x 91.3 x 49.2" · 1,146 lb'},
+{id:'LYNX',n:'LYNX',c:'Thermal break',s:'CNC Thermal Break Rolling Machine',mat:['alu'],ops:['thermal'],k:[['4','Driven rolling disc groups'],['15 s','Cycle time per profile'],['20–197 ft/min','Feeding speed'],['9.8 × 7.5"','Max. profile (W × H)']],f:['Four driven rolling disc groups','Disc spacing adjustable for each job','Adjustable feeding speed, 20–197 ft/min','15" touchscreen control','Rolling height 39"','Custom profile sizes on request'],p:'20 A',v:'230V 3P, 60 Hz',a:'',d:'47 x 81 x 63" (W x L x H) · 3,968 lb'},
+{id:'ORION_I_SN',n:'ORION I SN',c:'PVC / vinyl',s:'Automatic Single Head Seamless-Standard PVC / Vinyl Welding Machine',mat:['pvc'],ops:['weld'],k:[['30–180°','Welding angles'],['660 °F','Max. plate temperature'],['1 head','Seamless / standard']],f:['Pneumatic motion','Automatic start and finish of the cycle','Digital welding time and heating control','Left and right profile supports','Special molds (optional)'],p:'2.2 kW · 10 A',kw:2.2,v:'220V 1P, 60 Hz',a:'1.1 CFM · 100 psi',cfm:1.1,d:'72 x 38 x 60" · 351 lb'},
+{id:'ORBIT_IV_SA',n:'ORBIT IV SA',c:'PVC / vinyl',s:'Semi-Automatic PVC / Vinyl Corner and Surface Cleaning Machine',mat:['pvc'],ops:['clean'],k:[['2 units','Independent cleaning'],['250 profiles','Program memory'],['Touch screen','Control panel'],['3 × 1.1 kW','Cleaning motors']],f:['Touchscreen control panel','Operator-adjustable cutting and axis speeds','External cleaning saw, surface blade (optional)','Conveyor (optional)'],p:'3 × 1.1 kW',kw:3.3,v:'220V 3P, 60 Hz',a:'3.3 CFM · 100 psi',cfm:3.3,d:'100 x 133 x 62" · 881 lb'},
+{id:'ORCA',n:'ORCA',c:'PVC / vinyl',s:'Automatic Saw for PVC / Vinyl Glazing Beads',mat:['pvc'],ops:['bead'],k:[['45°','Cutting angle'],['8" + 4"','Saw blades (2 + 2)'],['4"','Small saw blades (2)'],['1.1 kW','Motors']],f:['Pneumatic cutting','Measuring conveyor included','Adjustable cutting and feed speed','Bead mold included, special molds optional'],p:'1.1 kW · 3,000 rpm',kw:1.1,v:'220V 3P, 60 Hz',a:'0.7 CFM · 100 psi',cfm:.7,d:'44 x 25 x 50" · 390 lb'},
+{id:'ORCA_DD',n:'ORCA DD',c:'PVC / vinyl',s:'Automatic Saw for PVC / Vinyl Glazing Beads with Digital Conveyor',mat:['pvc'],ops:['bead'],k:[['45°','Cutting angle'],['2+2','8" and 4" saw blades'],['Digital','Conveyor with automatic stop'],['1.1 kW','Motors']],f:['Digital conveyor with automatic stop','Bluetooth caliper gauge (optional)','Two 8" and two 4" saw blades','Adjustable cutting and feed speed'],p:'1.1 kW',kw:1.1,v:'220V 3P, 60 Hz',a:'0.7 CFM · 100 psi',cfm:.7,d:'41 x 236 x 55" · 518 lb'},
+{id:'SAS_I',n:'SAS I',c:'PVC / vinyl',s:'Sash Assembling Station',mat:['pvc'],ops:['assy'],k:[['3 drills','Latch drill group'],['Auto','Screwing & screw feed'],['98 7/16"','Max. sash width']],f:['Automatic sash centering','Espagnolette and scissor cutting punch','Automatic espagnolette and scissor measuring','Laser screw alignment','Espagnolette channel milling units','Hinge drilling group, accessory shelf'],p:'',v:'220V, 60 Hz',a:'100 psi · 8.8 ft³/cycle',d:'128 x 79 x 80" · 1,609 lb'},
+{id:'SPACER',n:'SPACER',c:'PVC / vinyl',s:'Automatic Reinforcement Steel Screwing Machine',mat:['pvc'],ops:['assy'],k:[['1.7 sec','Per screw (avg.)'],['Auto','Pneumatic screw feed'],['Pedal','Foot control'],['Torque','Adjustable to the screw']],f:['Automatic stop after each screw','Torque adjustment to the screw','Screw height adjustment switch','Adjustable profile support distance','Long-lasting, easy-change bits'],p:'',v:'220V, 60 Hz',a:'100 psi',d:'200 lb'},
+{id:'COMET_M',n:'COMET M',c:'Conveyors & vacuums',s:'Manual Conveyor',mat:['alu','pvc'],ops:[],k:[['118"','Measuring capacity'],['Manual','Stop positioning']],f:['Manual stop positioning','Easy installation on machines'],p:'',v:'',a:'',d:'124 x 22 x 39" · 143 lb'},
+{id:'COMET_MD',n:'COMET MD',c:'Conveyors & vacuums',s:'Manual Digital Conveyor',mat:['alu','pvc'],ops:[],k:[['118"','Measuring capacity'],['Digital','Measurement indicator']],f:['Rotary arm positioning','Digital measurement indicator','Easy installation on machines'],p:'',v:'',a:'',d:'134 x 26 x 39" · 159 lb'},
+{id:'COMET_DD',n:'COMET DD',c:'Conveyors & vacuums',s:'Automatic Digital Conveyor',mat:['alu','pvc'],ops:[],k:[['118"','Measuring capacity'],['Auto','Touchscreen positioning'],['Bluetooth','Caliper gauge (optional)']],f:['Automatic positioning','Touchscreen','Bluetooth caliper gauge (optional)','Easy installation on machines'],p:'1.1 kW · 4.8 A, 1 phase',kw:1.1,v:'220V 1P, 60 Hz',a:'',d:'134 x 26 x 54" · 205 lb'},
+{id:'IV1',n:'IV1',c:'Conveyors & vacuums',s:'Industrial Vacuum Cleaner – Single Head Saws',mat:['alu','pvc'],ops:[],k:[['706 CFM','Max. air flow'],['26 gal','Container'],['3 HP','Motor'],['Class M','Antistatic conical filter']],f:['4" tangential inlet','Class M antistatic conical filter','Vibration filter cleaning','74 dB(A)'],p:'3 HP',v:'60 Hz',a:'',d:'90 x 32 x 30" (h x l x w) · 220 lb'},
+{id:'IV2',n:'IV2',c:'Conveyors & vacuums',s:'Industrial Vacuum Cleaner – Double Head Saws & Cutting Centers',mat:['alu','pvc'],ops:[],k:[['1,471 CFM','Max. air flow'],['42 gal','Container'],['4.8 HP','Motor'],['Double','Suction inlet']],f:['6" tangential inlet','Class M antistatic conical filter','Vibration filter cleaning','220 / 460 / 600 V available'],p:'4.8 HP',v:'220 / 460 / 600 V, 60 Hz',a:'',d:'72 x 33 x 29" (h x l x w) · 275 lb'},
+{id:'WT_II',n:'WT-II',c:'Workshop equipment',s:'Tilting Assembly Table',mat:['alu','pvc'],ops:['assy'],k:[['0–75°','Tilting work surface'],['Extendable','Sliding work surfaces'],['Power + air','Outlets on the table']],f:['For assembling window and door profiles','Work surface tilts from 0° to 75°','Sliding, extendable surfaces for large frames','Power plug and air outlet sockets','Cord system that prevents scratches'],p:'',v:'',a:'',d:''},
+{id:'ALTAIR',n:'ALTAIR',c:'Workshop equipment',s:'Window & Door Inspection Table',mat:['alu','pvc'],ops:['assy'],k:[['13.8–106.3"','Frame width range'],['Pneumatic','Lifts the unit for glazing'],['Parallel','Block clamps for balance'],['Rollers','Transfer to packaging']],f:['Fast glass installation in windows and doors','Raises the unit for easier glazing','Parallel block clamps to set the balance','Glazed units transfer to packaging on rollers'],p:'',v:'',a:'100 psi · 0.35 ft³ (10 L) per cycle',d:'146 x 57 x 98" · 1,213 lb'},
+{id:'CART_C',n:'CART C',c:'Workshop equipment',s:'Window Trolley',mat:['alu','pvc'],ops:[],k:[['8','Compartments'],['661 lb','Carrying capacity'],['5.7"','Compartment spacing'],['4','Wheels, 2 with brakes']],f:['8 compartments for windows and glass','Carrying capacity 661 lb (300 kg)','Compartment spacing 5.7" (145 mm)','Non-scratch, vinyl-covered surfaces','Easy mobility, 4 wheels (2 with brakes)','Supporting table'],p:'',v:'',a:'',d:'59 x 40 x 51"'},
+{id:'CART_G',n:'CART G',c:'Workshop equipment',s:'Gasket Transport Trolley',mat:['alu','pvc'],ops:[],k:[['4','Gasket rollers'],['12"','Max. roll width'],['4','Wheels, 2 with brakes']],f:['4 rollers for various gasket types','Maximum gasket roll width 12"','Easy mobility, 4 wheels (2 with brakes)','Fully adjustable metal structure','Simple design, easy assembly'],p:'',v:'',a:'',d:''},
+{id:'CART_H',n:'CART H',c:'Workshop equipment',s:'Horizontal Profile Trolley',mat:['alu','pvc'],ops:[],k:[['5×4','Arms on each side'],['Rubber','Non-scratch surfaces'],['4','Wheels, 2 with brakes']],f:['5 rows and 4 columns of arms on each side','Non-scratch, rubber-covered surfaces','Easy mobility, 4 wheels (2 with brakes)','Welded bars for heavy-duty use','Simple design, easy assembly'],p:'',v:'',a:'',d:''},
+{id:'CART_V',n:'CART V',c:'Workshop equipment',s:'Vertical Profile Trolley',mat:['alu','pvc'],ops:[],k:[['10','Slots in 2 rows'],['Rubber','Non-scratch surfaces'],['4','Wheels, 2 with brakes']],f:['10 slots in 2 rows for profiles or frames','Handles on both sides','Non-scratch, rubber-covered surfaces','Easy mobility, 4 wheels (2 with brakes)','Simple design, easy assembly'],p:'',v:'',a:'',d:''},
+{id:'CART_W',n:'CART W',c:'Workshop equipment',s:'Door and Window Trolley',mat:['alu','pvc'],ops:[],k:[['Wide','Product compartment'],['Rubber','Non-scratch surfaces'],['4','Wheels, 2 with brakes']],f:['Wide compartment for various products','Non-scratch, rubber-covered surfaces','Easy mobility, 4 wheels (2 with brakes)','Welded bars for heavy-duty use','Simple design, easy assembly'],p:'',v:'',a:'',d:''},
+{id:'CART_X',n:'CART X',c:'Workshop equipment',s:'Scissor-Type Profile Trolley',mat:['alu','pvc'],ops:[],k:[['13–49"','Adjustable rack length'],['4 15/16"','Shelf spacing'],['Stackable','Compact storage']],f:['Scissor-type frame, profiles held upright','Rack length adjustable 13"–49" (320–1250 mm)','Shelf height set with bolt-and-nut system','Quick and easy to adjust','Stackable and compact'],p:'',v:'',a:'',d:'Height 75" · base 40 x 30"'},
+{id:'GO_600',n:'GO 600',c:'Packaging',s:'Semi-Automatic Orbital Stretch Wrapper',mat:['alu','pvc'],ops:['pack'],k:[['25.2"','Ring diameter'],['5–125 rpm','Ring speed'],['22.8 x 14.2"','Max. product passage'],['2','Film carriages']],f:['Foot pedal control, simple to run','Double film carriage as standard','Adjustable ring speed','No compressed air needed','Unlimited product length','Compact footprint'],p:'0.375 kW / 0.5 HP',kw:.375,v:'220V 1P, 60 Hz',a:'Not required',d:'45.3 x 32.3 x 56.3" (W x L x H) · 485 lb'},
+{id:'GO_900',n:'GO 900',c:'Packaging',s:'Semi-Automatic Orbital Stretch Wrapper',mat:['alu','pvc'],ops:['pack'],k:[['37.0"','Ring diameter'],['5–90 rpm','Ring speed'],['33.5 x 24.8"','Max. product passage'],['~30 s','Cycle per product']],f:['Foot pedal control, simple to run','Double film carriage as standard','Adjustable ring speed','No compressed air needed','Unlimited product length','Compact footprint'],p:'0.75 kW / 1 HP',kw:.75,v:'220V 1P, 60 Hz',a:'Not required',d:'58.3 x 88.6 x 66.1" (W x L x H) · 837 lb'},
+{id:'GO_1200',n:'GO 1200',c:'Packaging',s:'Semi-Automatic Orbital Stretch Wrapper',mat:['alu','pvc'],ops:['pack'],k:[['49.2"','Ring diameter'],['5–70 rpm','Ring speed'],['45.3 x 27.6"','Max. product passage'],['2','Film carriages']],f:['Foot pedal control, simple to run','Double film carriage as standard','Adjustable ring speed','No compressed air needed','Unlimited product length','Compact footprint'],p:'0.75 kW / 1 HP',kw:.75,v:'220V 1P, 60 Hz',a:'Not required',d:'78.7 x 72.8 x 86.6" (W x L x H) · 1,102 lb'},
+{id:'JOY_450',n:'JOY 450',c:'Packaging',s:'Automatic Orbital Stretch Wrapping Line',mat:['alu','pvc'],ops:['pack'],k:[['17.7"','Ring diameter'],['80 rpm','Ring speed'],['15.7 x 5.9"','Max. product passage'],['Auto','Clamp and cut']],f:['Fully automatic with industrial PLC','Photocell product detection','Motorized belt conveyors','Automatic top pressure rollers','Automatic film clamping and cutting','Unlimited product length'],p:'1.5 kW / 2 HP',kw:1.5,v:'220V 1P, 60 Hz',a:'100 psi',d:'45.3 x 86.6 x 51.2" (W x L x H) · 705 lb'},
+{id:'JOY_1250',n:'JOY 1250',c:'Packaging',s:'Automatic Orbital Stretch Wrapping Line',mat:['alu','pvc'],ops:['pack'],k:[['49.2"','Ring diameter'],['5–75 rpm','Ring speed'],['45.3 x 28.1"','Max. width x height'],['Auto','Clamp and cut']],f:['Fully automatic with industrial PLC','Photocell product detection','Panels up to 45.3" wide','Cabinets up to 29.5" x 28.1"','Automatic top pressure, clamping and cutting','Adjustable conveyor height'],p:'1.1 kW / 1.5 HP',kw:1.1,v:'220V 1P, 60 Hz',a:'100 psi',d:'78.7 x 90.6 x 94.5" (W x L x H) · 1,323 lb'},
+{id:'JOY_1550',n:'JOY 1550',c:'Packaging',s:'Automatic Orbital Stretch Wrapping Line',mat:['alu','pvc'],ops:['pack'],k:[['61.0"','Ring diameter'],['5–75 rpm','Ring speed'],['58.3 x 35.8"','Max. width x height'],['4','Conveyor options']],f:['Fully automatic with industrial PLC','Panels up to 58.3" wide','Cabinets up to 39.4" x 35.8"','9.84" film for wide coverage','Four conveyor widths, lifting platform option','AI vision operator option'],p:'3 kW / 4 HP',kw:3,v:'220V 3P, 60 Hz',a:'100 psi',d:'88.6 x 157.5 x 114.2" (W x L x H) · 3,086 lb'},
+{id:'PRO_600',n:'PRO 600',c:'Packaging',s:'Fully Automatic Horizontal Stretch Wrapping Line',mat:['alu','pvc'],ops:['pack'],k:[['25.2"','Ring diameter'],['5–90 rpm','Ring speed'],['19.7"','Max. panel width'],['7"','Touch panel, recipes']],f:['7" touch panel with unlimited recipes','Constant film tension system','Photocell product detection','Automatic top pressure, clamping and cutting','Three conveyor length options','Short-part bridge as standard'],p:'1.5–2.25 kW / 2–3 HP',kw:2.25,v:'220V 3P, 60 Hz',a:'100 psi',d:'63.0 x 90.6 x 63.0" (W x L x H) · 1,323 lb'},
+{id:'PRO_1100',n:'PRO 1100',c:'Packaging',s:'Fully Automatic Horizontal Stretch Wrapping Line',mat:['alu','pvc'],ops:['pack'],k:[['43.3"','Ring diameter'],['90 rpm','Ring speed'],['38.6 x 5.9"','Max. panel passage'],['7"','Touch panel, recipes']],f:['7" touch panel with unlimited recipes','Three film widths: 5", 6.7", 9.85"','Round products from 15.7" diameter','Automatic top pressure, clamping and cutting','Short-part bridge as standard','Remote access'],p:'2.25 kW / 3 HP',kw:2.25,v:'220V 3P, 60 Hz',a:'100 psi',d:'76.8 x 157.5 x 82.7" (W x L x H) · 1,808 lb'},
+{id:'PRO_1250',n:'PRO 1250',c:'Packaging',s:'Fully Automatic Horizontal Stretch Wrapping Line',mat:['alu','pvc'],ops:['pack'],k:[['49.6"','Ring diameter'],['75 rpm','Ring speed'],['46.1"','Max. panel width'],['27.6 x 27.6"','Max. cabinet section']],f:['7" touch panel with unlimited recipes','Panels up to 46.1" wide','Cabinets up to 27.6" x 27.6"','9.85" film, 5" and 6.7" also fit','Automatic top pressure, clamping and cutting','Short-part bridge as standard'],p:'2.25 kW / 3 HP',kw:2.25,v:'220V 3P, 60 Hz',a:'100 psi',d:'88.6 x 157.5 x 88.6" (W x L x H) · 2,425 lb'},
+{id:'PRO_1400',n:'PRO 1400',c:'Packaging',s:'Fully Automatic Horizontal Stretch Wrapping Line',mat:['alu','pvc'],ops:['pack'],k:[['53.9"','Ring diameter'],['5–90 rpm','Ring speed'],['50.0"','Max. panel width'],['35.4 x 29.9"','Max. cabinet section']],f:['7" touch panel with unlimited recipes','Panels up to 50.0" wide','Cabinets up to 35.4" x 29.9"','Constant film tension system','Infeed lifting platform option','W unit option for bubble / foam wrap'],p:'2.25 kW / 3 HP',kw:2.25,v:'220V 3P, 60 Hz',a:'100 psi',d:'88.6 x 157.5 x 102.4" (W x L x H) · 2,094 lb'},
+{id:'PRO_1700',n:'PRO 1700',c:'Packaging',s:'Fully Automatic Horizontal Stretch Wrapping Line',mat:['alu','pvc'],ops:['pack'],k:[['66.9"','Ring diameter'],['5–60 rpm','Ring speed'],['62.2"','Max. panel width'],['49.2 x 37.4"','Max. cabinet section']],f:['7" touch panel with unlimited recipes','Panels up to 62.2" wide','Cabinets up to 49.2" x 37.4"','Infeed lifting platform option','Single or double film carriage','Constant film tension system'],p:'3 kW / 4 HP',kw:3,v:'220V 3P, 60 Hz',a:'100 psi',d:'102.4 x 157.5 x 108.3" (W x L x H) · 3,527 lb'},
+{id:'PRO_1900',n:'PRO 1900',c:'Packaging',s:'Fully Automatic Horizontal Stretch Wrapping Line',mat:['alu','pvc'],ops:['pack'],k:[['75.6"','Ring diameter'],['50 rpm','Ring speed'],['47.2 x 43.3"','Max. product passage'],['9.85"','Film width']],f:['7" touch panel with unlimited recipes','Loads up to 47.2" x 43.3"','Constant film tension system','Automatic top pressure, clamping and cutting','Conveyors built per application','Photocell product detection'],p:'3 kW / 4 HP',kw:3,v:'220V 3P, 60 Hz',a:'100 psi',d:'105.5 x 62.0 x 98.0" (W x L x H) · 4,189 lb'},
+{id:'PRO_2200',n:'PRO 2200',c:'Packaging',s:'Fully Automatic Horizontal Stretch Wrapping Line',mat:['alu','pvc'],ops:['pack'],k:[['85.4"','Ring diameter'],['55 rpm','Ring speed'],['59.1 x 47.2"','Max. product passage'],['19.7"','Max. film width']],f:['7" touch panel with unlimited recipes','Loads up to 59.1" x 47.2"','9.85" or 19.7" film','Constant film tension system','Automatic top pressure, clamping and cutting','Conveyors built per application'],p:'3 kW / 4 HP',kw:3,v:'220V 3P, 60 Hz',a:'100 psi',d:'126.0 x 82.7 x 112.2" (W x L x H) · 6,173 lb'},
+{id:'PULSAR_BASIC',n:'PULSAR BASIC',c:'Packaging',s:'Semi-Automatic Wrapping Machine',mat:['alu','pvc'],ops:['pack'],k:[['27 × 27 × 37"','Max. product size'],['30 rpm','Rotation speed'],['130 lb','Max. product load'],['1–99','Wraps, adjustable']],f:['1 to 99 wraps, adjustable','19.7" stretch film, 3" core','110V single phase'],p:'0.55 kW / 0.75 HP, 110V',kw:.55,v:'110V 1P',a:'',d:'86 x 23 x 43" (h x w x d) · 640 lb'},
+{id:'PULSAR_ROBO',n:'PULSAR ROBO',c:'Packaging',s:'Automatic Pallet Wrapping Robot',mat:['alu','pvc'],ops:['pack'],k:[['Unlimited','Pallet width × length'],['86"','Max. height'],['0–150 %','Film pre-stretch']],f:['Min. pallet 28" x 28" x 20"','24V DC battery, 110V charger','20" film, 0.9 – 1.6 mil','Adjustable film carriage speed'],p:'24V DC battery, 110V charger',v:'',a:'',d:'1,080 lb'},
+{id:'PULSAR_V_1500',n:'PULSAR V 1500',c:'Packaging',s:'Automatic Pallet Wrapping Machine – 59" Table',mat:['alu','pvc'],ops:['pack'],k:[['59"','Table diameter'],['3,300 lb','Load capacity'],['0–250 %','Stretch tension']],f:['Table speed 4 – 12 rpm','Forklift access front and back','8"–20" film, 3" core','Extension rig (optional)'],p:'1.3 kW / 1.7 HP, 110V',kw:1.3,v:'110V AC',a:'',d:'85 x 59.5 x 99" (h x w x d)'}
+];
+// Cutting capacity from each technical sheet's cutting diagram (page 3), read from the curves; inches.
+// CAP[id][angle] = {h0: max height at the fence side, p: [[height, max width at that height], …]}.
+// GEMINI V SA uses the GEMINI V R diagram (same chart, cropped on its sheet); VEGA II M = VEGA II; ALCOR II C / II R = ALCOR I; ALCOR V = ALCOR IV; DELTA D = DELTA III; GEMINI X = LEO X (same diagram, Adil 23.11). No data: GEMINI VI 45°.
+const CAP={"VEGA_II":{"90":{"h0":4.13,"p":[[0.0,6.73],[0.14,6.96],[0.28,7.2],[0.41,7.41],[0.55,7.62],[0.69,7.81],[0.83,7.99],[0.96,8.15],[1.1,8.32],[1.24,8.47],[1.38,8.61],[1.52,8.76],[1.65,8.89],[1.79,9.01],[1.93,9.13],[2.07,9.24],[2.2,9.35],[2.34,9.45],[2.48,9.56],[2.62,9.64],[2.76,9.74],[2.89,9.82],[3.03,9.91],[3.17,10.0],[3.31,10.08],[3.44,10.12],[3.58,10.2],[3.72,10.27],[3.86,10.33],[4.0,10.38],[4.13,10.41]]},"45":{"h0":4.13,"p":[[0.0,4.35],[0.14,4.5],[0.28,4.68],[0.41,4.82],[0.55,4.98],[0.69,5.11],[0.83,5.24],[0.96,5.35],[1.1,5.46],[1.24,5.56],[1.38,5.67],[1.52,5.77],[1.65,5.85],[1.79,5.95],[1.93,6.03],[2.07,6.11],[2.2,6.19],[2.34,6.25],[2.48,6.32],[2.62,6.38],[2.76,6.44],[2.89,6.51],[3.03,6.57],[3.17,6.62],[3.31,6.67],[3.44,6.72],[3.58,6.77],[3.72,6.8],[3.86,6.85],[4.0,6.88],[4.13,6.91]]},"22.5":{"h0":4.13,"p":[[0.0,6.19],[0.14,6.38],[0.28,6.62],[0.41,6.81],[0.55,7.02],[0.69,7.18],[0.83,7.36],[0.96,7.52],[1.1,7.68],[1.24,7.81],[1.38,7.95],[1.52,8.07],[1.65,8.2],[1.79,8.31],[1.93,8.42],[2.07,8.52],[2.2,8.63],[2.34,8.73],[2.48,8.82],[2.62,8.9],[2.76,8.98],[2.89,9.06],[3.03,9.16],[3.17,9.22],[3.31,9.3],[3.44,9.35],[3.58,9.43],[3.72,9.48],[3.86,9.55],[4.0,9.59],[4.13,9.63]]}},"VEGA_I_400":{"90":{"h0":4.13,"p":[[0.0,6.73],[0.14,6.95],[0.28,7.17],[0.41,7.41],[0.55,7.6],[0.69,7.79],[0.83,7.95],[0.96,8.14],[1.1,8.28],[1.24,8.44],[1.38,8.59],[1.52,8.73],[1.65,8.86],[1.79,8.97],[1.93,9.08],[2.07,9.21],[2.2,9.3],[2.34,9.4],[2.48,9.51],[2.62,9.59],[2.76,9.68],[2.89,9.78],[3.03,9.86],[3.17,9.92],[3.31,10.02],[3.44,10.07],[3.58,10.14],[3.72,10.21],[3.86,10.27],[4.0,10.32],[4.13,10.35]]},"45":{"h0":4.13,"p":[[0.0,4.35],[0.14,4.51],[0.28,4.67],[0.41,4.83],[0.55,4.97],[0.69,5.1],[0.83,5.23],[0.96,5.36],[1.1,5.45],[1.24,5.56],[1.38,5.66],[1.52,5.77],[1.65,5.85],[1.79,5.93],[1.93,6.01],[2.07,6.09],[2.2,6.17],[2.34,6.25],[2.48,6.3],[2.62,6.36],[2.76,6.44],[2.89,6.49],[3.03,6.55],[3.17,6.58],[3.31,6.65],[3.44,6.69],[3.58,6.74],[3.72,6.79],[3.86,6.82],[4.0,6.87],[4.13,6.88]]},"22.5":{"h0":4.13,"p":[[0.0,6.19],[0.14,6.39],[0.28,6.58],[0.41,6.82],[0.55,7.0],[0.69,7.19],[0.83,7.33],[0.96,7.5],[1.1,7.65],[1.24,7.79],[1.38,7.92],[1.52,8.06],[1.65,8.17],[1.79,8.28],[1.93,8.39],[2.07,8.49],[2.2,8.6],[2.34,8.68],[2.48,8.79],[2.62,8.87],[2.76,8.95],[2.89,9.03],[3.03,9.11],[3.17,9.17],[3.31,9.25],[3.44,9.32],[3.58,9.38],[3.72,9.44],[3.86,9.49],[4.0,9.56],[4.13,9.57]]}},"GEMINI_II_A":{"90":{"h0":4.1,"p":[[0.0,6.77],[0.14,6.96],[0.27,7.19],[0.41,7.42],[0.55,7.65],[0.68,7.82],[0.82,8.02],[0.96,8.22],[1.09,8.34],[1.23,8.51],[1.37,8.65],[1.5,8.8],[1.64,8.94],[1.78,9.09],[1.91,9.2],[2.05,9.32],[2.19,9.4],[2.32,9.52],[2.46,9.6],[2.6,9.72],[2.73,9.83],[2.87,9.89],[3.01,9.98],[3.14,10.06],[3.28,10.15],[3.42,10.21],[3.55,10.29],[3.69,10.35],[3.83,10.41],[3.96,10.47],[4.1,10.49]]},"45":{"h0":4.1,"p":[[0.0,4.34],[0.14,4.46],[0.27,4.66],[0.41,4.83],[0.55,5.0],[0.68,5.15],[0.82,5.32],[0.96,5.44],[1.09,5.55],[1.23,5.67],[1.37,5.78],[1.5,5.87],[1.64,5.98],[1.78,6.1],[1.91,6.18],[2.05,6.24],[2.19,6.33],[2.32,6.41],[2.46,6.47],[2.6,6.56],[2.73,6.61],[2.87,6.7],[3.01,6.76],[3.14,6.76],[3.28,6.79],[3.42,6.79],[3.55,6.79],[3.69,6.79],[3.83,6.79],[3.96,6.79],[4.1,6.79]]},"22.5":{"h0":4.1,"p":[[0.0,6.15],[0.14,6.38],[0.27,6.59],[0.41,6.84],[0.55,7.02],[0.68,7.22],[0.82,7.42],[0.96,7.56],[1.09,7.68],[1.23,7.82],[1.37,7.96],[1.5,8.11],[1.64,8.22],[1.78,8.37],[1.91,8.45],[2.05,8.6],[2.19,8.65],[2.32,8.77],[2.46,8.86],[2.6,8.94],[2.73,9.03],[2.87,9.14],[3.01,9.2],[3.14,9.23],[3.28,9.23],[3.42,9.52],[3.55,9.52],[3.69,9.52],[3.83,9.63],[3.96,9.66],[4.1,9.69]]}},"ALCOR_I":{"90":{"h0":7.09,"p":[[0.0,5.92],[0.24,6.17],[0.47,6.45],[0.71,6.68],[0.94,6.92],[1.18,7.13],[1.42,7.34],[1.65,7.53],[1.89,7.73],[2.13,7.9],[2.36,8.08],[2.6,8.23],[2.83,8.37],[3.07,8.51],[3.31,8.64],[3.54,8.78],[3.78,8.88],[4.02,9.0],[4.25,9.09],[4.49,9.18],[4.72,9.27],[4.96,9.34],[5.2,9.41],[5.43,9.48],[5.67,9.51],[5.91,9.58],[6.14,9.62],[6.38,9.65],[6.61,9.69],[6.85,9.72],[7.09,9.74]]},"30":{"h0":7.09,"p":[[0.0,4.34],[0.24,4.51],[0.47,4.7],[0.71,4.87],[0.94,5.05],[1.18,5.17],[1.42,5.33],[1.65,5.47],[1.89,5.59],[2.13,5.71],[2.36,5.82],[2.6,5.92],[2.83,6.01],[3.07,6.12],[3.31,6.2],[3.54,6.29],[3.78,6.36],[4.02,6.45],[4.25,6.5],[4.49,6.57],[4.72,6.64],[4.96,6.69],[5.2,6.75],[5.43,6.8],[5.67,6.83],[5.91,6.89],[6.14,6.92],[6.38,6.96],[6.61,6.99],[6.85,7.03],[7.09,7.04]]},"45":{"h0":7.09,"p":[[0.0,5.92],[0.24,6.17],[0.47,6.45],[0.71,6.68],[0.94,6.92],[1.18,7.13],[1.42,7.34],[1.65,7.53],[1.89,7.73],[2.13,7.9],[2.36,8.08],[2.6,8.23],[2.83,8.37],[3.07,8.51],[3.31,8.64],[3.54,8.78],[3.78,8.88],[4.02,9.0],[4.25,9.09],[4.49,9.18],[4.72,9.27],[4.96,9.34],[5.2,9.41],[5.43,9.48],[5.67,9.51],[5.91,9.58],[6.14,9.62],[6.38,9.65],[6.61,9.69],[6.85,9.72],[7.09,9.74]]}},"ALCOR_IV":{"90":{"h0":7.09,"p":[[0.0,12.7],[0.24,13.11],[0.47,13.56],[0.71,14.0],[0.94,14.34],[1.18,14.69],[1.42,15.03],[1.65,15.3],[1.89,15.54],[2.13,15.82],[2.36,16.06],[2.6,16.26],[2.83,16.43],[3.07,16.67],[3.31,16.81],[3.54,17.01],[3.78,17.19],[4.02,17.32],[4.25,17.46],[4.49,17.6],[4.72,17.73],[4.96,17.84],[5.2,17.97],[5.43,18.08],[5.67,18.14],[5.91,18.25],[6.14,18.35],[6.38,18.42],[6.61,18.52],[6.85,18.56],[7.09,18.56]]},"30":{"h0":7.09,"p":[[0.0,7.93],[0.24,8.22],[0.47,8.52],[0.71,8.83],[0.94,9.07],[1.18,9.31],[1.42,9.55],[1.65,9.76],[1.89,9.93],[2.13,10.13],[2.36,10.3],[2.6,10.41],[2.83,10.58],[3.07,10.72],[3.31,10.82],[3.54,10.96],[3.78,11.06],[4.02,11.16],[4.25,11.26],[4.49,11.37],[4.72,11.43],[4.96,11.5],[5.2,11.57],[5.43,11.64],[5.67,11.67],[5.91,11.71],[6.14,11.78],[6.38,11.81],[6.61,11.81],[6.85,11.85],[7.09,11.81]]},"45":{"h0":7.09,"p":[[0.0,12.7],[0.24,13.11],[0.47,13.56],[0.71,14.0],[0.94,14.34],[1.18,14.69],[1.42,15.03],[1.65,15.3],[1.89,15.54],[2.13,15.82],[2.36,16.06],[2.6,16.26],[2.83,16.43],[3.07,16.67],[3.31,16.81],[3.54,17.01],[3.78,17.19],[4.02,17.32],[4.25,17.46],[4.49,17.6],[4.72,17.73],[4.96,17.84],[5.2,17.97],[5.43,18.08],[5.67,18.14],[5.91,18.25],[6.14,18.35],[6.38,18.42],[6.61,18.52],[6.85,18.56],[7.09,18.56]]}},"METEOR_420":{"90":{"h0":5.95,"p":[[0.0,10.43],[0.2,10.38],[0.4,10.32],[0.6,10.23],[0.8,10.16],[1.0,10.07],[1.2,9.98],[1.4,9.89],[1.6,9.78],[1.8,9.68],[2.0,9.57],[2.21,9.42],[2.41,9.3],[2.61,9.14],[2.81,8.99],[3.01,8.83],[3.21,8.65],[3.41,8.47],[3.61,8.27],[3.81,8.05],[4.01,7.84],[4.21,7.59],[4.41,7.32],[4.61,7.01],[4.81,6.7],[5.01,6.36],[5.21,5.95],[5.41,5.5],[5.61,4.9],[5.81,4.2],[6.01,2.76]]},"45":{"h0":5.28,"p":[[0.0,7.87],[0.2,7.82],[0.4,7.78],[0.6,7.73],[0.8,7.68],[1.0,7.62],[1.2,7.55],[1.4,7.48],[1.59,7.42],[1.79,7.33],[1.99,7.26],[2.19,7.17],[2.39,7.08],[2.59,6.97],[2.79,6.86],[2.99,6.76],[3.19,6.61],[3.39,6.5],[3.59,6.36],[3.79,6.2],[3.99,6.05],[4.19,5.89],[4.38,5.71],[4.58,5.48],[4.78,5.28],[4.98,5.03],[5.18,4.74],[5.38,4.43],[5.58,4.04],[5.78,3.55],[5.98,2.76]]}},"METEOR_500":{"90":{"h0":6.81,"p":[[0.0,12.55],[0.25,12.48],[0.5,12.4],[0.74,12.32],[0.99,12.22],[1.24,12.13],[1.49,12.02],[1.74,11.91],[1.98,11.78],[2.23,11.64],[2.48,11.51],[2.73,11.35],[2.98,11.2],[3.22,11.04],[3.47,10.86],[3.72,10.68],[3.97,10.47],[4.21,10.27],[4.46,10.03],[4.71,9.78],[4.96,9.54],[5.21,9.25],[5.45,8.93],[5.7,8.61],[5.95,8.24],[6.2,7.85],[6.45,7.4],[6.69,6.86],[6.94,6.26],[7.19,5.42],[7.44,4.07]]},"45":{"h0":6.1,"p":[[0.0,9.84],[0.25,9.78],[0.49,9.73],[0.74,9.67],[0.98,9.6],[1.23,9.54],[1.48,9.45],[1.72,9.37],[1.97,9.29],[2.21,9.19],[2.46,9.09],[2.71,9.0],[2.95,8.87],[3.2,8.76],[3.44,8.64],[3.69,8.5],[3.93,8.36],[4.18,8.21],[4.43,8.05],[4.67,7.88],[4.92,7.69],[5.16,7.5],[5.41,7.28],[5.66,7.06],[5.9,6.79],[6.15,6.52],[6.39,6.19],[6.64,5.83],[6.89,5.37],[7.13,4.82],[7.38,3.87]]},"22.5":{"h0":6.65,"p":[[0.0,11.85],[0.25,11.8],[0.49,11.71],[0.74,11.63],[0.98,11.55],[1.23,11.45],[1.48,11.35],[1.72,11.24],[1.97,11.13],[2.21,11.02],[2.46,10.89],[2.71,10.75],[2.95,10.61],[3.2,10.46],[3.44,10.28],[3.69,10.11],[3.93,9.92],[4.18,9.74],[4.43,9.52],[4.67,9.3],[4.92,9.05],[5.16,8.81],[5.41,8.52],[5.66,8.23],[5.9,7.88],[6.15,7.52],[6.39,7.1],[6.64,6.63],[6.89,6.04],[7.13,5.31],[7.38,4.12]]}},"METEOR_600":{"90":{"h0":7.76,"p":[[0.0,15.91],[0.29,15.91],[0.57,15.88],[0.86,15.8],[1.14,15.68],[1.43,15.57],[1.71,15.44],[2.0,15.31],[2.28,15.16],[2.57,15.01],[2.85,14.85],[3.14,14.68],[3.42,14.49],[3.71,14.27],[3.99,14.08],[4.28,13.85],[4.56,13.6],[4.85,13.34],[5.14,13.07],[5.42,12.78],[5.71,12.45],[5.99,12.12],[6.28,11.73],[6.56,11.33],[6.85,10.89],[7.13,10.4],[7.42,9.86],[7.7,9.23],[7.99,8.5],[8.27,7.58],[8.56,2.96]]},"45":{"h0":6.73,"p":[[0.0,12.6],[0.29,12.6],[0.58,12.58],[0.87,12.52],[1.15,12.43],[1.44,12.35],[1.73,12.25],[2.02,12.17],[2.31,12.06],[2.6,11.94],[2.88,11.83],[3.17,11.71],[3.46,11.56],[3.75,11.43],[4.04,11.25],[4.33,11.1],[4.62,10.92],[4.9,10.74],[5.19,10.55],[5.48,10.33],[5.77,10.1],[6.06,9.84],[6.35,9.58],[6.63,9.28],[6.92,8.95],[7.21,8.59],[7.5,8.18],[7.79,7.71],[8.08,7.15],[8.37,6.41],[8.65,5.11]]}},"METEOR_700":{"90":{"h0":8.88,"p":[[0.0,19.81],[0.35,19.72],[0.7,19.61],[1.06,19.5],[1.41,19.38],[1.76,19.24],[2.11,19.1],[2.46,18.95],[2.82,18.78],[3.17,18.61],[3.52,18.42],[3.87,18.21],[4.22,17.99],[4.58,17.76],[4.93,17.51],[5.28,17.25],[5.63,16.97],[5.98,16.68],[6.34,16.36],[6.69,16.0],[7.04,15.64],[7.39,15.24],[7.74,14.8],[8.09,14.32],[8.45,13.82],[8.8,13.24],[9.15,12.59],[9.5,11.85],[9.85,10.95],[10.21,9.75],[10.56,7.04]]},"45":{"h0":6.94,"p":[[0.0,15.95],[0.35,15.89],[0.7,15.81],[1.06,15.74],[1.41,15.64],[1.76,15.55],[2.11,15.44],[2.46,15.34],[2.82,15.23],[3.17,9.75],[3.52,14.97],[3.87,14.81],[4.22,14.66],[4.58,14.5],[4.93,14.33],[5.28,14.13],[5.63,13.93],[5.98,13.73],[6.34,13.5],[6.69,13.25],[7.04,13.0],[7.39,12.71],[7.74,12.4],[8.09,12.06],[8.45,11.71],[8.8,11.29],[9.15,10.83],[9.5,10.32],[9.85,9.67],[10.21,8.82],[10.56,7.35]]}},"LEOplus":{"90":{"h0":14.17,"p":[[0.0,6.31],[0.47,6.43],[0.95,6.61],[1.42,6.73],[1.89,6.84],[2.37,6.91],[2.84,6.95],[3.31,7.0],[3.79,7.02],[4.26,7.02],[4.73,7.02],[5.21,6.97],[5.68,6.93],[6.15,6.84],[6.62,6.75],[7.1,6.61],[7.57,6.48],[8.04,6.3],[8.52,6.12],[8.99,5.89],[9.46,5.65],[9.94,5.35],[10.41,5.04],[10.88,4.68],[11.36,4.27],[11.83,3.82],[12.3,3.28],[12.78,2.7],[13.25,2.0],[13.72,1.17],[14.2,0.17]]},"45":{"h0":10.08,"p":[[0.0,6.48],[0.34,6.48],[0.67,6.61],[1.01,6.73],[1.35,6.84],[1.68,6.88],[2.02,6.97],[2.36,7.02],[2.69,7.04],[3.03,7.04],[3.37,7.02],[3.7,6.97],[4.04,6.93],[4.38,6.84],[4.71,6.73],[5.05,6.61],[5.39,6.46],[5.72,6.28],[6.06,6.07],[6.4,5.85],[6.73,5.6],[7.07,5.31],[7.41,4.99],[7.74,4.63],[8.08,4.27],[8.42,3.82],[8.75,3.4],[9.09,2.81],[9.43,2.25],[9.77,1.46],[10.1,0.4]]},"22.5":{"h0":5.32,"p":[[0.0,6.42],[0.18,6.46],[0.36,6.57],[0.54,6.68],[0.71,6.77],[0.89,6.84],[1.07,6.91],[1.25,6.93],[1.43,6.97],[1.61,6.97],[1.79,6.95],[1.97,6.91],[2.14,6.88],[2.32,6.82],[2.5,6.7],[2.68,6.59],[2.86,6.46],[3.04,6.3],[3.22,6.1],[3.39,5.87],[3.57,5.65],[3.75,5.38],[3.93,5.04],[4.11,4.75],[4.29,4.34],[4.47,3.87],[4.65,3.4],[4.82,2.9],[5.0,2.25],[5.18,1.48],[5.36,0.56]]}},"LEO_R":{"90":{"h0":14.17,"p":[[0.0,6.3],[0.47,6.46],[0.95,6.59],[1.42,6.73],[1.89,6.84],[2.36,6.88],[2.84,7.03],[3.31,7.03],[3.78,7.05],[4.25,7.05],[4.73,7.03],[5.2,6.99],[5.67,6.94],[6.15,6.86],[6.62,6.77],[7.09,6.63],[7.56,6.5],[8.04,6.31],[8.51,6.14],[8.98,5.89],[9.46,5.64],[9.93,5.36],[10.4,5.05],[10.87,4.69],[11.35,4.29],[11.82,3.83],[12.29,3.32],[12.76,2.73],[13.24,2.04],[13.71,1.18],[14.18,0.17]]},"45":{"h0":10.08,"p":[[0.0,6.29],[0.34,6.48],[0.67,6.61],[1.01,6.77],[1.35,6.86],[1.69,6.94],[2.02,6.99],[2.36,7.03],[2.7,7.05],[3.04,7.05],[3.37,7.03],[3.71,6.98],[4.05,6.92],[4.38,6.84],[4.72,6.73],[5.06,6.59],[5.4,6.44],[5.73,6.27],[6.07,6.12],[6.41,5.89],[6.74,5.66],[7.08,5.36],[7.42,5.05],[7.76,4.69],[8.09,4.29],[8.43,3.83],[8.77,3.32],[9.11,2.71],[9.44,2.02],[9.78,1.16],[10.12,0.12]]},"22.5":{"h0":5.39,"p":[[0.0,6.38],[0.18,6.52],[0.36,6.65],[0.54,6.77],[0.72,6.86],[0.9,6.94],[1.08,7.01],[1.26,7.05],[1.44,7.05],[1.62,7.05],[1.81,7.03],[1.99,6.99],[2.17,6.92],[2.35,6.84],[2.53,6.75],[2.71,6.63],[2.89,6.5],[3.07,6.31],[3.25,6.12],[3.43,5.93],[3.61,5.64],[3.79,5.36],[3.97,5.01],[4.15,4.71],[4.33,4.31],[4.51,3.83],[4.69,3.35],[4.87,2.8],[5.05,2.08],[5.24,1.28],[5.42,0.33]]}},"LEO_X":{"90":{"h0":7.87,"p":[[0.0,16.54],[0.26,16.46],[0.53,16.39],[0.79,16.29],[1.05,16.22],[1.32,16.08],[1.58,15.98],[1.85,15.83],[2.11,15.71],[2.37,15.57],[2.64,15.4],[2.9,15.23],[3.16,15.08],[3.43,14.87],[3.69,14.7],[3.96,14.5],[4.22,14.26],[4.48,14.02],[4.75,13.78],[5.01,13.49],[5.27,13.2],[5.54,12.91],[5.8,12.55],[6.06,12.16],[6.33,11.77],[6.59,11.29],[6.86,10.78],[7.12,10.2],[7.38,9.48],[7.65,8.51],[7.91,7.19]]},"45":{"h0":5.51,"p":[[0.0,16.41],[0.18,16.41],[0.37,16.37],[0.55,16.29],[0.74,16.2],[0.92,16.08],[1.1,15.98],[1.29,15.83],[1.47,15.71],[1.66,15.57],[1.84,15.4],[2.03,15.25],[2.21,15.08],[2.39,14.87],[2.58,14.7],[2.76,14.48],[2.95,14.26],[3.13,14.05],[3.31,13.78],[3.5,13.51],[3.68,13.22],[3.87,12.89],[4.05,12.57],[4.23,12.18],[4.42,11.77],[4.6,11.36],[4.79,10.83],[4.97,10.23],[5.16,9.65],[5.34,8.68],[5.52,7.52]]},"30":{"h0":3.84,"p":[[0.0,16.46],[0.13,16.46],[0.26,16.37],[0.39,16.29],[0.51,16.2],[0.64,16.1],[0.77,15.98],[0.9,15.83],[1.03,15.71],[1.16,15.59],[1.29,15.4],[1.42,15.25],[1.54,15.11],[1.67,14.89],[1.8,14.72],[1.93,14.53],[2.06,14.29],[2.19,14.07],[2.32,13.83],[2.45,13.54],[2.57,13.27],[2.7,12.98],[2.83,12.59],[2.96,12.26],[3.09,11.87],[3.22,11.41],[3.35,10.93],[3.47,10.44],[3.6,9.72],[3.73,8.92],[3.86,7.83]]}},"DELTA_III":{"90":{"h0":6.37,"p":[[0.0,13.0],[0.24,12.94],[0.47,12.87],[0.71,12.78],[0.94,12.7],[1.18,12.6],[1.41,12.5],[1.65,12.38],[1.88,12.26],[2.12,12.13],[2.35,12.0],[2.59,11.85],[2.82,11.7],[3.06,11.53],[3.3,11.36],[3.53,11.17],[3.77,10.97],[4.0,10.75],[4.24,10.52],[4.47,10.27],[4.71,10.01],[4.94,9.72],[5.18,9.42],[5.41,9.06],[5.65,8.71],[5.89,8.3],[6.12,7.85],[6.36,7.3],[6.59,6.67],[6.83,5.8],[7.06,4.38]]}},"GEMINI_V_R":{"90":{"h0":14.2,"p":[[0.0,8.7],[0.47,8.7],[0.95,8.7],[1.42,8.7],[1.9,8.7],[2.37,8.7],[2.85,8.7],[3.32,8.7],[3.8,8.7],[4.27,8.7],[4.75,8.65],[5.22,8.6],[5.7,8.5],[6.17,8.45],[6.65,8.3],[7.12,8.19],[7.6,8.04],[8.07,7.79],[8.55,7.59],[9.02,7.28],[9.5,7.03],[9.97,6.68],[10.45,6.32],[10.92,5.92],[11.4,5.51],[11.87,4.96],[12.35,4.35],[12.82,3.64],[13.3,2.78],[13.77,1.87],[14.25,0.63]]},"45":{"h0":10.06,"p":[[0.0,8.55],[0.34,8.55],[0.68,8.55],[1.02,8.55],[1.36,8.55],[1.7,8.55],[2.04,8.55],[2.38,8.55],[2.71,8.55],[3.05,8.55],[3.39,8.55],[3.73,8.55],[4.07,8.5],[4.41,8.45],[4.75,8.35],[5.09,8.24],[5.43,7.99],[5.77,7.84],[6.11,7.59],[6.45,7.33],[6.79,7.03],[7.13,6.73],[7.47,6.37],[7.81,5.97],[8.14,5.46],[8.48,5.01],[8.82,4.3],[9.16,3.64],[9.5,2.98],[9.84,2.78],[10.18,0.51]]},"22.5":{"h0":5.5,"p":[[0.0,8.19],[0.19,8.19],[0.37,8.35],[0.56,8.5],[0.75,8.55],[0.93,8.65],[1.12,8.65],[1.31,8.7],[1.49,8.7],[1.68,8.7],[1.86,8.65],[2.05,8.65],[2.24,8.45],[2.42,8.45],[2.61,8.35],[2.8,8.19],[2.98,8.04],[3.17,7.89],[3.36,7.59],[3.54,7.38],[3.73,7.08],[3.92,6.73],[4.1,6.37],[4.29,5.97],[4.48,5.51],[4.66,4.96],[4.85,4.35],[5.04,3.64],[5.22,2.73],[5.41,2.53],[5.59,2.4]]}},"GEMINI_IV_SA":{"90":{"h0":11.22,"p":[[0.0,5.7],[0.37,5.81],[0.75,5.88],[1.12,5.92],[1.5,5.92],[1.87,5.92],[2.25,6.06],[2.62,6.06],[3.0,6.06],[3.37,6.06],[3.75,5.99],[4.12,5.95],[4.5,5.92],[4.87,5.84],[5.25,5.77],[5.62,5.66],[6.0,5.56],[6.37,5.45],[6.75,5.31],[7.12,5.16],[7.5,4.98],[7.87,4.8],[8.25,4.59],[8.62,4.41],[9.0,4.12],[9.37,3.8],[9.74,3.55],[10.12,3.19],[10.49,2.8],[10.87,2.4],[11.24,1.92]]},"45":{"h0":8.3,"p":[[0.0,5.88],[0.28,5.88],[0.56,5.88],[0.83,5.88],[1.11,5.88],[1.39,5.88],[1.67,5.88],[1.95,5.88],[2.22,5.88],[2.5,5.88],[2.78,5.88],[3.06,5.88],[3.34,5.84],[3.61,5.74],[3.89,5.63],[4.17,5.56],[4.45,5.41],[4.73,5.23],[5.0,5.05],[5.28,4.88],[5.56,4.62],[5.84,4.48],[6.12,4.19],[6.39,3.91],[6.67,3.55],[6.95,3.26],[7.23,2.87],[7.51,2.37],[7.78,2.01],[8.06,1.97],[8.34,0.54]]}},"GEMINI_VI":{"90":{"h0":15.24,"p":[[0.0,8.3],[0.51,8.3],[1.02,8.3],[1.53,8.38],[2.03,8.42],[2.54,8.42],[3.05,8.57],[3.56,8.57],[4.07,8.57],[4.58,8.61],[5.09,8.53],[5.6,8.49],[6.1,8.42],[6.61,8.3],[7.12,8.18],[7.63,8.03],[8.14,7.83],[8.65,7.64],[9.16,7.45],[9.67,7.18],[10.17,6.9],[10.68,6.52],[11.19,6.21],[11.7,5.82],[12.21,5.39],[12.72,4.81],[13.23,4.27],[13.74,3.65],[14.24,2.68],[14.75,1.82],[15.26,0.5]]},"22.5":{"h0":5.84,"p":[[0.0,8.24],[0.2,8.26],[0.39,8.34],[0.59,8.42],[0.78,8.53],[0.98,8.53],[1.18,8.57],[1.37,8.57],[1.57,8.61],[1.76,8.61],[1.96,8.61],[2.16,8.34],[2.35,8.34],[2.55,8.3],[2.75,8.18],[2.94,8.07],[3.14,7.87],[3.33,7.68],[3.53,7.49],[3.73,7.21],[3.92,6.9],[4.12,6.48],[4.31,6.36],[4.51,5.86],[4.71,5.51],[4.9,4.89],[5.1,4.54],[5.29,3.68],[5.49,3.03],[5.69,1.9],[5.88,0.89]]}},"GEMINI_V_SA":{"90":{"h0":14.2,"p":[[0.0,8.7],[0.47,8.7],[0.95,8.7],[1.42,8.7],[1.9,8.7],[2.37,8.7],[2.85,8.7],[3.32,8.7],[3.8,8.7],[4.27,8.7],[4.75,8.65],[5.22,8.6],[5.7,8.5],[6.17,8.45],[6.65,8.3],[7.12,8.19],[7.6,8.04],[8.07,7.79],[8.55,7.59],[9.02,7.28],[9.5,7.03],[9.97,6.68],[10.45,6.32],[10.92,5.92],[11.4,5.51],[11.87,4.96],[12.35,4.35],[12.82,3.64],[13.3,2.78],[13.77,1.87],[14.25,0.63]]},"45":{"h0":10.06,"p":[[0.0,8.55],[0.34,8.55],[0.68,8.55],[1.02,8.55],[1.36,8.55],[1.7,8.55],[2.04,8.55],[2.38,8.55],[2.71,8.55],[3.05,8.55],[3.39,8.55],[3.73,8.55],[4.07,8.5],[4.41,8.45],[4.75,8.35],[5.09,8.24],[5.43,7.99],[5.77,7.84],[6.11,7.59],[6.45,7.33],[6.79,7.03],[7.13,6.73],[7.47,6.37],[7.81,5.97],[8.14,5.46],[8.48,5.01],[8.82,4.3],[9.16,3.64],[9.5,2.98],[9.84,2.78],[10.18,0.51]]},"22.5":{"h0":5.5,"p":[[0.0,8.19],[0.19,8.19],[0.37,8.35],[0.56,8.5],[0.75,8.55],[0.93,8.65],[1.12,8.65],[1.31,8.7],[1.49,8.7],[1.68,8.7],[1.86,8.65],[2.05,8.65],[2.24,8.45],[2.42,8.45],[2.61,8.35],[2.8,8.19],[2.98,8.04],[3.17,7.89],[3.36,7.59],[3.54,7.38],[3.73,7.08],[3.92,6.73],[4.1,6.37],[4.29,5.97],[4.48,5.51],[4.66,4.96],[4.85,4.35],[5.04,3.64],[5.22,2.73],[5.41,2.53],[5.59,2.4]]}},"VEGA_II_M":{"90":{"h0":4.13,"p":[[0.0,6.73],[0.14,6.96],[0.28,7.2],[0.41,7.41],[0.55,7.62],[0.69,7.81],[0.83,7.99],[0.96,8.15],[1.1,8.32],[1.24,8.47],[1.38,8.61],[1.52,8.76],[1.65,8.89],[1.79,9.01],[1.93,9.13],[2.07,9.24],[2.2,9.35],[2.34,9.45],[2.48,9.56],[2.62,9.64],[2.76,9.74],[2.89,9.82],[3.03,9.91],[3.17,10.0],[3.31,10.08],[3.44,10.12],[3.58,10.2],[3.72,10.27],[3.86,10.33],[4.0,10.38],[4.13,10.41]]},"45":{"h0":4.13,"p":[[0.0,4.35],[0.14,4.5],[0.28,4.68],[0.41,4.82],[0.55,4.98],[0.69,5.11],[0.83,5.24],[0.96,5.35],[1.1,5.46],[1.24,5.56],[1.38,5.67],[1.52,5.77],[1.65,5.85],[1.79,5.95],[1.93,6.03],[2.07,6.11],[2.2,6.19],[2.34,6.25],[2.48,6.32],[2.62,6.38],[2.76,6.44],[2.89,6.51],[3.03,6.57],[3.17,6.62],[3.31,6.67],[3.44,6.72],[3.58,6.77],[3.72,6.8],[3.86,6.85],[4.0,6.88],[4.13,6.91]]},"22.5":{"h0":4.13,"p":[[0.0,6.19],[0.14,6.38],[0.28,6.62],[0.41,6.81],[0.55,7.02],[0.69,7.18],[0.83,7.36],[0.96,7.52],[1.1,7.68],[1.24,7.81],[1.38,7.95],[1.52,8.07],[1.65,8.2],[1.79,8.31],[1.93,8.42],[2.07,8.52],[2.2,8.63],[2.34,8.73],[2.48,8.82],[2.62,8.9],[2.76,8.98],[2.89,9.06],[3.03,9.16],[3.17,9.22],[3.31,9.3],[3.44,9.35],[3.58,9.43],[3.72,9.48],[3.86,9.55],[4.0,9.59],[4.13,9.63]]}},"ALCOR_II_C":{"90":{"h0":7.09,"p":[[0.0,5.92],[0.24,6.17],[0.47,6.45],[0.71,6.68],[0.94,6.92],[1.18,7.13],[1.42,7.34],[1.65,7.53],[1.89,7.73],[2.13,7.9],[2.36,8.08],[2.6,8.23],[2.83,8.37],[3.07,8.51],[3.31,8.64],[3.54,8.78],[3.78,8.88],[4.02,9.0],[4.25,9.09],[4.49,9.18],[4.72,9.27],[4.96,9.34],[5.2,9.41],[5.43,9.48],[5.67,9.51],[5.91,9.58],[6.14,9.62],[6.38,9.65],[6.61,9.69],[6.85,9.72],[7.09,9.74]]},"30":{"h0":7.09,"p":[[0.0,4.34],[0.24,4.51],[0.47,4.7],[0.71,4.87],[0.94,5.05],[1.18,5.17],[1.42,5.33],[1.65,5.47],[1.89,5.59],[2.13,5.71],[2.36,5.82],[2.6,5.92],[2.83,6.01],[3.07,6.12],[3.31,6.2],[3.54,6.29],[3.78,6.36],[4.02,6.45],[4.25,6.5],[4.49,6.57],[4.72,6.64],[4.96,6.69],[5.2,6.75],[5.43,6.8],[5.67,6.83],[5.91,6.89],[6.14,6.92],[6.38,6.96],[6.61,6.99],[6.85,7.03],[7.09,7.04]]},"45":{"h0":7.09,"p":[[0.0,5.92],[0.24,6.17],[0.47,6.45],[0.71,6.68],[0.94,6.92],[1.18,7.13],[1.42,7.34],[1.65,7.53],[1.89,7.73],[2.13,7.9],[2.36,8.08],[2.6,8.23],[2.83,8.37],[3.07,8.51],[3.31,8.64],[3.54,8.78],[3.78,8.88],[4.02,9.0],[4.25,9.09],[4.49,9.18],[4.72,9.27],[4.96,9.34],[5.2,9.41],[5.43,9.48],[5.67,9.51],[5.91,9.58],[6.14,9.62],[6.38,9.65],[6.61,9.69],[6.85,9.72],[7.09,9.74]]}},"ALCOR_II_R":{"90":{"h0":7.09,"p":[[0.0,5.92],[0.24,6.17],[0.47,6.45],[0.71,6.68],[0.94,6.92],[1.18,7.13],[1.42,7.34],[1.65,7.53],[1.89,7.73],[2.13,7.9],[2.36,8.08],[2.6,8.23],[2.83,8.37],[3.07,8.51],[3.31,8.64],[3.54,8.78],[3.78,8.88],[4.02,9.0],[4.25,9.09],[4.49,9.18],[4.72,9.27],[4.96,9.34],[5.2,9.41],[5.43,9.48],[5.67,9.51],[5.91,9.58],[6.14,9.62],[6.38,9.65],[6.61,9.69],[6.85,9.72],[7.09,9.74]]},"30":{"h0":7.09,"p":[[0.0,4.34],[0.24,4.51],[0.47,4.7],[0.71,4.87],[0.94,5.05],[1.18,5.17],[1.42,5.33],[1.65,5.47],[1.89,5.59],[2.13,5.71],[2.36,5.82],[2.6,5.92],[2.83,6.01],[3.07,6.12],[3.31,6.2],[3.54,6.29],[3.78,6.36],[4.02,6.45],[4.25,6.5],[4.49,6.57],[4.72,6.64],[4.96,6.69],[5.2,6.75],[5.43,6.8],[5.67,6.83],[5.91,6.89],[6.14,6.92],[6.38,6.96],[6.61,6.99],[6.85,7.03],[7.09,7.04]]},"45":{"h0":7.09,"p":[[0.0,5.92],[0.24,6.17],[0.47,6.45],[0.71,6.68],[0.94,6.92],[1.18,7.13],[1.42,7.34],[1.65,7.53],[1.89,7.73],[2.13,7.9],[2.36,8.08],[2.6,8.23],[2.83,8.37],[3.07,8.51],[3.31,8.64],[3.54,8.78],[3.78,8.88],[4.02,9.0],[4.25,9.09],[4.49,9.18],[4.72,9.27],[4.96,9.34],[5.2,9.41],[5.43,9.48],[5.67,9.51],[5.91,9.58],[6.14,9.62],[6.38,9.65],[6.61,9.69],[6.85,9.72],[7.09,9.74]]}},"ALCOR_V":{"90":{"h0":7.09,"p":[[0.0,12.7],[0.24,13.11],[0.47,13.56],[0.71,14.0],[0.94,14.34],[1.18,14.69],[1.42,15.03],[1.65,15.3],[1.89,15.54],[2.13,15.82],[2.36,16.06],[2.6,16.26],[2.83,16.43],[3.07,16.67],[3.31,16.81],[3.54,17.01],[3.78,17.19],[4.02,17.32],[4.25,17.46],[4.49,17.6],[4.72,17.73],[4.96,17.84],[5.2,17.97],[5.43,18.08],[5.67,18.14],[5.91,18.25],[6.14,18.35],[6.38,18.42],[6.61,18.52],[6.85,18.56],[7.09,18.56]]},"30":{"h0":7.09,"p":[[0.0,7.93],[0.24,8.22],[0.47,8.52],[0.71,8.83],[0.94,9.07],[1.18,9.31],[1.42,9.55],[1.65,9.76],[1.89,9.93],[2.13,10.13],[2.36,10.3],[2.6,10.41],[2.83,10.58],[3.07,10.72],[3.31,10.82],[3.54,10.96],[3.78,11.06],[4.02,11.16],[4.25,11.26],[4.49,11.37],[4.72,11.43],[4.96,11.5],[5.2,11.57],[5.43,11.64],[5.67,11.67],[5.91,11.71],[6.14,11.78],[6.38,11.81],[6.61,11.81],[6.85,11.85],[7.09,11.81]]},"45":{"h0":7.09,"p":[[0.0,12.7],[0.24,13.11],[0.47,13.56],[0.71,14.0],[0.94,14.34],[1.18,14.69],[1.42,15.03],[1.65,15.3],[1.89,15.54],[2.13,15.82],[2.36,16.06],[2.6,16.26],[2.83,16.43],[3.07,16.67],[3.31,16.81],[3.54,17.01],[3.78,17.19],[4.02,17.32],[4.25,17.46],[4.49,17.6],[4.72,17.73],[4.96,17.84],[5.2,17.97],[5.43,18.08],[5.67,18.14],[5.91,18.25],[6.14,18.35],[6.38,18.42],[6.61,18.52],[6.85,18.56],[7.09,18.56]]}},"DELTA_D":{"90":{"h0":6.37,"p":[[0.0,13.0],[0.24,12.94],[0.47,12.87],[0.71,12.78],[0.94,12.7],[1.18,12.6],[1.41,12.5],[1.65,12.38],[1.88,12.26],[2.12,12.13],[2.35,12.0],[2.59,11.85],[2.82,11.7],[3.06,11.53],[3.3,11.36],[3.53,11.17],[3.77,10.97],[4.0,10.75],[4.24,10.52],[4.47,10.27],[4.71,10.01],[4.94,9.72],[5.18,9.42],[5.41,9.06],[5.65,8.71],[5.89,8.3],[6.12,7.85],[6.36,7.3],[6.59,6.67],[6.83,5.8],[7.06,4.38]]}},"GEMINI_X":{"90":{"h0":7.87,"p":[[0.0,16.54],[0.26,16.46],[0.53,16.39],[0.79,16.29],[1.05,16.22],[1.32,16.08],[1.58,15.98],[1.85,15.83],[2.11,15.71],[2.37,15.57],[2.64,15.4],[2.9,15.23],[3.16,15.08],[3.43,14.87],[3.69,14.7],[3.96,14.5],[4.22,14.26],[4.48,14.02],[4.75,13.78],[5.01,13.49],[5.27,13.2],[5.54,12.91],[5.8,12.55],[6.06,12.16],[6.33,11.77],[6.59,11.29],[6.86,10.78],[7.12,10.2],[7.38,9.48],[7.65,8.51],[7.91,7.19]]},"45":{"h0":5.51,"p":[[0.0,16.41],[0.18,16.41],[0.37,16.37],[0.55,16.29],[0.74,16.2],[0.92,16.08],[1.1,15.98],[1.29,15.83],[1.47,15.71],[1.66,15.57],[1.84,15.4],[2.03,15.25],[2.21,15.08],[2.39,14.87],[2.58,14.7],[2.76,14.48],[2.95,14.26],[3.13,14.05],[3.31,13.78],[3.5,13.51],[3.68,13.22],[3.87,12.89],[4.05,12.57],[4.23,12.18],[4.42,11.77],[4.6,11.36],[4.79,10.83],[4.97,10.23],[5.16,9.65],[5.34,8.68],[5.52,7.52]]},"30":{"h0":3.84,"p":[[0.0,16.46],[0.13,16.46],[0.26,16.37],[0.39,16.29],[0.51,16.2],[0.64,16.1],[0.77,15.98],[0.9,15.83],[1.03,15.71],[1.16,15.59],[1.29,15.4],[1.42,15.25],[1.54,15.11],[1.67,14.89],[1.8,14.72],[1.93,14.53],[2.06,14.29],[2.19,14.07],[2.32,13.83],[2.45,13.54],[2.57,13.27],[2.7,12.98],[2.83,12.59],[2.96,12.26],[3.09,11.87],[3.22,11.41],[3.35,10.93],[3.47,10.44],[3.6,9.72],[3.73,8.92],[3.86,7.83]]}}};
+function wmax(c,h){const p=c.p;if(h>p[p.length-1][0])return -1;for(let i=1;i<p.length;i++){if(h<=p[i][0]){const [h0,w0]=p[i-1],[h1,w1]=p[i];return h1===h0?Math.min(w0,w1):w0+(w1-w0)*(h-h0)/(h1-h0)}}return p[0][1]}
+function capOK(c,w,h){const top=c.p[c.p.length-1][0],lim=Math.min(c.h0,top);const m=0.97;
+  if(h<=lim*m&&w<=wmax(c,h/m)*m&&w<=wmax(c,h)*m)return true;
+  if(h<=lim&&w<=wmax(c,h))return null;return false}
+const VID={"ALCOR_I":"nOxXTZbMT1w","ALCOR_II_C":"1mzRwxxhcTY","ALCOR_II_R":"mbkYKMI3W4A","ALCOR_V":"y3Yrr8oq9-s","ALTAIR":"Ik7ZsGQ36GE","APEX_AUTO":"J2LbPPdYp5w","APEX_II":"VObD8ftTVGA","APEX_IV":"Wy2ao9h-89A","APEX_I_A":"5lTjbHcRQb4","DELTA_D":"zJHcBZOF1zM","DELTA_III":"8_0DbEbcSBs","GALAXY_I":"fbxkygX5cmc","GALAXY_III":"sUvE7swjcz8","GALAXY_IV":"HarDZLxaXpw","GARNET_5X":"BJIWQyAjAIY","GARNET_8000":"aW6p0BYh5Og","GARNET_Mini":"rVBSPCAhYpc","GARNET_Mini_CP":"aLD8zNkSd80","GARNET_Mini_DS":"7ik6YeuXu2Y","GARNET_PORTA":"sYCtbKFT22Q","GARNET_XS":"HIFVswTBd2M","GARNET_XS4":"x2KJEf3XZqQ","GEMINI_II_A":"Hh6-Vr_zeyQ","GEMINI_IV_SA":"Z33WUY_4fuE","GEMINI_VI":"Hu0rsqMmEWs","GEMINI_V_R":"Hu0rsqMmEWs","GEMINI_V_SA":"IuR4BeVj9cA","GEMINI_X":"CxweuQpii3I","LEO_R":"PHNFBfyVpso","LEO_X":"Z4CKBQHHTig","LEOplus":"FMWlstRn4lw","LEPUS_II":"O9KWwpr24jA","LEPUS_X":"-cmqGFzWOB4","METEOR_420":"Y7u_uULh44M","METEOR_500":"Y7u_uULh44M","METEOR_600":"s5Gh0x4u5pI","METEOR_700":"xXxpzV8Zipk","ORBIT_III":"23ACjw0zMWQ","ORBIT_IV_SA":"bykFj4O_QQc","ORCA":"Vb9iTURexgI","ORCA_DD":"PQeT8Sxl5Og","ORION_II_SN":"642MMwYkZcY","ORION_I_SN":"BNkiUF3Zs6Q","POLAR_IV":"Jq8I1ZOt3mc","PULSAR_V_1500":"wpj-tlte_ww","SAS_I":"OwwPomd6zRc","SIRIUS":"t6geS_cMOuY","SPACER":"O3g5SVJh32E","SPICA":"wxpDhz2gH5Q","VEGA_II":"oMO3tiuplNk","VEGA_II_M":"oMO3tiuplNk"};// from the 'WATCH IT RUN' card on each technical sheet
+const vid=(id,cls)=>VID[id]?`<a class="${cls||'btn ghost sm'} vlink" href="https://youtu.be/${VID[id]}" target="_blank" rel="noopener">▶ Watch it run</a>`:'';
+const CATS=['Saws','CNC centers','Machining centers','Panel routers','Copy routers','End milling & notching','Corner crimping','Thermal break','PVC / vinyl','Conveyors & vacuums','Workshop equipment','Packaging'];
+M.sort((a,b)=>CATS.indexOf(a.c)-CATS.indexOf(b.c));
+const FP={"PULSAR_ROBO":[43,23],"LEPUS_II":[231,182],"ORION_IV":[267,214],"SPACER":[94,18],"WT_II":[79,67],"LEO_X":[277,89],"APEX_AUTO":[118,104],"ORBIT_V":[97,113],"VEGA_II":[28,50],"METEOR_420":[34,43],"METEOR_600":[36,48],"LEOplus":[451,75],"GEMINI_II_A":[203,62],"GEMINI_IV_SA":[303,68],"GEMINI_V_SA":[343,64],"GEMINI_V_R":[343,64],"GEMINI_X":[356,54],"DELTA_D":[261,53],"ALCOR_I":[510,117],"ALCOR_II_C":[603,120],"ALCOR_II_R":[603,120],"ALCOR_IV":[654,119],"GARNET_Mini":[114,92],"GARNET_XS4":[209,103],"GARNET_8000":[453,120],"GARNET_5X":[453,120],"GALAXY_I":[100,28],"GALAXY_IV":[111,57],"GALAXY_III":[99.4,39.4],"APEX_I_A":[83,58],"APEX_II":[168,36],"APEX_IV":[162,87],"ORION_II_SN":[162,33],"ORBIT_III":[33,41],"OMEGA":[33,35],"VEGA_I_400":[31,27],"VEGA_II_M":[28,32],"METEOR_500":[36,46],"METEOR_700":[158,52],"LEO_R":[168,75],"GEMINI_VI":[343,64],"DELTA_III":[245,49],"ALCOR_V":[654,119],"GARNET_Mini_DS":[290,92],"GARNET_Mini_CP":[369,92],"GARNET_XS":[209,80],"GARNET_PORTA":[326,109],"LEPUS_X":[196,167],"GALAXY_II":[99.4,33.9],"POLAR_IV":[38,25],"POLAR_V":[53,55],"SPICA":[46,45],"SPICA_F_AUTO":[102.1,88.9],"APEX_I_MULTI":[91.3,74.4],"LYNX":[81,47],"ORION_I_SN":[72,38],"ORBIT_IV_SA":[133,100],"ORCA":[44,25],"ORCA_DD":[236,41],"SAS_I":[128,79],"COMET_M":[124,22],"COMET_MD":[134,26],"COMET_DD":[134,26],"IV1":[32,30],"IV2":[33,29],"ALTAIR":[146,57],"CART_C":[59,40],"CART_X":[40,30],"GO_600":[45.3,32.3],"GO_900":[88.6,58.3],"GO_1200":[78.7,72.8],"JOY_450":[86.6,45.3],"JOY_1250":[90.6,78.7],"JOY_1550":[157.5,88.6],"PRO_600":[90.6,63],"PRO_1100":[157.5,76.8],"PRO_1250":[157.5,88.6],"PRO_1400":[157.5,88.6],"PRO_1700":[157.5,102.4],"PRO_1900":[105.5,62],"PRO_2200":[126,82.7],"PULSAR_BASIC":[43,23],"PULSAR_V_1500":[99,59.5],"SIRIUS":[512,238],"CART_G":[26,27],"CART_H":[66,39],"CART_V":[60,31],"CART_W":[58,39]};
+const byId=Object.fromEntries(M.map(m=>[m.id,m]));
+const MAT={alu:'Aluminum',pvc:'PVC / vinyl'};
+const OPS={cut:['Cutting','Saw profiles to length and angle'],machine:['Machining','Milling, drilling, slots and openings'],route:['Lock & handle slots','Copy routing, handle holes'],crimp:['Corner crimping','Joining aluminum frame corners'],weld:['Welding','Fusing PVC / vinyl frame corners'],clean:['Corner cleaning','Cleaning welded PVC / vinyl corners'],weep:['Weep slots','Drainage slots in PVC / vinyl frames'],endmill:['End milling & notching','Mullion end milling, V cuts and notches'],thermal:['Thermal break','Rolling polyamide strips into aluminum profiles'],bead:['Glazing beads','Cutting PVC / vinyl glazing beads'],assy:['Hardware & assembly','Sash hardware, reinforcement screws, assembly and glazing tables'],pack:['Packaging','Wrapping finished windows, doors and profiles']};
+const ALUOPS=['crimp','endmill','thermal'],PVCOPS=['weld','clean','weep','bead'];
+
+/* ---------- state ---------- */
+const store={get(k,d){try{const v=localStorage.getItem('ozadv_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('ozadv_'+k,JSON.stringify(v))}catch(e){}}};
+let quote=store.get('quote',[]);       // [{id,qty,note}]
+let cmp=store.get('cmp',[]);           // [id]
+let A=store.get('ans',{});              // advisor answers
+let step=0, filt={c:'All',mat:'All',q:''}, sent=null;
+const save=()=>{store.set('quote',quote);store.set('cmp',cmp);store.set('ans',A)};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const img=id=>'img/'+id+'.jpg';
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1600)}
+function counts(){$('#nC').textContent=cmp.length;$('#nQ').textContent=quote.reduce((a,q)=>a+q.qty,0)}
+const inQ=id=>quote.some(q=>q.id===id);
+function addQ(id,silent){if(!inQ(id))quote.push({id,qty:1,note:''});save();counts();if(!silent)toast(byId[id].n+' added to quote list');refresh()}
+function togQ(id){if(inQ(id)){quote=quote.filter(q=>q.id!==id);toast(byId[id].n+' removed')}else{quote.push({id,qty:1,note:''});toast(byId[id].n+' added to quote list')}save();counts();refresh()}
+function togC(id){if(cmp.includes(id))cmp=cmp.filter(x=>x!==id);else{if(cmp.length>=4){toast('Compare up to 4 machines');return}cmp.push(id);toast(byId[id].n+' added to compare')}save();counts();refresh()}
+
+/* ---------- advisor ---------- */
+const Q=[
+ {k:'mat',t:'Which material do you process?',h:'Pick the main one. Choose both if you run aluminum and vinyl lines.',o:[['alu','Aluminum','Windows, doors, storefront, extrusions'],['pvc','PVC / vinyl','Vinyl windows and doors'],['both','Both','Aluminum and PVC / vinyl']]},
+ {k:'prod',t:'What do you make?',h:'We use this to suggest the usual process steps.',o:[['wd','Windows & doors','Residential or commercial units'],['sf','Storefront & curtain wall','Commercial glazing and facades'],['ind','Industrial & extrusion parts','Cut and machined profile parts'],['oth','Something else','Tell sales in the notes']]},
+ {k:'ops',multi:1,t:'Which process steps do you need machines for?',h:'Select all that apply. We pre-selected the usual steps for your product.',o:Object.entries(OPS).map(([k,v])=>[k,v[0],v[1]])},
+ {k:'vol',t:'How automated should the line be?',h:'Think about your volume today and in two years.',o:[['start','Getting started','Small batches, mostly manual machines'],['grow','Growing','Steady daily batches, semi-automatic machines'],['prod','Production','Full automation on the key steps'],['high','High volume','CNC lines, one operator per line']]},
+ {k:'prof',size:1,t:'What is the largest profile you cut?',h:'We check the width and height against each saw\'s cutting diagram at your cut angle. Leave the size blank if you are not sure.'},
+ {k:'when',t:'When do you plan to buy?',h:'This helps our sales team plan installation dates.',o:[['3','Within 3 months',''],['6','In 3 to 6 months',''],['12','In 6 to 12 months',''],['r','Just researching','']]}
+];
+const DEF_OPS={wd:{alu:['cut','machine','route','crimp'],pvc:['cut','route','weld','clean','weep','bead']},sf:{alu:['cut','machine','endmill','route','crimp'],pvc:['cut','weld','clean','bead']},ind:{alu:['cut','machine'],pvc:['cut','machine']},oth:{alu:['cut'],pvc:['cut']}};
+function defOps(){const m=A.mat==='both'?['alu','pvc']:[A.mat];const s=new Set();m.forEach(x=>(DEF_OPS[A.prod]?.[x]||[]).forEach(o=>s.add(o)));return[...s]}
+
+const ANG={'45':'45° miter','22.5':'22.5° miter','30':'30° miter','other':'other miter angle'};
+function profLab(){const sz=A.pw&&A.ph?A.pw+'" wide × '+A.ph+'" tall':'size not given';return sz+' · '+(A.cut==='miter'?ANG[A.ang||'45']:'straight 90° cuts')+(A.plen?' · parts up to '+A.plen+'"':'')}
+function qLab(x){return x.size?profLab():x.multi?A[x.k].map(o=>OPS[o][0]).join(', '):x.o.find(o=>o[0]===A[x.k])?.[1]}
+const qDone=x=>x.size?!!A.cut:A[x.k]&&(x.multi?A[x.k].length:1);
+function answer(k,v,multi){
+  if(multi){const a=new Set(A[k]||[]);a.has(v)?a.delete(v):a.add(v);A[k]=[...a]}
+  else{A[k]=v; if(k==='prod'||k==='mat'){if(A.mat&&A.prod)A.ops=defOps()} if(k==='prod'&&!A.cutSet){A.cut=v==='ind'?'straight':'miter';A.ang='45'}}
+  save();renderAdv();
+  if(!multi&&step<Q.length-1)setTimeout(()=>{goStep(1)},180);
+}
+function machPick(){const mats=A.mat==='both'?['alu','pvc']:[A.mat];const v=A.vol||'grow';const ind=A.prod==='ind';
+  const m={start:['GARNET_Mini','GARNET_XS4','Parametric templates, no CAM knowledge needed; three spindles so the profile never has to be turned.'],grow:['GARNET_XS4','GARNET_Mini','4-axis spindle works at any angle 0–180°; FANUC control and CAM included.'],prod:ind?['GARNET_8000','GARNET_5X','315" of X travel and a 20-tool magazine for long and industrial profiles.']:['GARNET_XS4','GARNET_8000','4-axis spindle works at any angle 0–180°; FANUC control and CAM included.'],high:['GARNET_5X','GARNET_8000','Five axes for complex parts; 11 kW spindle and 20+1 tools.']}[v];
+  let [p,a,w]=m; if(mats.length===1&&mats[0]==='pvc'&&!byId[p].mat.includes('pvc')){p='GARNET_XS4';a='GARNET_Mini';w='Machines PVC / vinyl, aluminum and light steel.'}
+  return[p,a,w]}
+function recommend(){
+  const mats=A.mat==='both'?['alu','pvc']:[A.mat];const ops=A.ops||[];const v=A.vol||'grow';const ind=A.prod==='ind';
+  const out=[],covered=new Set(),notes=[];
+  const st=(op,pick,alt,why,mat)=>out.push({op,pick,alt,why,mat});
+  // capacity check against cutting diagrams (CAP); unknown = not checked
+  const PW=+A.pw||0,PH=+A.ph||0,ANGK=A.cut==='miter'?A.ang||'45':'90';
+  const fits=id=>{if(!PW||!PH||ANGK==='other')return null;const c=CAP[id]&&CAP[id][ANGK];if(!c)return null;return capOK(c,PW,PH)};
+  const lenOK=id=>!(id==='GEMINI_II_A'&&+A.plen>179.1);
+  const pool=list=>{const l=list.filter(i=>lenOK(i)&&fits(i)!==false);return l.filter(i=>fits(i)===true).concat(l.filter(i=>fits(i)!==true))};
+  const WHY={VEGA_II:'Simple, reliable 16" single head saw for small batches.',METEOR_420:'16" upcut saw, cuts at any angle from 0° to 135°.',METEOR_500:'20" upcut saw for taller and wider profiles.',METEOR_600:'24" upcut saw for large profiles.',METEOR_700:'28" upcut saw for the widest and tallest profiles.',LEO_X:'Radial 22" blade travels across wide profiles; servo angle positioning.',LEO_R:'Automatic single head saw: two servo axes set the angle and the length stop.',GEMINI_II_A:'Semi-automatic double head saw with digital X axis; cuts up to 179.1" (no push-and-cut).',GEMINI_IV_SA:'Semi-automatic double head saw, 18" blades, servo X axis.',GEMINI_V_SA:'Semi-automatic double head saw, 22" blades, servo X axis and slicing mode.',GEMINI_V_R:'Three servo axes position and tilt both heads; cuts straight from cutting lists.',GEMINI_VI:'Fully automatic double head saw with 24" blades for tall and wide profiles.',GEMINI_X:'Fully automatic radial double head saw for wide profiles.',LEOplus:'Automatic cutting with a servo robotic loading gripper.',ALCOR_I:'Servo cutting center with a 10-profile loading magazine for batch production.',ALCOR_II_C:'Cuts and machines aluminum in one line; 10-profile magazine and gripper robot.',ALCOR_II_R:'Built for vinyl window lines: machines every opening and weep hole, then cuts the finished part.',ALCOR_IV:'One CNC line cuts and machines on 4 surfaces; 4-axis saw unit for wide profiles.',ALCOR_V:'5-axis saw unit for compound cuts on wide profiles, machining on 4 surfaces.',DELTA_D:'Straight cutting and drilling in one pass with 0.008" accuracy; suits repeat industrial parts.'};
+  const pickCut=(list,fb)=>{let c=pool(list);if(!c.length&&fb)c=pool(fb);if(!c.length){c=list.filter(lenOK);if(PW&&PH)notes.push('None of these saws is confirmed for a '+PW+'" × '+PH+'" profile at '+(ANGK==='90'?'90°':ANGK+'°')+'. Our team will check your profile drawing.')}
+    const p=c[0]||list[0],a=c.find(i=>i!==p)||pool(fb||FULL).find(i=>i!==p)||null,fp=fits(p),ang=(ANGK==='90'?'90°':ANGK+'°'),hasD=CAP[p]&&CAP[p][ANGK];st('cut',p,a,WHY[p]+(PW&&PH?(fp===true?' Your '+PW+'" × '+PH+'" profile fits its cutting diagram at '+ang+'.':fp===null&&hasD?' Your '+PW+'" × '+PH+'" profile is close to the limit of its cutting diagram at '+ang+'; our team will confirm.':' Our team will check your profile against its cutting diagram.'):''));return p};
+  const FULL=['GEMINI_V_R','GEMINI_VI','LEOplus','LEO_R','GEMINI_X'],SEMI=['GEMINI_V_SA','GEMINI_IV_SA','GEMINI_II_A'];
+  const mach=machPick();const cnc=ops.includes('machine')&&['GARNET_XS4','GARNET_XS','GARNET_8000','GARNET_5X','GARNET_PORTA'].includes(mach[0]);
+  if(ops.includes('cut')){
+    if(v==='high'){
+      if(ops.includes('machine')){
+        const l=mats.length>1?['ALCOR_IV','ALCOR_V','ALCOR_II_C']:mats[0]==='pvc'?['ALCOR_II_R','ALCOR_IV']:['ALCOR_II_C','ALCOR_IV','ALCOR_V'];
+        const p=pickCut(l);covered.add('machine');if(p==='ALCOR_II_R')covered.add('weep');
+      }else pickCut(['ALCOR_I','GEMINI_V_R','GEMINI_VI','GEMINI_X']);
+    }else if(ind&&v!=='start'&&mats.includes('alu')&&A.cut!=='miter'&&!cnc)pickCut(['DELTA_D','GEMINI_V_SA','GEMINI_V_R']);
+    else if(v==='start'&&!cnc)pickCut(['VEGA_II','METEOR_420','METEOR_500','METEOR_600','LEO_X','METEOR_700']);
+    else if(v==='grow'&&!cnc)pickCut(SEMI,FULL);
+    else pickCut(FULL);
+  }
+  if(ops.includes('machine')&&!covered.has('machine')){const [p,a,w]=mach;st('machine',p,a,w)}
+  if(ops.includes('route')){
+    if(mats.length===1&&mats[0]==='pvc')st('route','GALAXY_III','GALAXY_II','Copy routing, triple handle hole drilling and weep holes in one machine.'),covered.add('weep');
+    else if(v==='start')st('route','GALAXY_I','GALAXY_II','Template copy routing for locks, handles and hinges.');
+    else st('route','GALAXY_IV','GALAXY_I','Three motors set up once: routing, handle holes and channels without tool changes.');
+  }
+  if(ops.includes('crimp')){if(!mats.includes('alu'))notes.push('Corner crimping is for aluminum frames, so it was skipped.');else{const m={start:['APEX_I_A','APEX_I_MULTI','Hydraulic crimping with a rising miter that centers and turns large frames.'],grow:['APEX_II','APEX_AUTO','Two heads crimp both corners of a profile at once; batch assembly without size changes.'],prod:['APEX_AUTO','APEX_IV','Twelve servo axes; profiles saved as recipes and recalled by ID.'],high:['APEX_IV','APEX_AUTO','Crimps all four corners of a frame at once with servo positioning.']}[v];st('crimp',m[0],m[1],m[2])}}
+  const pvc=mats.includes('pvc');
+  if(ops.includes('weld')){if(!pvc)notes.push('Welding is for PVC / vinyl frames, so it was skipped.');else if(v==='high'){st('weld','SIRIUS','ORION_IV','Welding and cleaning in one line: the next frame is welded while the last is cleaned.');covered.add('clean')}else{const m=v==='prod'?['ORION_IV','ORION_II_SN','Welds all four corners in one cycle with a 0.008" seam.']:v==='start'?['ORION_I_SN','ORION_II_SN','Single-head welder for any angle from 30° to 180°.']:['ORION_II_SN','ORION_IV','Two heads weld both ends of a profile in one cycle.'];st('weld',...m)}}
+  if(ops.includes('clean')&&!covered.has('clean')){if(!pvc)notes.push('Corner cleaning is for PVC / vinyl frames, so it was skipped.');else{const m={start:['ORBIT_III','ORBIT_IV_SA','Compact corner cleaner with miter centering.'],grow:['ORBIT_IV_SA','ORBIT_V','Two independent units clean the bottom, top and outer surfaces; 250-profile memory.'],prod:['ORBIT_V','ORBIT_IV_SA','Cleans all four corners automatically; 1,000-profile memory.'],high:['ORBIT_V','ORBIT_IV_SA','Cleans all four corners automatically; 1,000-profile memory.']}[v];st('clean',...m)}}
+  if(ops.includes('weep')&&!covered.has('weep')){if(!pvc)notes.push('Weep slots are for PVC / vinyl frames, so they were skipped.');else st('weep','OMEGA','GALAXY_III','Three high-frequency spindles mill weep slots at different angles.')}
+  const alu=mats.includes('alu');
+  if(ops.includes('endmill')){if(!alu)notes.push('End milling and notching is for aluminum profiles, so it was skipped.');else if(A.prod==='sf'&&(v==='prod'||v==='high'))st('endmill','SPICA_F_AUTO','SPICA','Four servo axes notch curtain wall and facade profiles up to 11.8" x 11.8".');else if(v==='start'||v==='grow')st('endmill','POLAR_IV','POLAR_V','End mills mullion and transom ends; hydro-pneumatic motion.');else st('endmill','POLAR_V','SPICA','Larger 10 5/8" cutter and a graded miter for angled end milling.')}
+  if(ops.includes('thermal')){if(!alu)notes.push('Thermal break rolling is for aluminum profiles, so it was skipped.');else st('thermal','LYNX',null,'Four driven rolling disc groups crimp the polyamide strips; about 15 seconds per profile.')}
+  if(ops.includes('bead')){if(!pvc)notes.push('Glazing bead cutting is for PVC / vinyl, so it was skipped.');else st('bead',v==='start'||v==='grow'?'ORCA':'ORCA_DD',v==='start'||v==='grow'?'ORCA_DD':'ORCA',v==='start'||v==='grow'?'Cuts glazing beads at 45° with two 8" and two 4" blades; measuring conveyor included.':'Digital conveyor positions the stop by itself; optional Bluetooth caliper sends the glass size.')}
+  if(ops.includes('assy')){if(pvc&&!alu)st('assy',v==='start'||v==='grow'?'SPACER':'SAS_I',v==='start'||v==='grow'?'SAS_I':'SPACER',v==='start'||v==='grow'?'Screws reinforcement steel into vinyl profiles in about 1.7 seconds per screw.':'Centers the sash, measures, drills, punches and screws the hardware at one station.');else st('assy','WT_II','ALTAIR','Tilting table, 0° to 75°, with power and air outlets for frame assembly.')}
+  if(ops.includes('pack')){const pr=A.prod==='ind'?{start:['GO_600','GO_900','Pedal-run ring wrapper for profiles and small parts; no compressed air needed.'],grow:['JOY_450','GO_600','Fully automatic small-ring wrapper for profiles and narrow parts.'],prod:['PRO_600','JOY_450','Automatic line with touch panel recipes and constant film tension.'],high:['PRO_600','PRO_1100','Automatic line with touch panel recipes and constant film tension.']}:{start:['GO_900','GO_1200','Pedal-run ring wrapper for doors, frames and panels; about 30 seconds per product.'],grow:['JOY_1250','GO_1200','Fully automatic ring wrapper for panels and doors up to 45.3" wide.'],prod:['PRO_1400','JOY_1550','Automatic line for panels up to 50" wide; recipes on the touch panel.'],high:['PRO_1700','PRO_1400','Large automatic line for panels up to 62.2" wide and big cabinets.']};st('pack',...pr[v])}
+  ['machine','weep','clean'].forEach(o=>{if(ops.includes(o)&&covered.has(o)){const by=out.find(s=>byId[s.pick].ops.includes(o));if(by)notes.push(OPS[o][0]+' is done by '+byId[by.pick].n+'.')}});
+  return{out,notes};
+}
+let swapped={};
+function goStep(d){step+=d;renderAdv();requestAnimationFrame(()=>{const b=$('#advBody'),h=(document.querySelector('header')||{}).offsetHeight||0;if(!b)return;const y=b.getBoundingClientRect().top+window.scrollY-h-12;if(window.scrollY>y||b.getBoundingClientRect().top>window.innerHeight*0.4)window.scrollTo({top:Math.max(0,y),behavior:'smooth'})})}
+function renderAdv(){
+  const b=$('#advBody');
+  if(step>=Q.length){renderResult();return}
+  const q=Q[step];const val=A[q.k];
+  if(q.size){renderSize(q);return}
+  const can=q.multi?(val||[]).length>0:!!val;
+  const ansList=Q.filter(qDone).map(x=>{const lab=qLab(x);return`<div><span>${esc(x.t.replace(/\?$/,''))}</span><b>${esc(lab)}</b></div>`}).join('');
+  b.innerHTML=`<div class="adv"><div class="qcard">
+    <div class="steps">${Q.map((_,i)=>`<i class="${i<=step?'d':''}"></i>`).join('')}</div>
+    <p class="qn">Question ${step+1} of ${Q.length}</p><p class="qt">${esc(q.t)}</p><p class="qh">${esc(q.h)}</p>
+    <div class="opts">${q.o.map(o=>{const sel=q.multi?(val||[]).includes(o[0]):val===o[0];return`<button class="opt ${q.multi?'':'radio'} ${sel?'sel':''}" data-a="${o[0]}" aria-pressed="${sel}"><span class="box"></span><span><b>${esc(o[1])}</b>${o[2]?`<small>${esc(o[2])}</small>`:''}</span></button>`}).join('')}</div>
+    <div class="qnav"><button class="btn ghost" id="back" ${step?'':'disabled'}>Back</button><button class="btn" id="next" ${can?'':'disabled'}>${step===Q.length-1?'See my machines':'Next'}</button></div>
+  </div><aside class="side"><h3>Your answers</h3><div class="ans">${ansList||'<div><span>Nothing yet</span></div>'}</div>
+  <p class="help">Not sure? Call a specialist at +1 833-390-0060. Every recommendation is checked by our sales team before a quote.</p></aside></div>`;
+  b.querySelectorAll('.opt').forEach(e=>e.onclick=()=>answer(q.k,e.dataset.a,q.multi));
+  $('#back').onclick=()=>{goStep(-1)};$('#next').onclick=()=>{goStep(1)};
+}
+function renderSize(q){
+  const b=$('#advBody');if(!A.cut){A.cut=A.prod==='ind'?'straight':'miter';A.ang=A.ang||'45'}
+  const ansList=Q.filter(qDone).map(x=>`<div><span>${esc(x.t.replace(/\?$/,''))}</span><b>${esc(qLab(x))}</b></div>`).join('');
+  b.innerHTML=`<div class="adv"><div class="qcard">
+    <div class="steps">${Q.map((_,i)=>`<i class="${i<=step?'d':''}"></i>`).join('')}</div>
+    <p class="qn">Question ${step+1} of ${Q.length}</p><p class="qt">${esc(q.t)}</p><p class="qh">${esc(q.h)}</p>
+    <div class="two"><label>Max. profile width (in)<input id="pw" type="number" min="0" step="0.1" inputmode="decimal" value="${esc(A.pw||'')}" placeholder="e.g. 3.9"></label><label>Max. profile height (in)<input id="ph" type="number" min="0" step="0.1" inputmode="decimal" value="${esc(A.ph||'')}" placeholder="e.g. 7.1"></label></div>
+    <p class="qh" style="margin:16px 0 8px">How do you cut it?</p>
+    <div class="opts">${[['straight','Straight cuts only','90°'],['miter','Miter cuts','Angled cuts, e.g. 45° frame corners']].map(o=>`<button class="opt radio ${A.cut===o[0]?'sel':''}" data-cut="${o[0]}" aria-pressed="${A.cut===o[0]}"><span class="box"></span><span><b>${o[1]}</b><small>${o[2]}</small></span></button>`).join('')}</div>
+    ${A.cut==='miter'?`<label style="margin-top:12px">Miter angle<select id="ang">${Object.entries(ANG).map(([k,l])=>`<option value="${k}" ${(A.ang||'45')===k?'selected':''}>${k==='other'?'Other angle':k+'°'}</option>`).join('')}</select></label>`:''}
+    <label style="margin-top:12px">Longest finished part, if over 179" (in, optional)<input id="plen" type="number" min="0" step="1" inputmode="decimal" value="${esc(A.plen||'')}" placeholder="e.g. 240"></label>
+    <div class="qnav"><button class="btn ghost" id="back">Back</button><button class="btn" id="next">Next</button></div>
+  </div><aside class="side"><h3>Your answers</h3><div class="ans">${ansList||'<div><span>Nothing yet</span></div>'}</div>
+  <p class="help">Not sure of the size? Leave it blank and our sales team checks your profile drawing against the cutting diagrams.</p></aside></div>`;
+  const num=v=>{const n=parseFloat(v);return n>0?String(+n.toFixed(2)):''};
+  const rd=()=>{A.pw=num($('#pw').value);A.ph=num($('#ph').value);A.plen=num($('#plen').value);if($('#ang'))A.ang=$('#ang').value;save()};
+  ['#pw','#ph','#plen'].forEach(i=>$(i).onchange=rd);if($('#ang'))$('#ang').onchange=rd;
+  b.querySelectorAll('[data-cut]').forEach(e=>e.onclick=()=>{rd();A.cut=e.dataset.cut;A.cutSet=1;if(A.cut==='miter')A.ang=A.ang||'45';save();renderSize(q)});
+  $('#back').onclick=()=>{rd();goStep(-1)};$('#next').onclick=()=>{rd();goStep(1)};
+}
+function renderResult(){
+  const {out,notes}=recommend();const b=$('#advBody');
+  out.forEach(s=>{if(swapped[s.op]&&s.alt){const t=s.pick;s.pick=s.alt;s.alt=t}});
+  b.innerHTML=`<h2>Your recommended line</h2>
+  <div class="resbar"><button class="btn" id="addAll">Add all to quote list</button><button class="btn ghost" id="cmpAll">Compare picks with alternatives</button><button class="btn ghost" id="lay">Plan the shop layout</button><button class="btn ghost" id="redo">Change answers</button></div>
+  ${out.length?`<div class="line">${out.map((s,i)=>{const m=byId[s.pick],a=byId[s.alt];return`<div class="station" style="animation-delay:${i*60}ms">
+   <div class="num">${i+1}</div><div class="st-op">${esc(OPS[s.op][0])}<small>${esc(OPS[s.op][1])}</small></div>
+   <div class="pickw"><div class="pick"><img src="${img(m.id)}" alt="${esc(m.n)}"><div><div class="nm">${esc(m.n)}</div><div class="sb">${esc(m.s)}</div><div class="why">${esc(s.why)}</div></div></div>
+   ${a?`<div class="alt">Alternative: <a data-sw="${s.op}">${esc(a.n)}</a> · <a data-d="${a.id}">details</a></div>`:''}
+   <div class="acts"><button class="btn sm ${inQ(m.id)?'on-list':''}" data-q="${m.id}">${inQ(m.id)?'On quote list':'Add to quote'}</button><button class="btn ghost sm" data-d="${m.id}">Details</button>${vid(m.id)}</div></div></div>`}).join('')}</div>`:'<div class="empty">Select at least one process step to see machines.</div>'}
+  ${notes.length?`<p class="note">${notes.map(esc).join(' ')}</p>`:''}
+  <p class="note">This is a starting point based on your answers. Our sales team confirms the right models, options and layout with you before quoting.</p>`;
+  b.querySelectorAll('[data-q]').forEach(e=>e.onclick=()=>togQ(e.dataset.q));
+  b.querySelectorAll('[data-d]').forEach(e=>e.onclick=()=>detail(e.dataset.d));
+  b.querySelectorAll('[data-sw]').forEach(e=>e.onclick=()=>{swapped[e.dataset.sw]=!swapped[e.dataset.sw];renderResult()});
+  $('#addAll').onclick=()=>{out.forEach(s=>addQ(s.pick,1));toast(out.length+' machines on your quote list')};
+  $('#cmpAll').onclick=()=>{cmp=[];out.slice(0,2).forEach(s=>{cmp.push(s.pick);if(s.alt)cmp.push(s.alt)});cmp=[...new Set(cmp)].slice(0,4);save();counts();location.hash='compare'};
+  $('#redo').onclick=()=>{step=0;swapped={};renderAdv()};
+  $('#lay').onclick=()=>{const ids=out.map(s=>s.pick).filter(i=>FP[i]);L=L||{w:90,d:55,clr:36,items:[]};L.items=[mk('rack',24,24,90)];let x=96,y=40,row=0;ids.forEach(i=>{const f=FP[i];if(x+f[0]>L.w*12-24){x=96;y+=row+130;row=0}L.items.push(mk(i,x,y));x+=f[0]+100;row=Math.max(row,f[1])});if(y+row+200>L.d*12)L.d=Math.ceil((y+row+220)/12);saveL();location.hash='layout'};
+}
+
+/* ---------- machines ---------- */
+function renderFilters(){
+  const cats=['All',...new Set(M.map(m=>m.c))];
+  $('#filters').innerHTML=cats.map(c=>`<button class="chip ${filt.c===c?'on':''}" data-c="${c}">${esc(c)}</button>`).join('')+
+   `<span style="width:8px"></span>`+['All','alu','pvc'].map(x=>`<button class="chip ${filt.mat===x?'on':''}" data-m="${x}">${x==='All'?'Any material':MAT[x]}</button>`).join('')+
+   `<input class="search" id="srch" type="search" placeholder="Search model or feature" value="${esc(filt.q)}" aria-label="Search machines">`;
+  $('#filters').querySelectorAll('[data-c]').forEach(e=>e.onclick=()=>{filt.c=e.dataset.c;renderFilters();renderGrid()});
+  $('#filters').querySelectorAll('[data-m]').forEach(e=>e.onclick=()=>{filt.mat=e.dataset.m;renderFilters();renderGrid()});
+  $('#srch').oninput=e=>{filt.q=e.target.value;renderGrid()};
+}
+function card(m){return`<article class="card"><img src="${img(m.id)}" alt="${esc(m.n)}" loading="lazy"><div class="bd">
+ <div class="cat">${esc(m.c.toUpperCase())} · ${m.mat.map(x=>MAT[x]).join(' + ')}</div><h3>${esc(m.n)}</h3><p class="sb">${esc(m.s)}</p>
+ <div class="kp">${m.k.map(k=>`<div><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('')}</div>
+ <div class="acts"><button class="btn sm ${inQ(m.id)?'on-list':''}" data-q="${m.id}">${inQ(m.id)?'On quote list':'Add to quote'}</button><button class="btn ghost sm ${cmp.includes(m.id)?'on-list':''}" data-c="${m.id}">${cmp.includes(m.id)?'Comparing':'Compare'}</button><button class="btn ghost sm" data-d="${m.id}">Details</button>${vid(m.id)}</div></div></article>`}
+function renderGrid(){
+  const q=filt.q.trim().toLowerCase();
+  const list=M.filter(m=>(filt.c==='All'||m.c===filt.c)&&(filt.mat==='All'||m.mat.includes(filt.mat))&&(!q||(m.n+' '+m.s+' '+m.f.join(' ')).toLowerCase().includes(q)));
+  $('#grid').innerHTML=list.length?list.map(card).join(''):'<div class="empty" style="grid-column:1/-1">No machines match. Try another filter.</div>';
+  $('#grid').querySelectorAll('[data-q]').forEach(e=>e.onclick=()=>togQ(e.dataset.q));
+  $('#grid').querySelectorAll('[data-c]').forEach(e=>e.onclick=()=>togC(e.dataset.c));
+  $('#grid').querySelectorAll('[data-d]').forEach(e=>e.onclick=()=>detail(e.dataset.d));
+}
+function capSvg(id){const C=CAP[id];if(!C)return'';const angs=['90','45','22.5','30'].filter(a=>C[a]);const colr={'90':'#E31F26','45':'#4EA8FF','22.5':'#F5A623','30':'#B48CFF'};
+  const pw=+A.pw||0,ph=+A.ph||0,ak=A.cut==='miter'?(A.ang||'45'):'90';
+  let MW=0,MH=0;angs.forEach(a=>{C[a].p.forEach(([h,w])=>{MW=Math.max(MW,w);MH=Math.max(MH,h)})});MW=Math.max(MW,pw)*1.08;MH=Math.max(MH,ph)*1.12;
+  const W=420,H=260,L=40,B=28,T=10,R=12,sx=(W-L-R)/MW,sy=(H-B-T)/MH,X=w=>L+w*sx,Y=h=>H-B-h*sy;
+  let g='';for(let i=0;i<=Math.ceil(MW);i+=Math.ceil(MW/8)||1)g+=`<line x1="${X(i)}" y1="${Y(0)}" x2="${X(i)}" y2="${T}" class="gl"/><text x="${X(i)}" y="${H-10}" text-anchor="middle">${i}"</text>`;
+  for(let i=0;i<=Math.ceil(MH);i+=Math.ceil(MH/6)||1)g+=`<line x1="${L}" y1="${Y(i)}" x2="${W-R}" y2="${Y(i)}" class="gl"/><text x="${L-6}" y="${Y(i)+4}" text-anchor="end">${i}"</text>`;
+  const curves=angs.map(a=>{const c=C[a],top=Math.min(c.h0,c.p[c.p.length-1][0]);const pts=c.p.filter(q=>q[0]<=top+1e-6).map(([h,w])=>`${X(w).toFixed(1)},${Y(h).toFixed(1)}`);pts.push(`${X(0)},${Y(top)}`);return`<polyline points="${pts.join(' ')}" fill="none" stroke="${colr[a]}" stroke-width="${a===ak?3:1.5}" opacity="${a===ak?1:.6}"/>`}).join('');
+  let prof='',verdict='Enter your profile width and height to check it.';
+  if(pw&&ph){const c=C[ak];const r=c?capOK(c,pw,ph):undefined;const col=r===true?'#38c172':r===false?'#E31F26':'#F5A623';prof=`<rect x="${X(0)}" y="${Y(ph)}" width="${pw*sx}" height="${ph*sy}" fill="${col}" fill-opacity=".25" stroke="${col}" stroke-width="2"/>`;
+    verdict=!c?`No ${ak}° curve on this machine's sheet; our team will check.`:r===true?`A ${pw}" × ${ph}" profile fits at ${ak}°.`:r===false?`A ${pw}" × ${ph}" profile does not fit at ${ak}°.`:`A ${pw}" × ${ph}" profile is at the limit at ${ak}°; our team will confirm.`}
+  return`<h3 style="margin:16px 0 6px;font-size:16px">Cutting capacity</h3><div class="capbox"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cutting diagram">${g}${prof}${curves}</svg>
+   <div class="capside"><div class="leg">${angs.map(a=>`<span><i style="background:${colr[a]}"></i>${a}°</span>`).join('')}</div>
+   <div class="two"><label>Width (in)<input id="cw" type="number" min="0" step="0.1" value="${esc(A.pw||'')}"></label><label>Height (in)<input id="chh" type="number" min="0" step="0.1" value="${esc(A.ph||'')}"></label></div>
+   <label>Cut<select id="cang"><option value="90" ${ak==='90'?'selected':''}>Straight 90°</option>${['45','22.5','30'].map(a=>`<option value="${a}" ${ak===a?'selected':''}>Miter ${a}°</option>`).join('')}</select></label>
+   <p class="capv"><b>${esc(verdict)}</b></p><p class="help" style="margin:0">Read from the cutting diagram on the technical sheet; the top corner of the profile has to stay under the curve. Sales confirms with your profile drawing.</p></div></div>`}
+function detail(id){const m=byId[id];
+  $('#dlgBody').innerHTML=`<div style="position:relative"><img src="${img(id)}" alt="${esc(m.n)}"><button class="x" id="dx" aria-label="Close">×</button></div><div class="in">
+  <div class="cat">${esc(m.c.toUpperCase())} · ${m.mat.map(x=>MAT[x]).join(' + ')}</div><h2 style="font-size:28px;font-weight:900;margin:6px 0 2px">${esc(m.n)}</h2><p class="sb" style="color:var(--mute);margin:0 0 14px">${esc(m.s)}</p>
+  <div class="kp" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">${m.k.map(k=>`<div><b>${esc(k[0])}</b><span>${esc(k[1])}</span></div>`).join('')}</div>
+  <h3 style="margin:16px 0 0;font-size:16px">Key features</h3><ul>${m.f.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>
+  ${capSvg(id)}<div class="specs">${[['Power',m.p],['Voltage',m.v],['Air',m.a],['Size · weight',m.d]].filter(x=>x[1]).map(x=>`<div><span>${x[0]}</span>${esc(x[1])}</div>`).join('')}</div>
+  <div class="acts" style="margin-top:16px"><button class="btn ${inQ(id)?'on-list':''}" id="dq">${inQ(id)?'On quote list':'Add to quote list'}</button><button class="btn ghost" id="dc">${cmp.includes(id)?'Comparing':'Compare'}</button>${vid(id,'btn ghost')}</div></div>`;
+  const d=$('#dlg');d.showModal();$('#dx').onclick=()=>d.close();
+  $('#dq').onclick=()=>{togQ(id);detail(id)};
+  if($('#cw')){const up=()=>{const n=v=>{const x=parseFloat(v);return x>0?String(+x.toFixed(2)):''};A.pw=n($('#cw').value);A.ph=n($('#chh').value);const a=$('#cang').value;if(a==='90')A.cut='straight';else{A.cut='miter';A.ang=a}A.cutSet=1;save();const y=$('#dlg').scrollTop;detail(id);$('#dlg').scrollTop=y};['#cw','#chh','#cang'].forEach(i=>$(i).onchange=up)}$('#dc').onclick=()=>{togC(id);detail(id)};
+}
+$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')e.target.close()});
+
+/* ---------- compare ---------- */
+function renderCmp(){
+  const el=$('#cmp');const ms=cmp.map(i=>byId[i]).filter(Boolean);
+  if(!ms.length){el.innerHTML='<div class="empty">No machines selected. Use <b>Compare</b> on the machine cards, or compare the picks from the advisor.<br><br><a class="btn" href="#machines" style="display:inline-flex;text-decoration:none">Browse machines</a></div>';return}
+  const rows=[['Category',m=>m.c],['Material',m=>m.mat.map(x=>MAT[x]).join(' + ')],['Process steps',m=>m.ops.map(o=>OPS[o][0]).join(', ')],['Highlights',m=>m.k.map(k=>k[0]+' '+k[1].toLowerCase()).join('<br>'),1],['Power',m=>m.p||'—'],['Voltage',m=>m.v||'—'],['Air',m=>m.a||'—'],['Size · weight',m=>m.d||'—'],['Key features',m=>m.f.map(esc).join('<br>'),1]];
+  el.innerHTML=`<div class="scroll"><table><thead><tr><th></th>${ms.map(m=>`<th><img src="${img(m.id)}" alt="">${esc(m.n)}<div style="font-size:13px;font-weight:400;color:var(--mute);margin-top:2px">${esc(m.s)}</div></th>`).join('')}</tr></thead><tbody>
+  ${rows.map(([l,f,raw])=>{const vals=ms.map(m=>raw?f(m):esc(f(m)));const diff=ms.length>1&&new Set(vals).size>1;return`<tr class="${diff?'diff':''}"><th>${l}</th>${vals.map(v=>`<td>${v}</td>`).join('')}</tr>`}).join('')}
+  <tr><th></th>${ms.map(m=>`<td><div class="acts"><button class="btn sm ${inQ(m.id)?'on-list':''}" data-q="${m.id}">${inQ(m.id)?'On quote list':'Add to quote'}</button><button class="btn ghost sm" data-r="${m.id}">Remove</button></div></td>`).join('')}</tr></tbody></table></div>`;
+  el.querySelectorAll('[data-q]').forEach(e=>e.onclick=()=>togQ(e.dataset.q));
+  el.querySelectorAll('[data-r]').forEach(e=>e.onclick=()=>togC(e.dataset.r));
+}
+
+/* ---------- quote ---------- */
+function renderQuote(){
+  const L=$('#qList');
+  if(!quote.length){L.innerHTML='<div class="empty">Your quote list is empty. Run the <a href="#advisor">machine advisor</a> or add machines from <a href="#machines">all machines</a>.</div>';$('#prep').innerHTML='';}
+  else{
+    L.innerHTML=quote.map((q,i)=>{const m=byId[q.id];return`<div class="qi"><img src="${img(m.id)}" alt=""><div><b style="font-size:18px">${esc(m.n)}</b><div style="color:var(--mute);font-size:14px;line-height:1.35">${esc(m.s)}</div>
+     <input data-n="${i}" value="${esc(q.note)}" placeholder="Note for sales (options, profile, voltage…)" style="margin-top:8px;padding:8px 10px;font-size:16px"></div>
+     <div class="qty"><button data-m="${i}" aria-label="Fewer">−</button><b style="min-width:20px;text-align:center">${q.qty}</b><button data-p="${i}" aria-label="More">+</button><button data-x="${i}" aria-label="Remove" style="margin-left:6px">×</button></div></div>`}).join('');
+    L.querySelectorAll('[data-n]').forEach(e=>e.oninput=()=>{quote[+e.dataset.n].note=e.value;save()});
+    L.querySelectorAll('[data-p]').forEach(e=>e.onclick=()=>{quote[+e.dataset.p].qty++;save();counts();renderQuote()});
+    L.querySelectorAll('[data-m]').forEach(e=>e.onclick=()=>{const q=quote[+e.dataset.m];if(q.qty>1)q.qty--;save();counts();renderQuote()});
+    L.querySelectorAll('[data-x]').forEach(e=>e.onclick=()=>{quote.splice(+e.dataset.x,1);save();counts();renderQuote()});
+    // site prep
+    let kw=0,cfm=0,unk=[],volt=new Set();quote.forEach(q=>{const m=byId[q.id];if(m.kw)kw+=m.kw*q.qty;else unk.push(m.n);if(m.cfm)cfm+=m.cfm*q.qty;if(m.v)volt.add(m.v)});
+    $('#prep').innerHTML=`<div class="prep"><h3 style="margin:0 0 8px">Site preparation estimate</h3>
+     <div class="row"><span>Connected power (from sheets)</span><b>${kw.toFixed(1)} kW</b></div>
+     <div class="row"><span>Compressed air use</span><b>${cfm.toFixed(1)} CFM at 100 psi</b></div>
+     <div class="row"><span>Supply</span><b>${[...volt].join(' · ')||'—'}</b></div>
+     <p class="help" style="margin-top:10px">Sum of the technical-sheet values for the machines on your list. ${unk.length?'Power not listed for: '+esc(unk.join(', '))+'. ':''}Our team confirms the electrical and air plan before installation.</p><a class="btn sm" href="#report" style="margin-top:6px">Plan &amp; site requirements (PDF)</a></div>`;
+  }
+  if(sent){$('#qForm').innerHTML=`<div class="sent"><h2>Request ready for sales</h2><p style="color:var(--mute)">In the live version this goes to sales@ozmachineusa.com and a copy to ${esc(sent.email)}. This prototype does not send it.</p><pre id="mail">${esc(sent.text)}</pre><div class="acts"><button class="btn" id="cp">Copy text</button><button class="btn ghost" id="nw">Start a new request</button></div></div>`;
+    $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(sent.text);toast('Copied')}catch(e){toast('Select the text to copy')}};$('#nw').onclick=()=>{sent=null;renderQuote()};return}
+  const f=store.get('form',{});
+  $('#qForm').innerHTML=`<form id="frm" novalidate><h2 style="margin:0">Request a quote</h2>
+   <div class="two"><label>Name*<input name="name" required value="${esc(f.name)}" autocomplete="name"></label><label>Company*<input name="company" required value="${esc(f.company)}" autocomplete="organization"></label></div>
+   <div class="two"><label>Email*<input name="email" type="email" required value="${esc(f.email)}" autocomplete="email"></label><label>Phone<input name="phone" type="tel" value="${esc(f.phone)}" autocomplete="tel"></label></div>
+   <div class="two"><label>Country<select name="country">${['USA','Canada','Mexico'].map(c=>`<option ${f.country===c?'selected':''}>${c}</option>`).join('')}</select></label><label>State / province<input name="state" value="${esc(f.state)}"></label></div>
+   <label>Anything else we should know?<textarea name="msg" rows="3">${esc(f.msg)}</textarea></label>
+   <label class="chk"><input type="checkbox" name="call" ${f.call?'checked':''}>Please call me to talk it through</label>
+   <label class="chk"><input type="checkbox" name="news" ${f.news?'checked':''}>Send me occasional product news from Oz Machine USA (unsubscribe anytime)</label>
+   <p id="err" style="color:#ff8a8e;margin:0;font-size:14px"></p>
+   <button class="btn" ${quote.length?'':'disabled'}>Send to sales team</button>
+   <p class="help" style="margin:0">No obligation. Prices depend on options and installation, so our team prepares each quote.</p></form>`;
+  const frm=$('#frm');
+  frm.oninput=()=>{const d=Object.fromEntries(new FormData(frm));d.call=frm.call.checked;d.news=frm.news.checked;store.set('form',d)};
+  frm.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(frm));
+    if(!d.name||!d.company||!/^\S+@\S+\.\S+$/.test(d.email||'')){$('#err').textContent='Please enter your name, company and a valid email.';return}
+    const ans=Q.filter(qDone).map(x=>'- '+x.t.replace(/\?$/,'')+': '+qLab(x)).join('\n');
+    const items=quote.map(q=>{const m=byId[q.id];return`- ${q.qty} × ${m.n} (${m.s})${q.note?'\n    Note: '+q.note:''}`}).join('\n');
+    const text=`To: sales@ozmachineusa.com\nSubject: Quote request from ${d.company} (machine advisor)\n\nContact: ${d.name}, ${d.company}\nEmail: ${d.email}${d.phone?'\nPhone: '+d.phone:''}\nLocation: ${d.state?d.state+', ':''}${d.country}\nCall requested: ${frm.call.checked?'Yes':'No'}\nNewsletter consent: ${frm.news.checked?'Yes':'No'}\n\nMachines:\n${items}\n\n${ans?'Advisor answers:\n'+ans+'\n\n':''}${d.msg?'Message:\n'+d.msg+'\n':''}`;
+    sent={email:d.email,text};renderQuote();window.scrollTo({top:0,behavior:'smooth'})};
+}
+
+
+/* ---------- layout ---------- */
+const CAD=new Set(["ALCOR_II_C", "ALCOR_II_R", "GALAXY_IV", "GARNET_8000", "LEOplus"]);
+const TOP=new Set(["ALCOR_I", "ALCOR_II_C", "ALCOR_II_R", "ALCOR_IV", "APEX_IV", "GARNET_5X", "GARNET_8000", "GARNET_Mini", "GARNET_XS4", "GEMINI_II_A", "GEMINI_IV_SA", "GEMINI_V_R", "GEMINI_V_SA", "GEMINI_X", "DELTA_D"]);
+const BLK={rack:['Profile rack',240,48],bench:['Assembly bench',144,60],glaze:['Glazing / packing',144,96],store:['Finished goods',192,96]};
+let L=store.get('lyt',null),selK=null,uid=1;
+function mk(id,x,y,rot){return{k:'i'+(uid++)+Math.random().toString(36).slice(2,5),id,x,y,rot:rot||0}}
+function dims(it){let l,w,nm,blk=false;if(BLK[it.id]){[nm,l,w]=BLK[it.id];blk=true}else{const f=FP[it.id];nm=byId[it.id].n;l=f[0];w=f[1]}return it.rot%180?{nm,l:w,w:l,blk}:{nm,l,w,blk}}
+const SAMPLES={
+ alu:{w:90,d:55,items:[['rack',24,24,90],['GEMINI_V_R',150,60],['GARNET_XS4',600,40],['GALAXY_IV',600,290],['APEX_II',760,300],['bench',560,450],['bench',760,450],['glaze',980,280,90],['store',860,540]]},
+ cnc:{w:100,d:60,items:[['rack',24,24,90],['ALCOR_II_C',150,40],['GARNET_8000',150,260],['APEX_IV',700,270],['GALAXY_IV',700,440],['bench',950,440],['bench',700,560],['glaze',1080,250,90],['store',950,600]]},
+ pvc:{w:90,d:55,items:[['rack',24,24,90],['GEMINI_II_A',150,60],['GALAXY_III',430,70],['OMEGA',600,72],['ORION_II_SN',150,300],['ORBIT_III',400,296],['bench',150,460],['bench',340,460],['glaze',560,290],['store',760,460]]}};
+function loadSetLayout(k){const S=SETS.find(x=>x.k===k);const ids=S.m.filter(i=>FP[i]),miss=S.m.filter(i=>!FP[i]),g=108;
+ const longest=Math.max(...ids.map(i=>FP[i][0]));const Wmax=Math.max(864,longest+240);const items=[mk('rack',24,24,90)];let x=120,y=48,row=0;
+ ids.forEach(i=>{const f=FP[i];if(x+f[0]>Wmax-24){x=120;y+=row+g;row=0}items.push(mk(i,x,y));x+=f[0]+g;row=Math.max(row,f[1])});
+ const used=Math.max(...items.map(it=>{const d=dims(it);return it.x+d.l}));
+ L={w:Math.ceil((used+60)/12),d:Math.max(30,Math.ceil((y+row+60)/12)),clr:36,view:(L&&L.view)||'draw',items,qs:qsig(),set:S.n};selK=null;saveL();drawL();window.__fitZ&&window.__fitZ();
+ toast(S.n+' · '+S.cap+' frames per shift'+(miss.length?' · not on the plan (no footprint on sheet): '+miss.map(i=>byId[i].n).join(', '):''))}
+function loadSample(s){const S=SAMPLES[s];L={w:S.w,d:S.d,clr:36,view:(L&&L.view)||'draw',items:S.items.map(a=>mk(a[0],a[1],a[2],a[3])),qs:qsig()};selK=null;saveL();drawL()}
+const qsig=()=>quote.map(q=>q.id+'x'+q.qty).join(',');
+function fromQuote(silent){const ids=quote.flatMap(q=>Array(q.qty).fill(q.id)).filter(i=>FP[i]);const miss=quote.map(q=>q.id).filter(i=>!FP[i]);if(!ids.length){if(!silent)toast('No machines with a known footprint on your quote list');return false}
+ L=L||{w:90,d:55,clr:36,items:[]};L.items=[];L.qs=qsig();let x=48,y=48,row=0;ids.forEach(i=>{const f=FP[i];if(x+f[0]>L.w*12-24){x=48;y+=row+120;row=0}L.items.push(mk(i,x,y));x+=f[0]+96;row=Math.max(row,f[1])});
+ if(y+row>L.d*12)L.d=Math.ceil((y+row+96)/12);saveL();drawL();if(miss.length)toast('Footprint not on sheet: '+[...new Set(miss)].map(i=>byId[i].n).join(', '));return true}
+function syncPlanToQuote(){const n={};L.items.filter(i=>!BLK[i.id]).forEach(i=>n[i.id]=(n[i.id]||0)+1);let c=0;Object.entries(n).forEach(([id,k])=>{const q=quote.find(x=>x.id===id);if(!q){quote.push({id,qty:k,note:''});c+=k}else if(q.qty<k){c+=k-q.qty;q.qty=k}});save();counts();L.qs=qsig();saveL();toast(c?c+' machine'+(c>1?'s':'')+' added to your quote list':'All machines on this plan are already on your quote list');drawL()}
+function saveL(){store.set('lyt',L)}
+function overlaps(){const c=L.clr,o=new Set(),out=new Set();const R=L.items.map(it=>{const d=dims(it);return{k:it.k,x:it.x,y:it.y,l:d.l,w:d.w,m:d.blk?0:c}});
+ R.forEach((a,i)=>{if(a.x<0||a.y<0||a.x+a.l>L.w*12||a.y+a.w>L.d*12)out.add(a.k);R.forEach((b,j)=>{if(j<=i)return;const g=Math.max(a.m,b.m);if(a.x<b.x+b.l+g&&b.x<a.x+a.l+g&&a.y<b.y+b.w+g&&b.y<a.y+a.w+g){o.add(a.k);o.add(b.k)}})});return{o,out}}
+function fitIn(){if(!L)return false;const W=L.w*12,D=L.d*12;let ch=false;L.items.forEach(it=>{const d=dims(it),x=Math.min(Math.max(it.x,0),Math.max(0,W-d.l)),y=Math.min(Math.max(it.y,0),Math.max(0,D-d.w));if(x!==it.x||y!==it.y){it.x=x;it.y=y;ch=true}});return ch}
+function drawL(){
+  if(!L){if(!(quote.length&&fromQuote(1)))loadSetLayout('alu4');return}
+  if(fitIn())saveL();
+  const qn=$('#lytNote');qn.innerHTML=quote.length&&L.qs!==qsig()?`<span>Your quote list has changed since this plan was made.</span> <button class="btn sm" id="lytUpd">Rebuild plan from quote list</button>`:'';if($('#lytUpd'))$('#lytUpd').onclick=()=>fromQuote();
+  $('#shW').value=L.w;$('#vw').textContent=L.view==='photo'?'Show drawings':'Show photos';$('#shD').value=L.d;$('#clr').value=L.clr;
+  const W=L.w*12,D=L.d*12,s=$('#floor');s.setAttribute('viewBox',`-30 -30 ${W+60} ${D+60}`);
+  const {o,out}=overlaps();let g='';
+  for(let x=0;x<=W;x+=12)g+=`<line x1="${x}" y1="0" x2="${x}" y2="${D}" stroke="${x%120?'#22242a':'#33363e'}" stroke-width="${x%120?1:2}"/>`;
+  for(let y=0;y<=D;y+=12)g+=`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="${y%120?'#22242a':'#33363e'}" stroke-width="${y%120?1:2}"/>`;
+  g+=`<rect x="0" y="0" width="${W}" height="${D}" fill="none" stroke="#B9BCC4" stroke-width="4"/>`;
+  for(let x=0;x<=W;x+=120)g+=`<text x="${x}" y="-10" fill="#B9BCC4" font-size="16" text-anchor="middle">${x/12}′</text>`;
+  for(let y=120;y<=D;y+=120)g+=`<text x="-8" y="${y+5}" fill="#B9BCC4" font-size="16" text-anchor="end">${y/12}′</text>`;
+  // flow arrows between machines in process order
+  const order=['cut','machine','endmill','thermal','route','weep','crimp','weld','clean','bead','assy','pack'];
+  const ms=L.items.filter(it=>!BLK[it.id]).map(it=>({it,o:Math.min(...byId[it.id].ops.map(x=>order.indexOf(x)))})).sort((a,b)=>a.o-b.o);
+  for(let i=1;i<ms.length;i++){const a=dims(ms[i-1].it),b=dims(ms[i].it);const x1=ms[i-1].it.x+a.l/2,y1=ms[i-1].it.y+a.w/2,x2=ms[i].it.x+b.l/2,y2=ms[i].it.y+b.w/2;g+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#E31F26" stroke-width="5" stroke-dasharray="14 10" marker-end="url(#ar)" opacity=".75"/>`}
+  L.items.forEach(it=>{const d=dims(it),c=d.blk?0:L.clr,bad=o.has(it.k)||out.has(it.k),sel=it.k===selK;
+    const vert=d.w>d.l*1.4,LL=vert?d.w:d.l,WW=vert?d.l:d.w;const fs=Math.max(12,Math.min(26,Math.min(LL/(d.nm.length*.62),WW*.45)));const cx=it.x+d.l/2,cy=it.y+d.w/2;
+    g+=`<g class="it" data-k="${it.k}" style="cursor:move">`+(c?`<rect x="${it.x-c}" y="${it.y-c}" width="${d.l+2*c}" height="${d.w+2*c}" fill="none" stroke="${bad?'#ff6b70':'#5b5e67'}" stroke-width="2.5" stroke-dasharray="10 8" rx="6"/>`:'')+
+    `<rect x="${it.x}" y="${it.y}" width="${d.l}" height="${d.w}" rx="4" fill="${d.blk?'#2a2c33':L.view==='photo'?'rgba(255,255,255,.04)':'#23252b'}" stroke="${sel?'#E31F26':bad?'#ff6b70':d.blk?'#4a4d56':'#9a9ea8'}" stroke-width="${sel?6:3}"/>`+
+    (d.blk?`<text x="${cx}" y="${cy+fs*.35}" ${vert?`transform="rotate(-90 ${cx} ${cy})"`:''} fill="#B9BCC4" font-size="${fs}" text-anchor="middle" pointer-events="none">${esc(d.nm)}</text>`:
+     (()=>{const r=it.rot%180,iw=r?d.w:d.l,ih=r?d.l:d.w,ft=`${(d.l/12).toFixed(1)} × ${(d.w/12).toFixed(1)} ft`;
+      if(L.view==='photo')return`<image href="../cut/${it.id}.webp" x="${cx-iw/2+4}" y="${cy-ih/2+4}" width="${iw-8}" height="${ih-8}" preserveAspectRatio="xMidYMid meet" ${r?`transform="rotate(90 ${cx} ${cy})"`:''} pointer-events="none"/>`+
+        `<text x="${it.x}" y="${it.y+d.w+(c?c:0)+20}" fill="#fff" font-size="18" font-weight="700" pointer-events="none">${esc(d.nm)}</text>`;
+      const vt=d.w>d.l*1.4,len=vt?d.w:d.l,thk=vt?d.l:d.w,f1=Math.max(9,Math.min(20,len/(d.nm.length*.62),thk*.38)),f2=Math.max(8,Math.min(14,f1*.72,len/(ft.length*.6))),two=thk>f1*2.6;
+      const tr=vt?`transform="rotate(-90 ${cx} ${cy})"`:'';
+      return two?`<text x="${cx}" y="${cy-2}" ${tr} fill="#fff" font-size="${f1}" font-weight="700" text-anchor="middle" pointer-events="none">${esc(d.nm)}</text><text x="${cx}" y="${cy+f2+2}" ${tr} fill="#B9BCC4" font-size="${f2}" text-anchor="middle" pointer-events="none">${ft}</text>`
+        :`<text x="${cx}" y="${cy+f1*.35}" ${tr} fill="#fff" font-size="${f1}" font-weight="700" text-anchor="middle" pointer-events="none">${esc(d.nm)}</text>`})())+`<title>${esc(d.nm)}</title></g>`});
+  s.innerHTML=`<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#E31F26"/></marker></defs>`+g;
+  // side list & summary
+  $('#lytList').innerHTML=L.items.map(it=>{const d=dims(it);return`<div class="li ${it.k===selK?'sel':''}" data-k="${it.k}"><b>${esc(d.nm)}</b><span>${(d.l/12).toFixed(1)} × ${(d.w/12).toFixed(1)} ft${o.has(it.k)||out.has(it.k)?' ⚠':''}</span></div>`}).join('')||'<p class="help">Empty floor.</p>';
+  $('#lytList').querySelectorAll('.li').forEach(e=>e.onclick=()=>{selK=e.dataset.k;drawL()});
+  const mA=L.items.filter(i=>!BLK[i.id]).reduce((a,i)=>{const d=dims(i);return a+d.l*d.w},0)/144,zA=L.items.filter(i=>!BLK[i.id]).reduce((a,i)=>{const d=dims(i);return a+(d.l+2*L.clr)*(d.w+2*L.clr)},0)/144,F=L.w*L.d;
+  $('#lytSum').innerHTML=`<div class="ans"><div><span>Floor</span><b>${F.toLocaleString()} sq ft</b></div><div><span>Machine footprints</span><b>${Math.round(mA).toLocaleString()} sq ft</b></div><div><span>With working zones</span><b>${Math.round(zA).toLocaleString()} sq ft (${Math.round(zA/F*100)}%)</b></div></div>`+
+   (o.size?`<p class="warn">Working zones overlap: move the items marked ⚠ apart.</p>`:'')+(out.size?`<p class="warn">Some items are outside the floor.</p>`:'')+(!o.size&&!out.size?`<p class="help">No overlaps. Leave clear aisles for forklifts and long profiles.</p>`:'');
+}
+{
+ const sel=$('#addM');sel.innerHTML='<option value="">Choose…</option>'+CATS.map(c=>{const l=M.filter(m=>m.c===c&&FP[m.id]);return l.length?`<optgroup label="${esc(c)}">${l.map(m=>`<option value="${m.id}">${esc(m.n)}</option>`).join('')}</optgroup>`:''}).join('');
+ const free=(id)=>{const f=FP[id],c=L.clr,R=L.items.map(it=>{const d=dims(it);return{x:it.x,y:it.y,l:d.l,w:d.w,m:d.blk?0:c}});for(let y=24;y+f[1]<=L.d*12;y+=24)for(let x=24;x+f[0]<=L.w*12;x+=24){if(R.every(b=>{const g=Math.max(c,b.m);return x>=b.x+b.l+g||b.x>=x+f[0]+g||y>=b.y+b.w+g||b.y>=y+f[1]+g}))return[x,y]}return[24,24]};
+ sel.onchange=()=>{if(!sel.value)return;const id=sel.value;const[px,py]=free(id);L.items.push(mk(id,px,py));selK=L.items[L.items.length-1].k;sel.value='';const k=L.items.filter(i=>i.id===id).length,q=quote.find(x=>x.id===id);if(!q)quote.push({id,qty:1,note:''});else if(q.qty<k)q.qty=k;save();counts();L.qs=qsig();saveL();toast(byId[id].n+' added to the plan and your quote list');drawL()};
+ $('#addB').onchange=e=>{if(!e.target.value)return;L.items.push(mk(e.target.value,24,24));selK=L.items[L.items.length-1].k;e.target.value='';saveL();drawL()};
+ $('#sampleA').onclick=()=>loadSetLayout('alu4');$('#sampleP').onclick=()=>loadSetLayout('pvc4');$('#sampleC').onclick=()=>loadSetLayout('alu5');$('#fromQ').onclick=()=>fromQuote();$('#toQ').onclick=syncPlanToQuote;
+ const rot=()=>{const it=L.items.find(i=>i.k===selK);if(!it){toast('Select an item first');return}it.rot=(it.rot+90)%360;saveL();drawL()};
+ $('#rot').onclick=rot;$('#vw').onclick=()=>{L.view=L.view==='photo'?'draw':'photo';saveL();drawL()};$('#del').onclick=()=>{if(!selK){toast('Select an item first');return}L.items=L.items.filter(i=>i.k!==selK);selK=null;saveL();drawL()};
+ [['#shW','w'],['#shD','d'],['#clr','clr']].forEach(([q,k])=>$(q).onchange=e=>{const v=+e.target.value;if(v>=0){L[k]=v;saveL();drawL();window.__fitZ&&window.__fitZ()}});
+ const svg=$('#floor');let drag=null;
+ let Z=store.get('lytz',1);const setZ=z=>{const w=$('#floorWrap'),cx=(w.scrollLeft+w.clientWidth/2)/w.scrollWidth,cy=(w.scrollTop+w.clientHeight/2)/w.scrollHeight;Z=Math.min(6,Math.max(1,Math.round(z*100)/100));store.set('lytz',Z);const vb=(svg.getAttribute('viewBox')||'0 0 1 1').split(' ').map(Number),asp=vb[2]/vb[3],cs=getComputedStyle(w),iw=w.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),mh=window.innerHeight*0.78-24,base=Math.max(200,Math.min(iw,mh*asp));svg.style.width=Math.round(base*Z)+'px';$('#zLab').textContent=Z===1?'Whole floor':Math.round(Z*100)+'%';requestAnimationFrame(()=>{w.scrollLeft=cx*w.scrollWidth-w.clientWidth/2;w.scrollTop=cy*w.scrollHeight-w.clientHeight/2})};
+ window.__fitZ=()=>setZ(Z);window.addEventListener('resize',()=>{if(cur()==='layout')setZ(Z)});$('#zIn').onclick=()=>setZ(Z*1.5);$('#zOut').onclick=()=>setZ(Z/1.5);$('#zFit').onclick=()=>setZ(1);setZ(Z);
+ $('#floorWrap').addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();setZ(Z*(e.deltaY<0?1.15:1/1.15))},{passive:false});
+ let pan=null;svg.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.target.closest('.it'))return;const w=$('#floorWrap');pan={x:e.clientX,y:e.clientY,l:w.scrollLeft,t:w.scrollTop}});window.addEventListener('pointermove',e=>{if(!pan)return;const w=$('#floorWrap');w.scrollLeft=pan.l-(e.clientX-pan.x);w.scrollTop=pan.t-(e.clientY-pan.y)});window.addEventListener('pointerup',()=>pan=null);
+ svg.addEventListener('touchstart',e=>{if(e.target.closest('.it'))e.preventDefault()},{passive:false});
+ const pt=e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
+ svg.addEventListener('pointerdown',e=>{const g=e.target.closest('.it');if(!g)return;selK=g.dataset.k;const it=L.items.find(i=>i.k===selK);const p=pt(e);drag={it,dx:p.x-it.x,dy:p.y-it.y};svg.setPointerCapture(e.pointerId);drawL()});
+ svg.addEventListener('pointermove',e=>{if(!drag)return;const p=pt(e);drag.it.x=Math.round((p.x-drag.dx)/6)*6;drag.it.y=Math.round((p.y-drag.dy)/6)*6;drawL()});
+ svg.addEventListener('pointerup',()=>{if(drag){drag=null;saveL()}});svg.addEventListener('pointercancel',()=>{if(drag){drag=null;saveL()}});
+ svg.addEventListener('dblclick',e=>{if(e.target.closest('.it'))rot()});
+}
+
+
+/* ---------- spare parts ---------- */
+let prows=[],pid=1,plate=[];
+{
+ $('#pf').model.innerHTML='<option value="">Choose…</option>'+CATS.map(c=>`<optgroup label="${esc(c)}">${M.filter(m=>m.c===c).map(m=>`<option>${esc(m.n)}</option>`).join('')}</optgroup>`).join('')+'<option>Other / not listed</option>';
+}
+function thumbs(files){return files.map(f=>`<img src="${f.url}" alt="${esc(f.name)}">`).join('')}
+function readFiles(list){return[...list].filter(f=>f.type.startsWith('image/')).map(f=>({name:f.name,size:f.size,url:URL.createObjectURL(f)}))}
+function renderRows(){
+  const R=$('#rows');
+  R.innerHTML=prows.map((r,i)=>`<div class="prow"><div class="top"><label>Part ${i+1}: what is it?*<input data-f="desc" data-i="${i}" value="${esc(r.desc)}" placeholder="e.g. saw blade guard, clamp cylinder, spindle belt"></label><label>Qty<input data-f="qty" data-i="${i}" type="number" min="1" value="${r.qty}"></label>${prows.length>1?`<button type="button" class="rm" data-rm="${i}" aria-label="Remove part">×</button>`:'<span></span>'}</div>
+   <label>Part number, if you have it<input data-f="pn" data-i="${i}" value="${esc(r.pn)}" placeholder="From the manual or the part"></label>
+   <label>Photos of the part*<input type="file" accept="image/*" multiple data-ph="${i}"></label><div class="thumbs">${thumbs(r.photos)}</div></div>`).join('');
+  R.querySelectorAll('[data-f]').forEach(e=>e.oninput=()=>{const r=prows[+e.dataset.i];r[e.dataset.f]=e.dataset.f==='qty'?Math.max(1,+e.value||1):e.value});
+  R.querySelectorAll('[data-ph]').forEach(e=>e.onchange=()=>{prows[+e.dataset.ph].photos.push(...readFiles(e.files));renderRows()});
+  R.querySelectorAll('[data-rm]').forEach(e=>e.onclick=()=>{prows.splice(+e.dataset.rm,1);renderRows()});
+}
+function newRow(){prows.push({id:pid++,desc:'',qty:1,pn:'',photos:[]});renderRows()}
+newRow();
+$('#addRow').onclick=newRow;
+$('#plate').onchange=e=>{plate=readFiles(e.target.files);$('#plateT').innerHTML=thumbs(plate)};
+$('#pf').onsubmit=e=>{e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f));
+  const miss=[];if(!d.model)miss.push('machine model');if(!d.serial)miss.push('serial number');if(!plate.length)miss.push('nameplate photo');
+  if(!prows.some(r=>r.desc.trim()))miss.push('at least one part');if(prows.some(r=>r.desc.trim()&&!r.photos.length))miss.push('a photo of each part');
+  if(!d.name||!d.company)miss.push('name and company');if(!/^\S+@\S+\.\S+$/.test(d.email||''))miss.push('a valid email');if(!d.phone)miss.push('phone');
+  if(miss.length){$('#perr').textContent='Please add: '+miss.join(', ')+'.';return}
+  $('#perr').textContent='';
+  const rows=prows.filter(r=>r.desc.trim());
+  const att=[...plate.map(p=>'Nameplate: '+p.name),...rows.flatMap((r,i)=>r.photos.map(p=>`Part ${i+1}: ${p.name}`))];
+  const text=`To: support@ozmachineusa.com\nSubject: Spare parts request: ${d.model} S/N ${d.serial} (${d.company})\n\nMachine: ${d.model}\nSerial number: ${d.serial}\nUrgency: ${d.urg}\n\nParts:\n${rows.map((r,i)=>`${i+1}. ${r.qty} × ${r.desc}${r.pn?' (P/N '+r.pn+')':''}`).join('\n')}\n\nContact: ${d.name}, ${d.company}\nEmail: ${d.email}\nPhone: ${d.phone}${d.addr?'\nShip to:\n'+d.addr:''}\n\nAttachments (${att.length}):\n${att.map(a=>'- '+a).join('\n')}\n`;
+  $('#pside').innerHTML=`<div class="sent"><h2>Request ready for service</h2><p style="color:var(--mute)">In the live version this goes to support@ozmachineusa.com with the photos attached, and a copy to ${esc(d.email)}. This prototype does not send it.</p>
+   <div class="thumbs" style="margin-bottom:10px">${thumbs(plate)}${rows.flatMap(r=>r.photos).map(p=>`<img src="${p.url}" alt="">`).join('')}</div><pre>${esc(text)}</pre>
+   <div class="acts"><button class="btn" id="pcp">Copy text</button></div></div>`;
+  $('#pcp').onclick=async()=>{try{await navigator.clipboard.writeText(text);toast('Copied')}catch(e){toast('Select the text to copy')}};
+  window.scrollTo({top:0,behavior:'smooth'})};
+
+/* ---------- sales meeting ---------- */
+let meet=store.get('meet',{});
+function meetText(){const f=store.get('form',{}),today=new Date().toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'});const ln=[];
+  ln.push('Sales meeting – '+(meet.date||today)+(meet.rep?' – '+meet.rep:''));ln.push('');
+  ln.push('CUSTOMER');[['Name',f.name],['Company',f.company],['Email',f.email],['Phone',f.phone],['Location',[f.state,f.country].filter(Boolean).join(', ')],['Current machines',meet.cur]].forEach(([k,v])=>{if(v)ln.push(k+': '+v)});
+  const an=Q.filter(qDone);if(an.length){ln.push('');ln.push('NEEDS (advisor answers)');an.forEach(x=>ln.push('- '+x.t.replace(/\?$/,'')+': '+qLab(x)))}
+  if(Q.every(qDone)){const r=recommend();if(r.out.length){ln.push('');ln.push('RECOMMENDED LINE');r.out.forEach(s=>ln.push('- '+OPS[s.op][0]+': '+byId[s.pick].n+(s.alt?' (alternative '+byId[s.alt].n+')':'')))}r.notes.forEach(n=>ln.push('  Note: '+n))}
+  if(quote.length){ln.push('');ln.push('QUOTE LIST');let kw=0,cfm=0;quote.forEach(q=>{const m=byId[q.id];ln.push('- '+q.qty+' × '+m.n+' – '+m.s+(q.note?' ['+q.note+']':''));if(m.kw)kw+=m.kw*q.qty;if(m.cfm)cfm+=m.cfm*q.qty});ln.push('Site preparation (sheet values): '+kw.toFixed(1)+' kW, '+cfm.toFixed(1)+' CFM at 100 psi')}
+  const LL=store.get('lyt',null);if(LL&&LL.items&&LL.items.length){const n={};LL.items.forEach(i=>{const m=byId[i.id];if(m)n[m.n]=(n[m.n]||0)+1});const names=Object.entries(n).map(([k,v])=>(v>1?v+' × ':'')+k);if(names.length){ln.push('');ln.push('SHOP LAYOUT');ln.push('Floor '+LL.w+' × '+LL.d+' ft, '+LL.clr+'" working clearance');ln.push('Machines on the plan: '+names.join(', '))}}
+  if(meet.notes){ln.push('');ln.push('NOTES');ln.push(meet.notes)}
+  if(meet.next||meet.fu){ln.push('');ln.push('NEXT STEPS');if(meet.next)ln.push(meet.next);if(meet.fu)ln.push('Follow up by: '+meet.fu)}
+  ln.push('');ln.push('Oz Machine USA · +1 833-390-0060 · sales@ozmachineusa.com');return ln.join('\n')}
+function renderMeet(){const f=store.get('form',{});
+  $('#mf').innerHTML=`<h2 style="margin:0">Customer</h2>
+   <div class="two"><label>Name<input name="name" value="${esc(f.name)}" autocomplete="off"></label><label>Company<input name="company" value="${esc(f.company)}" autocomplete="off"></label></div>
+   <div class="two"><label>Email<input name="email" type="email" value="${esc(f.email)}" autocomplete="off"></label><label>Phone<input name="phone" type="tel" value="${esc(f.phone)}" autocomplete="off"></label></div>
+   <div class="two"><label>Country<select name="country">${['USA','Canada','Mexico'].map(c=>`<option ${f.country===c?'selected':''}>${c}</option>`).join('')}</select></label><label>State / province<input name="state" value="${esc(f.state)}"></label></div>
+   <label>Machines they use today<input name="cur" value="${esc(meet.cur)}" placeholder="Brand, model, age"></label>
+   <h2 style="margin:8px 0 0">Meeting</h2>
+   <div class="two"><label>Salesperson<input name="rep" value="${esc(meet.rep)}"></label><label>Date<input name="date" value="${esc(meet.date)}" placeholder="Today"></label></div>
+   <label>Notes<textarea name="notes" rows="6" placeholder="Profiles, volumes, building, budget timing, decision makers…">${esc(meet.notes)}</textarea></label>
+   <label>Next steps<textarea name="next" rows="3" placeholder="Send quote, profile drawings, site visit…">${esc(meet.next)}</textarea></label>
+   <label>Follow up by<input name="fu" type="date" value="${esc(meet.fu)}"></label>
+   <p class="help" style="margin:0">Customer fields are shared with the quote request form.</p>`;
+  const mf=$('#mf');mf.oninput=()=>{const d=Object.fromEntries(new FormData(mf));const fo=store.get('form',{});['name','company','email','phone','country','state'].forEach(k=>fo[k]=d[k]);store.set('form',fo);['cur','rep','date','notes','next','fu'].forEach(k=>meet[k]=d[k]);store.set('meet',meet);$('#mSum').textContent=meetText()};
+  $('#mSum').textContent=meetText();$('#mConf').innerHTML='';
+  $('#mCopy').onclick=async()=>{try{await navigator.clipboard.writeText(meetText());toast('Summary copied')}catch(e){toast('Select the summary text to copy')}};
+  $('#mNew').onclick=()=>{$('#mConf').innerHTML=`<div class="conf"><span>Clear the customer, notes, advisor answers, quote list and layout?</span><button class="btn sm" id="mYes">Clear and start</button><button class="btn ghost sm" id="mNo">Keep</button></div>`;
+    $('#mNo').onclick=()=>$('#mConf').innerHTML='';
+    $('#mYes').onclick=()=>{meet={};store.set('meet',meet);store.set('form',{});quote=[];save();A={};step=0;store.set('ans',A);store.set('lyt',null);L=null;cmp=[];store.set('cmp',cmp);sent=null;counts();renderMeet();toast('Ready for a new meeting')}};
+}
+/* ---------- routing ---------- */
+const VIEWS=['advisor','machines','compare','layout','parts','quote','meeting','report','sets'];
+/* ---------- report (plan + site requirements, PDF) ---------- */
+const SHEET='Not listed on sheet';
+function repRows(){return quote.map(q=>{const m=byId[q.id];const amp=((m.p||'').match(/([\d.]+)\s*A\b/)||[])[1];const psi=((m.a||'').match(/(\d+)\s*psi/)||[])[1];
+  const none=!m.p&&!m.v&&!m.a;return{id:q.id,n:m.n,s:m.s,qty:q.qty,note:q.note||'',none,pw:none?'None listed':m.p||SHEET,kw:m.kw||0,amp:amp?+amp:0,v:none?'—':m.v||SHEET,air:none?'None listed':m.a||SHEET,cfm:m.cfm||0,psi:psi?+psi:0,noAir:/Not required/i.test(m.a||''),d:m.d||SHEET}})}
+function repTot(R){const t={kw:0,cfm:0,amp:0,psi:0,noKw:[],noAmp:[],noAir:[],volt:{}};R.forEach(r=>{if(r.none)return;if(r.kw)t.kw+=r.kw*r.qty;else t.noKw.push(r.n);if(r.amp)t.amp+=r.amp*r.qty;else t.noAmp.push(r.n);if(r.cfm)t.cfm+=r.cfm*r.qty;else if(!r.noAir)t.noAir.push(r.n);if(r.psi)t.psi=Math.max(t.psi,r.psi);if(r.v!==SHEET&&r.v!=='—')t.volt[r.v]=(t.volt[r.v]||0)+r.qty});return t}
+const fmt=n=>(+n.toFixed(2)).toLocaleString('en-US');
+function repPlan(){const P=store.get('lyt',null);return P&&P.items&&P.items.length?P:null}
+function planSVG(P){const W=P.w*12,D=P.d*12,u=Math.max(W,D)/70;let g='';
+  for(let x=0;x<=W;x+=120)g+=`<line x1="${x}" y1="0" x2="${x}" y2="${D}" stroke="#e3e4e8" stroke-width="${u*.12}"/>`;
+  for(let y=0;y<=D;y+=120)g+=`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="#e3e4e8" stroke-width="${u*.12}"/>`;
+  g+=`<rect x="0" y="0" width="${W}" height="${D}" fill="none" stroke="#1A1B1F" stroke-width="${u*.3}"/>`;
+  for(let x=0;x<=W;x+=120)g+=`<text x="${x}" y="${-u*.6}" font-size="${u}" fill="#6b6e76" text-anchor="middle">${x/12}'</text>`;
+  for(let y=120;y<=D;y+=120)g+=`<text x="${-u*.5}" y="${y+u*.35}" font-size="${u}" fill="#6b6e76" text-anchor="end">${y/12}'</text>`;
+  P.items.forEach(it=>{const d=dims(it),c=d.blk?0:P.clr;
+    if(c)g+=`<rect x="${it.x-c}" y="${it.y-c}" width="${d.l+2*c}" height="${d.w+2*c}" fill="none" stroke="#9a9ea8" stroke-width="${u*.12}" stroke-dasharray="${u*.6} ${u*.4}"/>`;
+    g+=`<rect x="${it.x}" y="${it.y}" width="${d.l}" height="${d.w}" fill="${d.blk?'#eceef1':'#f6d9da'}" stroke="${d.blk?'#9a9ea8':'#1A1B1F'}" stroke-width="${u*.18}"/>`;
+    const fs=Math.min(u*1.15,d.l/(d.nm.length*.62));g+=`<text x="${it.x+d.l/2}" y="${it.y+d.w/2+fs*.35}" font-size="${fs}" font-weight="${d.blk?400:700}" fill="#1A1B1F" text-anchor="middle">${esc(d.nm)}</text>`});
+  return`<svg viewBox="${-u*3} ${-u*2} ${W+u*4} ${D+u*3}" role="img" aria-label="Shop floor plan" style="width:100%;height:auto;display:block">${g}</svg>`}
+function planSum(P){const ms=P.items.filter(i=>!BLK[i.id]);const mA=ms.reduce((a,i)=>{const d=dims(i);return a+d.l*d.w},0)/144,zA=ms.reduce((a,i)=>{const d=dims(i);return a+(d.l+2*P.clr)*(d.w+2*P.clr)},0)/144,F=P.w*P.d;
+  return{F,mA,zA,txt:`Floor ${P.w} × ${P.d} ft (${F.toLocaleString()} sq ft) · machine footprints ${Math.round(mA).toLocaleString()} sq ft · with ${P.clr}" working zones ${Math.round(zA).toLocaleString()} sq ft (${Math.round(zA/F*100)}%)`}}
+function repWho(){const f=store.get('form',{}),mt=store.get('meet',{});return{f,rep:store.get('staff',0)?mt.rep||'':'',date:new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})}}
+const NOTE1='Values are taken from the OZ MACHINE technical sheet of each machine. Power and current are per machine as listed; the totals are a planning guide, not a service or breaker size.';
+const NOTE2='Preliminary: Oz Machine USA confirms the electrical and compressed-air plan with your electrician before installation. This document is not a quote; prices depend on options and installation.';
+let dlNS;
+function renderReport(){const R=repRows(),t=repTot(R),P=repPlan(),w=repWho(),el=$('#rp');
+  if(!R.length&&!P){el.innerHTML='<div class="empty">Add machines to your <a href="#quote">quote list</a> or plan a <a href="#layout">shop layout</a> first.</div>';$('#rpActs').hidden=true;return}
+  $('#rpActs').hidden=false;
+  const cust=[w.f.name,w.f.company,[w.f.state,w.f.country].filter(Boolean).join(', ')].filter(Boolean);
+  const vlist=Object.entries(t.volt).map(([v,n])=>`${esc(v)} <span class="mu">(${n} machine${n>1?'s':''})</span>`).join('<br>');
+  el.innerHTML=`<div class="ph"><div class="lg">OZ MACHINE <span>USA</span></div><div class="pt"><b>Plan &amp; site requirements</b><span>${esc(w.date)}</span></div></div>
+   <div class="pm"><div><span>Prepared for</span><b>${cust.length?esc(cust.join(' · ')):'<i class="mu">Add your name and company on the quote list</i>'}</b></div><div><span>Prepared by</span><b>Oz Machine USA${w.rep?' · '+esc(w.rep):''}</b></div></div>
+   ${R.length?`<h3>Machines and utility requirements</h3><div class="scroll"><table class="rt"><thead><tr><th>Qty</th><th>Machine</th><th>Electrical (sheet)</th><th>Supply</th><th>Current</th><th>Compressed air</th><th>Size · weight</th></tr></thead><tbody>
+   ${R.map(r=>`<tr><td class="rn">${r.qty}</td><td><b>${esc(r.n)}</b><div class="mu">${esc(r.s)}</div>${r.note?`<div class="nt">Note: ${esc(r.note)}</div>`:''}</td><td>${esc(r.pw)}</td><td>${esc(r.v)}</td><td class="rn">${r.amp?fmt(r.amp)+' A':'—'}</td><td>${esc(r.air)}</td><td>${esc(r.d)}</td></tr>`).join('')}
+   </tbody></table></div>
+   <div class="tots"><div><span>Total connected power</span><b>${fmt(t.kw)} kW</b><small>${t.noKw.length?'Not included: '+esc(t.noKw.join(', ')):'All machines included'}</small></div>
+    <div><span>Sum of listed currents</span><b>${fmt(t.amp)} A</b><small>${t.noAmp.length?'Current not listed for: '+esc(t.noAmp.join(', ')):'All machines included'}</small></div>
+    <div><span>Compressed air</span><b>${fmt(t.cfm)} CFM${t.psi?' at '+t.psi+' psi':''}</b><small>${t.noAir.length?'CFM not listed for: '+esc(t.noAir.join(', ')):'Machines without air need are excluded'}</small></div>
+    <div><span>Power supplies needed</span><b class="sm">${vlist||'—'}</b></div></div>`:''}
+   ${P?`<h3>Shop layout</h3>${P.qs!==qsig()?'<p class="wn">This plan was made from a different quote list. Rebuild it on the <a href="#layout">Layout</a> page if the machines changed.</p>':''}<div class="pl">${planSVG(P)}</div><p class="mu">${esc(planSum(P).txt)}. Dashed lines are working zones; shaded blocks are planning blocks (racks, benches, storage).</p>`:'<p class="mu">No shop layout yet. Plan one on the <a href="#layout">Layout</a> page to include it.</p>'}
+   <p class="fn">${NOTE1}<br>${NOTE2}</p><p class="fn"><b>Oz Machine USA</b> · sales@ozmachineusa.com · +1 833-390-0060 · ozmachineusa.com</p>`;
+  $('#rpMsg').textContent='';
+}
+function repText(){const R=repRows(),t=repTot(R),P=repPlan(),w=repWho(),ln=['OZ MACHINE USA – Plan & site requirements – '+w.date,''];
+  const cust=[w.f.name,w.f.company,[w.f.state,w.f.country].filter(Boolean).join(', ')].filter(Boolean);if(cust.length)ln.push('Prepared for: '+cust.join(' · '));ln.push('Prepared by: Oz Machine USA'+(w.rep?' · '+w.rep:''),'');
+  if(R.length){ln.push('MACHINES AND UTILITY REQUIREMENTS');R.forEach(r=>{ln.push(`- ${r.qty} × ${r.n} – ${r.s}`);ln.push(`    Electrical: ${r.pw}${r.amp?' ('+fmt(r.amp)+' A)':''} · Supply: ${r.v}`);ln.push(`    Air: ${r.air} · Size: ${r.d}`);if(r.note)ln.push('    Note: '+r.note)});
+   ln.push('','TOTALS',`Connected power: ${fmt(t.kw)} kW${t.noKw.length?' (not included: '+t.noKw.join(', ')+')':''}`,`Sum of listed currents: ${fmt(t.amp)} A${t.noAmp.length?' (not listed: '+t.noAmp.join(', ')+')':''}`,`Compressed air: ${fmt(t.cfm)} CFM${t.psi?' at '+t.psi+' psi':''}`,'Supplies: '+Object.entries(t.volt).map(([v,n])=>v+' ('+n+')').join('; '))}
+  if(P){ln.push('','SHOP LAYOUT',planSum(P).txt);const n={};P.items.forEach(i=>{const d=dims(i);n[d.nm]=(n[d.nm]||0)+1});ln.push('On the plan: '+Object.entries(n).map(([k,v])=>(v>1?v+' × ':'')+k).join(', '))}
+  ln.push('',NOTE1,NOTE2,'','Oz Machine USA · sales@ozmachineusa.com · +1 833-390-0060 · ozmachineusa.com');return ln.join('\n')}
+function loadJs(src){return new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`)){ok();return}const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('load '+src));document.head.appendChild(s)})}
+const pt=s=>String(s).replace(/[′’‘]/g,"'").replace(/[″“”]/g,'"').replace(/−/g,'-').replace(/[^\x00-\xFF–—•…]/g,'');
+async function buildPdf(){await loadJs('lib/jspdf.umd.min.js');await loadJs('lib/jspdf.plugin.autotable.min.js');
+  const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'pt',format:'letter'}),R=repRows(),t=repTot(R),P=repPlan(),w=repWho();
+  const INK=[26,27,31],RED=[227,31,38],GR=[107,110,118];
+  const head=(title)=>{const W=doc.internal.pageSize.getWidth();doc.setFillColor(...INK);doc.rect(0,0,W,58,'F');doc.setFillColor(...RED);doc.rect(0,58,W,3,'F');
+    doc.setFont('helvetica','bold');doc.setFontSize(18);doc.setTextColor(255,255,255);doc.text('OZ MACHINE',36,36);const lw=doc.getTextWidth('OZ MACHINE ');doc.setTextColor(185,188,196);doc.text('USA',36+lw,36);
+    doc.setFontSize(11);doc.setTextColor(255,255,255);doc.text(pt(title),W-36,30,{align:'right'});doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(185,188,196);doc.text(pt(w.date),W-36,44,{align:'right'})};
+  head('Plan & site requirements');
+  const cust=[w.f.name,w.f.company,[w.f.state,w.f.country].filter(Boolean).join(', ')].filter(Boolean);
+  let y=86;doc.setFontSize(8);doc.setTextColor(...GR);doc.text('PREPARED FOR',36,y);doc.text('PREPARED BY',330,y);doc.setFontSize(10.5);doc.setTextColor(...INK);doc.setFont('helvetica','bold');
+  doc.text(doc.splitTextToSize(pt(cust.join(' · ')||'—'),280),36,y+14);doc.text(pt('Oz Machine USA'+(w.rep?' · '+w.rep:'')),330,y+14);y+=40;
+  if(R.length){doc.setFontSize(12);doc.text('Machines and utility requirements',36,y);
+   doc.autoTable({startY:y+8,margin:{left:36,right:36,top:76,bottom:60},head:[['Qty','Machine','Electrical (sheet)','Supply','Current','Compressed air','Size · weight']],
+    body:R.map(r=>[r.qty,pt(r.n+'\n'+r.s+(r.note?'\nNote: '+r.note:'')),pt(r.pw),pt(r.v),r.amp?fmt(r.amp)+' A':'—',pt(r.air),pt(r.d)]),
+    styles:{font:'helvetica',fontSize:7.6,cellPadding:4,textColor:INK,lineColor:[220,221,225],lineWidth:.5,valign:'top'},headStyles:{fillColor:INK,textColor:255,fontStyle:'bold'},alternateRowStyles:{fillColor:[246,246,248]},
+    columnStyles:{0:{cellWidth:26,halign:'right'},1:{cellWidth:118},2:{cellWidth:80},3:{cellWidth:72},4:{cellWidth:44,halign:'right'},5:{cellWidth:74},6:{cellWidth:126}},
+    didParseCell:d=>{if(d.section==='body'&&d.column.index===1)d.cell.styles.fontStyle='normal'},
+    didDrawPage:()=>{}});
+   y=doc.lastAutoTable.finalY+16;if(y>640){doc.addPage('letter','portrait');head('Plan & site requirements');y=86}
+   const box=[['Total connected power',fmt(t.kw)+' kW',t.noKw.length?'Not included: '+t.noKw.join(', '):'All machines included'],['Sum of listed currents',fmt(t.amp)+' A',t.noAmp.length?'Not listed: '+t.noAmp.join(', '):'All machines included'],['Compressed air',fmt(t.cfm)+' CFM'+(t.psi?' at '+t.psi+' psi':''),t.noAir.length?'CFM not listed: '+t.noAir.join(', '):'Machines without air need excluded'],['Power supplies needed',Object.entries(t.volt).map(([v,n])=>v+' ('+n+')').join('\n')||'—','']];
+   doc.autoTable({startY:y,margin:{left:36,right:36,top:76,bottom:60},head:[['Totals for this list','','']],body:box.map(b=>b.map(pt)),styles:{fontSize:8.5,cellPadding:5,textColor:INK,lineColor:[220,221,225],lineWidth:.5},headStyles:{fillColor:RED,textColor:255},columnStyles:{0:{cellWidth:150,textColor:GR},1:{cellWidth:150,fontStyle:'bold',fontSize:11},2:{textColor:GR,fontSize:7.6}}});
+   y=doc.lastAutoTable.finalY+14}
+  doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...GR);const nl=doc.splitTextToSize(NOTE1+' '+NOTE2,540);if(y+nl.length*10>730){doc.addPage('letter','portrait');head('Plan & site requirements');y=86}doc.text(nl,36,y);
+  if(P){doc.addPage('letter','landscape');head('Shop layout');const PW=doc.internal.pageSize.getWidth(),W=P.w*12,D=P.d*12,ax=56,ay=96,aw=PW-ax-36,ah=612-ay-92,k=Math.min(aw/W,ah/D),X=v=>ax+v*k,Y=v=>ay+v*k;
+   doc.setDrawColor(227,228,232);doc.setLineWidth(.4);for(let x=0;x<=W;x+=120)doc.line(X(x),Y(0),X(x),Y(D));for(let yy=0;yy<=D;yy+=120)doc.line(X(0),Y(yy),X(W),Y(yy));
+   doc.setFontSize(7);doc.setTextColor(...GR);for(let x=0;x<=W;x+=120)doc.text(x/12+"'",X(x),Y(0)-5,{align:'center'});for(let yy=120;yy<=D;yy+=120)doc.text(yy/12+"'",X(0)-5,Y(yy)+2.5,{align:'right'});
+   doc.setDrawColor(...INK);doc.setLineWidth(1.4);doc.rect(X(0),Y(0),W*k,D*k);
+   P.items.forEach(it=>{const d=dims(it),c=d.blk?0:P.clr;if(c){doc.setDrawColor(154,158,168);doc.setLineWidth(.5);doc.setLineDashPattern([3,2],0);doc.rect(X(it.x-c),Y(it.y-c),(d.l+2*c)*k,(d.w+2*c)*k);doc.setLineDashPattern([],0)}
+    doc.setFillColor(...(d.blk?[236,238,241]:[246,217,218]));doc.setDrawColor(...(d.blk?[154,158,168]:INK));doc.setLineWidth(.8);doc.rect(X(it.x),Y(it.y),d.l*k,d.w*k,'FD');
+    doc.setFont('helvetica',d.blk?'normal':'bold');let fs=Math.min(9,Math.max(5,d.l*k/(d.nm.length*.55)));doc.setFontSize(fs);doc.setTextColor(...INK);doc.text(pt(d.nm),X(it.x+d.l/2),Y(it.y+d.w/2)+fs*.35,{align:'center'})});
+   const s=planSum(P);doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(...INK);doc.text(pt(s.txt),36,612-66);doc.setTextColor(...GR);doc.setFontSize(7.6);doc.text('Drawn to scale from each technical sheet footprint. Dashed lines are working zones; grey blocks are planning blocks (racks, benches, storage).',36,612-54);
+   if(P.qs!==qsig()){doc.setTextColor(...RED);doc.text('Note: this plan was made from a different quote list.',36,612-42)}}
+  const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight();doc.setDrawColor(220,221,225);doc.setLineWidth(.5);doc.line(36,H-34,W-36,H-34);doc.setFont('helvetica','normal');doc.setFontSize(7.6);doc.setTextColor(...GR);doc.text('Oz Machine USA · sales@ozmachineusa.com · +1 833-390-0060 · ozmachineusa.com',36,H-22);doc.text('Page '+i+' of '+n,W-36,H-22,{align:'right'})}
+  return doc}
+function repFile(){const f=store.get('form',{});const c=(f.company||'').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-');return'OZ-MACHINE-USA-Plan'+(c?'-'+c:'')+'-'+new Date().toISOString().slice(0,10)+'.pdf'}
+async function initReport(){
+  $('#rpCopy').onclick=async()=>{try{await navigator.clipboard.writeText(repText());toast('Copied')}catch(e){$('#rpMsg').textContent='Copy was blocked here. Select the text in the report instead.'}};
+  $('#pdfBtn').onclick=async()=>{const b=$('#pdfBtn');b.disabled=true;$('#rpMsg').textContent='Preparing the PDF…';
+    try{const doc=await buildPdf();if(!dlNS){$('#rpMsg').textContent='PDF downloads are not available in this view. Use Copy as text.';return}
+      await dlNS.save({filename:repFile(),data:doc.output('blob')});$('#rpMsg').textContent='PDF saved.'}
+    catch(e){$('#rpMsg').textContent=e&&e.code==='declined'?'Download cancelled.':e&&e.code==='rate_limited'?'A download prompt is already open.':'The PDF could not be created here. Use Copy as text.'}
+    finally{b.disabled=false}};
+  $('#pdfBtn').hidden=true;
+  try{dlNS=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){dlNS=null}
+  if(!dlNS)dlNS={save:async({filename,data})=>{const u=URL.createObjectURL(data),l=document.createElement('a');l.href=u;l.download=filename;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}};
+  $('#pdfBtn').hidden=!dlNS;if(!dlNS)$('#rpMsg').textContent='';}
+
+/* ---------- shop sets (line packages) ---------- */
+const SETS=[
+ {k:'alu1',g:'Aluminum',n:'Aluminum Set 1',cap:'50–60',op:'4–5',ar:'650 sq ft (60 m²)',m:['VEGA_II','GALAXY_I','POLAR_IV','APEX_I_A','WT_II','CART_W','CART_V']},
+ {k:'alu2',g:'Aluminum',n:'Aluminum Set 2',cap:'60–80',op:'4–5',ar:'970 sq ft (90 m²)',m:['METEOR_600','GALAXY_IV','POLAR_IV','APEX_I_A','WT_II','CART_W','CART_V']},
+ {k:'alu3',g:'Aluminum',n:'Aluminum Set 3',cap:'80–100',op:'4–5',ar:'1,290 sq ft (120 m²)',m:['GEMINI_V_SA','POLAR_V','GARNET_Mini','APEX_I_A','WT_II','CART_H','CART_C','CART_W']},
+ {k:'alu4',g:'Aluminum',n:'Aluminum Set 4',cap:'100–120',op:'5–6',ar:'1,830 sq ft (170 m²)',m:['GEMINI_V_R','POLAR_V','GALAXY_I','GARNET_XS4','APEX_II','WT_II','CART_H','CART_V','CART_C','CART_W']},
+ {k:'alu5',g:'Aluminum',n:'Aluminum Set 5',cap:'120–150',op:'5–6',ar:'2,150 sq ft (200 m²)',m:['ALCOR_II_C','GALAXY_IV','POLAR_V','APEX_IV','WT_II','CART_H','CART_V','CART_C','CART_W']},
+ {k:'alu6',g:'Aluminum',n:'Aluminum Set 6',cap:'150–170',op:'5–6',ar:'2,370 sq ft (220 m²)',m:['ALCOR_V','GALAXY_IV','POLAR_V','APEX_IV','WT_II','CART_H','CART_V','CART_C','CART_W']},
+ {k:'pvc1',g:'PVC / vinyl',n:'PVC Set 1',cap:'50–60',op:'4–5',ar:'1,290 sq ft (120 m²)',m:['VEGA_II','GALAXY_I','POLAR_IV','ORION_I_SN','ORBIT_III','ORCA','WT_II','CART_C','CART_W','CART_V']},
+ {k:'pvc2',g:'PVC / vinyl',n:'PVC Set 2',cap:'60–80',op:'4–5',ar:'1,290 sq ft (120 m²)',m:['METEOR_600','GALAXY_II','POLAR_IV','OMEGA','ORION_I_SN','ORBIT_III','ORCA','WT_II','CART_H','CART_C','CART_V','CART_W']},
+ {k:'pvc3',g:'PVC / vinyl',n:'PVC Set 3',cap:'170–200',op:'4–5',ar:'1,830 sq ft (170 m²)',m:['GEMINI_IV_SA','GALAXY_III','POLAR_IV','ORION_II_SN','ORBIT_IV_SA','ORCA_DD','WT_II','CART_H','CART_C','CART_V','CART_W']},
+ {k:'pvc4',g:'PVC / vinyl',n:'PVC Set 4',cap:'220–240',op:'4–5',ar:'3,230 sq ft (300 m²)',m:['GEMINI_V_R','GARNET_Mini','GALAXY_I','POLAR_IV','SPACER','ORION_II_SN','ORBIT_IV_SA','SAS_I','WT_II','CART_H','CART_V','CART_C','CART_W']},
+ {k:'pvc5',g:'PVC / vinyl',n:'PVC Set 5',cap:'250–280',op:'4–5',ar:'4,040 sq ft (375 m²)',m:['ALCOR_II_R','GALAXY_I','POLAR_V','SPACER','SIRIUS','SAS_I','WT_II','CART_H','CART_V','CART_C','CART_W']}];
+let setG=store.get('setg','Aluminum');
+function setTot(S){return repTot(S.m.map(id=>{const m=byId[id],none=!m.p&&!m.v&&!m.a,amp=((m.p||'').match(/([\d.]+)\s*A\b/)||[])[1],psi=((m.a||'').match(/(\d+)\s*psi/)||[])[1];return{n:m.n,qty:1,none,kw:m.kw||0,amp:amp?+amp:0,cfm:m.cfm||0,psi:psi?+psi:0,noAir:/Not required/i.test(m.a||''),v:none?'—':m.v||SHEET}}))}
+function addSet(S){let c=0;S.m.forEach(id=>{if(!inQ(id)){quote.push({id,qty:1,note:S.n});c++}});save();counts();return c}
+function renderSets(){
+  const pick=A.mat==='pvc'?'PVC / vinyl':A.mat==='alu'?'Aluminum':null;
+  $('#setTabs').innerHTML=['Aluminum','PVC / vinyl'].map(g=>`<button class="btn ${g===setG?'':'ghost'} sm" data-g="${g}">${g} sets</button>`).join('');
+  $('#setTabs').querySelectorAll('[data-g]').forEach(e=>e.onclick=()=>{setG=e.dataset.g;store.set('setg',setG);renderSets()});
+  $('#setList').innerHTML=SETS.filter(S=>S.g===setG).map(S=>{const t=setTot(S),all=S.m.every(inQ);
+   return`<article class="set" id="set-${S.k}"><div class="sh"><h3>${esc(S.n)}</h3><div class="sk"><div><b>${S.cap}</b><span>frames per 8-hour shift</span></div><div><b>${S.op}</b><span>operators</span></div><div><b>${S.ar.split(' (')[0]}</b><span>floor area</span></div></div></div>
+    <ol class="sm-list">${S.m.map(id=>{const m=byId[id];return`<li><button class="chip" data-d="${id}"><img src="imgt/${id}.jpg" alt="" loading="lazy" onerror="this.src='${img(id)}'"><span><b>${esc(m.n)}</b><small>${esc(m.c)}</small></span></button></li>`}).join('')}</ol>
+    <p class="help">Sheet totals: ${fmt(t.kw)} kW${t.noKw.length?' (not listed: '+esc(t.noKw.join(', '))+')':''} · ${fmt(t.cfm)} CFM at 100 psi · ${esc(Object.keys(t.volt).join(' · '))}</p>
+    <div class="acts"><button class="btn sm ${all?'on-list':''}" data-add="${S.k}">${all?'All on quote list':'Add set to quote list'}</button><button class="btn ghost sm" data-plan="${S.k}">Add and plan on my floor</button></div></article>`}).join('');
+  const L2=$('#setList');L2.querySelectorAll('[data-d]').forEach(e=>e.onclick=()=>detail(e.dataset.d));
+  L2.querySelectorAll('[data-add]').forEach(e=>e.onclick=()=>{const S=SETS.find(x=>x.k===e.dataset.add),c=addSet(S);toast(c?c+' machine'+(c>1?'s':'')+' added to your quote list':'This set is already on your quote list');renderSets()});
+  L2.querySelectorAll('[data-plan]').forEach(e=>e.onclick=()=>{const S=SETS.find(x=>x.k===e.dataset.plan);addSet(S);location.hash='layout';setTimeout(()=>fromQuote(),50)});
+  $('#setNote').textContent=pick&&pick!==setG?'':'';}
+
+function refresh(){const v=cur();if(v==='advisor')renderAdv();if(v==='machines')renderGrid();if(v==='compare')renderCmp();if(v==='quote')renderQuote();if(v==='report')renderReport();if(v==='sets')renderSets();if(v==='layout')drawL();requestAnimationFrame(()=>window.__fitZ&&window.__fitZ());if(v==='meeting')renderMeet()}
+function cur(){const h=location.hash.slice(1);return VIEWS.includes(h)?h:'advisor'}
+function route(){const v=cur();if(v==='meeting')store.set('staff',1);$('#navMeet').hidden=!store.get('staff',0);document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));if(v==='machines'){renderFilters();renderGrid()}else refresh();window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+initReport();counts();route();
+}
+</script>
+</body>
+</html>
