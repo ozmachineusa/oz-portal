@@ -18,9 +18,15 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,system-ui,sans-serif;overflow-x:clip}
 a{color:#ff6b70}
 header{position:sticky;top:0;z-index:5;background:var(--hd);border-bottom:1px solid var(--line)}
-.bar{max-width:1180px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 16px;flex-wrap:wrap}
+.bar{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 16px;flex-wrap:wrap}
 .logo{font-weight:900;font-size:20px;letter-spacing:.02em;color:#fff;text-decoration:none}.logo span{color:var(--mute)}
-nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}nav a{color:var(--mute);text-decoration:none;padding:8px 12px;border-radius:6px;font-weight:500}nav a.on,nav a:hover{color:#fff;background:var(--panel2)}
+.menu{background:var(--hd);border-top:1px solid var(--line)}.menu[hidden]{display:none}
+.menu nav{max-width:1180px;margin:auto;padding:0 16px;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.menu nav::-webkit-scrollbar{display:none}
+.menu nav a{flex:none;display:flex;align-items:center;color:#D4D6DC;text-decoration:none;padding:0 16px;min-height:44px;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;border-bottom:3px solid transparent;border-left:1px solid #24262b;transition:background .12s,color .12s}
+.menu nav a:last-child{border-right:1px solid #24262b}
+.menu nav a.on{color:#fff;background:var(--bg);border-bottom-color:var(--red)}
+@media(hover:hover){.menu nav a:hover{color:#fff;background:var(--red)}}
+.menu nav a:focus-visible{color:#fff;background:#2B2D34;outline:2px solid #2F7DE1;outline-offset:-2px}
 .who{color:var(--mute);font-size:14px;display:flex;gap:10px;align-items:center}
 main{max-width:1180px;margin:auto;padding:24px 16px 80px}
 h1{font-size:clamp(26px,4vw,38px);line-height:1.1;margin:6px 0 8px}h2{font-size:22px;margin:26px 0 10px}h3{margin:0 0 6px;font-size:18px}
@@ -59,14 +65,14 @@ video{width:100%;max-width:480px;border-radius:10px;background:#000}
 .empty{color:var(--mute);padding:20px;border:1px dashed var(--line);border-radius:10px}
 .qr{background:#fff;padding:10px;border-radius:8px;display:inline-block}.qr img{display:block;width:160px;height:160px;image-rendering:pixelated}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#111;padding:10px 16px;border-radius:8px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}#toast.on{opacity:1}
-@media(max-width:600px){.bar{gap:6px}nav{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto}nav a{white-space:nowrap;flex:0 0 auto}main{padding-top:16px}}
+@media(max-width:600px){.bar{gap:6px;padding:8px 12px}.menu nav{padding:0 4px}.menu nav a{padding:0 12px;min-height:42px;font-size:12px}.who{font-size:13px;gap:6px}.logo img{height:36px!important}.who .btn.sm{padding:6px 10px}.who .nm{max-width:21vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;vertical-align:bottom}main{padding-top:16px}}
 html.tonb{--bg:#2B3036;--hd:#22262B;--panel:#343A41;--panel2:#3E454D;--line:#4A515A}
 .ptag{margin-left:12px;padding:9px 0 9px 12px;border-left:1px solid #3a3c43;font:700 12px/1 Roboto,system-ui,sans-serif;letter-spacing:.24em;color:#B9BCC4;white-space:nowrap}
-@media(max-width:1100px){.ptag{display:none}}
+@media(max-width:560px){.ptag{display:none}}
 </style>
 </head>
 <body><script>if(/[?&]ton=b/.test(location.search))document.documentElement.classList.add('tonb')</script>
-<header><div class="bar"><a class="logo" href="#home" style="display:flex;align-items:center;text-decoration:none"><img src="icons/logo-light.png" alt="OZ MACHINE USA" style="height:42px;display:block"><span class="ptag">PORTAL</span></a><nav id="nav"></nav><div class="who" id="who"></div></div></header>
+<header><div class="bar"><a class="logo" href="#home" style="display:flex;align-items:center;text-decoration:none"><img src="icons/logo-light.png" alt="OZ MACHINE USA" style="height:42px;display:block"><span class="ptag">PORTAL</span></a><div class="who" id="who"></div></div><div class="menu" id="menu" hidden><nav id="nav" aria-label="Main menu"></nav></div></header>
 <main id="app"><p class="mu">Loading…</p></main>
 <div id="toast" role="status"></div>
 <script src="lib/supabase.js"></script>
@@ -93,7 +99,7 @@ function qrImg(text,cell=4){const qr=qrcode(0,'M');qr.addData(text);qr.make();re
 const machineUrl=code=>location.origin+location.pathname+'#m-'+code;
 
 /* ---------- auth ---------- */
-function renderLogin(msg){$('#nav').innerHTML='';$('#who').innerHTML='';
+function renderLogin(msg){$('#nav').innerHTML='';$('#menu').hidden=true;$('#who').innerHTML='';
   app.innerHTML=`<div style="max-width:440px;margin:6vh auto"><a class="card" href="advisor/" style="display:block;margin:0 0 22px;text-decoration:none;color:inherit;border-color:var(--red)"><b style="color:#fff;font-size:18px">New to Oz Machine USA?</b><div class="mu" style="margin-top:6px">Find the right machines for your shop, see technical data and shop sets, build a floor layout and request a quote. No account needed.</div><span class="btn" style="display:inline-block;margin-top:12px">Open the machine advisor</span></a>
   <div class="rule"></div><h1>Customer &amp; service portal</h1>
   <p class="lede">Sign in with the email address registered with Oz Machine USA. We send you a one-time sign-in link; no password needed.</p>
@@ -123,8 +129,8 @@ function reqAccess(em){const box=document.createElement('div');$('#lf').after(bo
 async function loadMe(){const {data:{session}}=await sb.auth.getSession();user=session?.user||null;if(!user){me=null;return}
   const {data,error}=await sb.from('profiles').select('*, companies(name)').eq('id',user.id).maybeSingle();if(error)fail(error,'Profile');me=data||{id:user.id,role:'customer'}}
 function chrome(){const L=[['home',isTeam()?'Dashboard':'My machines']];if(isTeam())L.push(['schedule','Schedule'],['scan','Nameplate'],['companies','Customers'],['requests','Requests'],['reports','Service reports']);else L.push(['requests','My requests'],['reports','Service reports']);if(isStaff())L.push(['docs','Documents']);if(isAdmin())L.push(['users','Users']);
-  const cur=location.hash.slice(1).split('-')[0]||'home';$('#nav').innerHTML=L.map(([h,t])=>`<a href="#${h}" class="${cur===h?'on':''}">${t}</a>`).join('');
-  $('#who').innerHTML=`<span>${isTeam()?`<a href="#account" style="color:inherit">${esc(me.full_name||user.email)}</a>`:esc(me.full_name||user.email)}${me.companies?.name?' · '+esc(me.companies.name):''} <span class="pill">${esc(me.role)}</span></span><button class="btn ghost sm" id="out">Sign out</button>`;
+  const c0=location.hash.slice(1).split('-')[0]||'home',cur=({report:'reports',company:'companies',newreq:'requests',machine:isTeam()?'companies':'home',m:isTeam()?'companies':'home',label:'companies'})[c0]||c0;$('#nav').innerHTML=L.map(([h,t])=>`<a href="#${h}" class="${cur===h?'on':''}"${cur===h?' aria-current="page"':''}>${t}</a>`).join('');$('#menu').hidden=false;const on=$('#nav a.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'nearest'});
+  $('#who').innerHTML=`<span><span class="nm">${isTeam()?`<a href="#account" style="color:inherit" title="My account">${esc(me.full_name||user.email)}</a>`:esc(me.full_name||user.email)}${me.companies?.name?' · '+esc(me.companies.name):''}</span> <span class="pill">${esc(me.role)}</span></span><button class="btn ghost sm" id="out">Sign out</button>`;
   $('#out').onclick=async()=>{await sb.auth.signOut();location.hash='';renderLogin('You are signed out.')}}
 
 /* ---------- router ---------- */
