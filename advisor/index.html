@@ -130,6 +130,20 @@ input,select,textarea{background:var(--bg);border:1px solid var(--line);color:#f
 .lyt-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px}.lyt-bar label{width:130px}.lyt-bar input{padding:8px 10px}
 .floor{background:#141519;border:1px solid var(--line);border-radius:10px;padding:10px;overflow:auto;max-height:78vh;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .floor svg{width:100%;height:auto;display:block;user-select:none;-webkit-user-select:none}.floor .it{touch-action:none;cursor:grab}
+.tb{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-bottom:12px}
+.tg{background:var(--panel,#202126);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.tgc{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#fff}.tgc span{color:var(--mute);font-weight:400;letter-spacing:0;text-transform:none;margin-left:6px}
+.tgr{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.fld{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mute);width:auto;margin:0}
+.inp{display:flex;align-items:center;background:#0e0f12;border:1px solid #4a4d55;border-radius:6px;padding:0 8px;height:40px}.inp:focus-within{border-color:#fff}
+.inp input{width:58px;background:none;border:0;outline:0;color:#fff;font:700 16px Roboto,sans-serif;padding:0;margin:0;text-align:right;-moz-appearance:textfield}.inp input::-webkit-outer-spin-button,.inp input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.inp i{font-style:normal;color:var(--mute);font-size:13px;margin-left:5px}
+.tbn{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border-radius:20px;border:1px solid #5a5d66;background:#2d2f35;color:#fff;font:700 14px Roboto,sans-serif;cursor:pointer}.tbn:hover{background:#3a3c43;border-color:#fff}.tbn:active{transform:translateY(1px)}
+.tbn svg,.tpdf svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tbn.danger:hover{background:var(--red);border-color:var(--red)}.tbn.sq{width:40px;padding:0;justify-content:center;font-size:20px}
+.zb{display:inline-flex;gap:4px}.zl{color:var(--mute);font-size:13px;align-self:center}
+.tpdf{align-self:flex-end;gap:8px;height:44px;margin-left:auto}
+@media(max-width:640px){.tg{flex:1 1 100%}.tpdf{margin-left:0;flex:1 1 100%;justify-content:center}}
 .zbar{display:flex;gap:6px;align-items:center;margin:0 0 8px}.zbar .btn{min-width:44px}.zbar span{color:var(--mute);font-size:13px;margin-left:4px}
 .lyt-side .li{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer}.lyt-side .li.sel b{color:var(--red)}.lyt-side .li span{color:var(--mute);font-size:12px;white-space:nowrap}
 .warn{color:#ff8a8e;font-size:14px}
@@ -206,13 +220,20 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 16px 90px
   <h1>Plan your shop layout</h1>
   <p class="lede">Machines are drawn to scale from the footprint on each technical sheet. Drag a machine to move it, double-click or use Rotate to turn it, and keep the dashed working zones clear of each other. Use + and − to zoom; drag the empty floor to scroll.</p>
   <div class="lyt">
-    <div class="lyt-main"><div class="lyt-bar">
-      <label>Floor width (ft)<input id="shW" type="number" min="20" max="400" step="1"></label>
-      <label>Floor depth (ft)<input id="shD" type="number" min="20" max="400" step="1"></label>
-      <label>Working zone (in)<input id="clr" type="number" min="0" max="120" step="6"></label>
-      <button class="btn ghost sm" id="vw">Show photos</button><button class="btn ghost sm" id="rot">Rotate selected</button><button class="btn ghost sm" id="del">Remove selected</button><a class="btn sm" href="#report">Plan &amp; site requirements (PDF)</a>
+    <div class="lyt-main"><div class="tb">
+      <div class="tg"><div class="tgc">1 · Floor size <span>type your shop's size</span></div><div class="tgr">
+        <label class="fld">Width<span class="inp"><input id="shW" type="number" min="20" max="400" step="1" inputmode="numeric"><i>ft</i></span></label>
+        <label class="fld">Depth<span class="inp"><input id="shD" type="number" min="20" max="400" step="1" inputmode="numeric"><i>ft</i></span></label>
+        <label class="fld">Working zone<span class="inp"><input id="clr" type="number" min="0" max="120" step="6" inputmode="numeric"><i>in</i></span></label></div></div>
+      <div class="tg"><div class="tgc">2 · Selected machine <span>tap a machine on the plan first</span></div><div class="tgr">
+        <button class="tbn" id="rot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg>Rotate</button>
+        <button class="tbn danger" id="del"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Remove</button></div></div>
+      <div class="tg"><div class="tgc">3 · View</div><div class="tgr">
+        <button class="tbn" id="vw">Show photos</button>
+        <span class="zb"><button class="tbn sq" id="zOut" aria-label="Zoom out">−</button><button class="tbn" id="zFit">Fit</button><button class="tbn sq" id="zIn" aria-label="Zoom in">+</button></span><span id="zLab" class="zl"></span></div></div>
+      <a class="btn tpdf" href="#report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Plan &amp; site requirements (PDF)</a>
     </div>
-    <div id="lytNote" class="lyt-note"></div><div class="zbar"><button class="btn ghost sm" id="zOut" aria-label="Zoom out">−</button><button class="btn ghost sm" id="zFit">Fit</button><button class="btn ghost sm" id="zIn" aria-label="Zoom in">+</button><span id="zLab"></span></div><div class="floor" id="floorWrap"><svg id="floor" role="img" aria-label="Shop floor plan"></svg></div>
+    <div id="lytNote" class="lyt-note"></div><div class="floor" id="floorWrap"><svg id="floor" role="img" aria-label="Shop floor plan"></svg></div>
     <p class="help">Each machine is a rectangle to scale (length × depth from its technical sheet); Show photos puts the machine photo inside its footprint. Planning blocks (profile rack, benches, storage) are typical sizes you can move or remove. Footprints come from the technical sheets; our team confirms the final layout, utilities and foundations before installation.</p></div>
     <aside class="side lyt-side">
       <h3>On this floor</h3><div id="lytList"></div>
