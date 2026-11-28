@@ -61,10 +61,12 @@ video{width:100%;max-width:480px;border-radius:10px;background:#000}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#111;padding:10px 16px;border-radius:8px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}#toast.on{opacity:1}
 @media(max-width:600px){.bar{gap:6px}nav{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto}nav a{white-space:nowrap;flex:0 0 auto}main{padding-top:16px}}
 html.tonb{--bg:#2B3036;--hd:#22262B;--panel:#343A41;--panel2:#3E454D;--line:#4A515A}
+.ptag{margin-left:12px;padding:9px 0 9px 12px;border-left:1px solid #3a3c43;font:700 12px/1 Roboto,system-ui,sans-serif;letter-spacing:.24em;color:#B9BCC4;white-space:nowrap}
+@media(max-width:1100px){.ptag{display:none}}
 </style>
 </head>
 <body><script>if(/[?&]ton=b/.test(location.search))document.documentElement.classList.add('tonb')</script>
-<header><div class="bar"><a class="logo" href="#home"><img src="icons/logo-light.png" alt="OZ MACHINE USA" style="height:42px;display:block"></a><nav id="nav"></nav><div class="who" id="who"></div></div></header>
+<header><div class="bar"><a class="logo" href="#home" style="display:flex;align-items:center;text-decoration:none"><img src="icons/logo-light.png" alt="OZ MACHINE USA" style="height:42px;display:block"><span class="ptag">PORTAL</span></a><nav id="nav"></nav><div class="who" id="who"></div></div></header>
 <main id="app"><p class="mu">Loading…</p></main>
 <div id="toast" role="status"></div>
 <script src="lib/supabase.js"></script>
