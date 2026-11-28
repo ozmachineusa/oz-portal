@@ -229,18 +229,21 @@ async function npForm(d){const mm=Nameplate.matchModel(d.model,MODELS),hit=await
     toast('Saved');location.hash='machine-'+id}}
 
 const REGIONS={USA:"AL Alabama|AK Alaska|AZ Arizona|AR Arkansas|CA California|CO Colorado|CT Connecticut|DE Delaware|DC District of Columbia|FL Florida|GA Georgia|HI Hawaii|ID Idaho|IL Illinois|IN Indiana|IA Iowa|KS Kansas|KY Kentucky|LA Louisiana|ME Maine|MD Maryland|MA Massachusetts|MI Michigan|MN Minnesota|MS Mississippi|MO Missouri|MT Montana|NE Nebraska|NV Nevada|NH New Hampshire|NJ New Jersey|NM New Mexico|NY New York|NC North Carolina|ND North Dakota|OH Ohio|OK Oklahoma|OR Oregon|PA Pennsylvania|PR Puerto Rico|RI Rhode Island|SC South Carolina|SD South Dakota|TN Tennessee|TX Texas|UT Utah|VT Vermont|VA Virginia|WA Washington|WV West Virginia|WI Wisconsin|WY Wyoming",Canada:"AB Alberta|BC British Columbia|MB Manitoba|NB New Brunswick|NL Newfoundland and Labrador|NS Nova Scotia|NT Northwest Territories|NU Nunavut|ON Ontario|PE Prince Edward Island|QC Quebec|SK Saskatchewan|YT Yukon",Mexico:"AGU Aguascalientes|BCN Baja California|BCS Baja California Sur|CAM Campeche|CHP Chiapas|CHH Chihuahua|CMX Ciudad de México|COA Coahuila|COL Colima|DUR Durango|GUA Guanajuato|GRO Guerrero|HID Hidalgo|JAL Jalisco|MEX Estado de México|MIC Michoacán|MOR Morelos|NAY Nayarit|NLE Nuevo León|OAX Oaxaca|PUE Puebla|QUE Querétaro|ROO Quintana Roo|SLP San Luis Potosí|SIN Sinaloa|SON Sonora|TAB Tabasco|TAM Tamaulipas|TLA Tlaxcala|VER Veracruz|YUC Yucatán|ZAC Zacatecas"};
+const COUNTRIES=[['North America',['USA','Canada','Mexico']],['Central America',['Belize','Costa Rica','El Salvador','Guatemala','Honduras','Nicaragua','Panama']],['South America',['Argentina','Bolivia','Brazil','Chile','Colombia','Ecuador','Guyana','Paraguay','Peru','Suriname','Uruguay','Venezuela']]];
+const countryOpts=cur=>COUNTRIES.map(([g,l])=>`<optgroup label="${g}">${l.map(k=>`<option ${k===cur?'selected':''}>${k}</option>`).join('')}</optgroup>`).join('');
+const regionField=(country,cur)=>REGIONS[country]?`<select name="state" id="cst" required>${regionOpts(country,cur)}</select>`:`<input name="state" id="cst" value="${esc(cur||'')}" placeholder="State / province / department">`;
 const regionOpts=(country,cur)=>'<option value="">Choose…</option>'+REGIONS[country].split('|').map(x=>{const c=x.slice(0,x.indexOf(' ')),n=x.slice(x.indexOf(' ')+1);return `<option value="${c}" ${cur===c||cur===n?'selected':''}>${esc(n)}</option>`}).join('');
 const addr=c=>[c.street,[c.city,[c.state,c.zip].filter(Boolean).join(' ')].filter(Boolean).join(', '),c.country].filter(Boolean).join(', ');
-function companyForm(box,c){c=c||{country:'USA'};const lab2=k=>k==='Canada'?'Province / territory':'State';
+function companyForm(box,c){c=c||{country:'USA'};const lab2=k=>k==='Canada'?'Province / territory':REGIONS[k]?'State':'State / province / department';
   box.innerHTML=`<form class="card" id="cfm" style="margin-top:10px"><h3 style="margin-top:0">${c.id?'Edit customer':'New customer'}</h3>
    <div class="two"><label>Company name<input name="name" value="${esc(c.name||'')}" required></label><label>Phone<input name="phone" value="${esc(c.phone||'')}" inputmode="tel" autocomplete="tel"></label>
-   <label>Country<select name="country" id="cco">${['USA','Canada','Mexico'].map(k=>`<option ${k===c.country?'selected':''}>${k}</option>`).join('')}</select></label>
-   <label><span id="cstl">${lab2(c.country)}</span><select name="state" id="cst" required>${regionOpts(c.country||'USA',c.state)}</select></label>
+   <label>Country<select name="country" id="cco">${countryOpts(c.country||'USA')}</select></label>
+   <label><span id="cstl">${lab2(c.country||'USA')}</span><span id="cstw">${regionField(c.country||'USA',c.state)}</span></label>
    <label>City<input name="city" value="${esc(c.city||'')}" required></label><label>ZIP / postal code<input name="zip" value="${esc(c.zip||'')}" autocomplete="postal-code"></label></div>
    <label>Street address<input name="street" value="${esc(c.street||'')}" autocomplete="street-address" placeholder="e.g. 2690 W 3rd Ct, Suite 4"></label>
    <label>Notes<textarea name="notes">${esc(c.notes||'')}</textarea></label>
    <div class="acts"><button class="btn">Save</button><button type="button" class="btn ghost" id="cfx">Cancel</button></div></form>`;
-  $('#cco').onchange=e=>{$('#cst').innerHTML=regionOpts(e.target.value,'');$('#cstl').textContent=lab2(e.target.value)};
+  $('#cco').onchange=e=>{$('#cstw').innerHTML=regionField(e.target.value,'');$('#cstl').textContent=lab2(e.target.value)};
   $('#cfx').onclick=()=>box.innerHTML='';
   $('#cfm').onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector('button');if(btn.disabled)return;btn.disabled=true;
     const d=Object.fromEntries(new FormData(e.target));for(const k in d){d[k]=d[k].trim();if(d[k]==='')d[k]=null}
