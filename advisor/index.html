@@ -590,7 +590,7 @@ const SAWR={};SAWG.forEach(([t,l],gi)=>l.forEach((id,i)=>SAWR[id]={g:gi,r:gi*100
 ['GARNET_Mini','GARNET_Mini_DS','GARNET_Mini_CP','GARNET_XS','GARNET_XS4','GARNET_8000','GARNET_5X','GARNET_PORTA'].forEach((id,i)=>SAWR[id]={r:i});
 ['APEX_I_A','APEX_I_MULTI','APEX_AUTO','APEX_II','APEX_IV'].forEach((id,i)=>SAWR[id]={r:i});
 SAWR.ALTAIR={r:9997};SAWR.SAS_I={r:9998};SAWR.SPACER={r:9999};
-['COMET_M','COMET_MD','COMET_DD','K_3000','IV1','IV2'].forEach((id,i)=>SAWR[id]={r:i});
+['K_3000','COMET_M','COMET_MD','COMET_DD','IV1','IV2'].forEach((id,i)=>SAWR[id]={r:i});
 const ROM={I:1,II:2,III:3,IV:4,V:5,VI:6,VII:7,VIII:8,IX:9,X:10};
 const natKey=n=>n.split(/[\s-]+/).map(w=>ROM[w]?String(ROM[w]).padStart(6,'0'):/^\d/.test(w)?String(parseInt(w)).padStart(6,'0')+w.replace(/^\d+/,''):w.toLowerCase()).join(' ');
 const gridSort=(a,b)=>(CATS.indexOf(a.c)-CATS.indexOf(b.c))||((SAWR[a.id]?.r??999)-(SAWR[b.id]?.r??999))||(natKey(a.n)<natKey(b.n)?-1:natKey(a.n)>natKey(b.n)?1:0);
