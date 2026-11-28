@@ -180,7 +180,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 16px 90px
 <body>
 <div class="proto">Prototype for Oz Machine USA review. Requests are not sent; recommendation rules are a draft.</div>
 <header><div class="bar">
-  <div class="logo">OZ MACHINE <span>USA</span></div>
+  <a class="logo" href="#advisor" aria-label="OZ MACHINE USA"><img src="../icons/logo-light.png" alt="OZ MACHINE USA" style="height:40px;display:block"></a>
   <nav>
     <a href="#advisor" data-v="advisor">Advisor</a>
     <a href="#machines" data-v="machines">Machines</a>
@@ -190,8 +190,8 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 16px 90px
     <a href="#parts" data-v="parts">Spare parts</a>
     <a href="#quote" data-v="quote">Quote list <span class="pill" id="nQ">0</span></a>
     <a href="#meeting" data-v="meeting" id="navMeet" hidden>Meeting</a>
-  <a href="../" style="border:1px solid var(--line);border-radius:6px">Customer login</a></nav>
-  <a class="call" href="tel:+18333900060">Call +1 833-390-0060</a>
+  </nav>
+  <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><a class="btn ghost sm" href="../">Customer login</a><a class="call" href="tel:+18333900060">Call +1 833-390-0060</a></span>
 </div></header>
 
 <main>
