@@ -171,9 +171,9 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 16px 90px
 .sets{display:grid;gap:16px;margin-top:14px}.set{background:var(--panel,#202126);border:1px solid #2d2f35;border-radius:10px;padding:clamp(14px,2.5vw,24px)}
 .set .sh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end}.set h3{margin:0;font-size:24px}.sk{display:flex;gap:18px;flex-wrap:wrap}.sk b{display:block;font-size:20px}.sk span{font-size:12px;color:var(--mute)}
 .sm-list{list-style:none;padding:0;margin:16px 0 8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;counter-reset:n}.sm-list li{counter-increment:n}
-.chip{width:100%;display:flex;gap:10px;align-items:center;background:#1A1B1F;border:1px solid #2d2f35;border-radius:8px;padding:6px 10px 6px 6px;color:#fff;text-align:left;cursor:pointer;min-height:56px;font:inherit}.chip:hover,.chip:focus-visible{border-color:#E31F26}
-.chip img{width:56px;height:42px;object-fit:cover;border-radius:4px;flex:none;background:#101114}.chip b{display:block;font-size:14px}.chip small{color:var(--mute);font-size:12px}
-.chip span::before{content:counter(n,decimal-leading-zero);color:#E31F26;font-weight:900;font-size:12px;display:block}
+.sm-list .chip{width:100%;display:flex;gap:10px;align-items:center;background:#1A1B1F;border:1px solid #2d2f35;border-radius:8px;padding:6px 10px 6px 6px;color:#fff;text-align:left;cursor:pointer;min-height:56px;font:inherit}.sm-list .chip:hover,.sm-list .chip:focus-visible{border-color:#E31F26}
+.sm-list .chip img{width:56px;height:42px;object-fit:cover;border-radius:4px;flex:none;background:#101114}.sm-list .chip b{display:block;font-size:14px}.sm-list .chip small{color:var(--mute);font-size:12px}
+.sm-list .chip span::before{content:counter(n,decimal-leading-zero);color:#E31F26;font-weight:900;font-size:12px;display:block}
 </style>
 </head>
 <body>
@@ -184,12 +184,12 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 16px 90px
     <a href="#advisor" data-v="advisor">Advisor</a>
     <a href="#machines" data-v="machines">Machines</a>
     <a href="#compare" data-v="compare">Compare <span class="pill" id="nC">0</span></a>
-    <a href="#sets" data-v="sets">Shop sets</a><a href="../" style="margin-left:auto">Customer login</a>
+    <a href="#sets" data-v="sets">Shop sets</a>
     <a href="#layout" data-v="layout">Layout</a>
     <a href="#parts" data-v="parts">Spare parts</a>
     <a href="#quote" data-v="quote">Quote list <span class="pill" id="nQ">0</span></a>
     <a href="#meeting" data-v="meeting" id="navMeet" hidden>Meeting</a>
-  </nav>
+  <a href="../" style="border:1px solid var(--line);border-radius:6px">Customer login</a></nav>
   <a class="call" href="tel:+18333900060">Call +1 833-390-0060</a>
 </div></header>
 
@@ -576,7 +576,7 @@ function renderFilters(){
   $('#filters').innerHTML=cats.map(c=>`<button class="chip ${filt.c===c?'on':''}" data-c="${c}">${esc(c)}</button>`).join('')+
    `<span style="width:8px"></span>`+['All','alu','pvc'].map(x=>`<button class="chip ${filt.mat===x?'on':''}" data-m="${x}">${x==='All'?'Any material':MAT[x]}</button>`).join('')+
    `<input class="search" id="srch" type="search" placeholder="Search model or feature" value="${esc(filt.q)}" aria-label="Search machines">`;
-  $('#filters').querySelectorAll('[data-c]').forEach(e=>e.onclick=()=>{filt.c=e.dataset.c;renderFilters();renderGrid()});
+  $('#filters').querySelectorAll('[data-c]').forEach(e=>e.onclick=()=>{filt.c=e.dataset.c;renderFilters();renderGrid();const fb=$('#filters').getBoundingClientRect();if(fb.bottom>innerHeight*.6)window.scrollTo({top:scrollY+fb.bottom-90,behavior:'smooth'})});
   $('#filters').querySelectorAll('[data-m]').forEach(e=>e.onclick=()=>{filt.mat=e.dataset.m;renderFilters();renderGrid()});
   $('#srch').oninput=e=>{filt.q=e.target.value;renderGrid()};
 }
