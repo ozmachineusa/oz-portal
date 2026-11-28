@@ -196,7 +196,7 @@ header .bar{justify-content:space-between;flex-wrap:nowrap;padding-top:10px;padd
 <header><div class="bar">
   <a class="logo" href="#advisor" aria-label="OZ MACHINE USA Portal" style="display:flex;align-items:center;text-decoration:none"><img src="../icons/logo-light.png" alt="OZ MACHINE USA" style="height:40px;display:block"><span class="ptag">PORTAL</span></a>
   
-  <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><a class="btn ghost sm" id="plogin" href="../?login" title="Sign in to the customer &amp; service portal">Customer portal</a><a class="call" href="tel:+18333900060">Call +1 833-390-0060</a></span>
+  <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><a class="btn ghost sm" id="plogin" href="../?login" title="Sign in to the customer &amp; service portal">Login</a><a class="call" href="tel:+18333900060">Call +1 833-390-0060</a></span>
 </div>
 <div class="menu"><nav aria-label="Main menu">
     <a href="#advisor" data-v="advisor">Advisor</a>
@@ -997,6 +997,6 @@ window.addEventListener('hashchange',route);
 initReport();counts();route();
 }
 </script>
-<script>(function(){try{for(var i=0;i<localStorage.length;i++){if(/^sb-.*-auth-token/.test(localStorage.key(i))){var a=document.getElementById('plogin');if(a){a.textContent='My portal';a.href='../'}break}}}catch(e){}})()</script>
+<script>(function(){try{for(var i=0;i<localStorage.length;i++){if(/^sb-.*-auth-token/.test(localStorage.key(i))){var a=document.getElementById('plogin');if(a){a.href='../'}break}}}catch(e){}})()</script>
 </body>
 </html>
