@@ -725,7 +725,7 @@ function drawL(){
   // flow arrows between machines in process order
   const order=['cut','machine','endmill','thermal','route','weep','crimp','weld','clean','bead','assy','pack'];
   const ms=L.items.filter(it=>!BLK[it.id]).map(it=>({it,o:Math.min(...byId[it.id].ops.map(x=>order.indexOf(x)))})).sort((a,b)=>a.o-b.o);
-  for(let i=1;i<ms.length;i++){const a=dims(ms[i-1].it),b=dims(ms[i].it);const x1=ms[i-1].it.x+a.l/2,y1=ms[i-1].it.y+a.w/2,x2=ms[i].it.x+b.l/2,y2=ms[i].it.y+b.w/2;g+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#E31F26" stroke-width="5" stroke-dasharray="14 10" marker-end="url(#ar)" opacity=".75"/>`}
+  for(let i=1;i<ms.length;i++){const a=dims(ms[i-1].it),b=dims(ms[i].it);const x1=ms[i-1].it.x+a.l/2,y1=ms[i-1].it.y+a.w/2,x2=ms[i].it.x+b.l/2,y2=ms[i].it.y+b.w/2;g+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#E31F26" stroke-width="2.5" stroke-dasharray="10 12" marker-end="url(#ar)" opacity=".32"/>`}
   const front=(it,d)=>{const r=((it.rot%360)+360)%360,x=it.x,y=it.y,l=d.l,w=d.w,i=5,t=Math.max(7,Math.min(14,Math.min(l,w)*.22));
     const [x1,y1,x2,y2,tx,ty,a]=r===0?[x+i,y+w-i,x+l-i,y+w-i,x+l/2,y+w,0]:r===90?[x+i,y+i,x+i,y+w-i,x,y+w/2,90]:r===180?[x+i,y+i,x+l-i,y+i,x+l/2,y,180]:[x+l-i,y+i,x+l-i,y+w-i,x+l,y+w/2,270];
     return`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#2F7DE1" stroke-width="6" stroke-linecap="round" pointer-events="none"/><path d="M${-t} 0L${t} 0L0 ${t*1.1}z" transform="translate(${tx} ${ty}) rotate(${a})" fill="#2F7DE1" pointer-events="none"/>`};
