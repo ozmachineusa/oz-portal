@@ -175,13 +175,26 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 16px 90px
 .sm-list .chip{width:100%;display:flex;gap:10px;align-items:center;background:#1A1B1F;border:1px solid #2d2f35;border-radius:8px;padding:6px 10px 6px 6px;color:#fff;text-align:left;cursor:pointer;min-height:56px;font:inherit}.sm-list .chip:hover,.sm-list .chip:focus-visible{border-color:#E31F26}
 .sm-list .chip img{width:56px;height:42px;object-fit:cover;border-radius:4px;flex:none;background:#101114}.sm-list .chip b{display:block;font-size:14px}.sm-list .chip small{color:var(--mute);font-size:12px}
 .sm-list .chip span::before{content:counter(n,decimal-leading-zero);color:#E31F26;font-weight:900;font-size:12px;display:block}
+
+header .bar{justify-content:space-between;flex-wrap:nowrap;padding-top:10px;padding-bottom:10px}
+.menu{background:#131418;border-top:1px solid var(--line)}
+.menu nav{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px);display:flex;gap:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.menu nav::-webkit-scrollbar{display:none}
+.menu nav a{flex:none;color:#D4D6DC;padding:0 16px;min-height:46px;border-radius:0;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;border-bottom:3px solid transparent;border-left:1px solid #24262b}
+.menu nav a:last-of-type{border-right:1px solid #24262b}
+.menu nav a:hover{color:#fff;background:#1d1e23}
+.menu nav a.on{color:#fff;background:#1A1B1F;border-bottom-color:var(--red)}
+.menu nav a[hidden]{display:none}
+@media(max-width:640px){.menu nav a{padding:0 12px;min-height:42px;font-size:12px}header .bar .btn.sm{padding:6px 10px}}
 </style>
 </head>
 <body>
 <div class="proto">Prototype for Oz Machine USA review. Requests are not sent; recommendation rules are a draft.</div>
 <header><div class="bar">
   <a class="logo" href="#advisor" aria-label="OZ MACHINE USA"><img src="../icons/logo-light.png" alt="OZ MACHINE USA" style="height:40px;display:block"></a>
-  <nav>
+  
+  <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><a class="btn ghost sm" href="../">Customer login</a><a class="call" href="tel:+18333900060">Call +1 833-390-0060</a></span>
+</div>
+<div class="menu"><nav aria-label="Main menu">
     <a href="#advisor" data-v="advisor">Advisor</a>
     <a href="#machines" data-v="machines">Machines</a>
     <a href="#compare" data-v="compare">Compare <span class="pill" id="nC">0</span></a>
@@ -190,9 +203,8 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 16px 90px
     <a href="#parts" data-v="parts">Spare parts</a>
     <a href="#quote" data-v="quote">Quote list <span class="pill" id="nQ">0</span></a>
     <a href="#meeting" data-v="meeting" id="navMeet" hidden>Meeting</a>
-  </nav>
-  <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><a class="btn ghost sm" href="../">Customer login</a><a class="call" href="tel:+18333900060">Call +1 833-390-0060</a></span>
-</div></header>
+  </nav></div>
+</header>
 
 <main>
 <section class="view" id="v-advisor">
