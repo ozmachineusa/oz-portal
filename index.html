@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OZ MACHINE USA Portal</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#131418">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="OZ Portal"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: plain, practical shop-floor tool. IDEA: the machine nameplate and the service report clipboard.
@@ -53,7 +56,7 @@ html.tonb{--bg:#2B3036;--hd:#22262B;--panel:#343A41;--panel2:#3E454D;--line:#4A5
 </style>
 </head>
 <body><script>if(/[?&]ton=b/.test(location.search))document.documentElement.classList.add('tonb')</script>
-<header><div class="bar"><a class="logo" href="#home">OZ MACHINE <span>USA</span></a><nav id="nav"></nav><div class="who" id="who"></div></div></header>
+<header><div class="bar"><a class="logo" href="#home"><img src="icons/logo-light.png" alt="OZ MACHINE USA" style="height:36px;display:block"></a><nav id="nav"></nav><div class="who" id="who"></div></div></header>
 <main id="app"><p class="mu">Loading…</p></main>
 <div id="toast" role="status"></div>
 <script src="lib/supabase.js"></script>
@@ -86,10 +89,16 @@ function renderLogin(msg){$('#nav').innerHTML='';$('#who').innerHTML='';
   ${msg?`<div class="msg">${esc(msg)}</div>`:''}
   <form id="lf" class="card"><label>Email<input id="em" type="email" required autocomplete="email" placeholder="you@company.com"></label>
   <div class="acts"><button class="btn" id="lb">Send sign-in link</button></div><p class="mu sm" id="lm"></p></form>
+  <details class="card" style="margin-top:12px"><summary class="mu sm" style="cursor:pointer">Oz Machine USA staff: sign in with password</summary>
+   <form id="pf" style="margin-top:10px"><label>Email<input id="pe" type="email" required autocomplete="username"></label><label>Password<input id="pp" type="password" required autocomplete="current-password"></label>
+   <div class="acts"><button class="btn ghost" id="pb">Sign in</button></div><p class="mu sm" id="pm"></p></form></details>
   <p class="mu sm">No account yet? Ask your Oz Machine USA contact or email <a href="mailto:support@ozmachineusa.com">support@ozmachineusa.com</a>.</p></div>`;
-  $('#lf').onsubmit=async e=>{e.preventDefault();const em=$('#em').value.trim();if(!/^\S+@\S+\.\S+$/.test(em))return;$('#lb').disabled=true;
+  bindPw();$('#lf').onsubmit=async e=>{e.preventDefault();const em=$('#em').value.trim();if(!/^\S+@\S+\.\S+$/.test(em))return;$('#lb').disabled=true;
     const {error}=await sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname+location.hash}});
     $('#lb').disabled=false;if(error&&/not allowed|signups|not found/i.test(error.message)){$('#lm').textContent='';reqAccess(em);return}$('#lm').textContent=error?(/not allowed|signups|not found/i.test(error.message)?'This email is not registered yet. Please contact Oz Machine USA.':/rate limit/i.test(error.message)?'Too many sign-in emails in a short time. Use the link in the latest email you received, or try again in about an hour.':error.message):'Check your inbox for the sign-in link (also the spam folder).'}}
+function bindPw(){const f=$('#pf');if(!f)return;f.onsubmit=async e=>{e.preventDefault();$('#pb').disabled=true;$('#pm').textContent='';
+  const {error}=await sb.auth.signInWithPassword({email:$('#pe').value.trim(),password:$('#pp').value});$('#pb').disabled=false;
+  if(error)$('#pm').textContent=/invalid/i.test(error.message)?'Wrong e-mail or password. No password yet? Sign in with the e-mail link, then set one under your name (top right).':error.message}}
 function reqAccess(em){const box=document.createElement('div');$('#lf').after(box);$('#lf').remove();
   box.innerHTML=`<form id="raf" class="card"><h3 style="margin-top:0">Request access</h3><p class="mu sm" style="margin-top:0">${esc(em)} is not registered yet. Send us your details; we will e-mail you an invitation.</p>
    <label>Your name<input name="full_name" required maxlength="120" autocomplete="name"></label><label>Company<input name="company_name" required maxlength="160" autocomplete="organization"></label>
@@ -103,7 +112,7 @@ async function loadMe(){const {data:{session}}=await sb.auth.getSession();user=s
   const {data,error}=await sb.from('profiles').select('*, companies(name)').eq('id',user.id).maybeSingle();if(error)fail(error,'Profile');me=data||{id:user.id,role:'customer'}}
 function chrome(){const L=[['home',isTeam()?'Dashboard':'My machines']];if(isTeam())L.push(['scan','Nameplate'],['companies','Customers'],['requests','Requests'],['reports','Service reports']);else L.push(['requests','My requests'],['reports','Service reports']);if(isStaff())L.push(['docs','Documents'],['users','Users']);
   const cur=location.hash.slice(1).split('-')[0]||'home';$('#nav').innerHTML=L.map(([h,t])=>`<a href="#${h}" class="${cur===h?'on':''}">${t}</a>`).join('');
-  $('#who').innerHTML=`<span>${esc(me.full_name||user.email)}${me.companies?.name?' · '+esc(me.companies.name):''} <span class="pill">${esc(me.role)}</span></span><button class="btn ghost sm" id="out">Sign out</button>`;
+  $('#who').innerHTML=`<span>${isTeam()?`<a href="#account" style="color:inherit">${esc(me.full_name||user.email)}</a>`:esc(me.full_name||user.email)}${me.companies?.name?' · '+esc(me.companies.name):''} <span class="pill">${esc(me.role)}</span></span><button class="btn ghost sm" id="out">Sign out</button>`;
   $('#out').onclick=async()=>{await sb.auth.signOut();location.hash='';renderLogin('You are signed out.')}}
 
 /* ---------- router ---------- */
@@ -121,6 +130,7 @@ async function route(){if(!user){renderLogin();return}chrome();const h=decodeURI
   if(h.startsWith('report-'))return reportPage(h.slice(7));
   if(h==='docs'&&isStaff())return docsPage();
   if(h==='users'&&isStaff())return usersPage();
+  if(h==='account'&&isTeam())return accountPage();
   if(h.startsWith('label-')&&isTeam())return labelPage(h.slice(6));
   app.innerHTML='<div class="empty">Page not found. <a href="#home">Back to start</a>.</div>'}catch(e){}}
 window.addEventListener('hashchange',route);
@@ -420,6 +430,13 @@ async function inviteForm(box,o){o=o||{};const r=o.req||{};
     const {data,error}=await sb.functions.invoke('invite-user',{body});
     if(error){let m=error.message;try{m=(await error.context.json()).error}catch(x){}$('#ivm').textContent='Not sent: '+m;back();return}
     toast(data.existing?'Account already existed; now linked':'Invitation sent to '+body.email);box.innerHTML='';o.done?o.done():route()}}
+function accountPage(){app.innerHTML=`<div class="rule"></div><h1>My account</h1><p class="lede">${esc(me.full_name||'')} · ${esc(user.email)} · ${esc(me.role)}</p>
+  <form class="card" id="pwf" style="max-width:480px"><h3 style="margin-top:0">Password sign-in</h3><p class="mu sm" style="margin-top:0">Set a password to sign in without waiting for the e-mail link. At least 10 characters. You can still use the e-mail link any time.</p>
+   <label>New password<input id="np1" type="password" minlength="10" required autocomplete="new-password"></label><label>Repeat<input id="np2" type="password" minlength="10" required autocomplete="new-password"></label>
+   <div class="acts"><button class="btn">Save password</button></div><p class="mu sm" id="pwm"></p></form>`;
+  $('#pwf').onsubmit=async e=>{e.preventDefault();const a=$('#np1').value,b=$('#np2').value;if(a!==b){$('#pwm').textContent='The two passwords are not the same.';return}
+    const btn=e.target.querySelector('button');btn.disabled=true;const {error}=await sb.auth.updateUser({password:a});btn.disabled=false;
+    if(error){$('#pwm').textContent='Not saved: '+error.message;return}e.target.reset();$('#pwm').textContent='Saved. Next time open “Oz Machine USA staff: sign in with password” on the sign-in screen.';toast('Password saved')}}
 async function usersPage(){const [us,cs]=await Promise.all([q(sb.from('profiles').select('*').order('created_at',{ascending:false}),'Users'),q(sb.from('companies').select('id,name').order('name'),'Customers')]);
   app.innerHTML=`<div class="rule"></div><h1>Users</h1><p class="lede">Invite people here; the invitation e-mail comes from Oz Machine USA. Change a person's company or role in the table.</p><div class="acts"><button class="btn" id="ivb">Invite user</button></div><div id="ivbox"></div>
    <div class="scroll"><table><tr><th>Name</th><th>E-mail</th><th>Phone</th><th>Company</th><th>Role</th></tr>${us.map(u=>`<tr><td><input data-u="${u.id}" data-f="full_name" value="${esc(u.full_name||'')}" placeholder="Name"></td><td class="sm">${esc(u.email||'')}</td><td><input data-u="${u.id}" data-f="phone" value="${esc(u.phone||'')}"></td><td><select data-u="${u.id}" data-f="company_id"><option value="">— Oz Machine USA —</option>${cs.map(c=>`<option value="${c.id}" ${c.id===u.company_id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></td><td><select data-u="${u.id}" data-f="role">${['customer','tech','staff'].map(r=>`<option ${r===u.role?'selected':''}>${r}</option>`).join('')}</select></td></tr>`).join('')}</table></div>`;
@@ -427,6 +444,7 @@ async function usersPage(){const [us,cs]=await Promise.all([q(sb.from('profiles'
   app.querySelectorAll('[data-u]').forEach(el=>el.onchange=async()=>{if(el.dataset.u===me.id&&el.dataset.f==='role'&&el.value!=='staff'){toast('You cannot remove your own staff role');el.value='staff';return}await q(sb.from('profiles').update({[el.dataset.f]:el.value||null}).eq('id',el.dataset.u),'User');toast('Saved')})}
 
 /* ---------- start ---------- */
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 (async()=>{try{MODELS=await (await fetch('models.json')).json();MODELS.forEach(m=>MB[m.id]=m)}catch(e){}
   await loadMe();route();
   sb.auth.onAuthStateChange(async(ev)=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT'){await loadMe();route()}})})();
