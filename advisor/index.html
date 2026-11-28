@@ -587,6 +587,7 @@ function card(m){return`<article class="card"><img src="${img(m.id)}" alt="${esc
  <div class="acts"><button class="btn sm ${inQ(m.id)?'on-list':''}" data-q="${m.id}">${inQ(m.id)?'On quote list':'Add to quote'}</button><button class="btn ghost sm ${cmp.includes(m.id)?'on-list':''}" data-c="${m.id}">${cmp.includes(m.id)?'Comparing':'Compare'}</button><button class="btn ghost sm" data-d="${m.id}">Details</button>${vid(m.id)}</div></div></article>`}
 const SAWG=[['Portable saws',['VEGA_I_400']],['Single head saws',['VEGA_II_M','VEGA_II','METEOR_420','METEOR_500','METEOR_600','METEOR_700','LEO_R','LEO_X']],['Double head saws',['GEMINI_II_A','GEMINI_IV_SA','GEMINI_V_SA','GEMINI_V_R','GEMINI_VI','GEMINI_X']],['Automated cutting',['LEOplus','DELTA_III','DELTA_D']]];
 const SAWR={};SAWG.forEach(([t,l],gi)=>l.forEach((id,i)=>SAWR[id]={g:gi,r:gi*100+i}));
+['GARNET_Mini','GARNET_Mini_DS','GARNET_Mini_CP','GARNET_XS','GARNET_XS4','GARNET_8000','GARNET_5X','GARNET_PORTA'].forEach((id,i)=>SAWR[id]={r:i});
 const ROM={I:1,II:2,III:3,IV:4,V:5,VI:6,VII:7,VIII:8,IX:9,X:10};
 const natKey=n=>n.split(/[\s-]+/).map(w=>ROM[w]?String(ROM[w]).padStart(6,'0'):/^\d/.test(w)?String(parseInt(w)).padStart(6,'0')+w.replace(/^\d+/,''):w.toLowerCase()).join(' ');
 const gridSort=(a,b)=>(CATS.indexOf(a.c)-CATS.indexOf(b.c))||((SAWR[a.id]?.r??999)-(SAWR[b.id]?.r??999))||(natKey(a.n)<natKey(b.n)?-1:natKey(a.n)>natKey(b.n)?1:0);
@@ -594,7 +595,7 @@ function renderGrid(){
   const q=filt.q.trim().toLowerCase();
   const list=M.filter(m=>(filt.c==='All'||m.c===filt.c)&&(filt.mat==='All'||m.mat.includes(filt.mat))&&(!q||(m.n+' '+m.s+' '+m.f.join(' ')).toLowerCase().includes(q)));
   list.sort(gridSort);let lastG=-1;const sec=filt.c==='Saws'&&!q;
-  $('#grid').innerHTML=list.length?list.map(m=>{let h='';if(sec&&SAWR[m.id]&&SAWR[m.id].g!==lastG){lastG=SAWR[m.id].g;h=`<h2 class="gsec">${SAWG[lastG][0]}</h2>`}return h+card(m)}).join(''):'<div class="empty" style="grid-column:1/-1">No machines match. Try another filter.</div>';
+  $('#grid').innerHTML=list.length?list.map(m=>{let h='';if(sec&&SAWR[m.id]&&SAWR[m.id].g!=null&&SAWR[m.id].g!==lastG){lastG=SAWR[m.id].g;h=`<h2 class="gsec">${SAWG[lastG][0]}</h2>`}return h+card(m)}).join(''):'<div class="empty" style="grid-column:1/-1">No machines match. Try another filter.</div>';
   $('#grid').querySelectorAll('[data-q]').forEach(e=>e.onclick=()=>togQ(e.dataset.q));
   $('#grid').querySelectorAll('[data-c]').forEach(e=>e.onclick=()=>togC(e.dataset.c));
   $('#grid').querySelectorAll('[data-d]').forEach(e=>e.onclick=()=>detail(e.dataset.d));
