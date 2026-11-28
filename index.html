@@ -89,7 +89,16 @@ function renderLogin(msg){$('#nav').innerHTML='';$('#who').innerHTML='';
   <p class="mu sm">No account yet? Ask your Oz Machine USA contact or email <a href="mailto:support@ozmachineusa.com">support@ozmachineusa.com</a>.</p></div>`;
   $('#lf').onsubmit=async e=>{e.preventDefault();const em=$('#em').value.trim();if(!/^\S+@\S+\.\S+$/.test(em))return;$('#lb').disabled=true;
     const {error}=await sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname+location.hash}});
-    $('#lb').disabled=false;$('#lm').textContent=error?(/not allowed|signups|not found/i.test(error.message)?'This email is not registered yet. Please contact Oz Machine USA.':/rate limit/i.test(error.message)?'Too many sign-in emails in a short time. Use the link in the latest email you received, or try again in about an hour.':error.message):'Check your inbox for the sign-in link (also the spam folder).'}}
+    $('#lb').disabled=false;if(error&&/not allowed|signups|not found/i.test(error.message)){$('#lm').textContent='';reqAccess(em);return}$('#lm').textContent=error?(/not allowed|signups|not found/i.test(error.message)?'This email is not registered yet. Please contact Oz Machine USA.':/rate limit/i.test(error.message)?'Too many sign-in emails in a short time. Use the link in the latest email you received, or try again in about an hour.':error.message):'Check your inbox for the sign-in link (also the spam folder).'}}
+function reqAccess(em){const box=document.createElement('div');$('#lf').after(box);$('#lf').remove();
+  box.innerHTML=`<form id="raf" class="card"><h3 style="margin-top:0">Request access</h3><p class="mu sm" style="margin-top:0">${esc(em)} is not registered yet. Send us your details; we will e-mail you an invitation.</p>
+   <label>Your name<input name="full_name" required maxlength="120" autocomplete="name"></label><label>Company<input name="company_name" required maxlength="160" autocomplete="organization"></label>
+   <label>Phone<input name="phone" maxlength="40" autocomplete="tel" inputmode="tel"></label><label>Note (optional)<textarea name="note" maxlength="1000" placeholder="e.g. machines you have, your role"></textarea></label>
+   <div class="acts"><button class="btn">Send request</button></div><p class="mu sm" id="ram"></p></form>`;
+  $('#raf').onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector('button');btn.disabled=true;const d=Object.fromEntries(new FormData(e.target));for(const k in d){d[k]=d[k].trim();if(!d[k])d[k]=null}d.email=em.toLowerCase();
+    const {error}=await sb.from('access_requests').insert(d);
+    if(error&&error.code!=='23505'){btn.disabled=false;$('#ram').textContent='Could not send: '+error.message;return}
+    box.innerHTML=`<div class="card"><h3 style="margin-top:0">Request sent</h3><p>Thank you. Oz Machine USA will review it and send an invitation to <b>${esc(em)}</b>.</p></div>`}}
 async function loadMe(){const {data:{session}}=await sb.auth.getSession();user=session?.user||null;if(!user){me=null;return}
   const {data,error}=await sb.from('profiles').select('*, companies(name)').eq('id',user.id).maybeSingle();if(error)fail(error,'Profile');me=data||{id:user.id,role:'customer'}}
 function chrome(){const L=[['home',isTeam()?'Dashboard':'My machines']];if(isTeam())L.push(['scan','Nameplate'],['companies','Customers'],['requests','Requests'],['reports','Service reports']);else L.push(['requests','My requests'],['reports','Service reports']);if(isStaff())L.push(['docs','Documents'],['users','Users']);
@@ -172,9 +181,13 @@ async function labelPage(id){const m=await q(sb.from('machines').select('*, comp
 async function teamHome(){const [drafts,reqs]=await Promise.all([
    q(sb.from('service_reports').select('id,report_no,visit_type,visit_date,companies(name)').eq('status','draft').order('created_at',{ascending:false}).limit(20),'Drafts'),
    q(sb.from('requests').select('id,kind,subject,status,created_at,companies(name),machine_id').in('status',['new','in_progress','waiting_customer']).order('created_at',{ascending:false}).limit(20),'Requests')]);
+  const ars=isStaff()?await q(sb.from('access_requests').select('*').eq('status','pending').order('created_at'),'Access requests'):[];
   app.innerHTML=`<div class="rule"></div><h1>Dashboard</h1><div class="acts"><a class="btn" href="#scan">Photograph nameplate</a><a class="btn ghost" href="#companies">Customers</a></div>
+   ${isStaff()?`<h2>Access requests${ars.length?` <span class="pill">${ars.length}</span>`:''}</h2>${ars.length?`<div class="scroll"><table><tr><th>Name</th><th>Company</th><th>Contact</th><th>Date</th><th></th></tr>${ars.map(r=>`<tr><td>${esc(r.full_name)}${r.note?`<div class="mu sm">${esc(r.note)}</div>`:''}</td><td>${esc(r.company_name)}</td><td>${esc(r.email)}${r.phone?'<br>'+esc(r.phone):''}</td><td>${fmtD(r.created_at)}</td><td style="white-space:nowrap"><button class="btn sm" data-ar="${r.id}">Approve</button> <button class="btn ghost sm" data-rj="${r.id}">Reject</button></td></tr>`).join('')}</table></div><div id="arbox"></div>`:'<div class="empty">No access requests.</div>'}`:''}
    <h2>Open requests</h2>${reqs.length?reqTable(reqs):'<div class="empty">No open requests.</div>'}
-   <h2>Draft service reports</h2>${drafts.length?`<table>${drafts.map(r=>`<tr><td><a href="#report-${r.id}">${SR(r.report_no)}</a></td><td>${esc(r.companies?.name)}</td><td>${esc(lab(r.visit_type))}</td><td>${fmtD(r.visit_date)}</td></tr>`).join('')}</table>`:'<div class="empty">No drafts.</div>'}`}
+   <h2>Draft service reports</h2>${drafts.length?`<table>${drafts.map(r=>`<tr><td><a href="#report-${r.id}">${SR(r.report_no)}</a></td><td>${esc(r.companies?.name)}</td><td>${esc(lab(r.visit_type))}</td><td>${fmtD(r.visit_date)}</td></tr>`).join('')}</table>`:'<div class="empty">No drafts.</div>'}`;
+  app.querySelectorAll('[data-ar]').forEach(b=>b.onclick=()=>inviteForm($('#arbox'),{req:ars.find(r=>r.id===b.dataset.ar)}));
+  app.querySelectorAll('[data-rj]').forEach(b=>b.onclick=async()=>{if(!confirm('Reject this access request?'))return;await q(sb.from('access_requests').update({status:'rejected',handled_by:me.id,handled_at:new Date().toISOString()}).eq('id',b.dataset.rj),'Reject');toast('Rejected');route()})}
 /* ---------- nameplate photo → machine (replaces QR scan) ---------- */
 let NP=null;
 async function scanPage(){NP=null;app.innerHTML=`<div class="rule"></div><h1>Machine nameplate</h1><p class="lede">Take a photo of the nameplate. Model, serial no., production date and voltage are read automatically; check them, then open or register the machine.</p>
@@ -215,19 +228,36 @@ async function npForm(d){const mm=Nameplate.matchModel(d.model,MODELS),hit=await
       if(error)fail(error,'Nameplate photo');else{await q(sb.from('machine_photos').insert({machine_id:id,storage_path:path,caption:'Nameplate',uploaded_by:me.id}),'Photo');await q(sb.from('machines').update({nameplate_path:path}).eq('id',id),'Machine')}}
     toast('Saved');location.hash='machine-'+id}}
 
+const REGIONS={USA:"AL Alabama|AK Alaska|AZ Arizona|AR Arkansas|CA California|CO Colorado|CT Connecticut|DE Delaware|DC District of Columbia|FL Florida|GA Georgia|HI Hawaii|ID Idaho|IL Illinois|IN Indiana|IA Iowa|KS Kansas|KY Kentucky|LA Louisiana|ME Maine|MD Maryland|MA Massachusetts|MI Michigan|MN Minnesota|MS Mississippi|MO Missouri|MT Montana|NE Nebraska|NV Nevada|NH New Hampshire|NJ New Jersey|NM New Mexico|NY New York|NC North Carolina|ND North Dakota|OH Ohio|OK Oklahoma|OR Oregon|PA Pennsylvania|PR Puerto Rico|RI Rhode Island|SC South Carolina|SD South Dakota|TN Tennessee|TX Texas|UT Utah|VT Vermont|VA Virginia|WA Washington|WV West Virginia|WI Wisconsin|WY Wyoming",Canada:"AB Alberta|BC British Columbia|MB Manitoba|NB New Brunswick|NL Newfoundland and Labrador|NS Nova Scotia|NT Northwest Territories|NU Nunavut|ON Ontario|PE Prince Edward Island|QC Quebec|SK Saskatchewan|YT Yukon",Mexico:"AGU Aguascalientes|BCN Baja California|BCS Baja California Sur|CAM Campeche|CHP Chiapas|CHH Chihuahua|CMX Ciudad de México|COA Coahuila|COL Colima|DUR Durango|GUA Guanajuato|GRO Guerrero|HID Hidalgo|JAL Jalisco|MEX Estado de México|MIC Michoacán|MOR Morelos|NAY Nayarit|NLE Nuevo León|OAX Oaxaca|PUE Puebla|QUE Querétaro|ROO Quintana Roo|SLP San Luis Potosí|SIN Sinaloa|SON Sonora|TAB Tabasco|TAM Tamaulipas|TLA Tlaxcala|VER Veracruz|YUC Yucatán|ZAC Zacatecas"};
+const regionOpts=(country,cur)=>'<option value="">Choose…</option>'+REGIONS[country].split('|').map(x=>{const c=x.slice(0,x.indexOf(' ')),n=x.slice(x.indexOf(' ')+1);return `<option value="${c}" ${cur===c||cur===n?'selected':''}>${esc(n)}</option>`}).join('');
+const addr=c=>[c.street,[c.city,[c.state,c.zip].filter(Boolean).join(' ')].filter(Boolean).join(', '),c.country].filter(Boolean).join(', ');
+function companyForm(box,c){c=c||{country:'USA'};const lab2=k=>k==='Canada'?'Province / territory':'State';
+  box.innerHTML=`<form class="card" id="cfm" style="margin-top:10px"><h3 style="margin-top:0">${c.id?'Edit customer':'New customer'}</h3>
+   <div class="two"><label>Company name<input name="name" value="${esc(c.name||'')}" required></label><label>Phone<input name="phone" value="${esc(c.phone||'')}" inputmode="tel" autocomplete="tel"></label>
+   <label>Country<select name="country" id="cco">${['USA','Canada','Mexico'].map(k=>`<option ${k===c.country?'selected':''}>${k}</option>`).join('')}</select></label>
+   <label><span id="cstl">${lab2(c.country)}</span><select name="state" id="cst" required>${regionOpts(c.country||'USA',c.state)}</select></label>
+   <label>City<input name="city" value="${esc(c.city||'')}" required></label><label>ZIP / postal code<input name="zip" value="${esc(c.zip||'')}" autocomplete="postal-code"></label></div>
+   <label>Street address<input name="street" value="${esc(c.street||'')}" autocomplete="street-address" placeholder="e.g. 2690 W 3rd Ct, Suite 4"></label>
+   <label>Notes<textarea name="notes">${esc(c.notes||'')}</textarea></label>
+   <div class="acts"><button class="btn">Save</button><button type="button" class="btn ghost" id="cfx">Cancel</button></div></form>`;
+  $('#cco').onchange=e=>{$('#cst').innerHTML=regionOpts(e.target.value,'');$('#cstl').textContent=lab2(e.target.value)};
+  $('#cfx').onclick=()=>box.innerHTML='';
+  $('#cfm').onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector('button');if(btn.disabled)return;btn.disabled=true;
+    const d=Object.fromEntries(new FormData(e.target));for(const k in d){d[k]=d[k].trim();if(d[k]==='')d[k]=null}
+    if(c.id){await q(sb.from('companies').update(d).eq('id',c.id),'Save customer');toast('Saved');route()}
+    else{const r=await q(sb.from('companies').insert(d).select().single(),'Add customer');location.hash='company-'+r.id}}}
 async function companies(){const cs=await q(sb.from('companies').select('*, machines(count)').order('name'),'Customers');
   app.innerHTML=`<div class="rule"></div><h1>Customers</h1><input id="fs" placeholder="Search customer…" style="max-width:420px">
    ${isStaff()?'<div class="acts"><button class="btn" id="addc">Add customer</button></div><div id="cbox"></div>':''}
    <div class="scroll"><table id="ct"><tr><th>Customer</th><th>Location</th><th>Machines</th></tr>${cs.map(c=>`<tr data-n="${esc(c.name.toLowerCase())}"><td><a href="#company-${c.id}">${esc(c.name)}</a></td><td>${esc([c.city,c.state,c.country].filter(Boolean).join(', '))}</td><td>${c.machines?.[0]?.count??0}</td></tr>`).join('')}</table></div>`;
   $('#fs').oninput=e=>{const v=e.target.value.toLowerCase();document.querySelectorAll('#ct tr[data-n]').forEach(r=>r.hidden=!r.dataset.n.includes(v))};
-  if($('#addc'))$('#addc').onclick=()=>{$('#cbox').innerHTML=`<form class="card" id="cfm"><div class="two"><label>Company name<input name="name" required></label><label>City<input name="city"></label><label>State / province<input name="state"></label><label>Country<select name="country"><option>USA</option><option>Canada</option><option>Mexico</option></select></label></div><label>Notes<textarea name="notes"></textarea></label><div class="acts"><button class="btn">Save</button></div></form>`;
-    $('#cfm').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));const r=await q(sb.from('companies').insert(d).select().single(),'Add customer');location.hash='company-'+r.id}}}
+  if($('#addc'))$('#addc').onclick=()=>companyForm($('#cbox'));}
 async function companyPage(id){const [c,ms,us]=await Promise.all([q(sb.from('companies').select('*').eq('id',id).single(),'Customer'),q(sb.from('machines').select('*').eq('company_id',id).order('created_at'),'Machines'),q(sb.from('profiles').select('full_name,phone,role').eq('company_id',id),'Users')]);
-  app.innerHTML=`<p class="mu sm"><a href="#companies">← Customers</a></p><div class="rule"></div><h1>${esc(c.name)}</h1><p class="lede">${esc([c.city,c.state,c.country].filter(Boolean).join(', '))}${c.notes?' · '+esc(c.notes):''}</p>
-   <div class="acts"><a class="btn" href="#report-new-${c.id}">New service report</a><button class="btn ghost" id="addm">Add machine</button></div><div id="mbox"></div>
+  app.innerHTML=`<p class="mu sm"><a href="#companies">← Customers</a></p><div class="rule"></div><h1>${esc(c.name)}</h1><p class="lede">${esc(addr(c))}${c.phone?` · <a href="tel:${esc(c.phone)}">${esc(c.phone)}</a>`:''}${c.notes?`<br><span class="sm">${esc(c.notes)}</span>`:''}</p>
+   <div class="acts"><a class="btn" href="#report-new-${c.id}">New service report</a><button class="btn ghost" id="addm">Add machine</button>${isStaff()?'<button class="btn ghost" id="addu">Invite user</button><button class="btn ghost" id="edc">Edit customer</button>':''}</div><div id="mbox"></div>
    <h2>Machines</h2>${ms.length?`<div class="grid">${ms.map(mcard).join('')}</div>`:'<div class="empty">No machines yet.</div>'}
-   <h2>Portal users</h2>${us.length?`<table>${us.map(u=>`<tr><td>${esc(u.full_name||'—')}</td><td>${esc(u.phone||'')}</td><td>${esc(u.role)}</td></tr>`).join('')}</table>`:'<div class="empty">No portal users yet. Invite them in Supabase (Authentication → Users → Invite), then link them under Users.</div>'}`;
-  $('#addm').onclick=()=>machineForm($('#mbox'),c.id)}
+   <h2>Portal users</h2>${us.length?`<table>${us.map(u=>`<tr><td>${esc(u.full_name||'—')}</td><td>${esc(u.phone||'')}</td><td>${esc(u.role)}</td></tr>`).join('')}</table>`:'<div class="empty">No portal users yet. Use “Invite user” above.</div>'}`;
+  $('#addm').onclick=()=>machineForm($('#mbox'),c.id);if($('#addu'))$('#addu').onclick=()=>inviteForm($('#mbox'),{company_id:c.id});if($('#edc'))$('#edc').onclick=()=>companyForm($('#mbox'),c)}
 
 /* ---------- requests ---------- */
 const reqTable=rs=>`<div class="scroll"><table><tr><th>Date</th>${isTeam()?'<th>Customer</th>':''}<th>Type</th><th>Subject</th><th>Status</th></tr>${rs.map(r=>`<tr><td>${fmtD(r.created_at)}</td>${isTeam()?`<td>${esc(r.companies?.name)}</td>`:''}<td>${esc(lab(r.kind))}</td><td>${esc(r.subject)}${r.machine_id?` · <a href="#machine-${r.machine_id}">machine</a>`:''}</td><td>${isTeam()?`<select data-st="${r.id}" style="padding:6px">${['new','in_progress','waiting_customer','quoted','closed'].map(s=>`<option ${s===r.status?'selected':''} value="${s}">${lab(s)}</option>`).join('')}</select>`:`<span class="pill ${r.status==='new'?'new':''}">${lab(r.status)}</span>`}</td></tr>`).join('')}</table></div>`;
@@ -367,9 +397,30 @@ async function docsPage(){const ds=await q(sb.from('documents').select('*').orde
   $('#df').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));for(const k in d)if(d[k]==='')d[k]=null;const f=$('#dfile').files[0];if(!f)return;
     $('#dm').textContent='Uploading…';const path=`${d.model_id}/${Date.now()}-${f.name.replace(/[^\w.\-]+/g,'_')}`;const {error}=await sb.storage.from('documents').upload(path,f,{contentType:'application/pdf'});if(error){fail(error,'Upload');$('#dm').textContent='';return}
     d.storage_path=path;await q(sb.from('documents').insert(d),'Document');toast('Uploaded');route()}}
+async function inviteForm(box,o){o=o||{};const r=o.req||{};
+  const cs=o.company_id?[]:await q(sb.from('companies').select('id,name').order('name'),'Customers');
+  const guess=r.company_name?cs.find(c=>c.name.trim().toLowerCase()===r.company_name.trim().toLowerCase()):null;
+  box.innerHTML=`<form class="card" id="ivf" style="margin-top:10px"><h3 style="margin-top:0">${r.id?'Approve & invite':'Invite user'}</h3>
+   <div class="two"><label>Name<input name="full_name" value="${esc(r.full_name||'')}" required></label><label>E-mail<input name="email" type="email" value="${esc(r.email||'')}" required></label>
+   <label>Phone<input name="phone" value="${esc(r.phone||'')}"></label>
+   ${o.company_id?'':`<label>Role<select name="role"><option value="customer">customer</option><option value="tech">tech (Oz Machine USA)</option><option value="staff">staff (Oz Machine USA)</option></select></label>`}</div>
+   ${o.company_id?'':`<label id="ivc">Customer company<select name="company_id"><option value="">Choose…</option>${r.company_name&&!guess?`<option value="__new" selected>+ New customer: ${esc(r.company_name)}</option>`:''}${cs.map(c=>`<option value="${c.id}" ${guess&&guess.id===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>`}
+   <div class="acts"><button class="btn">Send invitation</button><button type="button" class="btn ghost" id="ivx">Cancel</button></div><p class="mu sm" id="ivm"></p></form>`;
+  $('#ivx').onclick=()=>box.innerHTML='';
+  const rs=box.querySelector('[name=role]');if(rs)rs.onchange=()=>{$('#ivc').style.display=rs.value==='customer'?'':'none'};
+  $('#ivf').onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector('button');if(btn.disabled)return;btn.disabled=true;btn.textContent='Sending…';
+    const f=Object.fromEntries(new FormData(e.target));const body={email:f.email.trim(),full_name:f.full_name.trim(),phone:f.phone.trim()||null,role:f.role||'customer',company_id:o.company_id||f.company_id||null,request_id:r.id||null};
+    const back=()=>{btn.disabled=false;btn.textContent='Send invitation'};
+    if(body.role!=='customer'&&!o.company_id)body.company_id=null;
+    if(body.company_id==='__new'){const c=await q(sb.from('companies').insert({name:r.company_name.trim()}).select('id').single(),'New customer');body.company_id=c.id}
+    if(body.role==='customer'&&!body.company_id){$('#ivm').textContent='Choose the customer company.';back();return}
+    const {data,error}=await sb.functions.invoke('invite-user',{body});
+    if(error){let m=error.message;try{m=(await error.context.json()).error}catch(x){}$('#ivm').textContent='Not sent: '+m;back();return}
+    toast(data.existing?'Account already existed; now linked':'Invitation sent to '+body.email);box.innerHTML='';o.done?o.done():route()}}
 async function usersPage(){const [us,cs]=await Promise.all([q(sb.from('profiles').select('*').order('created_at',{ascending:false}),'Users'),q(sb.from('companies').select('id,name').order('name'),'Customers')]);
-  app.innerHTML=`<div class="rule"></div><h1>Users</h1><p class="lede">Invite people in Supabase (Authentication → Users → Invite user). They appear here after the invite; set their company and role.</p>
-   <div class="scroll"><table><tr><th>Name</th><th>Phone</th><th>Company</th><th>Role</th></tr>${us.map(u=>`<tr><td><input data-u="${u.id}" data-f="full_name" value="${esc(u.full_name||'')}" placeholder="Name"></td><td><input data-u="${u.id}" data-f="phone" value="${esc(u.phone||'')}"></td><td><select data-u="${u.id}" data-f="company_id"><option value="">— Oz Machine USA —</option>${cs.map(c=>`<option value="${c.id}" ${c.id===u.company_id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></td><td><select data-u="${u.id}" data-f="role">${['customer','tech','staff'].map(r=>`<option ${r===u.role?'selected':''}>${r}</option>`).join('')}</select></td></tr>`).join('')}</table></div>`;
+  app.innerHTML=`<div class="rule"></div><h1>Users</h1><p class="lede">Invite people here; the invitation e-mail comes from Oz Machine USA. Change a person's company or role in the table.</p><div class="acts"><button class="btn" id="ivb">Invite user</button></div><div id="ivbox"></div>
+   <div class="scroll"><table><tr><th>Name</th><th>E-mail</th><th>Phone</th><th>Company</th><th>Role</th></tr>${us.map(u=>`<tr><td><input data-u="${u.id}" data-f="full_name" value="${esc(u.full_name||'')}" placeholder="Name"></td><td class="sm">${esc(u.email||'')}</td><td><input data-u="${u.id}" data-f="phone" value="${esc(u.phone||'')}"></td><td><select data-u="${u.id}" data-f="company_id"><option value="">— Oz Machine USA —</option>${cs.map(c=>`<option value="${c.id}" ${c.id===u.company_id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></td><td><select data-u="${u.id}" data-f="role">${['customer','tech','staff'].map(r=>`<option ${r===u.role?'selected':''}>${r}</option>`).join('')}</select></td></tr>`).join('')}</table></div>`;
+  $('#ivb').onclick=()=>inviteForm($('#ivbox'));
   app.querySelectorAll('[data-u]').forEach(el=>el.onchange=async()=>{if(el.dataset.u===me.id&&el.dataset.f==='role'&&el.value!=='staff'){toast('You cannot remove your own staff role');el.value='staff';return}await q(sb.from('profiles').update({[el.dataset.f]:el.value||null}).eq('id',el.dataset.u),'User');toast('Saved')})}
 
 /* ---------- start ---------- */
