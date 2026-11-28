@@ -86,7 +86,8 @@ const machineUrl=code=>location.origin+location.pathname+'#m-'+code;
 
 /* ---------- auth ---------- */
 function renderLogin(msg){$('#nav').innerHTML='';$('#who').innerHTML='';
-  app.innerHTML=`<div style="max-width:440px;margin:6vh auto"><div class="rule"></div><h1>Customer &amp; service portal</h1>
+  app.innerHTML=`<div style="max-width:440px;margin:6vh auto"><a class="card" href="advisor/" style="display:block;margin:0 0 22px;text-decoration:none;color:inherit;border-color:var(--red)"><b style="color:#fff;font-size:18px">New to Oz Machine USA?</b><div class="mu" style="margin-top:6px">Find the right machines for your shop, see technical data and shop sets, build a floor layout and request a quote. No account needed.</div><span class="btn" style="display:inline-block;margin-top:12px">Open the machine advisor</span></a>
+  <div class="rule"></div><h1>Customer &amp; service portal</h1>
   <p class="lede">Sign in with the email address registered with Oz Machine USA. We send you a one-time sign-in link; no password needed.</p>
   ${msg?`<div class="msg">${esc(msg)}</div>`:''}
   <form id="lf" class="card"><label>Email<input id="em" type="email" required autocomplete="email" placeholder="you@company.com"></label>
@@ -94,7 +95,7 @@ function renderLogin(msg){$('#nav').innerHTML='';$('#who').innerHTML='';
   <details class="card" style="margin-top:12px"><summary class="mu sm" style="cursor:pointer">Oz Machine USA staff: sign in with password</summary>
    <form id="pf" style="margin-top:10px"><label>Email<input id="pe" type="email" required autocomplete="username"></label><label>Password<input id="pp" type="password" required autocomplete="current-password"></label>
    <div class="acts"><button class="btn ghost" id="pb">Sign in</button></div><p class="mu sm" id="pm"></p></form></details>
-  <a class="card" href="advisor/" style="display:block;margin-top:12px;text-decoration:none;color:inherit"><b style="color:#fff">Machine advisor – no account needed</b><div class="mu sm" style="margin-top:4px">Find the right machine, see technical data, shop sets and a floor layout, and request a quote.</div><div style="color:var(--red);font-weight:700;margin-top:8px">Open the advisor →</div></a>
+  
   <p class="mu sm">No account yet? Ask your Oz Machine USA contact or email <a href="mailto:support@ozmachineusa.com">support@ozmachineusa.com</a>.</p></div>`;
   bindPw();$('#lf').onsubmit=async e=>{e.preventDefault();const em=$('#em').value.trim();if(!/^\S+@\S+\.\S+$/.test(em))return;$('#lb').disabled=true;
     const {error}=await sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname+location.hash}});
