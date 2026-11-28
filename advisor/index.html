@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OZ MACHINE USA Portal | Machine Advisor</title>
 <link rel="icon" href="../icons/favicon-32.png" sizes="32x32">
+<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#131418"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="OZ Portal"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -998,5 +1000,6 @@ initReport();counts();route();
 }
 </script>
 <script>(function(){try{for(var i=0;i<localStorage.length;i++){if(/^sb-.*-auth-token/.test(localStorage.key(i))){var a=document.getElementById('plogin');if(a){a.href='../'}break}}}catch(e){}})()</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(function(){})</script>
 </body>
 </html>
