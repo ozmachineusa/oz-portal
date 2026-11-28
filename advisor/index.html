@@ -722,10 +722,6 @@ function drawL(){
   g+=`<rect x="0" y="0" width="${W}" height="${D}" fill="none" stroke="#B9BCC4" stroke-width="4"/>`;
   for(let x=0;x<=W;x+=120)g+=`<text x="${x}" y="-10" fill="#B9BCC4" font-size="16" text-anchor="middle">${x/12}′</text>`;
   for(let y=120;y<=D;y+=120)g+=`<text x="-8" y="${y+5}" fill="#B9BCC4" font-size="16" text-anchor="end">${y/12}′</text>`;
-  // flow arrows between machines in process order
-  const order=['cut','machine','endmill','thermal','route','weep','crimp','weld','clean','bead','assy','pack'];
-  const ms=L.items.filter(it=>!BLK[it.id]).map(it=>({it,o:Math.min(...byId[it.id].ops.map(x=>order.indexOf(x)))})).sort((a,b)=>a.o-b.o);
-  for(let i=1;i<ms.length;i++){const a=dims(ms[i-1].it),b=dims(ms[i].it);const x1=ms[i-1].it.x+a.l/2,y1=ms[i-1].it.y+a.w/2,x2=ms[i].it.x+b.l/2,y2=ms[i].it.y+b.w/2;g+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#E31F26" stroke-width="2.5" stroke-dasharray="10 12" marker-end="url(#ar)" opacity=".32"/>`}
   L.items.forEach(it=>{const d=dims(it),c=d.blk?0:L.clr,bad=o.has(it.k)||out.has(it.k),sel=it.k===selK;
     const vert=d.w>d.l*1.4,LL=vert?d.w:d.l,WW=vert?d.l:d.w;const fs=Math.max(12,Math.min(26,Math.min(LL/(d.nm.length*.62),WW*.45)));const cx=it.x+d.l/2,cy=it.y+d.w/2;
     g+=`<g class="it ${sel?'sel':''}" data-k="${it.k}" style="cursor:move">`+(c?`<rect x="${it.x-c}" y="${it.y-c}" width="${d.l+2*c}" height="${d.w+2*c}" fill="none" stroke="${bad?'#ff6b70':'#5b5e67'}" stroke-width="2.5" stroke-dasharray="10 8" rx="6"/>`:'')+
