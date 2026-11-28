@@ -729,15 +729,15 @@ function drawL(){
   L.items.forEach(it=>{const d=dims(it),c=d.blk?0:L.clr,bad=o.has(it.k)||out.has(it.k),sel=it.k===selK;
     const vert=d.w>d.l*1.4,LL=vert?d.w:d.l,WW=vert?d.l:d.w;const fs=Math.max(12,Math.min(26,Math.min(LL/(d.nm.length*.62),WW*.45)));const cx=it.x+d.l/2,cy=it.y+d.w/2;
     g+=`<g class="it ${sel?'sel':''}" data-k="${it.k}" style="cursor:move">`+(c?`<rect x="${it.x-c}" y="${it.y-c}" width="${d.l+2*c}" height="${d.w+2*c}" fill="none" stroke="${bad?'#ff6b70':'#5b5e67'}" stroke-width="2.5" stroke-dasharray="10 8" rx="6"/>`:'')+
-    `<rect x="${it.x}" y="${it.y}" width="${d.l}" height="${d.w}" rx="4" fill="${d.blk?'#2a2c33':L.view==='photo'?'rgba(255,255,255,.04)':'#23252b'}" stroke="${sel?'#E31F26':bad?'#ff6b70':d.blk?'#4a4d56':'#9a9ea8'}" stroke-width="${sel?6:3}"/>`+
+    `<rect x="${it.x}" y="${it.y}" width="${d.l}" height="${d.w}" rx="4" fill="${d.blk?'#2a2c33':L.view==='photo'?'rgba(255,255,255,.04)':'#AEB0A1'}" stroke="${sel?'#E31F26':bad?'#ff6b70':d.blk?'#4a4d56':'#9a9ea8'}" stroke-width="${sel?6:3}"/>`+
     (d.blk?`<text x="${cx}" y="${cy+fs*.35}" ${vert?`transform="rotate(-90 ${cx} ${cy})"`:''} fill="#B9BCC4" font-size="${fs}" text-anchor="middle" pointer-events="none">${esc(d.nm)}</text>`:
      (()=>{const r=it.rot%180,iw=r?d.w:d.l,ih=r?d.l:d.w,ft=`${(d.l/12).toFixed(1)} × ${(d.w/12).toFixed(1)} ft`;
       if(L.view==='photo')return`<image href="../cut/${it.id}.webp" x="${cx-iw/2+4}" y="${cy-ih/2+4}" width="${iw-8}" height="${ih-8}" preserveAspectRatio="xMidYMid meet" ${it.rot%360?`transform="rotate(${it.rot%360} ${cx} ${cy})"`:''} pointer-events="none"/>`+
         `<text x="${it.x}" y="${it.y+d.w+(c?c:0)+20}" fill="#fff" font-size="18" font-weight="700" pointer-events="none">${esc(d.nm)}</text>`;
       const vt=d.w>d.l*1.4,len=vt?d.w:d.l,thk=vt?d.l:d.w,f1=Math.max(9,Math.min(20,len/(d.nm.length*.62),thk*.38)),f2=Math.max(8,Math.min(14,f1*.72,len/(ft.length*.6))),two=thk>f1*2.6;
       const tr=vt?`transform="rotate(-90 ${cx} ${cy})"`:'';
-      return two?`<text x="${cx}" y="${cy-2}" ${tr} fill="#fff" font-size="${f1}" font-weight="700" text-anchor="middle" pointer-events="none">${esc(d.nm)}</text><text x="${cx}" y="${cy+f2+2}" ${tr} fill="#B9BCC4" font-size="${f2}" text-anchor="middle" pointer-events="none">${ft}</text>`
-        :`<text x="${cx}" y="${cy+f1*.35}" ${tr} fill="#fff" font-size="${f1}" font-weight="700" text-anchor="middle" pointer-events="none">${esc(d.nm)}</text>`})())+`<title>${esc(d.nm)}</title>`+ctl(it,d)+`</g>`});
+      return two?`<text x="${cx}" y="${cy-2}" ${tr} fill="#17181b" font-size="${f1}" font-weight="700" text-anchor="middle" pointer-events="none">${esc(d.nm)}</text><text x="${cx}" y="${cy+f2+2}" ${tr} fill="#3c3e37" font-size="${f2}" text-anchor="middle" pointer-events="none">${ft}</text>`
+        :`<text x="${cx}" y="${cy+f1*.35}" ${tr} fill="#17181b" font-size="${f1}" font-weight="700" text-anchor="middle" pointer-events="none">${esc(d.nm)}</text>`})())+`<title>${esc(d.nm)}</title>`+ctl(it,d)+`</g>`});
   s.innerHTML=`<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#E31F26"/></marker></defs>`+g;
   fixCtl();
   // side list & summary
