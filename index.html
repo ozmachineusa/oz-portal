@@ -77,10 +77,14 @@ b.tdy{color:#ff6b70}.vl{display:none}
 .drop{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;border:2px dashed var(--line);border-radius:10px;padding:22px 14px;cursor:pointer;color:var(--mute);text-align:center}.drop.over,.drop:hover{border-color:var(--red);color:#fff}.drop input{position:absolute;opacity:0;width:1px;height:1px}.drop:focus-within{outline:2px solid #2F7DE1;outline-offset:2px}
 table.bt td{vertical-align:top}table.bt select,table.bt input{min-width:130px;padding:8px}table.bt input[data-k=title]{min-width:230px}table.bt select.need{border-color:var(--red)}.mchips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px}.mchip{display:inline-flex;align-items:center;gap:2px;background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:2px 4px 2px 10px;font-size:13px;white-space:nowrap}.mchip button{background:none;border:0;color:var(--mute);font-size:16px;line-height:1;cursor:pointer;padding:2px 6px;border-radius:99px}.mchip button:hover{color:#fff;background:var(--red)}tr.bdone{opacity:.6}.bad{color:#ff6b70}.okm{color:#4cc38a;font-weight:700}
 .pwrap{position:relative;display:block}.pwrap input{padding-right:70px}.pwt{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--mute);font:inherit;font-size:14px;padding:8px 10px;cursor:pointer;border-radius:6px}.pwt:hover,.pwt:focus-visible{color:#fff}.lnk{background:none;border:0;padding:0;color:#F2373E;font:inherit;text-decoration:underline;cursor:pointer;text-align:left}.lnk:hover{color:#fff}form[hidden]{display:none}
+.due{background:#3a2f12;border-bottom:1px solid #6b5518;color:#fff}.due.late{background:#4a1d20;border-bottom-color:var(--red)}.due[hidden]{display:none}.duei{max-width:1180px;margin:auto;padding:9px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.duec{border-color:#6b5518;margin-bottom:8px}.duec.late{border-color:var(--red)}
+.dlog{margin:12px 0}.dlt{font-size:14px;color:var(--mute)}.dlr{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px;background:var(--bg)}.dlr.need{border-color:#a8861f}.dlh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.dlh input[type=date]{width:auto;min-width:150px}.dlh input[type=number]{width:96px}.dlh .btn{margin-left:auto}.dlr textarea{min-height:84px}
 </style>
 </head>
 <body><script>if(/[?&]ton=b/.test(location.search))document.documentElement.classList.add('tonb')</script>
 <header><div class="bar"><a class="logo" href="#home" style="display:flex;align-items:center;text-decoration:none"><img src="icons/logo-light.png" alt="OZ MACHINE USA" style="height:42px;display:block"><span class="ptag">PORTAL</span></a><div class="who" id="who"></div></div><div class="menu" id="menu" hidden><nav id="nav" aria-label="Main menu"></nav></div></header>
+<div id="due" class="due" role="status" hidden></div>
 <main id="app"><p class="mu">Loading…</p></main>
 <div id="toast" role="status"></div>
 <script src="lib/supabase.js"></script>
@@ -97,6 +101,24 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)};
 const fmtD=d=>d?new Date(d+(String(d).length===10?'T12:00':'')).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'}):'—';
 const fmtT=d=>d?new Date(d).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):'—';
+const ymd=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+/* the calendar days a visit covers (multi-day visits run on consecutive days) */
+const vDays=v=>{const x=new Date(v.starts_at),o=[];for(let i=0;i<(v.days||1);i++)o.push(new Date(x.getFullYear(),x.getMonth(),x.getDate()+i));return o};
+/* visit days up to today that have no entry in the service form yet. all=true: every technician (office view) */
+async function dueForms(all){const t0=new Date();t0.setHours(0,0,0,0);
+  let vq=sb.from('service_visits').select('*, companies(name)').in('status',['scheduled','done']).gte('starts_at',new Date(t0.getTime()-45*864e5).toISOString()).lt('starts_at',new Date(t0.getTime()+864e5).toISOString());
+  if(!all)vq=vq.eq('tech_id',me.id);const {data:vs,error}=await vq.order('starts_at');if(error||!vs||!vs.length)return[];
+  const {data:rs}=await sb.from('service_reports').select('id,report_no,visit_id,status,daily_log').in('visit_id',vs.map(v=>v.id)).neq('status','void');
+  const out=[],now=new Date();
+  for(const v of vs){const r=(rs||[]).find(x=>x.visit_id===v.id);if(r&&r.status==='submitted')continue;const days=vDays(v);
+    days.forEach((d,i)=>{if(d>t0)return;const key=ymd(d);if(r&&(r.daily_log||[]).some(e=>e.d===key&&(e.t||'').trim()))return;
+      const today=d.getTime()===t0.getTime();let late=!today;if(today){const end=new Date(new Date(v.starts_at).getTime()+v.duration_min*6e4);late=now.getHours()>=16||(i===0&&end<now)}
+      out.push({v,r,d,key,today,late,i,n:days.length})})}
+  return out}
+async function dueBanner(){const el=$('#due');if(!el)return;if(!user||!isTeam()){el.hidden=true;return}
+  try{const L=await dueForms(false);if(!L.length){el.hidden=true;el.innerHTML='';return}const f=L[0],od=L.filter(x=>!x.today).length;
+    el.className='due'+(L.some(x=>x.late)?' late':'');el.hidden=false;
+    el.innerHTML=`<div class="duei"><span><b>${L.length===1?'Service form to fill in':L.length+' service forms to fill in'}</b> · ${L.length===1?esc(f.v.companies?.name||'')+', '+(f.today?'today':fmtD(f.key))+(f.n>1?` (day ${f.i+1} of ${f.n})`:''):(od?od+' overdue':'')+(od&&L.length>od?', ':'')+(L.length>od?(L.length-od)+' due today':'')}</span><a class="btn sm" href="${L.length===1?'#report-visit-'+f.v.id:'#home'}">${L.length===1?'Fill in now':'Show list'}</a></div>`}catch(e){el.hidden=true}}
 const SR=n=>'SR-'+String(n).padStart(6,'0');
 const lab=s=>String(s||'').replace(/_/g,' ');
 let MODELS=[],MB={},me=null,user=null;
@@ -109,7 +131,7 @@ function qrImg(text,cell=4){const qr=qrcode(0,'M');qr.addData(text);qr.make();re
 const machineUrl=code=>location.origin+location.pathname+'#m-'+code;
 
 /* ---------- auth ---------- */
-function renderLogin(msg){$('#nav').innerHTML='';$('#menu').hidden=true;$('#who').innerHTML='';
+function renderLogin(msg){$('#due').hidden=true;$('#nav').innerHTML='';$('#menu').hidden=true;$('#who').innerHTML='';
   const expired=/expired|otp|access_denied/.test(LINK.err);if(expired&&!msg)msg='That e-mail link has expired or was already used. Enter your e-mail below and we will send you a new one.';LINK.err='';
   app.innerHTML=`<div style="max-width:440px;margin:6vh auto"><a class="card" href="advisor/" style="display:block;margin:0 0 22px;text-decoration:none;color:inherit;border-color:var(--red)"><b style="color:#fff;font-size:18px">New to Oz Machine USA?</b><div class="mu" style="margin-top:6px">Find the right machines for your shop, see technical data and shop sets, build a floor layout and request a quote. No account needed.</div><span class="btn" style="display:inline-block;margin-top:12px">Open the machine advisor</span></a>
   <div class="rule"></div><h1>Customer &amp; service portal</h1>
@@ -135,7 +157,7 @@ function bindPw(){const f=$('#pf');if(!f)return;f.onsubmit=async e=>{e.preventDe
   if(error)$('#pm').textContent=/invalid/i.test(error.message)?'Wrong e-mail or password. First time here or forgot it? Use the sign-in link by e-mail below.':error.message}}
 /* first sign-in after an invitation (or after a sign-in link): create the password */
 const minPw=()=>isTeam()?10:8;
-function setPwPage(){const first=!user.user_metadata?.pw_set,can=!first&&pwAsk==='reset',n=minPw();$('#nav').innerHTML='';$('#menu').hidden=true;$('#who').innerHTML=`<button class="btn ghost sm" id="out">Sign out</button>`;$('#out').onclick=async()=>{await sb.auth.signOut();user=null;me=null;pwAsk='';location.hash='';renderLogin()};
+function setPwPage(){$('#due').hidden=true;const first=!user.user_metadata?.pw_set,can=!first&&pwAsk==='reset',n=minPw();$('#nav').innerHTML='';$('#menu').hidden=true;$('#who').innerHTML=`<button class="btn ghost sm" id="out">Sign out</button>`;$('#out').onclick=async()=>{await sb.auth.signOut();user=null;me=null;pwAsk='';location.hash='';renderLogin()};
   app.innerHTML=`<div style="max-width:440px;margin:6vh auto"><div class="rule"></div><h1>${first?'Create your password':'Set a new password'}</h1>
    <p class="lede">${first?'Welcome'+(me?.full_name?', '+esc(me.full_name.split(' ')[0]):'')+'. ':''}From now on you sign in with your e-mail address and this password, without waiting for an e-mail link.</p>
    <form id="spf" class="card"><label>E-mail<input name="email" type="email" value="${esc(user.email)}" readonly autocomplete="username"></label>
@@ -165,7 +187,7 @@ function chrome(){const L=[['home',isTeam()?'Dashboard':'My machines']];if(isTea
   $('#out').onclick=async()=>{await sb.auth.signOut();location.hash='';renderLogin('You are signed out.')}}
 
 /* ---------- router ---------- */
-async function route(){if(!user){renderLogin();return}if(!user.user_metadata?.pw_set||pwAsk)return setPwPage();chrome();const h=decodeURIComponent(location.hash.slice(1))||'home';window.scrollTo(0,0);
+async function route(){if(!user){renderLogin();return}if(!user.user_metadata?.pw_set||pwAsk)return setPwPage();chrome();dueBanner();const h=decodeURIComponent(location.hash.slice(1))||'home';window.scrollTo(0,0);
   try{
   if(h==='home')return isTeam()?teamHome():custHome();
   if(h.startsWith('m-'))return byQr(h.slice(2));
@@ -250,13 +272,17 @@ async function teamHome(){const [drafts,reqs]=await Promise.all([
    q(sb.from('requests').select('id,kind,subject,status,created_at,companies(name),machine_id').in('status',['new','in_progress','waiting_customer']).order('created_at',{ascending:false}).limit(20),'Requests')]);
   const ars=isStaff()?await q(sb.from('access_requests').select('*').eq('status','pending').order('created_at'),'Access requests'):[];
   /* today's and upcoming visits: a technician sees their own, the office sees everyone's */
-  const d0=new Date();d0.setHours(0,0,0,0);let vq=sb.from('service_visits').select('*, companies(name,street,city,state,zip,phone)').eq('status','scheduled').gte('starts_at',d0.toISOString());if(!isStaff())vq=vq.eq('tech_id',me.id);
-  const [vis,team]=await Promise.all([q(vq.order('starts_at').limit(20),'Visits'),isStaff()?q(sb.from('profiles').select('id,full_name,email').in('role',['tech','staff','admin']),'Team'):[]]);
+  const d0=new Date();d0.setHours(0,0,0,0);let vq=sb.from('service_visits').select('*, companies(name,street,city,state,zip,phone)').eq('status','scheduled').gte('starts_at',new Date(d0.getTime()-31*864e5).toISOString());if(!isStaff())vq=vq.eq('tech_id',me.id);
+  const cur=v=>{const ds=vDays(v),i=Math.max(0,ds.findIndex(d=>d>=d0));return{d:ds[i],i,n:ds.length}};
+  const [vis0,due,team]=await Promise.all([q(vq.order('starts_at').limit(200),'Visits'),dueForms(isStaff()),isStaff()?q(sb.from('profiles').select('id,full_name,email').in('role',['tech','staff','admin']),'Team'):[]]);
   const tn=id=>{const t=team.find(x=>x.id===id);return t?(t.full_name||t.email):'Unassigned'};
+  const vis=vis0.filter(v=>vDays(v).some(d=>d>=d0)).sort((a,b)=>cur(a).d-cur(b).d||new Date(a.starts_at)-new Date(b.starts_at)).slice(0,20);
   const dayN=d=>{const x=new Date(d);return Math.round((new Date(x.getFullYear(),x.getMonth(),x.getDate())-d0)/864e5)},dayL=d=>{const n=dayN(d);return n===0?'Today':n===1?'Tomorrow':fmtD(d)};
-  const vrow=v=>{const c=v.companies||{},ad=[c.street,[c.city,c.state].filter(Boolean).join(', '),c.zip].filter(Boolean).join(' · ');return`<tr><td style="white-space:nowrap"><b class="${dayN(v.starts_at)===0?'tdy':''}">${dayL(v.starts_at)}</b><br>${fmtT(v.starts_at)} · ${v.duration_min>=60?(v.duration_min/60)+' h':v.duration_min+' min'}</td><td><a href="#company-${v.company_id}">${esc(c.name)}</a>${ad?`<div class="mu sm">${esc(ad)}</div>`:''}${c.phone?`<div class="mu sm"><a href="tel:${esc(String(c.phone).replace(/[^+\d]/g,''))}">${esc(c.phone)}</a></div>`:''}</td><td>${esc(lab(v.visit_type))}${v.machine_ids?.length?` · ${v.machine_ids.length} machine${v.machine_ids.length>1?'s':''}`:''}${v.notes?`<div class="mu sm">${esc(v.notes)}</div>`:''}</td>${isStaff()?`<td><span class="vl">Technician: </span>${esc(tn(v.tech_id))}</td>`:''}<td style="white-space:nowrap"><a class="btn sm" href="#report-new-${v.company_id}${v.machine_ids?.[0]?'-'+v.machine_ids[0]:''}">Start report</a></td></tr>`};
-  const nT=vis.filter(v=>dayN(v.starts_at)===0).length;
+  const vrow=v=>{const c=v.companies||{},ad=[c.street,[c.city,c.state].filter(Boolean).join(', '),c.zip].filter(Boolean).join(' · ');const k=cur(v);return`<tr><td style="white-space:nowrap"><b class="${dayN(k.d)===0?'tdy':''}">${dayL(k.d)}</b><br>${k.n>1?`day ${k.i+1} of ${k.n}`:fmtT(v.starts_at)+' · '+(v.duration_min>=60?(v.duration_min/60)+' h':v.duration_min+' min')}</td><td><a href="#company-${v.company_id}">${esc(c.name)}</a>${ad?`<div class="mu sm">${esc(ad)}</div>`:''}${c.phone?`<div class="mu sm"><a href="tel:${esc(String(c.phone).replace(/[^+\d]/g,''))}">${esc(c.phone)}</a></div>`:''}</td><td>${esc(lab(v.visit_type))}${v.machine_ids?.length?` · ${v.machine_ids.length} machine${v.machine_ids.length>1?'s':''}`:''}${v.notes?`<div class="mu sm">${esc(v.notes)}</div>`:''}</td>${isStaff()?`<td><span class="vl">Technician: </span>${esc(tn(v.tech_id))}</td>`:''}<td style="white-space:nowrap"><a class="btn sm" href="#report-visit-${v.id}">Service form</a></td></tr>`};
+  const nT=vis.filter(v=>dayN(cur(v).d)===0).length;
+  const drow=x=>`<tr><td style="white-space:nowrap"><b class="${x.late?'tdy':''}">${x.today?'Today':fmtD(x.key)}</b><br><span class="${x.late?'bad':'mu'}">${x.today?(x.late?'fill in before you finish':'due at the end of the day'):'overdue'}</span></td><td><a href="#company-${x.v.company_id}">${esc(x.v.companies?.name||'')}</a><div class="mu sm">${esc(lab(x.v.visit_type))}${x.n>1?` · day ${x.i+1} of ${x.n}`:''}</div></td>${isStaff()?`<td><span class="vl">Technician: </span>${esc(tn(x.v.tech_id))}</td>`:''}<td style="white-space:nowrap"><a class="btn sm" href="#report-visit-${x.v.id}">Fill in form</a></td></tr>`;
   app.innerHTML=`<div class="rule"></div><h1>Dashboard</h1>
+   ${due.length?`<div class="card duec ${due.some(x=>x.late)?'late':''}"><h2 style="margin-top:0">${isStaff()?'Service forms not filled in':'Service forms to fill in'} <span class="pill">${due.length}</span></h2><p class="mu sm" style="margin-top:0">Every day on site needs an entry in the service form. A visit of several days keeps one form; each day is added to it with its date.</p><div class="scroll"><table class="vt"><tr><th>Day</th><th>Customer</th>${isStaff()?'<th>Technician</th>':''}<th></th></tr>${due.map(drow).join('')}</table></div></div>`:''}
    <h2>${isStaff()?'Visits':'My visits'}: today and upcoming${nT?` <span class="pill">${nT} today</span>`:''}</h2>${vis.length?`<div class="scroll"><table class="vt"><tr><th>When</th><th>Customer</th><th>Visit</th>${isStaff()?'<th>Technician</th>':''}<th></th></tr>${vis.map(vrow).join('')}</table></div>`:`<div class="empty">${isStaff()?'No visits planned.':'No visits planned for you.'}</div>`}
    <p class="mu sm" style="margin-top:8px"><a href="#schedule">Open the full schedule →</a></p>
    ${isStaff()?`<h2>Access requests${ars.length?` <span class="pill">${ars.length}</span>`:''}</h2>${ars.length?`<div class="scroll"><table><tr><th>Name</th><th>Company</th><th>Contact</th><th>Date</th><th></th></tr>${ars.map(r=>`<tr><td>${esc(r.full_name)}${r.note?`<div class="mu sm">${esc(r.note)}</div>`:''}</td><td>${esc(r.company_name)}</td><td>${esc(r.email)}${r.phone?'<br>'+esc(r.phone):''}</td><td>${fmtD(r.created_at)}</td><td style="white-space:nowrap"><button class="btn sm" data-ar="${r.id}">Approve</button> <button class="btn ghost sm" data-rj="${r.id}">Reject</button></td></tr>`).join('')}</table></div><div id="arbox"></div>`:'<div class="empty">No access requests.</div>'}`:''}
@@ -374,15 +400,15 @@ async function schedulePage(newCid){if(!schedM){schedM=new Date();schedM.setDate
   const [vs,cs,ts]=await Promise.all([q(sb.from('service_visits').select('*, companies(name,city,state)').gte('starts_at',from.toISOString()).order('starts_at').limit(500),'Visits'),
     q(sb.from('companies').select('id,name').order('name'),'Customers'),q(sb.from('profiles').select('id,full_name,email,role').in('role',['tech','staff','admin']).order('full_name'),'Team')]);
   const tn=id=>{const t=ts.find(x=>x.id===id);return t?(t.full_name||t.email):'—'};const now=Date.now();
-  const up=vs.filter(v=>v.status==='scheduled'&&new Date(v.starts_at).getTime()>now-864e5),past=vs.filter(v=>!up.includes(v)).reverse();
-  const row=v=>`<tr><td style="white-space:nowrap"><b>${fmtD(v.starts_at)}</b><br>${fmtT(v.starts_at)} · ${v.duration_min>=60?(v.duration_min/60)+' h':v.duration_min+' min'}</td><td><a href="#company-${v.company_id}">${esc(v.companies?.name)}</a><div class="mu sm">${esc([v.companies?.city,v.companies?.state].filter(Boolean).join(', '))}</div></td><td>${esc(lab(v.visit_type))}${v.machine_ids?.length?` · ${v.machine_ids.length} machine${v.machine_ids.length>1?'s':''}`:''}${v.notes?`<div class="mu sm">${esc(v.notes)}</div>`:''}</td><td>${esc(tn(v.tech_id))}</td>
-    <td style="white-space:nowrap">${v.status==='scheduled'?`<a class="btn sm" href="#report-new-${v.company_id}${v.machine_ids?.[0]?'-'+v.machine_ids[0]:''}">Start report</a> <button class="btn ghost sm" data-vd="${v.id}">Done</button> <button class="btn ghost sm" data-vc="${v.id}">Cancel</button>`:`<span class="pill ${v.status==='done'?'ok':''}">${v.status}</span>`}${isAdmin()?` <button class="btn ghost sm" data-vx="${v.id}">Delete</button>`:''}</td></tr>`;
+  const up=vs.filter(v=>v.status==='scheduled'&&vDays(v)[(v.days||1)-1].getTime()>now-2*864e5),past=vs.filter(v=>!up.includes(v)).reverse();
+  const row=v=>`<tr><td style="white-space:nowrap"><b>${fmtD(v.starts_at)}</b><br>${fmtT(v.starts_at)} · ${v.duration_min>=60?(v.duration_min/60)+' h':v.duration_min+' min'}${(v.days||1)>1?`<div class="mu sm">${v.days} days, to ${fmtD(ymd(vDays(v)[v.days-1]))}</div>`:''}</td><td><a href="#company-${v.company_id}">${esc(v.companies?.name)}</a><div class="mu sm">${esc([v.companies?.city,v.companies?.state].filter(Boolean).join(', '))}</div></td><td>${esc(lab(v.visit_type))}${v.machine_ids?.length?` · ${v.machine_ids.length} machine${v.machine_ids.length>1?'s':''}`:''}${v.notes?`<div class="mu sm">${esc(v.notes)}</div>`:''}</td><td>${esc(tn(v.tech_id))}</td>
+    <td style="white-space:nowrap">${v.status==='scheduled'?`<a class="btn sm" href="#report-visit-${v.id}">Service form</a> <button class="btn ghost sm" data-vd=""${v.id}">Done</button> <button class="btn ghost sm" data-vc="${v.id}">Cancel</button>`:`<span class="pill ${v.status==='done'?'ok':''}">${v.status}</span>`}${isAdmin()?` <button class="btn ghost sm" data-vx="${v.id}">Delete</button>`:''}</td></tr>`;
   const head='<tr><th>When</th><th>Customer</th><th>Visit</th><th>Technician</th><th></th></tr>';
   app.innerHTML=`<div class="rule"></div><h1>Schedule</h1><p class="lede">Planned service visits. Times are shown in this device's time zone.</p>
    <div class="acts"><button class="btn" id="vnew">Schedule visit</button></div><div id="vbox"></div>
    <div class="calh"><button class="btn ghost sm" id="cprev" aria-label="Previous month">‹</button><b>${schedM.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</b><button class="btn ghost sm" id="cnext" aria-label="Next month">›</button><button class="btn ghost sm" id="ctod">Today</button></div>
    <div class="cal">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<div class="cdh">${d}</div>`).join('')}${(()=>{const y=schedM.getFullYear(),mo=schedM.getMonth(),n=new Date(y,mo+1,0).getDate(),pad0=schedM.getDay(),td=new Date();let h='<div class="cd off"></div>'.repeat(pad0);
-     for(let d=1;d<=n;d++){const dv=vs.filter(v=>{const x=new Date(v.starts_at);return v.status!=='cancelled'&&x.getFullYear()===y&&x.getMonth()===mo&&x.getDate()===d});const isT=td.getFullYear()===y&&td.getMonth()===mo&&td.getDate()===d;
+     for(let d=1;d<=n;d++){const dv=vs.filter(v=>v.status!=='cancelled'&&vDays(v).some(x=>x.getFullYear()===y&&x.getMonth()===mo&&x.getDate()===d));const isT=td.getFullYear()===y&&td.getMonth()===mo&&td.getDate()===d;
        h+=`<div class="cd ${isT?'tod':''}" data-day="${y}-${String(mo+1).padStart(2,'0')}-${String(d).padStart(2,'0')}"><span class="cn">${d}</span>${dv.slice(0,3).map(v=>`<span class="cv ${v.status==='done'?'dn':''}" title="${esc(v.companies?.name||'')} · ${esc(lab(v.visit_type))} · ${esc(tn(v.tech_id))}">${fmtT(v.starts_at).replace(':00','').replace(' ','').toLowerCase()} ${esc(v.companies?.name||'')}</span>`).join('')}${dv.length>3?`<span class="mu sm">+${dv.length-3}</span>`:''}</div>`}return h})()}</div>
    <p class="mu sm">Tap a day to schedule a visit on it.</p><div id="icsbox"></div>
    <h2>Upcoming</h2>${up.length?`<div class="scroll"><table>${head}${up.map(row).join('')}</table></div>`:'<div class="empty">No visits planned.</div>'}
@@ -396,6 +422,7 @@ async function schedulePage(newCid){if(!schedM){schedM=new Date();schedM.setDate
      <label>Visit type<select name="visit_type">${VT.map(v=>`<option value="${v}" ${v==='service'?'selected':''}>${lab(v)}</option>`).join('')}</select></label>
      <label>Date and time<input type="datetime-local" name="starts_at" value="${dl(d0)}" required></label>
      <label>Duration<select name="duration_min">${[[60,'1 h'],[120,'2 h'],[180,'3 h'],[240,'4 h'],[480,'Full day (8 h)']].map(([m,t])=>`<option value="${m}" ${m===120?'selected':''}>${t}</option>`).join('')}</select></label>
+     <label>Days on site<select name="days">${[1,2,3,4,5,6,7,8,9,10,12,14].map(n=>`<option value="${n}">${n===1?'1 day':n+' days in a row'}</option>`).join('')}</select></label>
      <label>Technician<select name="tech_id"><option value="">Not assigned</option>${ts.map(t=>`<option value="${t.id}" ${t.id===me.id&&me.role==='tech'?'selected':''}>${esc(t.full_name||t.email)} (${t.role})</option>`).join('')}</select></label></div>
      <div id="vms"></div><label>Notes<textarea name="notes" placeholder="Reason for the visit, parts to bring, contact on site…"></textarea></label>
      <div class="acts"><button class="btn">Save visit</button><button type="button" class="btn ghost" id="vx">Cancel</button></div></form>`;
@@ -403,7 +430,7 @@ async function schedulePage(newCid){if(!schedM){schedM=new Date();schedM.setDate
       $('#vms').innerHTML=ms.length?`<label>Machines</label>${ms.map(m=>`<label style="display:flex;gap:10px;align-items:center;color:#fff;margin:6px 0"><input type="checkbox" name="m" value="${m.id}" style="width:22px;height:22px;margin:0">${esc(mName(m.model_id))} <span class="mu">· ${esc(m.serial_no||'no serial')}</span></label>`).join('')}`:'<p class="mu sm">This customer has no machines registered yet.</p>'};
     $('#vco').onchange=loadM;await loadM();$('#vx').onclick=()=>{$('#vbox').innerHTML=''};
     $('#vf').onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector('button');if(btn.disabled)return;btn.disabled=true;const fd=new FormData(e.target);
-      const d={company_id:fd.get('company_id'),visit_type:fd.get('visit_type'),starts_at:new Date(fd.get('starts_at')).toISOString(),duration_min:+fd.get('duration_min'),tech_id:fd.get('tech_id')||null,notes:fd.get('notes')||null,machine_ids:fd.getAll('m')};
+      const d={company_id:fd.get('company_id'),visit_type:fd.get('visit_type'),starts_at:new Date(fd.get('starts_at')).toISOString(),duration_min:+fd.get('duration_min'),days:+fd.get('days')||1,tech_id:fd.get('tech_id')||null,notes:fd.get('notes')||null,machine_ids:fd.getAll('m')};
       try{await q(sb.from('service_visits').insert(d),'Save visit')}catch(x){btn.disabled=false;return}toast('Visit scheduled');location.hash==='#schedule'?route():location.hash='schedule'}};
   $('#vnew').onclick=()=>form();if(newCid)form(newCid);
   const mv=k=>{if(k===0){schedM=new Date();schedM.setDate(1);schedM.setHours(0,0,0,0)}else schedM=new Date(schedM.getFullYear(),schedM.getMonth()+k,1);route()};
@@ -420,6 +447,10 @@ const VT=['installation','commissioning','service','preventive_maintenance','tra
 const canFix=r=>isAdmin()&&r.status==='submitted';
 async function mailReport(id){const {data,error}=await sb.functions.invoke('send-report',{body:{report_id:id}});if(error){let m=error.message;try{const j=await error.context.json();m=j.error+(j.detail?' – '+j.detail:'')}catch(x){}return{error:m}}return data}
 async function reportPage(arg){
+  if(arg.startsWith('visit-')){const vid=arg.slice(6,42);const ex=await q(sb.from('service_reports').select('id').eq('visit_id',vid).neq('status','void').order('created_at').limit(1),'Report');if(ex.length){location.replace('#report-'+ex[0].id);return}
+    const v=await q(sb.from('service_visits').select('*').eq('id',vid).single(),'Visit');
+    const r=await q(sb.from('service_reports').insert({company_id:v.company_id,visit_type:v.visit_type,visit_id:v.id,visit_date:ymd(v.starts_at),scheduled_time:new Date(v.starts_at).toTimeString().slice(0,5),reported_problem:v.notes||null,arrived_at:new Date().toISOString()}).select().single(),'New report');
+    if(v.machine_ids?.length){const {error}=await sb.from('service_report_machines').insert(v.machine_ids.map(m=>({report_id:r.id,machine_id:m})));if(error)console.warn(error)}location.replace('#report-'+r.id);return}
   if(arg.startsWith('new-')){const [cid,mid]=[arg.slice(4,40),arg.slice(41)];const r=await q(sb.from('service_reports').insert({company_id:cid,visit_type:mid?'service':'installation',arrived_at:new Date().toISOString()}).select().single(),'New report');
     if(mid)await q(sb.from('service_report_machines').insert({report_id:r.id,machine_id:mid}),'Add machine');location.replace('#report-'+r.id);return}
   const edit=arg.endsWith('-edit');if(edit)arg=arg.slice(0,36);
@@ -427,6 +458,7 @@ async function reportPage(arg){
   const fix=edit&&canFix(r);if(!isTeam()||(r.status!=='draft'&&!fix))return reportView(r);
   const [ms,tpl,photos]=await Promise.all([q(sb.from('machines').select('id,model_id,serial_no').eq('company_id',r.company_id),'Machines'),q(sb.from('checklist_templates').select('*').eq('is_current',true),'Checklists'),q(sb.from('machine_photos').select('*').eq('report_id',r.id),'Photos')]);
   const RM={};r.service_report_machines.forEach(x=>RM[x.machine_id]=x);
+  const vis=r.visit_id?(await sb.from('service_visits').select('*').eq('id',r.visit_id).maybeSingle()).data:null,tdy=ymd(new Date()),vks=vis?vDays(vis).map(ymd):[];
   const tplFor=(mid)=>{const mm=ms.find(x=>x.id===mid);return tpl.find(t=>t.visit_type===r.visit_type&&t.model_id===mm?.model_id)||tpl.find(t=>t.visit_type===r.visit_type&&!t.model_id)||(['commissioning'].includes(r.visit_type)?tpl.find(t=>t.visit_type==='installation'&&!t.model_id):null)};
   const local=JSON.parse(localStorage.getItem('ozp_draft_'+r.id)||'null');
   app.innerHTML=`<p class="mu sm"><a href="#company-${r.company_id}">← ${esc(r.companies?.name)}</a></p><div class="rule"></div><h1>Service report ${SR(r.report_no)} <span class="pill draft">${fix?'correction':'draft'}</span></h1>
@@ -436,7 +468,7 @@ async function reportPage(arg){
     <label>Scheduled time<input type="time" name="scheduled_time" value="${esc((r.scheduled_time||'').slice(0,5))}"></label><label>Customer contact on site<input name="customer_contact" value="${esc(r.customer_contact||'')}"></label><label>Contact phone<input name="customer_phone" inputmode="tel" value="${esc(r.customer_phone||'')}"></label><label>Contact email (the signed PDF is sent here)<input type="email" name="customer_email" value="${esc(r.customer_email||'')}"></label>
     <label>Other technicians<input name="other_techs" value="${esc(r.other_techs||'')}"></label><label style="display:flex;gap:16px;align-items:center;margin-top:34px"><span><input type="checkbox" name="warranty" ${r.warranty?'checked':''} style="width:auto"> Warranty</span><span><input type="checkbox" name="billable" ${r.billable?'checked':''} style="width:auto"> Billable</span></label></div>
     <label>Reported problem / reason for visit<textarea name="reported_problem">${esc(r.reported_problem||'')}</textarea></label>
-    <label>Work done<textarea name="work_done">${esc(r.work_done||'')}</textarea></label>
+    <div class="dlog"><div class="dlt">Work done, by day</div><p class="mu sm" style="margin:2px 0 8px">One entry for each day on site${vks.length>1?` (this visit: ${vks.length} days, ${fmtD(vks[0])} to ${fmtD(vks[vks.length-1])})`:''}. Add today's entry before you leave; the customer signs once, when the work is finished.</p><div id="dlog"></div><button type="button" class="btn ghost sm" id="dadd">Add a day</button><input type="hidden" name="work_done" value="${esc(r.work_done||'')}"></div>
     <div class="two"><label>Cause<textarea name="cause">${esc(r.cause||'')}</textarea></label><label>Open items / next steps<textarea name="open_items">${esc(r.open_items||'')}</textarea></label>
     <label>Recommendations<textarea name="recommendations">${esc(r.recommendations||'')}</textarea></label><label>Training given<textarea name="training_given">${esc(r.training_given||'')}</textarea></label></div></form>
    <h2>Machines on this visit</h2><div id="mlist">${ms.length?ms.map(m=>{const x=RM[m.id];return`<div class="card" style="margin-bottom:10px"><label style="display:flex;gap:10px;align-items:center;color:#fff;margin:0"><input type="checkbox" data-inc="${m.id}" ${x?'checked':''} style="width:24px;height:24px;margin:0"><b>${esc(mName(m.model_id))}</b> <span class="mu">· ${esc(m.serial_no||'no serial')}</span></label><div data-mb="${m.id}"></div></div>`}).join(''):`<div class="empty">This customer has no machines yet. <a href="#company-${r.company_id}">Add the machine first</a>.</div>`}</div>
@@ -446,9 +478,19 @@ async function reportPage(arg){
     <div><label>Technician</label><input value="${esc(me.full_name||user.email)}" disabled><label>Technician signature</label><canvas class="sig" id="st"></canvas><button class="btn ghost sm" data-clr="st" style="margin-top:6px">Clear</button></div></div>
    </div><div class="acts" style="margin-top:20px"><button class="btn" id="sub">${fix?'Save correction &amp; update PDF':'Submit report &amp; create PDF'}</button><button class="btn ghost" id="sv" ${fix?'style="display:none"':''}>Save draft</button><a class="btn ghost" href="#schedule-new-${r.company_id}">Schedule next visit</a>${isStaff()&&!fix?'<button class="btn ghost" id="vd">Void draft</button>':''}</div><p class="mu sm" id="sst"></p>`;
   // form autosave
-  const F=$('#rp');if(local&&local.form)for(const[k,v]of Object.entries(local.form)){const el=F.elements[k];if(el&&!el.value&&el.type!=='checkbox')el.value=v}
-  const formData=()=>{const d={};for(const el of F.elements){if(!el.name)continue;d[el.name]=el.type==='checkbox'?el.checked:(el.value===''?null:el.value)}if(d.arrived_at)d.arrived_at=new Date(d.arrived_at).toISOString();if(d.left_at)d.left_at=new Date(d.left_at).toISOString();return d};
-  let tmr;const saveForm=async()=>{const d=formData();localStorage.setItem('ozp_draft_'+r.id,JSON.stringify({form:d,at:Date.now()}));const {error}=await sb.from('service_reports').update(d).eq('id',r.id);$('#sst').textContent=error?'Saved on this phone only (offline). It will be sent when you are online.':'Saved '+fmtT(new Date())};
+  const F=$('#rp');if(local&&local.form)for(const[k,v]of Object.entries(local.form)){const el=F.elements[k];if(el&&el.name&&!el.value&&el.type!=='checkbox'&&typeof v!=='object')el.value=v}
+  /* work done, by day */
+  let DL=Array.isArray(r.daily_log)&&r.daily_log.length?r.daily_log.map(e=>({d:e.d,h:e.h??'',t:e.t||''})):(r.work_done?[{d:r.visit_date,h:'',t:r.work_done}]:[]);
+  if(local&&Array.isArray(local.form?.daily_log)&&local.at>new Date(r.updated_at).getTime())DL=local.form.daily_log.map(e=>({d:e.d,h:e.h??'',t:e.t||''}));
+  if(!fix){(vks.length?vks.filter(k=>k<=tdy):(DL.length?[]:[tdy>r.visit_date?tdy:r.visit_date])).forEach(k=>{if(!DL.some(e=>e.d===k))DL.push({d:k,h:'',t:''})})}
+  const dSort=()=>DL.sort((a,b)=>String(a.d).localeCompare(String(b.d)));dSort();
+  const wd=()=>{const L=DL.filter(e=>(e.t||'').trim());return L.map(e=>(L.length>1||vks.length>1?fmtD(e.d)+(e.h?` (${e.h} h)`:'')+': ':'')+e.t.trim()).join('\n')};
+  const drawDL=()=>{$('#dlog').innerHTML=DL.map((e,i)=>{const vi=vks.indexOf(e.d),miss=!(e.t||'').trim()&&e.d<=tdy;return`<div class="dlr ${miss?'need':''}" data-i="${i}"><div class="dlh"><input type="date" data-dk="d" value="${esc(e.d||'')}" aria-label="Date"><input type="number" data-dk="h" min="0" max="24" step="0.5" inputmode="decimal" placeholder="Hours" value="${esc(e.h??'')}" aria-label="Hours on site"><span class="mu sm">${e.d===tdy?'Today':''}${vi>=0&&vks.length>1?(e.d===tdy?' · ':'')+`day ${vi+1} of ${vks.length}`:''}${miss?' <span class="bad">· not filled in yet</span>':''}</span>${DL.length>1?`<button type="button" class="btn ghost sm" data-drm="${i}" aria-label="Remove this day">Remove</button>`:''}</div><textarea data-dk="t" placeholder="What was done on this day" aria-label="Work done on this day">${esc(e.t||'')}</textarea></div>`}).join('');
+    $('#dlog').querySelectorAll('[data-dk]').forEach(el=>el.oninput=()=>{const e=DL[+el.closest('.dlr').dataset.i];e[el.dataset.dk]=el.value;if(el.dataset.dk==='t')el.closest('.dlr').classList.toggle('need',!el.value.trim()&&e.d<=tdy)});
+    $('#dlog').querySelectorAll('[data-drm]').forEach(b=>b.onclick=()=>{DL.splice(+b.dataset.drm,1);drawDL();F.oninput()})};
+  drawDL();$('#dadd').onclick=()=>{const last=DL.length?DL[DL.length-1].d:null;let nx=tdy;if(last&&last>=tdy){const x=new Date(last+'T12:00');x.setDate(x.getDate()+1);nx=ymd(x)}if(DL.some(e=>e.d===nx)){const x=new Date(nx+'T12:00');x.setDate(x.getDate()+1);nx=ymd(x)}DL.push({d:nx,h:'',t:''});drawDL();const ta=$('#dlog').querySelectorAll('textarea');ta[ta.length-1].focus()};
+  const formData=()=>{F.elements.work_done.value=wd();const d={};for(const el of F.elements){if(!el.name)continue;d[el.name]=el.type==='checkbox'?el.checked:(el.value===''?null:el.value)}d.daily_log=DL.filter(e=>e.d&&((e.t||'').trim()||e.h)).map(e=>({d:e.d,h:e.h===''||e.h==null?null:+e.h,t:(e.t||'').trim()}));if(d.arrived_at)d.arrived_at=new Date(d.arrived_at).toISOString();if(d.left_at)d.left_at=new Date(d.left_at).toISOString();return d};
+  let tmr;const saveForm=async()=>{const d=formData();localStorage.setItem('ozp_draft_'+r.id,JSON.stringify({form:d,at:Date.now()}));const {error}=await sb.from('service_reports').update(d).eq('id',r.id);$('#sst').textContent=error?'Saved on this phone only (offline). It will be sent when you are online.':'Saved '+fmtT(new Date());if(!error)dueBanner()};
   F.oninput=F.onchange=()=>{clearTimeout(tmr);tmr=setTimeout(saveForm,800)};F.elements.visit_type.onchange=async()=>{await saveForm();route()};
   $('#sv').onclick=saveForm;
   // machines & checklists
@@ -492,6 +534,7 @@ async function reportPage(arg){
         localStorage.removeItem('ozp_draft_'+r.id);toast('Correction saved');location.hash='report-'+r.id}catch(e){st.textContent='Not saved: '+(e.message||e);$('#sub').disabled=false}return}
     if(!Object.keys(RM).length){st.textContent='Tick at least one machine.';return}if(!$('#sn').value.trim()||pads.sc.empty()){st.textContent='The customer needs to sign and type their name.';return}
     if(!F.elements.work_done.value.trim()){st.textContent='Please describe the work done.';return}
+    const gap=vks.filter(k=>k<=tdy&&!DL.some(e=>e.d===k&&(e.t||'').trim()));if(gap.length&&$('#sub').dataset.gap!==gap.join()){$('#sub').dataset.gap=gap.join();st.textContent='No work entry for '+gap.map(fmtD).join(', ')+'. Add it, or press Submit again to send the report without it.';return}
     $('#sub').disabled=true;st.textContent='Saving signatures…';
     try{const up=async(k,name)=>{const b=await new Promise(res=>pads[k].canvas.toBlob(res,'image/png'));const path=`${r.company_id}/signatures/${r.id}-${name}.png`;const {error}=await sb.storage.from('machine-photos').upload(path,b,{contentType:'image/png',upsert:true});if(error)throw error;return path};
       const cs=await up('sc','customer'),ts=pads.st.empty()?null:await up('st','tech');
@@ -499,6 +542,7 @@ async function reportPage(arg){
       full.customer_signer=$('#sn').value.trim();const pdf=await reportPdf(full,ms,{customer:pads.sc.canvas.toDataURL('image/png'),tech:ts?pads.st.canvas.toDataURL('image/png'):null},photos);
       const pdfPath=`${r.company_id}/reports/${SR(r.report_no)}.pdf`;const {error:pe}=await sb.storage.from('machine-photos').upload(pdfPath,pdf,{contentType:'application/pdf',upsert:true});if(pe)throw pe;
       await q(sb.from('service_reports').update({status:'submitted',customer_signer:full.customer_signer,customer_sign_path:cs,tech_sign_path:ts,pdf_path:pdfPath,signed_at:new Date().toISOString()}).eq('id',r.id),'Submit');
+      if(r.visit_id)await sb.from('service_visits').update({status:'done',updated_at:new Date().toISOString()}).eq('id',r.visit_id);
       localStorage.removeItem('ozp_draft_'+r.id);st.textContent='Sending the PDF by e-mail…';const ml=await mailReport(r.id);
       toast(ml.error?'Report submitted. E-mail not sent: '+ml.error:'Report submitted and e-mailed'+(ml.customer?'':' (no customer e-mail on the report; sent to service and support only)'));route()}
     catch(e){fail(e,'Submit');st.textContent='Could not submit. Your draft is saved; try again.';$('#sub').disabled=false}}}
