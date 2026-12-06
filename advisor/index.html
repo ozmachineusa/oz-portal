@@ -274,7 +274,8 @@ header .bar{justify-content:space-between;flex-wrap:nowrap;padding-top:10px;padd
       <h3>On this floor</h3><div id="lytList"></div>
       <div class="mp-wrap"><div class="mp-lab">Add machines <small>tick one or more</small></div><details class="mpick" id="addMp"><summary><span id="addMs">Choose machines…</span></summary><div class="mp-body"><input type="search" id="addMq" placeholder="Search model" aria-label="Search machines to add"><div class="mp-list" id="addMl"></div><div class="mp-foot"><button type="button" class="btn sm" id="addMgo" disabled>Add to the plan</button><button type="button" class="btn ghost sm" id="addMclr">Clear</button></div></div></details></div>
       <label>Add a planning block<select id="addB"><option value="">Choose…</option><option value="rack">Profile rack (20 × 4 ft)</option><option value="bench">Assembly bench (12 × 5 ft)</option><option value="glaze">Glazing / packing area (12 × 8 ft)</option><option value="store">Finished goods storage (16 × 8 ft)</option></select></label>
-      <div class="acts" style="margin-top:12px"><button class="btn sm" id="sampleA">Sample: Aluminum Set 4</button><button class="btn ghost sm" id="sampleP">Sample: PVC Set 4</button><button class="btn ghost sm" id="sampleC">Sample: Aluminum Set 5 (CNC aluminum line</button><button class="btn ghost sm" id="fromQ">Use my quote list</button><button class="btn ghost sm" id="toQ">Add this plan to my quote list</button></div>
+      <label style="margin-top:12px">Start from a ready-made set<select id="setSel"><option value="">Choose…</option></select></label>
+      <div class="acts" style="margin-top:12px"><button class="btn ghost sm" id="fromQ">Use my quote list</button><button class="btn ghost sm" id="toQ">Add this plan to my quote list</button></div>
       <div id="lytSum" style="margin-top:14px"></div>
     </aside>
   </div>
@@ -757,6 +758,7 @@ if(window.ResizeObserver)new ResizeObserver(()=>fixCtl()).observe(document.getEl
 function drawL(){
   if(!L){if(!(quote.length&&fromQuote(1)))loadSetLayout('alu4');return}
   if(fitIn())saveL();
+  const ss=$('#setSel');if(ss&&ss.options.length<2)ss.innerHTML='<option value="">Choose…</option>'+[...new Set(SETS.map(x=>x.g))].map(g=>`<optgroup label="${esc(g)}">${SETS.filter(x=>x.g===g).map(x=>`<option value="${x.k}">${esc(x.n)} · ${esc(x.cap)} frames per shift</option>`).join('')}</optgroup>`).join('');
   const qn=$('#lytNote');qn.innerHTML=quote.length&&L.qs!==qsig()?`<span>Your quote list has changed since this plan was made.</span> <button class="btn sm" id="lytUpd">Rebuild plan from quote list</button>`:'';if($('#lytUpd'))$('#lytUpd').onclick=()=>fromQuote();
   $('#shW').value=L.w;$('#vw').textContent=L.view==='photo'?'Show drawings':'Show photos';$('#shD').value=L.d;$('#clr').value=L.clr;
   const W=L.w*12,D=L.d*12,s=$('#floor');s.setAttribute('viewBox',`-30 -30 ${W+60} ${D+60}`);
@@ -804,7 +806,7 @@ function drawL(){
  const addOne=id=>{const[px,py]=free(id);L.items.push(mk(id,px,py));selK=L.items[L.items.length-1].k;const k=L.items.filter(i=>i.id===id).length,q=quote.find(x=>x.id===id);if(!q)quote.push({id,qty:1,note:''});else if(q.qty<k)q.qty=k};
  go.onclick=()=>{const ids=picked();if(!ids.length)return;ids.forEach(addOne);save();counts();L.qs=qsig();saveL();$('#addMclr').onclick();pick.open=false;toast(ids.length===1?byId[ids[0]].n+' added to the plan and your quote list':ids.length+' machines added to the plan and your quote list');drawL()};
  $('#addB').onchange=e=>{if(!e.target.value)return;L.items.push(mk(e.target.value,24,24));selK=L.items[L.items.length-1].k;e.target.value='';saveL();drawL()};
- $('#sampleA').onclick=()=>loadSetLayout('alu4');$('#sampleP').onclick=()=>loadSetLayout('pvc4');$('#sampleC').onclick=()=>loadSetLayout('alu5');$('#fromQ').onclick=()=>fromQuote();$('#toQ').onclick=syncPlanToQuote;
+ $('#setSel').onchange=e=>{const k=e.target.value;if(!k)return;e.target.value='';loadSetLayout(k)};$('#fromQ').onclick=()=>fromQuote();$('#toQ').onclick=syncPlanToQuote;
  const rot=()=>{const it=L.items.find(i=>i.k===selK);if(!it){toast('Select an item first');return}it.rot=(it.rot+90)%360;saveL();drawL()};
  const delSel=()=>{if(!selK)return;L.items=L.items.filter(i=>i.k!==selK);selK=null;saveL();drawL()};
  $('#vw').onclick=()=>{L.view=L.view==='photo'?'draw':'photo';saveL();drawL()};
