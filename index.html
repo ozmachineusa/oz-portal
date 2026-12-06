@@ -400,7 +400,8 @@ async function newRequest(mid){let pre=null;const pm=/^(parts|manual|schematic)-
     for(let i=0;i<fs.length;i++){$('#rqs').textContent=`Uploading photo ${i+1} of ${fs.length}…`;try{const {blob}=await Nameplate.shrink(fs[i]);const path=`${me.company_id}/requests/${d.id}/${i+1}.jpg`;const {error}=await sb.storage.from('machine-photos').upload(path,blob,{contentType:'image/jpeg'});if(error)throw error;d.photo_paths.push(path)}catch(x){fail(x,'Photo upload')}}
     let r;try{r=await q(sb.from('requests').insert(d).select().single(),'Request')}catch(x){btn.disabled=false;return}
     const items=[...document.querySelectorAll('.pr')].map(x=>{const i=x.querySelectorAll('input');return{request_id:r.id,part_no:i[0].value||null,description:i[1].value,qty:+i[2].value||1}}).filter(x=>x.description);
-    if(items.length)await q(sb.from('request_items').insert(items),'Parts');toast('Request sent');location.hash='requests'}}
+    try{if(items.length)await q(sb.from('request_items').insert(items),'Parts')}finally{$('#rqs').textContent='Sending your request…';try{await sb.functions.invoke('notify-request',{body:{request_id:r.id}})}catch(x){}}
+    toast('Request sent');location.hash='requests'}}
 
 /* ---------- service visit schedule ---------- */
 let schedM=null;
