@@ -265,7 +265,7 @@ header .bar{justify-content:space-between;flex-wrap:nowrap;padding-top:10px;padd
       <div class="tg"><div class="tgc">View</div><div class="tgr">
         <label class="fld">Machines<button class="tbn" id="vw">Show photos</button></label>
         <label class="fld">Zoom<span class="zb"><button class="tbn sq" id="zOut" aria-label="Zoom out">−</button><button class="tbn" id="zFit">Fit</button><button class="tbn sq" id="zIn" aria-label="Zoom in">+</button></span></label><span id="zLab" hidden></span></div></div>
-      <a class="tg tpdf" href="#report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg><span>Plan &amp; site <br>requirements (PDF)</span></a>
+      <a class="tg tpdf" href="#report" onclick="window.__repSrc='plan'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg><span>Plan &amp; site <br>requirements (PDF)</span></a>
     </div>
     <p class="tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg><span>Drag a machine to move it. Point at it (or tap it) to see <b>Rotate</b> and <b>Remove</b> on the machine, or remove it from the list on the right. Each turn is 90°; switch to photos to see which way a machine faces.</span></p>
     <div id="lytNote" class="lyt-note"></div><div class="floor" id="floorWrap"><svg id="floor" role="img" aria-label="Shop floor plan"></svg></div>
@@ -701,7 +701,7 @@ function renderQuote(){
      <div class="row"><span>Connected power (from sheets)</span><b>${kw.toFixed(1)} kW</b></div>
      <div class="row"><span>Compressed air use</span><b>${cfm.toFixed(1)} CFM at 100 psi</b></div>
      <div class="row"><span>Supply</span><b>${[...volt].join(' · ')||'—'}</b></div>
-     <p class="help" style="margin-top:10px">Sum of the technical-sheet values for the machines on your list. ${unk.length?'Power not listed for: '+esc(unk.join(', '))+'. ':''}Our team confirms the electrical and air plan before installation.</p><a class="btn sm" href="#report" style="margin-top:6px">Plan &amp; site requirements (PDF)</a></div>`;
+     <p class="help" style="margin-top:10px">Sum of the technical-sheet values for the machines on your list. ${unk.length?'Power not listed for: '+esc(unk.join(', '))+'. ':''}Our team confirms the electrical and air plan before installation.</p><a class="btn sm" href="#report" style="margin-top:6px" onclick="window.__repSrc='quote'">Plan &amp; site requirements (PDF)</a></div>`;
   }
   if(sent){$('#qForm').innerHTML=`<div class="sent"><h2>Request ready for sales</h2><p style="color:var(--mute)">In the live version this goes to sales@ozmachineusa.com and a copy to ${esc(sent.email)}. This prototype does not send it.</p><pre id="mail">${esc(sent.text)}</pre><div class="acts"><button class="btn" id="cp">Copy text</button><button class="btn ghost" id="nw">Start a new request</button></div></div>`;
     $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(sent.text);toast('Copied')}catch(e){toast('Select the text to copy')}};$('#nw').onclick=()=>{sent=null;renderQuote()};return}
@@ -899,7 +899,13 @@ const VIEWS=['advisor','machines','compare','layout','parts','quote','meeting','
 /* ---------- report (plan + site requirements, PDF) ---------- */
 const SHEET='Not listed on sheet';
 const swSplit=d=>{const i=d.lastIndexOf(' · ');return i>0&&/\blb\b/.test(d.slice(i))?[d.slice(0,i),d.slice(i+3)]:[d]};
-function repRows(){return quote.map(q=>{const m=byId[q.id];const amp=((m.p||'').match(/([\d.]+)\s*A\b/)||[])[1];const psi=((m.a||'').match(/(\d+)\s*psi/)||[])[1];
+function planCount(P){const n={};(P?P.items:[]).filter(i=>!BLK[i.id]&&byId[i.id]).forEach(i=>n[i.id]=(n[i.id]||0)+1);return n}
+function repSrc(){return window.__repSrc==='plan'&&repPlan()?'plan':'quote'}
+function repItems(){if(repSrc()!=='plan')return quote;return Object.entries(planCount(repPlan())).map(([id,qty])=>({id,qty,note:(quote.find(q=>q.id===id)||{}).note||''}))}
+function repDiff(){const P=repPlan();if(!P)return null;const n=planCount(P),lab=(id,k)=>(k>1?k+' × ':'')+byId[id].n,onlyQ=[],onlyP=[];
+  quote.forEach(q=>{const k=q.qty-(n[q.id]||0);if(k>0)onlyQ.push(lab(q.id,k))});Object.entries(n).forEach(([id,k])=>{const d=k-((quote.find(q=>q.id===id)||{}).qty||0);if(d>0)onlyP.push(lab(id,d))});
+  return onlyQ.length||onlyP.length?{onlyQ,onlyP}:null}
+function repRows(){return repItems().map(q=>{const m=byId[q.id];const amp=((m.p||'').match(/([\d.]+)\s*A\b/)||[])[1];const psi=((m.a||'').match(/(\d+)\s*psi/)||[])[1];
   const none=!m.p&&!m.v&&!m.a;return{id:q.id,n:m.n,s:m.s,qty:q.qty,note:q.note||'',none,pw:none?(m.nu||m.np?NU:'None listed'):m.p||SHEET,kw:m.kw||0,amp:amp?+amp:0,v:none?'—':m.v||SHEET,air:none?(m.nu?NU:'None listed'):m.a||SHEET,cfm:m.cfm||0,psi:psi?+psi:0,noAir:/Not required/i.test(m.a||''),d:m.d||SHEET}})}
 function repTot(R){const t={kw:0,cfm:0,amp:0,psi:0,noKw:[],noAmp:[],noAir:[],volt:{}};R.forEach(r=>{if(r.none)return;if(r.kw)t.kw+=r.kw*r.qty;else t.noKw.push(r.n);if(r.amp)t.amp+=r.amp*r.qty;else t.noAmp.push(r.n);if(r.cfm)t.cfm+=r.cfm*r.qty;else if(!r.noAir)t.noAir.push(r.n);if(r.psi)t.psi=Math.max(t.psi,r.psi);if(r.v!==SHEET&&r.v!=='—')t.volt[r.v]=(t.volt[r.v]||0)+r.qty});return t}
 const fmt=n=>(+n.toFixed(2)).toLocaleString('en-US');
@@ -921,13 +927,14 @@ function repWho(){const f=store.get('form',{}),mt=store.get('meet',{});return{f,
 const NOTE1='Values are taken from the OZ MACHINE technical sheet of each machine. Power and current are per machine as listed; the totals are a planning guide, not a service or breaker size.';
 const NOTE2='Preliminary: Oz Machine USA confirms the electrical and compressed-air plan with your electrician before installation. This document is not a quote; prices depend on options and installation.';
 let dlNS;
-function renderReport(){const R=repRows(),t=repTot(R),P=repPlan(),w=repWho(),el=$('#rp');
+function renderReport(){const R=repRows(),t=repTot(R),P=repPlan(),w=repWho(),el=$('#rp'),src=repSrc(),dif=repDiff();
   if(!R.length&&!P){el.innerHTML='<div class="empty">Add machines to your <a href="#quote">quote list</a> or plan a <a href="#layout">shop layout</a> first.</div>';$('#rpActs').hidden=true;return}
   $('#rpActs').hidden=false;
   const cust=[w.f.name,w.f.company,[w.f.state,w.f.country].filter(Boolean).join(', ')].filter(Boolean);
   const vlist=Object.entries(t.volt).map(([v,n])=>`${esc(v)} <span class="mu">(${n} machine${n>1?'s':''})</span>`).join('<br>');
   el.innerHTML=`<div class="ph"><div class="lg">OZ MACHINE <span>USA</span></div><div class="pt"><b>Plan &amp; site requirements</b><span>${esc(w.date)}</span></div></div>
    <div class="pm"><div><span>Prepared for</span><b>${cust.length?esc(cust.join(' · ')):'<i class="mu">Add your name and company on the quote list</i>'}</b></div><div><span>Prepared by</span><b>Oz Machine USA${w.rep?' · '+esc(w.rep):''}</b></div></div>
+   ${dif?`<p class="wn">${src==='plan'?`This list shows the machines on your shop layout.${dif.onlyQ.length?' On your quote list but not on the plan: '+esc(dif.onlyQ.join(', '))+'.':''}${dif.onlyP.length?' On the plan but not on your quote list: '+esc(dif.onlyP.join(', '))+'.':''} <a href="#" id="rpSw">Show the quote list instead</a>`:`This list shows your quote list, which differs from your shop layout.${dif.onlyQ.length?' Not on the plan: '+esc(dif.onlyQ.join(', '))+'.':''}${dif.onlyP.length?' On the plan but not on your quote list: '+esc(dif.onlyP.join(', '))+'.':''} <a href="#" id="rpSw">Show the machines on the plan instead</a>`}</p>`:''}
    ${R.length?`<h3>Machines and utility requirements</h3><div class="scroll"><table class="rt"><thead><tr><th>Qty</th><th>Machine</th><th>Electrical (sheet)</th><th>Supply</th><th>Current</th><th>Compressed air</th><th>Size · weight</th></tr></thead><tbody>
    ${R.map(r=>`<tr><td class="rn">${r.qty}</td><td><b>${esc(r.n)}</b><div class="mu">${esc(r.s)}</div>${r.note?`<div class="nt">Note: ${esc(r.note)}</div>`:''}</td><td>${esc(r.pw)}</td><td${r.v===SHEET?'':' style="white-space:nowrap"'}>${esc(r.v)}</td><td class="rn">${r.amp?fmt(r.amp)+' A':'—'}</td><td>${esc(r.air)}</td><td>${swSplit(r.d).map(x=>`<span style="white-space:nowrap">${esc(x)}</span>`).join('<br>')}</td></tr>`).join('')}
    </tbody></table></div>
@@ -935,8 +942,9 @@ function renderReport(){const R=repRows(),t=repTot(R),P=repPlan(),w=repWho(),el=
     <div><span>Sum of listed currents</span><b>${fmt(t.amp)} A</b><small>${t.noAmp.length?'Current not listed for: '+esc(t.noAmp.join(', ')):'All machines included'}</small></div>
     <div><span>Compressed air</span><b>${fmt(t.cfm)} CFM${t.psi?' at '+t.psi+' psi':''}</b><small>${t.noAir.length?'CFM not listed for: '+esc(t.noAir.join(', ')):'Machines without air need are excluded'}</small></div>
     <div><span>Power supplies needed</span><b class="sm">${vlist||'—'}</b></div></div>`:''}
-   ${P?`<h3>Shop layout</h3>${P.qs!==qsig()?'<p class="wn">This plan was made from a different quote list. Rebuild it on the <a href="#layout">Layout</a> page if the machines changed.</p>':''}<div class="pl">${planSVG(P)}</div><p class="mu">${esc(planSum(P).txt)}. Dashed lines are working zones; shaded blocks are planning blocks (racks, benches, storage).</p>`:'<p class="mu">No shop layout yet. Plan one on the <a href="#layout">Layout</a> page to include it.</p>'}
+   ${P?`<h3>Shop layout</h3><div class="pl">${planSVG(P)}</div><p class="mu">${esc(planSum(P).txt)}. Dashed lines are working zones; shaded blocks are planning blocks (racks, benches, storage).</p>`:'<p class="mu">No shop layout yet. Plan one on the <a href="#layout">Layout</a> page to include it.</p>'}
    <p class="fn">${NOTE1}<br>${NOTE2}</p><p class="fn"><b>Oz Machine USA</b> · sales@ozmachineusa.com · +1 833-390-0060 · ozmachineusa.com</p>`;
+  if($('#rpSw'))$('#rpSw').onclick=e=>{e.preventDefault();window.__repSrc=src==='plan'?'quote':'plan';renderReport()};
   $('#rpMsg').textContent='';
 }
 function repText(){const R=repRows(),t=repTot(R),P=repPlan(),w=repWho(),ln=['OZ MACHINE USA – Plan & site requirements – '+w.date,''];
@@ -977,7 +985,7 @@ async function buildPdf(){await loadJs('lib/jspdf.umd.min.js');await loadJs('lib
     doc.setFillColor(...(d.blk?[236,238,241]:[246,217,218]));doc.setDrawColor(...(d.blk?[154,158,168]:INK));doc.setLineWidth(.8);doc.rect(X(it.x),Y(it.y),d.l*k,d.w*k,'FD');
     doc.setFont('helvetica',d.blk?'normal':'bold');let fs=Math.min(9,Math.max(5,d.l*k/(d.nm.length*.55)));doc.setFontSize(fs);doc.setTextColor(...INK);doc.text(pt(d.nm),X(it.x+d.l/2),Y(it.y+d.w/2)+fs*.35,{align:'center'})});
    const s=planSum(P);doc.setFont('helvetica','normal');doc.setFontSize(8.5);doc.setTextColor(...INK);doc.text(pt(s.txt),36,612-66);doc.setTextColor(...GR);doc.setFontSize(7.6);doc.text('Drawn to scale from each technical sheet footprint. Dashed lines are working zones; grey blocks are planning blocks (racks, benches, storage).',36,612-54);
-   if(P.qs!==qsig()){doc.setTextColor(...RED);doc.text('Note: this plan was made from a different quote list.',36,612-42)}}
+   if(repSrc()==='quote'&&repDiff()){doc.setTextColor(...RED);doc.text('Note: the machine list on page 1 is the quote list; it differs from the machines on this plan.',36,612-42)}}
   const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight();doc.setDrawColor(220,221,225);doc.setLineWidth(.5);doc.line(36,H-34,W-36,H-34);doc.setFont('helvetica','normal');doc.setFontSize(7.6);doc.setTextColor(...GR);doc.text('Oz Machine USA · sales@ozmachineusa.com · +1 833-390-0060 · ozmachineusa.com',36,H-22);doc.text('Page '+i+' of '+n,W-36,H-22,{align:'right'})}
   return doc}
 function repFile(){const f=store.get('form',{});const c=(f.company||'').replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-');return'OZ-MACHINE-USA-Plan'+(c?'-'+c:'')+'-'+new Date().toISOString().slice(0,10)+'.pdf'}
