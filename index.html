@@ -5,15 +5,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OZ MACHINE USA Portal</title>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#131418">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#080C14">
 <link rel="icon" href="icons/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="OZ Portal"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: plain, practical shop-floor tool. IDEA: the machine nameplate and the service report clipboard.
-   PICTURE: machine photos on cards; the signature pad. COLOUR and TYPE: OZ MACHINE USA dark #1A1B1F, red #E31F26, Roboto.
+   PICTURE: machine photos on cards; the signature pad. COLOUR and TYPE: portal ground black-navy #0C111C (since 05.12.2026; site brand dark is #1A1B1F), red #E31F26, Roboto.
    LAYOUT: one column on phones (technicians), cards grid on desktop. */
-:root{color-scheme:dark;--bg:#1A1B1F;--hd:#131418;--panel:#202126;--panel2:#2D2F35;--line:#3A3C43;--ink:#fff;--mute:#B9BCC4;--red:#E31F26;--ok:#5fc98a;--warn:#f5a524}
+:root{color-scheme:dark;--bg:#0C111C;--hd:#080C14;--panel:#131A28;--panel2:#1D2637;--line:#2A3447;--ink:#fff;--mute:#B9BCC4;--red:#E31F26;--ok:#5fc98a;--warn:#f5a524}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,system-ui,sans-serif;overflow-x:clip}
 a{color:#ff6b70}
@@ -22,11 +22,11 @@ header{position:sticky;top:0;z-index:5;background:var(--hd);border-bottom:1px so
 .logo{font-weight:900;font-size:20px;letter-spacing:.02em;color:#fff;text-decoration:none}.logo span{color:var(--mute)}
 .menu{background:var(--hd);border-top:1px solid var(--line)}.menu[hidden]{display:none}
 .menu nav{max-width:1180px;margin:auto;padding:0 16px;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.menu nav::-webkit-scrollbar{display:none}
-.menu nav a{flex:none;display:flex;align-items:center;color:#D4D6DC;text-decoration:none;padding:0 16px;min-height:44px;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;border-bottom:3px solid transparent;border-left:1px solid #24262b;transition:background .12s,color .12s}
-.menu nav a:last-child{border-right:1px solid #24262b}
+.menu nav a{flex:none;display:flex;align-items:center;color:#D4D6DC;text-decoration:none;padding:0 16px;min-height:44px;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;border-bottom:3px solid transparent;border-left:1px solid #18202F;transition:background .12s,color .12s}
+.menu nav a:last-child{border-right:1px solid #18202F}
 .menu nav a.on{color:#fff;background:var(--bg);border-bottom-color:var(--red)}
 @media(hover:hover){.menu nav a:hover{color:#fff;background:var(--red)}}
-.menu nav a:focus-visible{color:#fff;background:#2B2D34;outline:2px solid #2F7DE1;outline-offset:-2px}
+.menu nav a:focus-visible{color:#fff;background:#1C2536;outline:2px solid #2F7DE1;outline-offset:-2px}
 .who{color:var(--mute);font-size:14px;display:flex;gap:10px;align-items:center}
 main{max-width:1180px;margin:auto;padding:24px 16px 80px}
 h1{font-size:clamp(26px,4vw,38px);line-height:1.1;margin:6px 0 8px}h2{font-size:22px;margin:26px 0 10px}h3{margin:0 0 6px;font-size:18px}
@@ -43,7 +43,7 @@ textarea{min-height:84px;resize:vertical}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 .mc{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#fff;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.mc:hover{border-color:var(--red)}.mc img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#16171b;padding:10px}.mc div{padding:10px 14px 14px}
+.mc:hover{border-color:var(--red)}.mc img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#0A0E17;padding:10px}.mc div{padding:10px 14px 14px}
 .mu{color:var(--mute);font-size:14px}.sm{font-size:13px}
 .pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--panel2);color:#fff}
 .pill.new{background:var(--red)}.pill.draft{background:var(--warn);color:#111}.pill.ok{background:var(--ok);color:#111}
@@ -69,13 +69,13 @@ video{width:100%;max-width:480px;border-radius:10px;background:#000}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#111;padding:10px 16px;border-radius:8px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}#toast.on{opacity:1}
 @media(max-width:600px){.bar{gap:6px;padding:8px 12px}.menu nav{padding:0 4px}.menu nav a{padding:0 12px;min-height:42px;font-size:12px}.who{font-size:13px;gap:6px}.logo img{height:36px!important}.who .btn.sm{padding:6px 10px}.who .nm{max-width:21vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;vertical-align:bottom}main{padding-top:16px}}
 html.tonb{--bg:#2B3036;--hd:#22262B;--panel:#343A41;--panel2:#3E454D;--line:#4A515A}
-.ptag{margin-left:12px;padding:9px 0 9px 12px;border-left:1px solid #3a3c43;font:700 12px/1 Roboto,system-ui,sans-serif;letter-spacing:.24em;color:#B9BCC4;white-space:nowrap}
+.ptag{margin-left:12px;padding:9px 0 9px 12px;border-left:1px solid var(--line);font:700 12px/1 Roboto,system-ui,sans-serif;letter-spacing:.24em;color:#B9BCC4;white-space:nowrap}
 @media(max-width:560px){.ptag{display:none}}
 b.tdy{color:#ff6b70}.vl{display:none}
 @media(max-width:600px){table.vt,table.vt tbody,table.vt tr,table.vt td{display:block;width:auto}table.vt tr:first-child{display:none}table.vt tr{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--panel)}table.vt td{border:0;padding:3px 0;white-space:normal!important}table.vt td:first-child br{display:none}table.vt td:first-child b{margin-right:8px}table.vt td:last-child{margin-top:10px}table.vt td:last-child .btn{width:100%;min-height:44px}.vl{display:inline;color:var(--mute)}}
-.lib{margin-bottom:14px}.libh{display:flex;gap:14px;align-items:center;margin-bottom:12px}.libh img{width:92px;height:62px;object-fit:contain;background:#101114;border-radius:8px;flex:none}
+.lib{margin-bottom:14px}.libh{display:flex;gap:14px;align-items:center;margin-bottom:12px}.libh img{width:92px;height:62px;object-fit:contain;background:#070A12;border-radius:8px;flex:none}
 .dls{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}.dl{width:100%;text-align:left;display:grid;gap:2px;padding:10px 12px 10px 40px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E31F26' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11m0 0l-4-4m4 4l4-4M5 19h14'/%3E%3C/svg%3E") 12px center/18px no-repeat;color:#fff;font:inherit;cursor:pointer}
-.dl:hover,.dl:focus-visible{border-color:#6b6e78;background-color:#24262b}.dl .dt{font-weight:500}.dl .dm{font-size:13px;color:var(--mute)}
+.dl:hover,.dl:focus-visible{border-color:#6b6e78;background-color:#18202F}.dl .dt{font-weight:500}.dl .dm{font-size:13px;color:var(--mute)}
 .schs{display:flex;gap:8px;align-items:stretch;margin:0 0 8px}.schs select{flex:1;min-width:0;margin:0}.schs .btn{flex:none}
 .drop{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;border:2px dashed var(--line);border-radius:10px;padding:22px 14px;cursor:pointer;color:var(--mute);text-align:center}.drop.over,.drop:hover{border-color:var(--red);color:#fff}.drop input{position:absolute;opacity:0;width:1px;height:1px}.drop:focus-within{outline:2px solid #2F7DE1;outline-offset:2px}
 table.bt td{vertical-align:top}table.bt select,table.bt input{min-width:130px;padding:8px}table.bt input[data-k=title]{min-width:230px}table.bt select.need{border-color:var(--red)}.mchips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px}.mchip{display:inline-flex;align-items:center;gap:2px;background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:2px 4px 2px 10px;font-size:13px;white-space:nowrap}.mchip button{background:none;border:0;color:var(--mute);font-size:16px;line-height:1;cursor:pointer;padding:2px 6px;border-radius:99px}.mchip button:hover{color:#fff;background:var(--red)}tr.bdone{opacity:.6}.bad{color:#ff6b70}.needf{outline:2px solid #ff6b70;outline-offset:2px}#sst.bad{font-size:15px;font-weight:700}.okm{color:#4cc38a;font-weight:700}
@@ -243,7 +243,7 @@ async function machinePage(id){
    <div class="two" style="align-items:start;gap:20px"><div><div class="rule"></div><h1>${esc(mName(m.model_id))}</h1><p class="lede">${esc(MB[m.model_id]?.c||'')}</p>
     <table><tr><th>Serial no.</th><td>${esc(m.serial_no||'—')}</td></tr>${m.production_year?`<tr><th>Production year</th><td>${m.production_year}</td></tr>`:''}<tr><th>Installed</th><td>${fmtD(m.install_date)}</td></tr>${npRows(m.nameplate)}<tr><th>Location</th><td>${esc(m.location_note||'—')}</td></tr><tr><th>Status</th><td>${esc(m.status)}</td></tr></table>
     <div class="acts">${isTeam()?`<a class="btn" href="#report-new-${m.company_id}-${m.id}">New service report</a><button class="btn ghost" id="edm">Edit machine</button>${isAdmin()?'<button class="btn ghost" id="delm">Delete machine</button>':''}`:`<a class="btn" href="#newreq-${m.id}">Request service or parts</a>`}</div><div id="edbox"></div></div>
-    <div><img src="${mImg(m.model_id)}" alt="" style="width:100%;border-radius:10px;background:#101114" onerror="this.remove()"></div></div>
+    <div><img src="${mImg(m.model_id)}" alt="" style="width:100%;border-radius:10px;background:#070A12" onerror="this.remove()"></div></div>
    <h2>Documents</h2>${D.length?`${DKS.length>1?`<label style="max-width:360px;margin-bottom:10px">Show<select id="dkf" onchange="document.querySelectorAll('#mdt tr[data-k]').forEach(r=>r.hidden=!!this.value&&r.dataset.k!==this.value)"><option value="">All documents (${D.length})</option>${DKS.map(k=>`<option value="${k}">${esc(DKN[k]||lab(k))} (${D.filter(d=>d.kind===k).length})</option>`).join('')}</select></label>`:''}<div class="scroll"><table id="mdt"><tr><th>Document</th><th>Type</th><th>Language</th><th>Version</th><th></th></tr>${D.map(d=>`<tr data-k="${d.kind}"><td>${esc(d.title)}</td><td>${esc(DKN[d.kind]||lab(d.kind))}</td><td>${esc(lng(d))}</td><td>${esc(d.version||'')}</td><td><button class="btn sm" data-doc="${d.id}">Download</button></td></tr>`).join('')}</table></div>`:'<div class="empty">Documents for this machine will appear here.</div>'}
    <h2>Service reports</h2>${R.length?`<div class="scroll"><table><tr><th>Report</th><th>Type</th><th>Date</th><th></th></tr>${R.map(r=>`<tr><td><a href="#report-${r.id}">${SR(r.report_no)}</a> ${r.status==='draft'?'<span class="pill draft">draft</span>':''}</td><td>${esc(lab(r.visit_type))}</td><td>${fmtD(r.visit_date)}</td><td>${r.pdf_path?`<button class="btn ghost sm" data-pdf="${esc(r.pdf_path)}">PDF</button>`:''}</td></tr>`).join('')}</table></div>`:'<div class="empty">No service reports yet.</div>'}
    <h2>History</h2>${hist.length?`<table>${hist.map(h=>`<tr><td style="white-space:nowrap">${fmtD(h.done_on)}</td><td><b>${esc(lab(h.kind))}</b> · ${esc(h.summary)}${h.details?`<div class="mu sm">${esc(h.details)}</div>`:''}</td></tr>`).join('')}</table>`:'<div class="empty">No history yet.</div>'}
