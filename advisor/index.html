@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OZ MACHINE USA Portal | Machine Advisor</title>
 <link rel="icon" href="../icons/favicon-32.png" sizes="32x32">
-<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#080C14"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#07090E"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="OZ Portal"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -13,15 +13,15 @@
 /* VOICE: a shipped sales tool from Oz Machine USA — calm, exact, industrial.
    IDEA: the shop floor plan — each process step is a station on the line.
    PICTURE: the working advisor itself, then the recommended line as stations with machine photos.
-   COLOUR and TYPE: portal ground black-navy #0C111C, panels #131A28 (since 05.12.2026; site brand ground is #1A1B1F), red #E31F26, grey #B9BCC4; Roboto.
+   COLOUR and TYPE: portal ground black-navy #0B0E14, panels #121722 (since 05.12.2026; site brand ground is #1A1B1F), red #E31F26, grey #B9BCC4; Roboto.
    LAYOUT: top bar with four views; one column questionnaire; cards grid; compare table; quote list with site prep. */
-:root{color-scheme:dark;--bg:#0C111C;--panel:#131A28;--panel2:#1D2637;--line:#2A3447;--ink:#fff;--mute:#B9BCC4;--red:#E31F26;--ok:#5fc98a}
+:root{color-scheme:dark;--bg:#0B0E14;--panel:#121722;--panel2:#1B2230;--line:#283142;--ink:#fff;--mute:#B9BCC4;--red:#E31F26;--ok:#5fc98a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Roboto,system-ui,Arial,sans-serif;overflow-x:clip}
 a{color:#fff}
 button{font:inherit;cursor:pointer}
 .proto{background:#2a1416;color:#f3c6c8;font-size:13px;text-align:center;padding:6px 16px}
-header{position:sticky;top:0;z-index:20;background:rgba(12,17,28,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:20;background:rgba(11,14,20,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
 .bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:12px max(4vw,16px);flex-wrap:wrap}
 .logo{font-weight:900;letter-spacing:.02em;font-size:20px;white-space:nowrap}.logo span{color:var(--mute);font-weight:700}
 nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}
@@ -130,7 +130,7 @@ input,select,textarea{background:var(--bg);border:1px solid var(--line);color:#f
 .toast.on{opacity:1}
 .lyt{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
 .lyt-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px}.lyt-bar label{width:130px}.lyt-bar input{padding:8px 10px}
-.floor{background:#090D16;border:1px solid var(--line);border-radius:10px;padding:10px;overflow:auto;max-height:78vh;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.floor{background:#080A10;border:1px solid var(--line);border-radius:10px;padding:10px;overflow:auto;max-height:78vh;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .floor svg{width:100%;height:auto;display:block;user-select:none;-webkit-user-select:none}.floor .it{touch-action:none;cursor:grab}
 .gsec{grid-column:1/-1;margin:14px 0 0;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:8px}.gsec:first-child{margin-top:0}
 .tb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.62fr);gap:10px;align-items:stretch;margin-bottom:8px}
@@ -138,7 +138,7 @@ input,select,textarea{background:var(--bg);border:1px solid var(--line);color:#f
 .tgc{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#fff}
 .tgr{display:flex;flex-wrap:nowrap;gap:8px;align-items:flex-end}
 .fld{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mute);width:auto;margin:0}
-.inp{display:flex;align-items:center;background:#070A12;border:1px solid #4a4d55;border-radius:6px;padding:0 7px;height:40px}.inp:focus-within{border-color:#fff}
+.inp{display:flex;align-items:center;background:#06080D;border:1px solid #4a4d55;border-radius:6px;padding:0 7px;height:40px}.inp:focus-within{border-color:#fff}
 .inp input{width:42px;background:none;border:0;outline:0;color:#fff;font:700 16px Roboto,sans-serif;padding:0;margin:0;text-align:right;-moz-appearance:textfield}.inp input::-webkit-outer-spin-button,.inp input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .inp i{font-style:normal;color:var(--mute);font-size:13px;margin-left:5px}
 .tbn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:40px;padding:0 14px;border-radius:20px;border:1px solid #5a5d66;background:var(--panel2);color:#fff;font:700 14px Roboto,sans-serif;cursor:pointer;white-space:nowrap}.tbn:hover{background:var(--line);border-color:#fff}.tbn:active{transform:translateY(1px)}
@@ -175,17 +175,17 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:24px 16px 90px
 .set .sh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-end}.set h3{margin:0;font-size:24px}.sk{display:flex;gap:18px;flex-wrap:wrap}.sk b{display:block;font-size:20px}.sk span{font-size:12px;color:var(--mute)}
 .sm-list{list-style:none;padding:0;margin:16px 0 8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;counter-reset:n}.sm-list li{counter-increment:n}
 .sm-list .chip{width:100%;display:flex;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--panel2);border-radius:8px;padding:6px 10px 6px 6px;color:#fff;text-align:left;cursor:pointer;min-height:56px;font:inherit}.sm-list .chip:hover,.sm-list .chip:focus-visible{border-color:#E31F26}
-.sm-list .chip img{width:56px;height:42px;object-fit:cover;border-radius:4px;flex:none;background:#070A12}.sm-list .chip b{display:block;font-size:14px}.sm-list .chip small{color:var(--mute);font-size:12px}
+.sm-list .chip img{width:56px;height:42px;object-fit:cover;border-radius:4px;flex:none;background:#06080D}.sm-list .chip b{display:block;font-size:14px}.sm-list .chip small{color:var(--mute);font-size:12px}
 .sm-list .chip span::before{content:counter(n,decimal-leading-zero);color:#E31F26;font-weight:900;font-size:12px;display:block}
 
 header .bar{justify-content:space-between;flex-wrap:nowrap;padding-top:10px;padding-bottom:10px}
-.menu{background:#080C14;border-top:1px solid var(--line)}
+.menu{background:#07090E;border-top:1px solid var(--line)}
 .menu nav{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px);display:flex;gap:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.menu nav::-webkit-scrollbar{display:none}
-.menu nav a{flex:none;color:#D4D6DC;padding:0 16px;min-height:46px;border-radius:0;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;border-bottom:3px solid transparent;border-left:1px solid #18202F}
-.menu nav a:last-of-type{border-right:1px solid #18202F}
+.menu nav a{flex:none;color:#D4D6DC;padding:0 16px;min-height:46px;border-radius:0;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;border-bottom:3px solid transparent;border-left:1px solid #161B27}
+.menu nav a:last-of-type{border-right:1px solid #161B27}
 .menu nav a{transition:background .12s,color .12s}
 @media(hover:hover){.menu nav a:hover{color:#fff;background:var(--red)}.menu nav a.on:hover{background:var(--red)}}
-.menu nav a:focus-visible{color:#fff;background:#1C2536;outline:2px solid #2F7DE1;outline-offset:-2px}
+.menu nav a:focus-visible{color:#fff;background:#1A2130;outline:2px solid #2F7DE1;outline-offset:-2px}
 .menu nav a.on{color:#fff;background:var(--bg);border-bottom-color:var(--red)}
 .menu nav a[hidden]{display:none}
 @media(max-width:640px){.menu nav a{padding:0 12px;min-height:42px;font-size:12px}header .bar .btn.sm{padding:6px 10px}}
@@ -204,7 +204,7 @@ header .bar{justify-content:space-between;flex-wrap:nowrap;padding-top:10px;padd
 .mp-body input[type=search]{padding:8px 10px;font-size:15px}
 .mp-list{max-height:300px;overflow:auto;margin:8px 0;padding-right:4px}
 .mp-g{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);padding:10px 4px 4px;border-bottom:1px solid var(--line)}
-.mp-o{display:flex;align-items:center;gap:10px;padding:8px 4px;font-size:15px;color:#fff;cursor:pointer;border-radius:4px}.mp-o:hover{background:#18202F}
+.mp-o{display:flex;align-items:center;gap:10px;padding:8px 4px;font-size:15px;color:#fff;cursor:pointer;border-radius:4px}.mp-o:hover{background:#161B27}
 .mp-o input{width:18px;height:18px;padding:0;flex:none;accent-color:var(--red)}
 .mp-o[hidden],.mp-g[hidden]{display:none}
 .mp-foot{display:flex;gap:8px;flex-wrap:wrap}.mp-foot .btn:first-child{flex:1}
@@ -765,8 +765,8 @@ function drawL(){
     return`<g class="ctl" data-x="${it.x+d.l}" data-t="${it.y}" data-b="${it.y+d.w}"><rect x="-52" y="-15" width="64" height="30" fill="transparent"/>`+
      `<g data-act="rot"><title>Rotate 90°</title><circle cx="-37" cy="0" r="15" fill="#3a3c43" stroke="#fff" stroke-width="1.4"/>${ic(-37,'M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5')}</g>`+
      `<g data-act="del"><title>Remove from plan</title><circle cx="-3" cy="0" r="15" fill="#3a3c43" stroke="#fff" stroke-width="1.4"/>${ic(-3,'M6 6l12 12M18 6L6 18')}</g></g>`};
-  for(let x=0;x<=W;x+=12)g+=`<line x1="${x}" y1="0" x2="${x}" y2="${D}" stroke="${x%120?'#161D2C':'#263147'}" stroke-width="${x%120?1:2}"/>`;
-  for(let y=0;y<=D;y+=12)g+=`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="${y%120?'#161D2C':'#263147'}" stroke-width="${y%120?1:2}"/>`;
+  for(let x=0;x<=W;x+=12)g+=`<line x1="${x}" y1="0" x2="${x}" y2="${D}" stroke="${x%120?'#141924':'#232B3B'}" stroke-width="${x%120?1:2}"/>`;
+  for(let y=0;y<=D;y+=12)g+=`<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="${y%120?'#141924':'#232B3B'}" stroke-width="${y%120?1:2}"/>`;
   g+=`<rect x="0" y="0" width="${W}" height="${D}" fill="none" stroke="#B9BCC4" stroke-width="4"/>`;
   for(let x=0;x<=W;x+=120)g+=`<text x="${x}" y="-10" fill="#B9BCC4" font-size="16" text-anchor="middle">${x/12}′</text>`;
   for(let y=120;y<=D;y+=120)g+=`<text x="-8" y="${y+5}" fill="#B9BCC4" font-size="16" text-anchor="end">${y/12}′</text>`;
