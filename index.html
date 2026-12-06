@@ -107,7 +107,9 @@ const PHT={before:'Before',after:'After',damage:'Damage / fault',installation:'I
 const fmtT=d=>d?new Date(d).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):'—';
 const ymd=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 /* the calendar days a visit covers (multi-day visits run on consecutive days) */
-const vDays=v=>{const x=new Date(v.starts_at),o=[];for(let i=0;i<(v.days||1);i++)o.push(new Date(x.getFullYear(),x.getMonth(),x.getDate()+i));return o};
+const vDays=v=>{const x=new Date(v.starts_at),off=v.off_days||[],o=[];for(let i=0;i<(v.days||1);i++){const d=new Date(x.getFullYear(),x.getMonth(),x.getDate()+i);if(i===0||!off.includes(ymd(d)))o.push(d)}return o};
+const dShort=k=>{const [y,m,d]=String(k).split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})};
+const vSpan=v=>{if((v.days||1)<2)return'';const ds=vDays(v),off=(v.off_days||[]).filter(k=>k!==ymd(v.starts_at));return`${ds.length} day${ds.length>1?'s':''}, to ${fmtD(ymd(ds[ds.length-1]))}${off.length?` · no work on ${off.length>4?off.length+' days':off.map(k=>dShort(k).replace(',','')).join(', ')}`:''}`};
 /* visit days up to today that have no entry in the service form yet. all=true: every technician (office view) */
 async function dueForms(all){const t0=new Date();t0.setHours(0,0,0,0);
   let vq=sb.from('service_visits').select('*, companies(name)').in('status',['scheduled','done']).gte('starts_at',new Date(t0.getTime()-45*864e5).toISOString()).lt('starts_at',new Date(t0.getTime()+864e5).toISOString());
@@ -407,9 +409,9 @@ async function schedulePage(newCid){if(!schedM){schedM=new Date();schedM.setDate
   const [vs,cs,ts]=await Promise.all([q(sb.from('service_visits').select('*, companies(name,city,state)').gte('starts_at',from.toISOString()).order('starts_at').limit(500),'Visits'),
     q(sb.from('companies').select('id,name').order('name'),'Customers'),q(sb.from('profiles').select('id,full_name,email,role').in('role',['tech','staff','admin']).is('disabled_at',null).order('full_name'),'Team')]);
   const tn=id=>{const t=ts.find(x=>x.id===id);return t?(t.full_name||t.email):'—'};const now=Date.now();
-  const up=vs.filter(v=>v.status==='scheduled'&&vDays(v)[(v.days||1)-1].getTime()>now-2*864e5),past=vs.filter(v=>!up.includes(v)).reverse();
+  const up=vs.filter(v=>v.status==='scheduled'&&vDays(v).at(-1).getTime()>now-2*864e5),past=vs.filter(v=>!up.includes(v)).reverse();
   const vActs=v=>`${v.status==='scheduled'?`<a class="btn sm" href="#report-visit-${v.id}">Service form</a> <button type="button" class="btn ghost sm" data-vd="${v.id}">Done</button> <button type="button" class="btn ghost sm" data-ve="${v.id}">Edit</button> <button type="button" class="btn ghost sm" data-vc="${v.id}">Cancel visit</button>`:`<span class="pill ${v.status==='done'?'ok':''}">${v.status}</span> <button type="button" class="btn ghost sm" data-ve="${v.id}">Edit</button>`}${isAdmin()?` <button type="button" class="btn ghost sm" data-vx="${v.id}">Delete</button>`:''}`;
-  const row=v=>`<tr><td style="white-space:nowrap"><b>${fmtD(v.starts_at)}</b><br>${fmtT(v.starts_at)} · ${v.duration_min>=60?(v.duration_min/60)+' h':v.duration_min+' min'}${(v.days||1)>1?`<div class="mu sm">${v.days} days, to ${fmtD(ymd(vDays(v)[v.days-1]))}</div>`:''}</td><td><a href="#company-${v.company_id}">${esc(v.companies?.name)}</a><div class="mu sm">${esc([v.companies?.city,v.companies?.state].filter(Boolean).join(', '))}</div></td><td>${esc(VTN(v.visit_type))}${v.machine_ids?.length?` · ${v.machine_ids.length} machine${v.machine_ids.length>1?'s':''}`:''}${v.notes?`<div class="mu sm">${esc(v.notes)}</div>`:''}</td><td>${esc(tn(v.tech_id))}</td>
+  const row=v=>`<tr><td style="white-space:nowrap"><b>${fmtD(v.starts_at)}</b><br>${fmtT(v.starts_at)} · ${v.duration_min>=60?(v.duration_min/60)+' h':v.duration_min+' min'}${vSpan(v)?`<div class="mu sm">${vSpan(v)}</div>`:''}</td><td><a href="#company-${v.company_id}">${esc(v.companies?.name)}</a><div class="mu sm">${esc([v.companies?.city,v.companies?.state].filter(Boolean).join(', '))}</div></td><td>${esc(VTN(v.visit_type))}${v.machine_ids?.length?` · ${v.machine_ids.length} machine${v.machine_ids.length>1?'s':''}`:''}${v.notes?`<div class="mu sm">${esc(v.notes)}</div>`:''}</td><td>${esc(tn(v.tech_id))}</td>
     <td style="white-space:nowrap">${vActs(v)}</td></tr>`;
   const head='<tr><th>When</th><th>Customer</th><th>Visit</th><th>Technician</th><th></th></tr>';
   app.innerHTML=`<div class="rule"></div><h1>Schedule</h1><p class="lede">Planned service visits. Times are shown in this device's time zone.</p>
@@ -428,7 +430,7 @@ async function schedulePage(newCid){if(!schedM){schedM=new Date();schedM.setDate
   bindV(app);
   const vcard=id=>{const v=vs.find(x=>String(x.id)===String(id));if(!v)return;
     $('#vbox').innerHTML=`<div class="card" style="margin-top:10px"><h3 style="margin-top:0">${esc(v.companies?.name||'Visit')}</h3>
-     <p style="margin:0 0 4px">${esc(VTN(v.visit_type))} · ${fmtD(v.starts_at)} · ${fmtT(v.starts_at)}${(v.days||1)>1?` · ${v.days} days, to ${fmtD(ymd(vDays(v)[v.days-1]))}`:''}</p>
+     <p style="margin:0 0 4px">${esc(VTN(v.visit_type))} · ${fmtD(v.starts_at)} · ${fmtT(v.starts_at)}${vSpan(v)?` · ${vSpan(v)}`:''}</p>
      <p class="mu sm" style="margin:0">Technician: ${esc(tn(v.tech_id))}${v.machine_ids?.length?` · ${v.machine_ids.length} machine${v.machine_ids.length>1?'s':''}`:''}</p>${v.notes?`<p class="mu sm" style="margin:6px 0 0">${esc(v.notes)}</p>`:''}
      <div class="acts">${vActs(v)} <button type="button" class="btn ghost sm" id="vcx">Close</button></div></div>`;
     bindV($('#vbox'));$('#vcx').onclick=()=>{$('#vbox').innerHTML=''};$('#vbox').scrollIntoView({behavior:'smooth',block:'start'})};
@@ -443,13 +445,22 @@ async function schedulePage(newCid){if(!schedM){schedM=new Date();schedM.setDate
      <label>Days on site<select name="days">${DY.map(n=>`<option value="${n}" ${n===dy0?'selected':''}>${n===1?'1 day':n+' days in a row'}</option>`).join('')}</select></label>
      <label>Technician<select name="tech_id"><option value="">Not assigned</option>${ts.map(t=>`<option value="${t.id}" ${t.id===te0?'selected':''}>${esc(t.full_name||t.email)} (${RN(t.role)})</option>`).join('')}</select></label>
      ${ev?`<label>Status<select name="status">${[['scheduled','Scheduled'],['done','Done'],['cancelled','Cancelled']].map(([k,t])=>`<option value="${k}" ${k===ev.status?'selected':''}>${t}</option>`).join('')}</select></label>`:''}</div>
-     <div id="vms"></div><label>Notes<textarea name="notes" placeholder="Reason for the visit, parts to bring, contact on site…">${esc(ev?.notes||'')}</textarea></label>
+     <div id="vdays"></div><div id="vms"></div><label>Notes<textarea name="notes" placeholder="Reason for the visit, parts to bring, contact on site…">${esc(ev?.notes||'')}</textarea></label>
      <div class="acts"><button class="btn">${ev?'Save changes':'Save visit'}</button><button type="button" class="btn ghost" id="vx">${ev?'Close':'Cancel'}</button></div></form>`;
     const loadM=async()=>{const id=$('#vco').value;if(!id){$('#vms').innerHTML='';return}const ms=await q(sb.from('machines').select('id,model_id,serial_no').eq('company_id',id).order('created_at'),'Machines');
       $('#vms').innerHTML=ms.length?`<label>Machines</label>${ms.map(m=>`<label style="display:flex;gap:10px;align-items:center;color:#fff;margin:6px 0"><input type="checkbox" name="m" value="${m.id}" ${ev&&id===ev.company_id&&(ev.machine_ids||[]).includes(m.id)?'checked':''} style="width:22px;height:22px;margin:0">${esc(mName(m.model_id))} <span class="mu">· ${esc(m.serial_no||'no serial')}</span></label>`).join('')}`:'<p class="mu sm">This customer has no machines registered yet.</p>'};
+    const offSet=new Set(ev?(ev.off_days||[]):[]),isWk=k=>{const [y,m,d]=k.split('-').map(Number),w=new Date(y,m-1,d).getDay();return w===0||w===6};
+    const drawDays=()=>{const f=$('#vf'),n=+f.days.value||1,s0=f.starts_at.value,box=$('#vdays');if(n<2||!s0){box.innerHTML='';return}
+      const x=new Date(s0),ks=[];for(let i=0;i<n;i++)ks.push(ymd(new Date(x.getFullYear(),x.getMonth(),x.getDate()+i)));
+      box.innerHTML=`<label>On-site days</label><p class="mu sm" style="margin:0 0 8px">Untick a day without work (weekend, holiday). The first day always counts: to drop it, change the date above.</p>
+       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px">${ks.map((k,i)=>`<label style="display:inline-flex;gap:8px;align-items:center;margin:0;padding:7px 11px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;cursor:pointer;color:${isWk(k)?'#AEB3BF':'#fff'}"><input type="checkbox" name="wd" value="${k}" ${i===0?'checked disabled':offSet.has(k)?'':'checked'} style="width:20px;height:20px;margin:0">${dShort(k)}</label>`).join('')}</div>
+       ${ks.slice(1).some(isWk)?'<button type="button" class="btn ghost sm" id="vwk">Skip weekends</button>':''}`;
+      box.querySelectorAll('[name=wd]').forEach(c=>c.onchange=()=>{c.checked?offSet.delete(c.value):offSet.add(c.value)});
+      if($('#vwk'))$('#vwk').onclick=()=>box.querySelectorAll('[name=wd]:not(:disabled)').forEach(c=>{if(isWk(c.value)){c.checked=false;offSet.add(c.value)}})};
+    $('#vf').days.onchange=drawDays;$('#vf').starts_at.onchange=drawDays;drawDays();
     $('#vco').onchange=loadM;await loadM();$('#vx').onclick=()=>{$('#vbox').innerHTML=''};
-    $('#vf').onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector('button');if(btn.disabled)return;btn.disabled=true;const fd=new FormData(e.target);
-      const d={company_id:fd.get('company_id'),visit_type:fd.get('visit_type'),starts_at:new Date(fd.get('starts_at')).toISOString(),duration_min:+fd.get('duration_min'),days:+fd.get('days')||1,tech_id:fd.get('tech_id')||null,notes:fd.get('notes')||null,machine_ids:fd.getAll('m')};
+    $('#vf').onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector('button.btn:not(.ghost)');if(btn.disabled)return;btn.disabled=true;const fd=new FormData(e.target);
+      const d={company_id:fd.get('company_id'),visit_type:fd.get('visit_type'),starts_at:new Date(fd.get('starts_at')).toISOString(),duration_min:+fd.get('duration_min'),days:+fd.get('days')||1,tech_id:fd.get('tech_id')||null,notes:fd.get('notes')||null,machine_ids:fd.getAll('m'),off_days:[...$('#vdays').querySelectorAll('[name=wd]')].filter(c=>!c.checked).map(c=>c.value)};
       if(ev){d.status=fd.get('status')||ev.status;d.updated_at=new Date().toISOString()}
       try{await q(ev?sb.from('service_visits').update(d).eq('id',ev.id):sb.from('service_visits').insert(d),'Save visit')}catch(x){btn.disabled=false;return}toast(ev?'Visit updated':'Visit scheduled');location.hash==='#schedule'?route():location.hash='schedule'}};
   $('#vnew').onclick=()=>form();if(newCid)form(newCid);
