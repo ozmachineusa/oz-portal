@@ -1030,8 +1030,8 @@ const SETS=[
  {k:'pvc1',g:'PVC / vinyl',n:'PVC Set 1',cap:'50–60',op:'4–5',ar:'1,290 sq ft (120 m²)',m:['VEGA_II','GALAXY_I','POLAR_IV','ORION_I_SN','ORBIT_III','ORCA','WT_II','CART_C','CART_W','CART_V']},
  {k:'pvc2',g:'PVC / vinyl',n:'PVC Set 2',cap:'60–80',op:'4–5',ar:'1,290 sq ft (120 m²)',m:['METEOR_600','GALAXY_II','POLAR_IV','OMEGA','ORION_I_SN','ORBIT_III','ORCA','WT_II','CART_H','CART_C','CART_V','CART_W']},
  {k:'pvc3',g:'PVC / vinyl',n:'PVC Set 3',cap:'170–200',op:'4–5',ar:'1,830 sq ft (170 m²)',m:['GEMINI_IV_SA','GALAXY_III','POLAR_IV','ORION_II_SN','ORBIT_IV_SA','ORCA_DD','WT_II','CART_H','CART_C','CART_V','CART_W']},
- {k:'pvc4',g:'PVC / vinyl',n:'PVC Set 4',cap:'220–240',op:'4–5',ar:'3,230 sq ft (300 m²)',m:['GEMINI_V_R','GARNET_Mini','GALAXY_I','POLAR_IV','SPACER','ORION_II_SN','ORBIT_IV_SA','SAS_I','WT_II','CART_H','CART_V','CART_C','CART_W']},
- {k:'pvc5',g:'PVC / vinyl',n:'PVC Set 5',cap:'250–280',op:'4–5',ar:'4,040 sq ft (375 m²)',m:['ALCOR_II_R','GALAXY_I','POLAR_V','SPACER','SIRIUS','SAS_I','WT_II','CART_H','CART_V','CART_C','CART_W']}];
+ {k:'pvc4',g:'PVC / vinyl',n:'PVC Set 4',cap:'220–240',op:'4–5',ar:'3,230 sq ft (300 m²)',m:['GEMINI_V_R','GARNET_Mini','GALAXY_I','POLAR_X','SPACER','ORION_II_SN','ORBIT_IV_SA','SAS_I','WT_II','CART_H','CART_V','CART_C','CART_W']},
+ {k:'pvc5',g:'PVC / vinyl',n:'PVC Set 5',cap:'250–280',op:'4–5',ar:'4,040 sq ft (375 m²)',m:['ALCOR_II_R','GALAXY_I','POLAR_X','SPACER','SIRIUS','SAS_I','WT_II','CART_H','CART_V','CART_C','CART_W']}];
 let setG=store.get('setg','Aluminum');
 function setTot(S){return repTot(S.m.map(id=>{const m=byId[id],none=!m.p&&!m.v&&!m.a,amp=((m.p||'').match(/([\d.]+)\s*A\b/)||[])[1],psi=((m.a||'').match(/(\d+)\s*psi/)||[])[1];return{n:m.n,qty:1,none,kw:m.kw||0,amp:amp?+amp:0,cfm:m.cfm||0,psi:psi?+psi:0,noAir:/Not required/i.test(m.a||''),v:none?'—':m.v||SHEET}}))}
 function addSet(S){let c=0;S.m.forEach(id=>{if(!inQ(id)){quote.push({id,qty:1,note:S.n});c++}});save();counts();return c}
