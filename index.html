@@ -192,7 +192,7 @@ function setPwPage(){$('#due').hidden=true;const first=!user.user_metadata?.pw_s
   $('#spf').onsubmit=async e=>{e.preventDefault();const a=$('#sp1').value,b=$('#sp2').value;if(a!==b){$('#spm').textContent='The two passwords are not the same.';return}if(a.length<n){$('#spm').textContent=`Use at least ${n} characters.`;return}
     const btn=e.target.querySelector('button.btn:not(.ghost)');btn.disabled=true;const {data,error}=await sb.auth.updateUser({password:a,data:{pw_set:true}});btn.disabled=false;
     if(error){if(/same|different from the old/i.test(error.message)){const r=await sb.auth.updateUser({data:{pw_set:true}});if(!r.error){user=r.data.user;pwAsk='';toast('Password kept');route();return}}$('#spm').textContent='Not saved: '+error.message;return}
-    user=data.user;pwAsk='';toast('Password saved');route()}}
+    user=data.user;pwAsk='';toast('Password saved');if(first)sb.functions.invoke('welcome-guide',{body:{}}).catch(()=>{});route()}}
 function reqAccess(em){const box=document.createElement('div');$('#lf').after(box);$('#lf').remove();
   box.innerHTML=`<form id="raf" class="card"><h3 style="margin-top:0">Request access</h3><p class="mu sm" style="margin-top:0">${esc(em)} is not registered yet. Send us your details; we will e-mail you an invitation.</p>
    <label>Your name<input name="full_name" required maxlength="120" autocomplete="name"></label><label>Company<input name="company_name" required maxlength="160" autocomplete="organization"></label>
