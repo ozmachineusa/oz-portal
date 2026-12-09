@@ -40,7 +40,7 @@ Müşteri ilk girişinde makinelerini ve kılavuzlarını bulsun diye şu sıray
 
 [img: s03_invite | Müşteri sayfasından müşteri yetkilisini davet etme]
 
-- Davet bağlantısı 24 saat geçerlidir. Süresi dolarsa kişi giriş sayfasını açıp **First time here or forgot your password? Get a sign-in link by e-mail** yazısına basar. İkinci bir davet gerekmez.
+- Davet bağlantısı 24 saat geçerlidir. Süresi dolarsa kişi giriş sayfasını açar, **First time here or forgot your password? Get a sign-in link by e-mail** yazısına basar ve davetin gittiği e-posta adresini yazar: portal daveti yeniden gönderir. Admin ayrıca Users sayfasında **Resend invitation** düğmesine basabilir.
 - Kılavuzlar, şemalar ve yedek parça listeleri müşteriye modele göre görünür. Kayıtlı makinesi olmayan müşteri boş bir sayfa görür.
 - **Edit customer** adresi ya da telefonu değiştirir. **Delete customer** yalnız Admin içindir.
 
@@ -105,6 +105,7 @@ Talepler portala üç yoldan gelir:
 
 - **Invite user** herhangi bir rolde kişi davet eder: Customer, Tech, Staff ya da Admin.
 - Kişinin **Company** ya da **Role** bilgisini doğrudan tabloda değiştirin.
+- Henüz giriş yapmamış kişide "Invited …, not signed in yet" notu görünür. **Resend invitation** 24 saat geçerli yeni bir bağlantı gönderir.
 - **Guide** sütununda **EN** ya da **TR** düğmesine iki kez basınca kişiye rolünün portal kılavuzu (PDF) o dilde e-postayla gider. Yeni kullanıcılar şifrelerini belirlediklerinde İngilizce kılavuzu kendiliğinden alır.
 - **Remove** erişimi hemen kaldırır; onaylamak için iki kez basın. Hiç kullanılmamış hesap silinir. Adı servis raporlarında, ziyaretlerde ya da taleplerde geçen hesap kapatılır ve saklanır; **Restore access** geri açar.
 
@@ -123,7 +124,7 @@ Talepler portala üç yoldan gelir:
 ## 10. Bir şey çalışmadığında
 | Duyduğunuz | Yapılacak |
 | "Davet gelmedi." | Spam klasörüne bakmasını isteyin. Ardından giriş sayfasında aynı adresle **Get a sign-in link by e-mail** yazısına basabilir. |
-| "Bağlantı çalışmıyor." | 24 saatten eskidir ya da daha önce kullanılmıştır. Giriş sayfasından yeni giriş bağlantısı ister. |
+| "Bağlantı çalışmıyor." | 24 saatten eskidir ya da daha önce kullanılmıştır. Giriş sayfasında davetin gittiği e-posta adresiyle yeni bağlantı ister; başka bir adres yazarsa erişim talebi formu açılır. |
 | "Makine göremiyorum." | Şirkete kayıtlı makine yoktur ya da kişi yanlış şirkete bağlıdır. Müşteri sayfasını kontrol edin (Admin: Users sayfası). |
 | "Kılavuz yok." | **Coverage by model** tablosuna bakın; o modelin dosyasını yükleyin. |
 | "Rapor PDF'i gelmedi." | Raporu açıp **E-mail the PDF again** butonuna basın. Rapordaki e-posta adresi yanlışsa önce Admin düzeltir. |

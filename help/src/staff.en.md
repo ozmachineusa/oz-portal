@@ -40,7 +40,7 @@ Do it in this order, so the customer finds their machines and manuals at the fir
 
 [img: s03_invite | Inviting a customer contact from the customer page]
 
-- The invitation link is valid for 24 hours. If it expires, the person opens the sign-in page and presses **First time here or forgot your password? Get a sign-in link by e-mail**. A second invitation is not needed.
+- The invitation link is valid for 24 hours. If it expires, the person opens the sign-in page, presses **First time here or forgot your password? Get a sign-in link by e-mail** and enters the same e-mail address the invitation went to: the portal sends the invitation again. An Admin can also press **Resend invitation** on the Users page.
 - Manuals, schematics and spare-parts lists appear for the customer by model. A customer with no machine registered sees an empty page.
 - **Edit customer** changes the address or phone. **Delete customer** is Admin only.
 
@@ -105,6 +105,7 @@ Set the **Status** as you work: new, in progress, waiting customer, quoted, clos
 
 - **Invite user** invites a person in any role: Customer, Tech, Staff or Admin.
 - Change a person's **Company** or **Role** directly in the table.
+- A person who has not signed in yet shows "Invited …, not signed in yet". **Resend invitation** sends a fresh link, valid for 24 hours.
 - Under **Guide**, press **EN** or **TR** twice to e-mail the person the portal guide for their role (PDF) in that language. New users get the English guide automatically when they set their password.
 - **Remove** takes access away at once; press it twice to confirm. An account that was never used is deleted. An account whose name is on service reports, visits or requests is switched off and kept, and **Restore access** brings it back.
 
@@ -123,7 +124,7 @@ Set the **Status** as you work: new, in progress, waiting customer, quoted, clos
 ## 10. When something does not work
 | What you hear | What to do |
 | "I did not get the invitation." | Ask them to check the spam folder. Then they can press **Get a sign-in link by e-mail** on the sign-in page with the same address. |
-| "The link does not work." | It is older than 24 hours or was already used. They ask for a new sign-in link on the sign-in page. |
+| "The link does not work." | It is older than 24 hours or was already used. They ask for a new link on the sign-in page with the e-mail address the invitation went to; a different address opens the access request form instead. |
 | "I see no machines." | No machine is registered for the company, or the person is linked to the wrong company. Check the customer page (Admin: the Users page). |
 | "The manual is missing." | Check **Coverage by model**; upload the file for that model. |
 | "The report PDF did not arrive." | Open the report and press **E-mail the PDF again**. If the contact e-mail on the report is wrong, an Admin corrects it first. |
