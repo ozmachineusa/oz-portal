@@ -1,0 +1,128 @@
+# Office Portal Guide
+> For Staff and Admin: customers, invitations, visits, requests and documents
+
+## 1. Roles
+Everyone signs in at **portal.ozmachineusa.com** with an e-mail address and a password. What a person sees depends on the role.
+
+| Role | Who | What they can do |
+| Customer | The customer's contact | Sees only their own company: machines, documents, requests, signed service reports |
+| Tech | Service technicians | Visits, service forms, scan plate, machines, requests; opens documents |
+| Staff | Office, sales, warehouse | Everything a Tech does, plus customers, invitations, access requests, document upload |
+| Admin | Portal owner | Everything Staff does, plus the Users page, deleting, correcting a submitted report |
+
+Lines marked **Admin only** in this guide are not shown to Staff.
+
+## 2. Dashboard
+[img: s01_dashboard | The office Dashboard]
+
+- **Visits: today and upcoming**: all technicians' visits. **Service forms not filled in** appears above it when a technician has a day on site without an entry.
+- **Access requests**: people who asked for an account on the sign-in page.
+- **Open requests**: customer requests that are not closed.
+- **Draft service reports**: forms that are started and not yet signed.
+
+### Access requests
+[img: s09_access | Approving an access request]
+
+1. Press **Approve**.
+2. Check name, e-mail and phone. Under **Customer company** choose the existing customer, or keep **+ New customer** to create it.
+3. Press **Send invitation**. The person gets the invitation e-mail.
+
+Press **Reject** for a request you do not know. No e-mail is sent.
+
+## 3. Setting up a new customer
+Do it in this order, so the customer finds their machines and manuals at the first sign-in:
+
+1. **Customers**, **Add customer**: company name, address, phone.
+2. On the customer page, **Add machine** for each machine: model and serial number from the nameplate, install date. A technician can also do this on site with **Scan plate**.
+3. On the customer page, **Invite user**: name, e-mail and phone of the contact, then **Send invitation**.
+
+[img: s02_customers | Customers, with the form for a new customer open]
+
+[img: s03_invite | Inviting a customer contact from the customer page]
+
+- The invitation link is valid for 24 hours. If it expires, the person opens the sign-in page and presses **First time here or forgot your password? Get a sign-in link by e-mail**. A second invitation is not needed.
+- Manuals, schematics and spare-parts lists appear for the customer by model. A customer with no machine registered sees an empty page.
+- **Edit customer** changes the address or phone. **Delete customer** is Admin only.
+
+## 4. Planning visits
+[img: s04_schedule_form | Scheduling a visit of several days without the weekend]
+
+1. Open **Schedule** and press **Schedule visit**, or tap a day in the calendar. From a customer page, **Schedule visit** starts with that customer.
+2. Choose **Customer**, **Visit type**, **Date and time** and **Duration**.
+3. For more than one day choose **Days on site**. **On-site days** then lists each day: untick days without work, or press **Skip weekends**.
+4. Choose the **Technician** and tick the **Machines**.
+5. Write **Notes**: reason for the visit, parts to bring, contact on site.
+6. Press **Save visit**.
+
+Tap a visit in the calendar to open its card: **Service form**, **Done**, **Edit**, **Cancel visit**. In **Edit** you can also set the status back, for a visit that was cancelled or marked done by mistake. **Delete** is Admin only.
+
+! The technician sees the visit on the Dashboard at once. If a day on site has no entry in the service form by 6:00 PM Eastern Time, the portal reminds the technician by e-mail.
+
+## 5. Requests
+[img: s08_requests | Requests from all customers]
+
+Requests reach the portal in three ways:
+
+| Source | Where it goes |
+| A customer sends a request in the portal | **Requests**, and an e-mail to support@ |
+| A technician lists spare parts requested in a service form | **Requests**, and an e-mail to sales@ and support@ when the customer signs |
+| A visitor uses the public machine advisor | E-mail only: quote requests to sales@, spare-parts requests with photos to support@ |
+
+Set the **Status** as you work: new, in progress, waiting customer, quoted, closed. The customer sees it under **My requests**. A reply to a customer's request e-mail, or to an advisor e-mail, goes straight to the person who sent it.
+
+! The confirmation the advisor sends to a visitor says that a specialist replies, usually within one business day.
+
+## 6. Service reports
+**Service reports** lists every report. A submitted report opens with **Download PDF** and **E-mail the PDF again**, which sends the report e-mail once more.
+
+[img: s07_report_admin | A submitted report as an Admin sees it]
+
+- **Void draft** on an open form cancels a form that was started by mistake.
+- **Correct report (admin)** reopens a signed report. After **Save correction & update PDF** the PDF is made again; the customer's signature stays. **Admin only.**
+- Report numbers run SR-26xxxx for 2026 and start again at SR-270001 in 2027.
+
+## 7. Manuals, schematics and spare-parts lists
+[img: s05_docs_upload | Upload documents and the coverage table]
+
+1. Open **Manuals & parts**. In **Upload documents** press **Choose PDF files**, or drop several files at once.
+2. The portal reads model, type and language from each file name. Check every row and correct it where needed.
+3. Press **Upload all**.
+
+| In the file name | Becomes |
+| ALCOR_IV_User_Manual.pdf | ALCOR IV, User manual |
+| GEMINI_V_SA_Operator_Manual.pdf | GEMINI V SA, Operator manual |
+| GALAXY_II_Pneumatic.pdf | GALAXY II, Pneumatic / hydraulic schematic |
+| GARNET_XS4_Electrical.pdf | GARNET XS4, Electrical diagram |
+| LEO_X_Spare_Parts.pdf | LEO X, Spare-parts list |
+
+- A file may be up to 50 MB.
+- A new file replaces the current one with the same model, type, language and title. The old one stays as a previous version.
+- **Coverage by model** shows what each model still misses.
+- In **All documents**, the **Current** box decides which version customers see. **Delete** is Admin only.
+
+## 8. Users (Admin only)
+[img: s06_users | The Users page]
+
+- **Invite user** invites a person in any role: Customer, Tech, Staff or Admin.
+- Change a person's **Company** or **Role** directly in the table.
+- **Remove** takes access away at once; press it twice to confirm. An account that was never used is deleted. An account whose name is on service reports, visits or requests is switched off and kept, and **Restore access** brings it back.
+
+## 9. E-mails the portal sends
+| E-mail | To | When |
+| Invitation | The invited person | Invite user, or an approved access request |
+| Sign-in link | The person | They ask for a link on the sign-in page |
+| Service report (PDF) | Customer contact, service@, support@ | The customer signs the service form |
+| Spare parts requested | sales@, copy to support@ | The customer signs a form that lists part requests |
+| New customer request | support@ | A customer sends a request in the portal |
+| Service form reminder | The technician | 6:00 PM Eastern, for a day on site without an entry |
+| Advisor quote request | sales@, and a confirmation to the visitor | A visitor sends the quote list |
+| Advisor spare-parts request | support@, and a confirmation to the visitor | A visitor sends the spare-parts form |
+
+## 10. When something does not work
+| What you hear | What to do |
+| "I did not get the invitation." | Ask them to check the spam folder. Then they can press **Get a sign-in link by e-mail** on the sign-in page with the same address. |
+| "The link does not work." | It is older than 24 hours or was already used. They ask for a new sign-in link on the sign-in page. |
+| "I see no machines." | No machine is registered for the company, or the person is linked to the wrong company. Check the customer page (Admin: the Users page). |
+| "The manual is missing." | Check **Coverage by model**; upload the file for that model. |
+| "The report PDF did not arrive." | Open the report and press **E-mail the PDF again**. If the contact e-mail on the report is wrong, an Admin corrects it first. |
+| A report has a mistake. | An Admin uses **Correct report (admin)**. |

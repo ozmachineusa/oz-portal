@@ -1,0 +1,140 @@
+# Technician Portal Guide
+> Visits, the service form, machines and documents in the field
+
+## 1. The portal on your phone
+Open **portal.ozmachineusa.com** in the browser of your phone and sign in with your e-mail address and password. You stay signed in on that phone.
+
+- First sign-in or forgotten password: on the sign-in page press **First time here or forgot your password? Get a sign-in link by e-mail**. The link in the e-mail is valid for 24 hours, then you set your password.
+- Add the page to the home screen of the phone (browser menu, **Add to Home screen**). It then opens like an app.
+
+| Menu | What it is for |
+| Dashboard | Your visits for today and the coming days, forms that are still open |
+| Schedule | The calendar of all planned visits |
+| Scan plate | Read a machine nameplate with the camera, find or register the machine |
+| Customers | Customers, their machines and portal users |
+| Requests | Service and spare-parts requests from customers |
+| Service reports | All service reports |
+| Manuals & parts | Manuals, schematics and spare-parts lists by model |
+
+## 2. Dashboard: your day
+[img: t01_dashboard | The Dashboard with one service form still to fill in]
+
+- **Service forms to fill in**: every day on site needs an entry in the service form. A yellow bar at the top reminds you; press **Fill in now**.
+- **My visits: today and upcoming**: customer, address and phone (tap the phone number to call), visit type and notes from the office. Press **Service form** to open the form of that visit.
+- **Open requests**: what customers are waiting for.
+- **Draft service reports**: forms you started and have not submitted.
+
+! If a day on site has no entry by 6:00 PM Eastern Time, the portal sends you a reminder e-mail for that day.
+
+## 3. Schedule
+[img: t02_schedule | The Schedule: calendar above, list of visits below]
+
+- Tap a visit in the calendar to open its card.
+- Tap an empty day, or press **Schedule visit**, to plan a new visit.
+
+[img: t03_visitcard | A visit card]
+
+| Button | What it does |
+| Service form | Opens the service form of this visit |
+| Done | Marks the visit as done without a form |
+| Edit | Changes date, days, technician, machines or notes |
+| Cancel visit | Takes the visit off the calendar; it stays in the list **Last 14 days / closed** |
+
+A visit of several days is one visit. In **Edit**, **On-site days** lists each day: untick a day without work, or press **Skip weekends**. Only an admin can delete a visit.
+
+## 4. The service form
+One visit has one form, also when the visit lasts several days. Open it with **Service form** on the Dashboard or in the Schedule. For work without a planned visit, open the customer under **Customers** and press **New service report**.
+
+The form is saved automatically as a draft. You can leave it and come back from the Dashboard at any time until the customer signs.
+
+### 4.1 Visit details and work done
+[img: t04_form_top | The top of the service form]
+
+1. Check **Visit type** and **Date**, and enter when you **Arrived**.
+2. Enter the **Customer contact on site** and the **Contact email**. The signed PDF is sent to this address.
+3. Tick **Warranty** or **Billable** as it applies.
+4. Write the **Reported problem / reason for visit**.
+5. Under **Work done, by day**, write the hours and what you did. On a visit of several days press **Add a day** and make one entry for each day, before you leave the site.
+6. Fill in **Cause**, **Open items / next steps**, **Recommendations** and **Training given** where they apply.
+
+### 4.2 Machines and checklist
+[img: t05_form_machines | Machines on this visit with the checklist]
+
+1. Tick every machine you worked on.
+2. If a checklist opens, mark each line: **OK**, **Adjusted**, **Replaced**, **Attention** or **N/A**. **All OK** marks a whole section; then change only the lines that differ.
+3. Enter **Air pressure (psi)** and **Voltage measured**, and add notes for the machine.
+
+### 4.3 Parts
+[img: t06_form_parts | Parts used and spare parts requested]
+
+- **Parts used on this visit**: press **Add a part used**. Enter part number, description, quantity and machine, and whether the part came from our stock or from the customer.
+- **Spare parts requested**: press **Add a part request** for parts that must be ordered for this job, and for parts the customer asked a price for. Write a note for sales: urgency, quantity, whether you took a photo.
+
+! When the customer signs, the request list goes to the sales team by e-mail and appears under **Requests**. You do not have to send it separately.
+
+### 4.4 Photos
+[img: t07_form_photos | Adding photos to the form]
+
+1. Choose the **Machine** and a **Label for the next photos**: Before, After, Damage / fault, Installation, Part or Other.
+2. Press **Take photo**, or **Choose from gallery** for photos you took earlier.
+3. Add a short note under a photo if it needs one.
+
+The first 8 photos go into the report PDF. All photos stay on the machine's page.
+
+### 4.5 Signatures and submit
+[img: t08_form_sign | Signatures and the Submit button]
+
+1. Let the customer read the form on your device.
+2. Type the **Customer name**; the customer signs with a finger in **Customer signature**. **Clear** starts the signature again.
+3. Sign in **Technician signature**.
+4. Press **Submit report & create PDF**.
+
+The form tells you what is missing: a machine that is not ticked, the work done, or the customer's name and signature. If a day on site has no entry, the form names that day: add the entry, or press Submit again to send the report without it.
+
+## 5. After you submit
+- The report is locked. Its number (SR-26xxxx) is on the PDF and in the portal.
+- The PDF is e-mailed to the customer contact, to service@ and to support@.
+- The visit is marked as done in the Schedule.
+- Spare parts requested go to the sales team.
+
+! A submitted report cannot be changed by a technician. If something is wrong, tell the office: an admin can correct the report and send the PDF again.
+
+## 6. Scan plate
+Use **Scan plate** at a machine you have not seen before, or to open a machine quickly.
+
+[img: t09_scan | Scan plate]
+
+1. Press **Take photo** and photograph the silver nameplate straight on.
+2. The portal reads model, serial number, production year and voltage. Check the values.
+3. If the serial number is known, press **Open machine**. If not, choose the **Customer**, enter install date and location, and press **Save machine**.
+
+No readable plate? Type the serial number under **No photo? Find by serial no.** and press **Find machine**.
+
+## 7. Customers and machines
+[img: t10_company | A customer page]
+
+On a customer page you can press **New service report**, **Schedule visit** and **Add machine**. Portal users are listed below; invitations are sent by the office.
+
+[img: t11_machine | A machine page as the team sees it]
+
+On a machine page, **Edit machine** corrects the serial number, install date or location. **QR label** opens the label for this machine: print it and stick it on the machine. Scanning it opens the machine page, for the customer and for us.
+
+[img: t12_label | The QR label of a machine]
+
+## 8. Requests
+[img: t13_requests | Requests from customers]
+
+Each request shows the customer, the machine and any photos. Change the **Status** when you work on it: new, in progress, waiting customer, quoted, closed. The customer sees the status in their portal.
+
+## 9. Manuals and schematics in the field
+[img: t14_docs | Manuals & parts for the team]
+
+**Manuals & parts** holds the user manuals, pneumatic and electrical schematics and spare-parts lists of all models. Search the model, then press **Open**. The same files are on each machine page under **Documents**.
+
+## 10. What the office does
+| Task | Who |
+| Add a customer, invite a customer contact | Office (Staff) |
+| Upload manuals and schematics | Office (Staff) |
+| Correct a submitted report, delete a visit or a machine | Admin |
+
+Questions about the portal: support@ozmachineusa.com · +1 833-390-0060.
