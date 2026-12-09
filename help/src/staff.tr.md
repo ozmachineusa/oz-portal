@@ -110,6 +110,7 @@ Talepler portala üç yoldan gelir:
 ## 9. Portalın gönderdiği e-postalar
 | E-posta | Kime | Ne zaman |
 | Davet | Davet edilen kişi | Invite user ya da onaylanan erişim talebi |
+| Hoş geldin e-postası ve kılavuz (PDF) | Yeni kullanıcı | Bir kez, daveti kabul edip şifresini belirlediğinde |
 | Giriş bağlantısı | İlgili kişi | Giriş sayfasından bağlantı istediğinde |
 | Servis raporu (PDF) | Müşteri yetkilisi, service@, support@ | Müşteri servis formunu imzaladığında |
 | Talep edilen yedek parçalar | sales@, bilgi için support@ | Müşteri, parça talebi içeren formu imzaladığında |

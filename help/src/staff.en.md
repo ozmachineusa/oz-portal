@@ -110,6 +110,7 @@ Set the **Status** as you work: new, in progress, waiting customer, quoted, clos
 ## 9. E-mails the portal sends
 | E-mail | To | When |
 | Invitation | The invited person | Invite user, or an approved access request |
+| Welcome with the guide (PDF) | The new user | Once, when they accept the invitation and set their password |
 | Sign-in link | The person | They ask for a link on the sign-in page |
 | Service report (PDF) | Customer contact, service@, support@ | The customer signs the service form |
 | Spare parts requested | sales@, copy to support@ | The customer signs a form that lists part requests |
