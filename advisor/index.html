@@ -876,12 +876,14 @@ $('#pf').onsubmit=async e=>{e.preventDefault();const f=e.target,d=Object.fromEnt
   const res=await sendReq({kind:'parts',hp:d.website||'',contact:{name:d.name,company:d.company,email:d.email,phone:d.phone,addr:d.addr},machine:{model:d.model,serial:d.serial,urg:d.urg},parts:rows.map(r=>({desc:r.desc,qty:r.qty,pn:r.pn})),photos});
   if(res.error){btn.disabled=false;btn.textContent='Send to service team';$('#perr').textContent=res.error+' You can also e-mail support@ozmachineusa.com or call +1 833-390-0060.';return}
   btn.textContent='Sent';
-  $('#pside').innerHTML=`<div class="sent"><h2>Thank you, ${esc(String(d.name||'').trim().split(/\s+/)[0])}!</h2><p style="font-size:17px;line-height:1.55;margin:0 0 12px">Your spare parts request is with our service team${res.photos?`, with ${res.photos} photo${res.photos===1?'':'s'}`:''}. We will identify the exact part and get back to you with price and lead time.</p>
+  /* the thank-you takes the place of the form, so it is the first thing in view on a phone as well */
+  const done=document.createElement('div');f.replaceWith(done);
+  done.innerHTML=`<div class="sent"><h2>Thank you, ${esc(String(d.name||'').trim().split(/\s+/)[0])}!</h2><p style="font-size:17px;line-height:1.55;margin:0 0 12px">Your spare parts request is with our service team${res.photos?`, with ${res.photos} photo${res.photos===1?'':'s'}`:''}. We will identify the exact part and get back to you with price and lead time.</p>
    ${list.length>res.photos?`<p style="color:#ff8a8e;margin:0 0 10px">${list.length-res.photos} photo${list.length-res.photos===1?'':'s'} could not be attached: please send ${list.length-res.photos===1?'it':'them'} to support@ozmachineusa.com.</p>`:''}
    <p style="color:var(--mute);margin:0 0 4px">${res.confirmation?`We sent a confirmation to ${esc(d.email)}. `:''}If the machine is down, please also call <a href="tel:+18333900060" style="white-space:nowrap">+1 833-390-0060</a>.</p>
    <div class="acts" style="margin-top:16px"><button class="btn ghost" id="pnw">Send another request</button></div></div>`;
   $('#pnw').onclick=()=>location.reload();
-  window.scrollTo({top:0,behavior:'smooth'})};
+  done.scrollIntoView({behavior:'smooth',block:'center'})};
 
 /* ---------- sales meeting ---------- */
 let meet=store.get('meet',{});
