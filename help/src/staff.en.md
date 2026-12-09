@@ -105,6 +105,7 @@ Set the **Status** as you work: new, in progress, waiting customer, quoted, clos
 
 - **Invite user** invites a person in any role: Customer, Tech, Staff or Admin.
 - Change a person's **Company** or **Role** directly in the table.
+- Under **Guide**, press **EN** or **TR** twice to e-mail the person the portal guide for their role (PDF) in that language. New users get the English guide automatically when they set their password.
 - **Remove** takes access away at once; press it twice to confirm. An account that was never used is deleted. An account whose name is on service reports, visits or requests is switched off and kept, and **Restore access** brings it back.
 
 ## 9. E-mails the portal sends

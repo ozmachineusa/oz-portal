@@ -105,6 +105,7 @@ Talepler portala üç yoldan gelir:
 
 - **Invite user** herhangi bir rolde kişi davet eder: Customer, Tech, Staff ya da Admin.
 - Kişinin **Company** ya da **Role** bilgisini doğrudan tabloda değiştirin.
+- **Guide** sütununda **EN** ya da **TR** düğmesine iki kez basınca kişiye rolünün portal kılavuzu (PDF) o dilde e-postayla gider. Yeni kullanıcılar şifrelerini belirlediklerinde İngilizce kılavuzu kendiliğinden alır.
 - **Remove** erişimi hemen kaldırır; onaylamak için iki kez basın. Hiç kullanılmamış hesap silinir. Adı servis raporlarında, ziyaretlerde ya da taleplerde geçen hesap kapatılır ve saklanır; **Restore access** geri açar.
 
 ## 9. Portalın gönderdiği e-postalar
