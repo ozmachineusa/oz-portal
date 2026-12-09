@@ -83,6 +83,20 @@ table.bt td{vertical-align:top}table.bt select,table.bt input{min-width:130px;pa
 .due{background:#3a2f12;border-bottom:1px solid #6b5518;color:#fff}.due.late{background:#4a1d20;border-bottom-color:var(--red)}.due[hidden]{display:none}.duei{max-width:1180px;margin:auto;padding:9px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .duec{border-color:#6b5518;margin-bottom:8px}.duec.late{border-color:var(--red)}
 .dlog{margin:12px 0}.dlt{font-size:14px;color:var(--mute)}.dlr{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px;background:var(--bg)}.dlr.need{border-color:#a8861f}.dlh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.dlh input[type=date]{width:auto;min-width:150px}.dlh input[type=number]{width:96px}.dlh .btn{margin-left:auto}.dlr textarea{min-height:84px}
+/* help guides */
+.hgbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 18px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg a,.seg button{display:flex;align-items:center;min-height:36px;padding:6px 14px;font:600 14px Roboto,sans-serif;color:#D4D6DC;background:transparent;border:0;border-left:1px solid var(--line);text-decoration:none;cursor:pointer}
+.seg a:first-child,.seg button:first-child{border-left:0}.seg .on{background:var(--panel2);color:#fff;box-shadow:inset 0 -3px 0 var(--red)}
+.seg a:focus-visible,.seg button:focus-visible{outline:2px solid #ff6b70;outline-offset:-2px}
+.hg{max-width:860px}.hg h1{margin-top:0}.hg h2{margin:38px 0 10px;padding-top:14px;border-top:1px solid var(--line);scroll-margin-top:120px}.hg h3{margin:22px 0 6px}
+.hg p,.hg li{color:#E4E6EB}.hg b{color:#fff}.hg ul,.hg ol{padding-left:22px;margin:8px 0}.hg li{margin:5px 0}.hg ol li::marker{font-weight:700;color:#fff}
+.hg .toc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:14px 0 6px;columns:2;column-gap:28px}.hg .toc a{display:block;padding:5px 0;color:#E4E6EB;text-decoration:none;break-inside:avoid}.hg .toc a:hover{color:#fff;text-decoration:underline}
+.hg .note{background:var(--panel);border-left:4px solid var(--warn);border-radius:6px;padding:10px 14px;margin:14px 0}
+.hg figure{margin:16px 0 20px}.hg figure a{display:block}.hg figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}.hg figcaption{color:var(--mute);font-size:14px;margin-top:6px}
+.hg .tw{overflow-x:auto;margin:12px 0}.hg table{border-collapse:collapse;width:100%}.hg th,.hg td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}.hg th{color:var(--mute);font-size:13px;letter-spacing:.06em;text-transform:uppercase}.hg td:first-child{font-weight:600;color:#fff}
+.hg .ver{color:var(--mute);font-size:14px;margin-top:34px}
+@media(max-width:560px){.hg .toc{columns:1}}
 </style>
 </head>
 <body><script>if(/[?&]ton=b/.test(location.search))document.documentElement.classList.add('tonb')</script>
@@ -190,7 +204,7 @@ function reqAccess(em){const box=document.createElement('div');$('#lf').after(bo
     box.innerHTML=`<div class="card"><h3 style="margin-top:0">Request sent</h3><p>Thank you. Oz Machine USA will review it and send an invitation to <b>${esc(em)}</b>.</p></div>`}}
 async function loadMe(){const {data:{session}}=await sb.auth.getSession();user=session?.user||null;if(!user){me=null;return}
   const {data,error}=await sb.from('profiles').select('*, companies(name)').eq('id',user.id).maybeSingle();if(error)fail(error,'Profile');if(!error&&(!data||data.disabled_at)){gone='Your access to the portal has been removed. If this is a mistake, write to support@ozmachineusa.com.';try{await sb.auth.signOut()}catch(e){}user=null;me=null;return}me=data||{id:user.id,role:'customer'}}
-function chrome(){const L=[['home',isTeam()?'Dashboard':'My machines']];if(isTeam())L.push(['schedule','Schedule'],['scan','Scan plate'],['companies','Customers'],['requests','Requests'],['reports','Service reports']);else L.push(['library','Manuals & parts'],['requests','My requests'],['reports','Service reports']);if(isTeam())L.push(['docs','Manuals & parts']);if(isAdmin())L.push(['users','Users']);
+function chrome(){const L=[['home',isTeam()?'Dashboard':'My machines']];if(isTeam())L.push(['schedule','Schedule'],['scan','Scan plate'],['companies','Customers'],['requests','Requests'],['reports','Service reports']);else L.push(['library','Manuals & parts'],['requests','My requests'],['reports','Service reports']);if(isTeam())L.push(['docs','Manuals & parts']);if(isAdmin())L.push(['users','Users']);L.push(['help','Help']);
   const c0=location.hash.slice(1).split('-')[0]||'home',cur=({report:'reports',company:'companies',newreq:'requests',library:isTeam()?'docs':'library',machine:isTeam()?'companies':'home',m:isTeam()?'companies':'home',label:'companies'})[c0]||c0;$('#nav').innerHTML=L.map(([h,t])=>`<a href="#${h}" class="${cur===h?'on':''}"${cur===h?' aria-current="page"':''}>${t}</a>`).join('');$('#menu').hidden=false;const on=$('#nav a.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'nearest'});
   $('#who').innerHTML=`<span><span class="nm">${`<a href="#account" style="color:inherit" title="My account and password">${esc(me.full_name||user.email)}</a>`}${me.companies?.name?' · '+esc(me.companies.name):''}</span> <span class="pill">${esc(RN(me.role))}</span></span><button class="btn ghost sm" id="out">Sign out</button>`;
   $('#out').onclick=async()=>{await sb.auth.signOut();location.hash='';renderLogin('You are signed out.')}}
@@ -215,8 +229,20 @@ async function route(){if(!user){renderLogin(gone||undefined);gone='';return}if(
   if(h.startsWith('schedule-new-')&&isTeam())return schedulePage(h.slice(13));
   if(h==='account')return accountPage();
   if(h.startsWith('label-')&&isTeam())return labelPage(h.slice(6));
+  if(h==='help'||h.startsWith('help-'))return helpPage(h.slice(5));
   app.innerHTML='<div class="empty">Page not found. <a href="#home">Back to start</a>.</div>'}catch(e){}}
 window.addEventListener('hashchange',route);
+
+/* ---------- help: role guides (static files under help/) ---------- */
+const HGN={staff:'Office',tech:'Technician',customer:'Customer'},HGF={staff:'Office',tech:'Technician',customer:'Customer'};
+async function helpPage(g){const own=isStaff()?'staff':isTeam()?'tech':'customer',can=isTeam()?['tech','staff','customer']:['customer'];if(!can.includes(g))g=own;
+  let lg='en';try{lg=localStorage.getItem('oz_help_lang')==='tr'?'tr':'en'}catch(e){}
+  const pdf=`help/OZ-Portal-${HGF[g]}-Guide-${lg.toUpperCase()}.pdf`;
+  app.innerHTML=`<div class="hgbar">${can.length>1?`<div class="seg" role="group" aria-label="Guide">${can.map(k=>`<a href="#help-${k}" class="${k===g?'on':''}"${k===g?' aria-current="true"':''}>${HGN[k]}</a>`).join('')}</div>`:''}<div class="seg" role="group" aria-label="Language">${[['en','English'],['tr','Türkçe']].map(([k,t])=>`<button type="button" data-hl="${k}" class="${k===lg?'on':''}"${k===lg?' aria-pressed="true"':' aria-pressed="false"'}>${t}</button>`).join('')}</div><a class="btn ghost sm" href="${pdf}" target="_blank" rel="noopener">${lg==='tr'?'PDF indir':'Download PDF'}</a></div><div class="hg" id="hg" lang="${lg}"><div class="empty">Loading…</div></div>`;
+  app.querySelectorAll('[data-hl]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('oz_help_lang',b.dataset.hl)}catch(e){}helpPage(g)});
+  const box=$('#hg');
+  try{const r=await fetch(`help/${g}.${lg}.html`,{cache:'no-cache'});if(!r.ok)throw 0;box.innerHTML=await r.text()}catch(e){box.innerHTML='<div class="empty">The guide could not be loaded. Check your connection and try again. Questions: support@ozmachineusa.com · +1 833-390-0060</div>';return}
+  box.querySelectorAll('[data-hs]').forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById(a.dataset.hs);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})})}
 
 /* ---------- customer home ---------- */
 async function custHome(){if(!me.company_id){app.innerHTML=`<div class="rule"></div><h1>Welcome</h1><div class="empty">Your account is not linked to a company yet. Oz Machine USA will set it up shortly. Questions: support@ozmachineusa.com · +1 833-390-0060</div>`;return}
@@ -246,7 +272,7 @@ async function machinePage(id){
   app.innerHTML=`<p class="mu sm"><a href="${isTeam()?'#company-'+m.company_id:'#home'}">← ${esc(m.companies?.name||'Back')}</a></p>
    <div class="two" style="align-items:start;gap:20px"><div><div class="rule"></div><h1>${esc(mName(m.model_id))}</h1><p class="lede">${esc(MB[m.model_id]?.c||'')}</p>
     <table><tr><th>Serial no.</th><td>${esc(m.serial_no||'—')}</td></tr>${m.production_year?`<tr><th>Production year</th><td>${m.production_year}</td></tr>`:''}<tr><th>Installed</th><td>${fmtD(m.install_date)}</td></tr>${npRows(m.nameplate)}<tr><th>Location</th><td>${esc(m.location_note||'—')}</td></tr><tr><th>Status</th><td>${esc(m.status)}</td></tr></table>
-    <div class="acts">${isTeam()?`<a class="btn" href="#report-new-${m.company_id}-${m.id}">New service report</a><button class="btn ghost" id="edm">Edit machine</button>${isAdmin()?'<button class="btn ghost" id="delm">Delete machine</button>':''}`:`<a class="btn" href="#newreq-${m.id}">Request service or parts</a>`}</div><div id="edbox"></div></div>
+    <div class="acts">${isTeam()?`<a class="btn" href="#report-new-${m.company_id}-${m.id}">New service report</a><button class="btn ghost" id="edm">Edit machine</button><a class="btn ghost" href="#label-${m.id}">QR label</a>${isAdmin()?'<button class="btn ghost" id="delm">Delete machine</button>':''}`:`<a class="btn" href="#newreq-${m.id}">Request service or parts</a>`}</div><div id="edbox"></div></div>
     <div><img src="${mImg(m.model_id)}" alt="" style="width:100%;border-radius:10px;background:#06080D" onerror="this.remove()"></div></div>
    <h2>Documents</h2>${D.length?`${DKS.length>1?`<label style="max-width:360px;margin-bottom:10px">Show<select id="dkf" onchange="document.querySelectorAll('#mdt tr[data-k]').forEach(r=>r.hidden=!!this.value&&r.dataset.k!==this.value)"><option value="">All documents (${D.length})</option>${DKS.map(k=>`<option value="${k}">${esc(DKN[k]||lab(k))} (${D.filter(d=>d.kind===k).length})</option>`).join('')}</select></label>`:''}<div class="scroll"><table id="mdt"><tr><th>Document</th><th>Type</th><th>Language</th><th>Version</th><th></th></tr>${D.map(d=>`<tr data-k="${d.kind}"><td>${esc(d.title)}</td><td>${esc(DKN[d.kind]||lab(d.kind))}</td><td>${esc(lng(d))}</td><td>${esc(d.version||'')}</td><td><button class="btn sm" data-doc="${d.id}">Download</button></td></tr>`).join('')}</table></div>`:'<div class="empty">Documents for this machine will appear here.</div>'}
    <h2>Service reports</h2>${R.length?`<div class="scroll"><table><tr><th>Report</th><th>Type</th><th>Date</th><th></th></tr>${R.map(r=>`<tr><td><a href="#report-${r.id}">${SR(r.report_no)}</a> ${r.status==='draft'?'<span class="pill draft">draft</span>':''}</td><td>${esc(VTN(r.visit_type))}</td><td>${fmtD(r.visit_date)}</td><td>${r.pdf_path?`<button class="btn ghost sm" data-pdf="${esc(r.pdf_path)}">PDF</button>`:''}</td></tr>`).join('')}</table></div>`:'<div class="empty">No service reports yet.</div>'}
