@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>OZ Support</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0E14;--hd:#07090E;--panel:#121722;--panel2:#1A2130;--line:#283142;--line2:#3A465C;--red:#E31F26;--ink:#E4E6EB;--mute:#AAB1BF;--ok:#3FB97A;--warn:#F5A524}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
+button,input,textarea,select{font:inherit;color:inherit}
+a{color:#fff}
+.bar{min-height:60px;background:var(--hd);border-bottom:3px solid var(--red);display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 20px;flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:10px;white-space:nowrap}.brand b{font-size:20px;font-weight:900;letter-spacing:1px;color:#fff}.brand span{font-size:12px;font-weight:700;letter-spacing:2px;color:var(--mute)}
+.mach{font-size:16px}.mach b{color:#fff}
+.conn{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);white-space:nowrap}.dot{width:10px;height:10px;border-radius:50%;background:var(--ok)}.dot.off{background:var(--warn)}
+main{padding:18px 20px 20px;max-width:1280px;margin:0 auto}
+h1{margin:0;font-size:28px;line-height:1.15;font-weight:900;color:#fff}
+h2{margin:0;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--mute)}
+.cols{display:flex;gap:20px;align-items:flex-start}.grow{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px}.side{flex:0 0 318px;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tile{display:flex;flex-direction:column;gap:6px;min-height:138px;padding:16px 18px;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:#fff;text-align:left;cursor:pointer}
+.tile.red{background:var(--red);border-color:var(--red);min-height:156px}.tile.big{min-height:156px}
+.tile b{font-size:22px;font-weight:700}.tile span{font-size:15px;color:var(--mute);line-height:1.3}.tile.red span{color:#fff}
+.tile svg{width:34px;height:34px;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 18px;border-radius:10px;border:1px solid var(--line2);background:var(--panel2);color:#fff;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.red{background:var(--red);border-color:var(--red)}.btn.ghost{background:transparent}.btn.lg{min-height:64px;font-size:20px;width:100%}.btn.left{justify-content:flex-start;width:100%;font-size:16px;padding:0 14px}
+.btn[disabled]{opacity:.55;cursor:default}
+.btn svg{width:24px;height:24px;flex:none}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #7FB2FF;outline-offset:2px}
+.head{display:flex;align-items:center;gap:14px}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:700;color:var(--ink)}
+input[type=text],input[type=tel],input[type=email],input[type=number],textarea{width:100%;min-height:50px;padding:10px 12px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);color:#fff;font-size:18px;font-weight:400}
+textarea{min-height:84px;resize:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{min-height:48px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);color:#fff;font-weight:700;font-size:15px;cursor:pointer}.chip[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.chk{display:flex;align-items:center;gap:12px;min-height:48px;font-size:17px;color:#fff;cursor:pointer}.chk input{width:26px;height:26px;accent-color:var(--red);flex:none}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mu{color:var(--mute)}.sm{font-size:14px}.err{color:#FF9DA1;font-weight:700;min-height:20px}
+.att{display:flex;align-items:center;gap:10px}.att img,.att .ic{width:64px;height:44px;border-radius:6px;border:1px solid var(--line2);background:var(--panel2);object-fit:cover;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--mute)}
+.att div{flex:1 1 0;min-width:0}.att b{display:block;font-size:15px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.att .x{min-width:44px;min-height:44px;border-radius:8px;border:1px solid var(--line2);background:transparent;color:#fff;font-size:20px;cursor:pointer}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;background:#2A3550;color:#fff;font-weight:700;font-size:13px;white-space:nowrap}.pill.new{background:#5A2A2E}.pill.closed{background:#243B30}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}
+.row b{color:#fff}
+.prow{display:grid;grid-template-columns:150px minmax(0,1fr) 44px 46px 44px 44px;gap:8px;align-items:center}.prow .q{text-align:center;font-size:20px;font-weight:700;color:#fff}
+.sq{min-width:44px;min-height:50px;border-radius:10px;border:1px solid var(--line2);background:var(--panel2);color:#fff;font-size:22px;font-weight:700;cursor:pointer}
+.pad{display:grid;grid-template-columns:repeat(3,84px);gap:10px;justify-content:center}.pad button{height:66px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);color:#fff;font-size:26px;font-weight:700;cursor:pointer}
+.code{display:flex;gap:8px;justify-content:center}.code span{width:46px;height:60px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;color:#fff}.code span.gap{margin-right:12px}
+.ov{position:fixed;inset:0;background:rgba(7,9,14,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;z-index:9}.ov .n{font-size:120px;font-weight:900;color:#fff;line-height:1}
+.qr{background:#fff;padding:10px;border-radius:10px;line-height:0;align-self:center}.qr img{width:170px;height:170px;image-rendering:pixelated;display:block}
+.step{display:flex;gap:12px;align-items:flex-start}.step i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--panel2);border:1px solid var(--line2);color:#fff;font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center}
+.step b{display:block;color:#fff;font-size:18px}
+[hidden]{display:none!important}
+@media(max-width:760px){.cols{flex-direction:column}.side{flex:none;width:100%}.tiles,.two{grid-template-columns:1fr}.mach{order:3;width:100%}.prow{grid-template-columns:1fr 44px 46px 44px 44px}.prow input:first-child{grid-column:1/-1}main{padding:14px}}
+@media(prefers-reduced-motion:no-preference){.btn,.tile,.chip{transition:filter .12s}.btn:active,.tile:active,.chip:active{filter:brightness(1.25)}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="brand"><b>OZ MACHINE USA</b><span>SUPPORT</span></div>
+  <div class="mach" id="mach"></div>
+  <div class="conn" id="conn" hidden><span class="dot" id="dot"></span><span id="connT">Connected</span></div>
+</div>
+<main id="app"></main>
+<script src="../lib/qrcode.js"></script>
+<script>
+"use strict";
+const FN='https://lbrsglqayujvdrzmuork.supabase.co/functions/v1/machine-screen',KEY='sb_publishable_ZV9IN2neqajAupBhi6GjBQ_GySCykxf';
+const TEL='+1 833-390-0060',HOURS='Monday to Friday, 8:00 AM to 4:00 PM ET';
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const IC={warn:'<path d="M12 3 2.5 20h19L12 3z"/><path d="M12 10v4.5"/><path d="M12 17.3v.2"/>',gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M14.5 3v4.5H19"/><path d="M9 12h7M9 16h7"/>',list:'<path d="M4 6h16M4 12h16M4 18h10"/>',back:'<path d="M15 5l-7 7 7 7"/>',screen:'<rect x="3" y="4.5" width="18" height="12.5" rx="1.5"/><path d="M8.5 20.5h7M12 17v3.5"/>',file:'<path d="M6 3h9l4 4v14H6z"/><path d="M14.5 3v4.5H19"/>',ok:'<circle cx="12" cy="12" r="9.5"/><path d="M7.5 12.3l3 3 6-6.3"/>',cam:'<path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>'};
+const svg=(n,c='#fff',w=2)=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
+const fmtD=d=>d?new Date(String(d).length===10?d+'T12:00':d).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}):'';
+const lab=s=>String(s||'').replace(/_/g,' ');
+const DKN={user_manual:'User manual',operator_manual:'Operator manual',pneumatic_diagram:'Pneumatic / hydraulic schematic',electrical_diagram:'Electrical diagram',spare_parts_list:'Spare-parts list',datasheet:'Datasheet',maintenance:'Maintenance',software:'Software',certificate:'Certificate',other:'Other'};
+const DKO=Object.keys(DKN);
+let cred=store.get('oz_screen'),H=null,online=true,draft=null,idleT=null;
+
+async function api(a,body={},auth=true){
+  let r;try{r=await fetch(FN,{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'content-type':'application/json'},body:JSON.stringify({a,...(auth&&cred?{s:cred.s,k:cred.k}:{}),...body})})}
+  catch(e){setConn(false);throw new Error('No connection. Check the network cable or Wi-Fi of this machine, or call '+TEL+'.')}
+  let j={};try{j=await r.json()}catch(e){}
+  setConn(true);
+  if(!r.ok){const er=new Error(j.error||('Error '+r.status));er.code=j.code;throw er}
+  return j}
+function setConn(on){online=on;$('#conn').hidden=false;$('#dot').classList.toggle('off',!on);$('#connT').textContent=on?'Connected':'No connection'}
+function head(title){return `<div class="head"><button type="button" class="btn ghost" data-go="home">${svg('back','#fff',2.4)}Home</button><h1>${title}</h1></div>`}
+function bindNav(){app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go))}
+function go(v){location.hash=v;route()}
+function idle(){clearTimeout(idleT);idleT=setTimeout(()=>{if(cred&&!/^(home|sent)$/.test(view())){draft=null;go('home')}},10*60*1000)}
+['pointerdown','keydown'].forEach(e=>addEventListener(e,idle,{passive:true}));
+const view=()=>decodeURIComponent(location.hash.slice(1)).split('=')[0]||'home';
+
+/* ---------- start ---------- */
+async function route(){idle();const h=decodeURIComponent(location.hash.slice(1));
+  if(h.startsWith('u='))return phonePage(h.slice(2));
+  if(h.startsWith('k=')){const [s,k]=h.slice(2).split('.');if(s&&k){cred={s,k};store.set('oz_screen',cred)}history.replaceState(null,'',location.pathname);}
+  if(!cred)return activatePage();
+  if(!H){try{H=await api('home')}catch(e){if(e.code==='not_activated'){cred=null;store.del('oz_screen');return activatePage(e.message)}return offlinePage(e.message)}}
+  $('#mach').innerHTML=`<b>${esc(H.machine.name)}</b>${H.machine.serial_no?' · Serial '+esc(H.machine.serial_no):''}${H.machine.company?' · '+esc(H.machine.company):''}`;
+  const v=view();window.scrollTo(0,0);
+  if(v==='problem')return problemPage();if(v==='parts')return partsPage();if(v==='docs')return docsPage();if(v==='history')return historyPage();if(v==='sent'&&draft?.sent)return sentPage();
+  homePage()}
+addEventListener('hashchange',route);
+setInterval(async()=>{if(cred&&view()==='home'){try{H=await api('home');homePage()}catch(e){}}},5*60*1000);
+
+function offlinePage(msg){app.innerHTML=`<div class="card" style="max-width:640px;margin:40px auto;gap:14px"><h1>No connection to Oz Machine USA</h1><p class="mu" style="margin:0">${esc(msg)}</p>
+  <div style="font-size:30px;font-weight:900;color:#fff">${TEL}</div><div class="mu">${HOURS}</div><button type="button" class="btn red lg" id="rt">Try again</button></div>`;$('#rt').onclick=()=>route()}
+
+/* ---------- activation (done once by the technician) ---------- */
+function activatePage(msg){$('#mach').textContent='';let code='';
+  app.innerHTML=`<div class="cols" style="max-width:860px;margin:10px auto"><div class="grow"><h1>Set up this machine screen</h1>
+   <p class="mu" style="margin:0">This is done once by an Oz Machine USA technician. In the portal, open the machine and press <b style="color:#fff">Machine screen</b>, then enter the 8-digit code here.</p>
+   <div class="code" id="cd" aria-label="Code" role="group"></div><p class="err" id="am" aria-live="polite" style="text-align:center;margin:0">${esc(msg||'')}</p>
+   <button type="button" class="btn red lg" id="act" disabled>Activate</button></div>
+   <div class="side" style="flex-basis:300px"><div class="pad" id="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button">${n}</button>`).join('')}<button type="button" aria-label="Clear">C</button><button type="button">0</button><button type="button" aria-label="Delete last digit">&larr;</button></div></div></div>`;
+  const draw=()=>{$('#cd').innerHTML=[...Array(8)].map((_,i)=>`<span class="${i===3?'gap':''}">${esc(code[i]||'')}</span>`).join('');$('#act').disabled=code.length!==8};
+  const key=k=>{if(k==='C')code='';else if(k==='←')code=code.slice(0,-1);else if(/^\d$/.test(k)&&code.length<8)code+=k;$('#am').textContent='';draw()};
+  $('#pad').querySelectorAll('button').forEach(b=>b.onclick=()=>key(b.textContent));
+  onkeydown=e=>{if(!cred&&!location.hash.startsWith('#u=')){if(/^\d$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('←');else if(e.key==='Enter'&&code.length===8)$('#act').click()}};
+  $('#act').onclick=async()=>{$('#act').disabled=true;$('#am').textContent='Checking…';try{const r=await api('pair',{code},false);cred={s:r.s,k:r.k};store.set('oz_screen',cred);onkeydown=null;H=null;await route();setupTip()}catch(e){$('#am').textContent=e.message;$('#act').disabled=false}};
+  draw()}
+function setupTip(){const d=document.createElement('div');d.className='ov';d.innerHTML=`<div class="card" style="max-width:640px;text-align:left;gap:12px">${svg('ok','#3FB97A')}<h1>This screen is now linked to ${esc(H.machine.name)}${H.machine.serial_no?' · '+esc(H.machine.serial_no):''}</h1>
+  <p style="margin:0">Last step, so the operator finds it: put it on the desktop.</p>
+  <div class="step"><i>1</i><div><b>Edge</b><span class="mu">Menu (…) › Apps › Install this site as an app. Tick "Create desktop shortcut".</span></div></div>
+  <div class="step"><i>2</i><div><b>Chrome</b><span class="mu">Menu (⋮) › Cast, save and share › Install page as app (or Create shortcut › Open as window).</span></div></div>
+  <button type="button" class="btn red lg">Done</button></div>`;d.querySelector('svg').style.cssText='width:48px;height:48px';d.querySelector('button').onclick=()=>d.remove();document.body.append(d)}
+
+/* ---------- home ---------- */
+function homePage(){const open=(H.requests||[]).filter(r=>r.status!=='closed'),v=H.visit;
+  app.innerHTML=`<div class="cols"><div class="grow"><h1>How can we help with this machine?</h1><div class="tiles">
+    <button type="button" class="tile red" data-go="problem">${svg('warn')}<b>Report a problem</b><span>Alarm, stop or bad cut. Send the error message, a screenshot or a log file.</span></button>
+    <button type="button" class="tile big" data-go="parts">${svg('gear')}<b>Request spare parts</b><span>Tell us the part number or describe what you need.</span></button>
+    <button type="button" class="tile" data-go="docs">${svg('doc')}<b>Manuals &amp; schematics</b><span>${H.docs.length?H.docs.length+' documents for this machine.':'User manual, electrical and pneumatic diagrams.'}</span></button>
+    <button type="button" class="tile" data-go="history">${svg('list')}<b>Requests &amp; service history</b><span>Status of what was sent from here and past service visits.</span></button></div>
+    <p class="mu sm" style="margin:0">This screen is linked to this machine only. Requests go to the Oz Machine USA service team with the model and serial number.</p></div>
+   <div class="side"><div class="card"><h2>Machine down? Call</h2><div style="font-size:28px;font-weight:900;color:#fff;white-space:nowrap">${TEL}</div><div class="mu sm">${HOURS}</div><div class="sm">support@ozmachineusa.com</div></div>
+    <div class="card"><h2>Open requests · ${open.length}</h2>${open.length?open.slice(0,2).map(r=>`<div><b style="color:#fff">${esc(r.subject)}</b><div class="mu sm" style="margin-top:4px"><span class="pill ${r.status==='new'?'new':''}">${esc(lab(r.status))}</span> ${fmtD(r.created_at)}${r.reporter_name?' · '+esc(r.reporter_name):''}</div></div>`).join(''):'<div class="mu sm">Nothing open for this machine.</div>'}</div>
+    ${v?`<div class="card"><h2>Next visit</h2><b style="color:#fff">${fmtD(v.starts_at)} · ${esc(lab(v.visit_type))}</b>${v.tech?`<div class="mu sm">Technician: ${esc(v.tech)}</div>`:''}</div>`:''}</div></div>`;
+  bindNav()}
+
+/* ---------- attachments ---------- */
+function newDraft(kind){draft={rid:crypto.randomUUID(),kind,files:[],problem:'alarm',parts:[{part_no:'',description:'',qty:1}]};return draft}
+async function toJpeg(src,max=1920,q=.88){const c=document.createElement('canvas');let w=src.videoWidth||src.naturalWidth||src.width,h=src.videoHeight||src.naturalHeight||src.height;const k=Math.min(1,max/Math.max(w,h));c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(src,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,'image/jpeg',q))}
+async function fileToJpeg(file){const u=URL.createObjectURL(file);try{const img=new Image();img.src=u;await img.decode();return await toJpeg(img)}finally{URL.revokeObjectURL(u)}}
+const stamp=()=>new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+function addFile(blob,name,note){if(draft.files.length>=8){toastErr('Up to 8 attachments.');return}if(blob.size>15*1024*1024){toastErr(name+' is larger than 15 MB.');return}
+  draft.files.push({blob,name,type:blob.type||'application/octet-stream',size:blob.size,note,url:/^image\//.test(blob.type)?URL.createObjectURL(blob):''});drawFiles()}
+function toastErr(t){const m=$('#fm');if(m)m.textContent=t}
+function drawFiles(){const box=$('#fl');if(!box)return;$('#fh').textContent='Attached · '+draft.files.length;
+  box.innerHTML=draft.files.length?draft.files.map((f,i)=>`<div class="att">${f.url?`<img src="${f.url}" alt="">`:`<span class="ic">${esc((f.name.split('.').pop()||'FILE').slice(0,4).toUpperCase())}</span>`}<div><b>${esc(f.name)}</b><span class="mu sm">${esc(f.note||Math.max(1,Math.round(f.size/1024))+' KB')}</span></div><button type="button" class="x" data-rm="${i}" aria-label="Remove ${esc(f.name)}">×</button></div>`).join(''):'<div class="mu sm">Nothing attached yet.</div>';
+  box.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const f=draft.files.splice(+b.dataset.rm,1)[0];if(f.url)URL.revokeObjectURL(f.url);drawFiles()})}
+async function captureScreen(){toastErr('');if(!navigator.mediaDevices?.getDisplayMedia){toastErr('This browser cannot capture the screen. Press the PrtScn key, then Ctrl+V here.');return}
+  let stream;try{stream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false})}catch(e){return}
+  const track=stream.getVideoTracks()[0],whole=(track.getSettings().displaySurface||'monitor')==='monitor';
+  const vid=document.createElement('video');vid.srcObject=stream;vid.muted=true;await vid.play().catch(()=>{});
+  if(whole){const ov=document.createElement('div');ov.className='ov';ov.innerHTML='<div style="font-size:24px;font-weight:700;color:#fff">Bring the machine program with the alarm to the front now</div><div class="n" id="cn">5</div><div class="mu">The picture is taken when the count reaches 0. Then come back to OZ Support.</div>';document.body.append(ov);
+    for(let n=5;n>0;n--){ov.querySelector('#cn').textContent=n;await new Promise(r=>setTimeout(r,1000))}ov.remove();await new Promise(r=>setTimeout(r,250))}
+  else await new Promise(r=>setTimeout(r,400));
+  try{const blob=await toJpeg(vid,2560,.9);addFile(blob,'Screen capture '+stamp().replace(/[: ]/g,'-')+'.jpg','Machine screen, '+stamp())}catch(e){toastErr('The screen could not be captured.')}
+  track.stop();vid.srcObject=null;window.focus()}
+function pickFiles(accept){const i=document.createElement('input');i.type='file';i.multiple=true;if(accept)i.accept=accept;i.onchange=async()=>{for(const f of [...i.files]){if(/^image\/(jpeg|png|webp|bmp|gif)/.test(f.type)){try{addFile(await fileToJpeg(f),f.name.replace(/\.[^.]+$/,'')+'.jpg')}catch(e){addFile(f,f.name)}}else addFile(f,f.name)}};i.click()}
+addEventListener('paste',async e=>{if(!draft||draft.sent||!$('#fl'))return;for(const it of e.clipboardData?.items||[]){if(it.kind==='file'&&/^image\//.test(it.type)){e.preventDefault();const f=it.getAsFile();try{addFile(await fileToJpeg(f),'Pasted screenshot '+stamp().replace(/[: ]/g,'-')+'.jpg','Pasted, '+stamp())}catch(x){}}}});
+const attachCard=()=>`<div class="card"><h2>Add what you see</h2>
+   <button type="button" class="btn left" id="cap">${svg('screen')}Capture the machine screen</button>
+   <button type="button" class="btn left" id="pick">${svg('file')}Attach a file from this PC</button>
+   <div class="mu sm">Or press PrtScn on the alarm screen, then Ctrl+V here. Photos from your phone can be added after sending.</div><p class="err sm" id="fm" aria-live="polite" style="margin:0"></p></div>
+  <div class="card"><h2 id="fh">Attached · 0</h2><div id="fl" style="display:flex;flex-direction:column;gap:8px"></div></div>`;
+const who=()=>{const w=store.get('oz_who')||{};return `<div class="two"><label class="f">Your name<input type="text" id="nm" autocomplete="off" maxlength="120" value="${esc(w.name||'')}"></label><label class="f">Phone we can call back<input type="tel" id="ph" autocomplete="off" maxlength="60" value="${esc(w.phone||'')}"></label></div>`};
+async function submit(extra,btn){const name=$('#nm').value.trim(),phone=$('#ph').value.trim(),msg=$('#sm');
+  if(!name){msg.textContent='Please enter your name.';$('#nm').focus();return}
+  btn.disabled=true;store.set('oz_who',{name,phone});
+  try{const todo=draft.files.filter(f=>!f.path);
+    if(todo.length){msg.textContent='Uploading attachments…';const done=draft.files.length-todo.length;const r=await api('upload',{rid:draft.rid,from:done,files:todo.map(f=>({name:f.name,type:f.type,size:f.size}))});
+      for(let i=0;i<todo.length;i++){msg.textContent=`Uploading ${i+1} of ${todo.length}…`;const u=await fetch(r.uploads[i].url,{method:'PUT',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'content-type':todo[i].type,'x-upsert':'false'},body:todo[i].blob});if(!u.ok)throw new Error('An attachment could not be uploaded ('+u.status+'). Remove it or try again.');todo[i].path=r.uploads[i].path}}
+    msg.textContent='Sending…';const r=await api('send',{rid:draft.rid,kind:draft.kind,name,phone,...extra,files:draft.files.map(f=>({path:f.path,name:f.name,type:f.type,size:f.size}))});
+    draft.sent={t:r.t,name,phone,at:stamp(),...extra};H=null;try{H=await api('home')}catch(e){}go('sent')}
+  catch(e){msg.textContent=e.message;btn.disabled=false}}
+
+/* ---------- report a problem ---------- */
+function problemPage(){if(!draft||draft.kind!=='service'||draft.sent)newDraft('service');const K=[['alarm','Alarm or error message'],['stop','Machine stopped'],['cut','Cut quality'],['soft','Software'],['other','Other']];
+  app.innerHTML=`<div class="cols"><div class="grow">${head('Report a problem')}
+   <div><div class="f" style="font-size:14px;font-weight:700;margin-bottom:6px" id="kl">What is happening?</div><div class="chips" role="group" aria-labelledby="kl">${K.map(([k,t])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${draft.problem===k}">${t}</button>`).join('')}</div></div>
+   <label class="f">Alarm number or message on the machine screen<input type="text" id="al" maxlength="300" autocomplete="off" placeholder="e.g. EX1005 AIR PRESSURE LOW" value="${esc(draft.alarm||'')}"></label>
+   <label class="f">What were you doing when it happened?<textarea id="dt" maxlength="4000" placeholder="e.g. during the tool change, after two hours of running">${esc(draft.details||'')}</textarea></label>
+   <label class="chk"><input type="checkbox" id="dn" ${draft.down?'checked':''}>The machine is down, production has stopped</label>${who()}</div>
+   <div class="side">${attachCard()}<button type="button" class="btn red lg" id="go">Send to Oz Machine USA</button><p class="err sm" id="sm" aria-live="polite" style="margin:0;text-align:center"></p></div></div>`;
+  bindNav();drawFiles();const keep=()=>{draft.alarm=$('#al').value;draft.details=$('#dt').value;draft.down=$('#dn').checked};
+  app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{keep();draft.problem=b.dataset.k;app.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  $('#cap').onclick=captureScreen;$('#pick').onclick=()=>pickFiles('');
+  $('#go').onclick=()=>{keep();if(!draft.alarm.trim()&&!draft.details.trim()){$('#sm').textContent='Enter the alarm or describe the problem.';$('#al').focus();return}
+    submit({problem:draft.problem,alarm:draft.alarm.trim(),details:draft.details.trim(),down:draft.down},$('#go'))}}
+
+/* ---------- spare parts ---------- */
+function partsPage(){if(!draft||draft.kind!=='spare_parts'||draft.sent)newDraft('spare_parts');const cat=H.docs.filter(d=>d.kind==='spare_parts_list');
+  app.innerHTML=`<div class="cols"><div class="grow">${head('Request spare parts')}
+   ${cat.length?`<div class="chips">${cat.map(d=>`<button type="button" class="btn" data-doc="${d.id}">${svg('doc')}Open: ${esc(d.title)}</button>`).join('')}</div>`:''}
+   <div class="card"><h2>Parts</h2><div id="pl" style="display:flex;flex-direction:column;gap:8px"></div><button type="button" class="btn ghost" id="ap" style="align-self:flex-start">+ Add another part</button></div>
+   <label class="f">Not sure about the number? Describe the part<textarea id="dt" maxlength="4000" style="min-height:60px" placeholder="e.g. the blue air hose on the left clamp, about 3 ft">${esc(draft.details||'')}</textarea></label>
+   <label class="chk"><input type="checkbox" id="dn" ${draft.down?'checked':''}>Urgent: the machine is waiting for this part</label>${who()}</div>
+   <div class="side">${attachCard()}<button type="button" class="btn red lg" id="go">Send parts request</button><p class="mu sm" style="margin:0;text-align:center">Prices and delivery come with the quote.</p><p class="err sm" id="sm" aria-live="polite" style="margin:0;text-align:center"></p></div></div>`;
+  bindNav();drawFiles();bindDocs();
+  const keep=()=>{draft.details=$('#dt').value;draft.down=$('#dn').checked;[...$('#pl').children].forEach((r,i)=>{const p=draft.parts[i];if(p){p.part_no=r.querySelector('[data-f=no]').value;p.description=r.querySelector('[data-f=d]').value}})};
+  const draw=()=>{$('#pl').innerHTML=draft.parts.map((p,i)=>`<div class="prow"><input type="text" data-f="no" maxlength="80" autocomplete="off" placeholder="Part no." aria-label="Part number, line ${i+1}" value="${esc(p.part_no)}"><input type="text" data-f="d" maxlength="300" autocomplete="off" placeholder="Description" aria-label="Description, line ${i+1}" value="${esc(p.description)}">
+     <button type="button" class="sq" data-q="-1" data-i="${i}" aria-label="One less">−</button><span class="q" aria-label="Quantity">${p.qty}</span><button type="button" class="sq" data-q="1" data-i="${i}" aria-label="One more">+</button><button type="button" class="sq" data-del="${i}" aria-label="Remove line ${i+1}" ${draft.parts.length<2?'disabled style="opacity:.4"':''}>×</button></div>`).join('');
+    $('#pl').querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{keep();const p=draft.parts[+b.dataset.i];p.qty=Math.min(999,Math.max(1,p.qty+(+b.dataset.q)));draw()});
+    $('#pl').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{keep();draft.parts.splice(+b.dataset.del,1);draw()})};
+  draw();$('#ap').onclick=()=>{keep();if(draft.parts.length<30)draft.parts.push({part_no:'',description:'',qty:1});draw()};
+  $('#cap').onclick=captureScreen;$('#pick').onclick=()=>pickFiles('');
+  $('#go').onclick=()=>{keep();const parts=draft.parts.filter(p=>p.part_no.trim()||p.description.trim());if(!parts.length&&!draft.details.trim()){$('#sm').textContent='Add at least one part or describe what you need.';return}
+    submit({parts,details:draft.details.trim(),down:draft.down},$('#go'))}}
+
+/* ---------- documents ---------- */
+function bindDocs(){app.querySelectorAll('[data-doc]').forEach(b=>b.onclick=async()=>{const w=window.open('about:blank','_blank');try{const r=await api('doc',{id:b.dataset.doc});if(w)w.location.href=r.url;else location.href=r.url}catch(e){if(w)w.close();const m=$('#dm');if(m)m.textContent=e.message}})}
+function docsPage(){const D=[...H.docs].sort((a,b)=>(DKO.indexOf(a.kind)-DKO.indexOf(b.kind))||String(a.title).localeCompare(String(b.title),undefined,{numeric:true}));
+  app.innerHTML=`<div class="grow" style="max-width:860px">${head('Manuals &amp; schematics')}<p class="err sm" id="dm" aria-live="polite" style="margin:0"></p>
+   ${D.length?`<div class="card">${D.map(d=>`<div class="row"><div><b>${esc(d.title)}</b><div class="mu sm">${esc(DKN[d.kind]||lab(d.kind))} · ${esc(String(d.lang||'').toUpperCase())}</div></div><button type="button" class="btn" data-doc="${d.id}">Open</button></div>`).join('')}</div>`
+    :`<div class="card"><b style="color:#fff">No documents are stored for this machine yet.</b><span class="mu">Ask us and we send them: ${TEL} · support@ozmachineusa.com</span></div>`}</div>`;
+  bindNav();bindDocs()}
+
+/* ---------- requests and service history ---------- */
+function historyPage(){const R=H.requests||[],S=H.reports||[],v=H.visit;
+  app.innerHTML=`<div class="grow">${head('Requests &amp; service history')}<div class="cols"><div class="grow"><div class="card"><h2>Requests for this machine</h2>
+    ${R.length?R.map(r=>`<div class="row"><div><b>${r.machine_down&&r.status!=='closed'?'Machine down · ':''}${esc(r.subject)}</b><div class="mu sm">${fmtD(r.created_at)} · ${esc(lab(r.kind))}${r.reporter_name?' · '+esc(r.reporter_name):''}</div></div><span class="pill ${r.status==='new'?'new':r.status==='closed'?'closed':''}">${esc(lab(r.status))}</span></div>`).join(''):'<div class="mu">No requests yet.</div>'}</div></div>
+   <div class="side" style="flex-basis:360px">${v?`<div class="card"><h2>Next visit</h2><b style="color:#fff">${fmtD(v.starts_at)} · ${esc(lab(v.visit_type))}</b>${v.tech?`<div class="mu sm">Technician: ${esc(v.tech)}</div>`:''}</div>`:''}
+    <div class="card"><h2>Service visits</h2>${S.length?S.map(s=>`<div class="row"><div><b>${fmtD(s.date)} · ${esc(lab(s.type))}</b><div class="mu sm">Report ${esc(s.no)}</div></div></div>`).join('')+'<div class="mu sm">The signed reports are in the customer portal under Service reports.</div>':'<div class="mu">No service visits recorded yet.</div>'}</div></div></div></div>`;
+  bindNav()}
+
+/* ---------- sent ---------- */
+function sentPage(){const s=draft.sent,parts=draft.kind==='spare_parts',link=location.origin+location.pathname+'#u='+draft.rid+'.'+s.t;
+  let qr='';try{const q=qrcode(0,'M');q.addData(link);q.make();qr=q.createDataURL(5,2)}catch(e){}
+  app.innerHTML=`<div class="cols"><div class="grow" style="gap:16px"><div class="head">${svg('ok','#3FB97A',2.2).replace('<svg','<svg style="width:54px;height:54px;flex:none"')}<div><h1>Request sent</h1><div class="mu">${esc(H?.machine?.name||'')} · sent ${esc(s.at)} by ${esc(s.name)}</div></div></div>
+   <div class="card" style="gap:14px"><h2>What happens next</h2>
+    <div class="step"><i>1</i><div><b>The service team has your ${parts?'parts request':'report'}</b><span class="mu">With the machine model and serial number${draft.files.length?' and '+draft.files.length+(draft.files.length>1?' attachments':' attachment'):''}.</span></div></div>
+    <div class="step"><i>2</i><div><b>${parts?'We send a quote':'A technician contacts you'}</b><span class="mu">${s.phone?'At '+esc(s.phone)+'. ':''}The status shows on this screen under Requests.</span></div></div>
+    <div class="step"><i>3</i><div><b>Machine down and no call yet?</b><span class="mu">Call ${TEL}, ${HOURS}.</span></div></div></div>
+   <div style="display:flex;gap:12px;flex-wrap:wrap"><button type="button" class="btn red" data-go="home" style="min-height:60px;padding:0 28px;font-size:19px">Back to home</button><button type="button" class="btn ghost" data-go="history" style="min-height:60px;padding:0 28px;font-size:19px">See requests</button></div></div>
+   <div class="side"><div class="card" style="text-align:center;gap:12px"><h2>Add photos from your phone</h2>${qr?`<div class="qr"><img src="${qr}" alt="QR code that opens this request on a phone"></div>`:''}
+    <span>Scan the code with your phone camera. The photos you take are added to this request. No sign-in needed.</span><span class="mu sm">The code works for 30 minutes.</span></div></div></div>`;
+  bindNav()}
+
+/* ---------- phone: add photos to a request ---------- */
+async function phonePage(arg){const [r,t]=arg.split('.');$('#conn').hidden=true;let files=[];
+  const fail=m=>{app.innerHTML=`<div class="card" style="max-width:520px;margin:20px auto"><h1>This link does not work any more</h1><p class="mu" style="margin:0">${esc(m)}</p></div>`};
+  let info;try{info=await api('phone_info',{r,t},false)}catch(e){return fail(e.message)}
+  $('#mach').innerHTML=`<b>${esc(info.machine)}</b>`;
+  app.innerHTML=`<div style="max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:14px"><h1>Add photos to your request</h1><div class="card"><h2>Request</h2><b style="color:#fff">${esc(info.subject)}</b></div>
+   <button type="button" class="btn lg" id="tk">${svg('cam')}Take or choose photos</button><div id="pl2" style="display:flex;flex-direction:column;gap:8px"></div>
+   <button type="button" class="btn red lg" id="sd" disabled>Send photos</button><p class="err" id="pm" aria-live="polite" style="margin:0;text-align:center"></p></div>`;
+  const draw=()=>{$('#pl2').innerHTML=files.map((f,i)=>`<div class="att"><img src="${f.url}" alt=""><div><b>Photo ${i+1}</b><span class="mu sm">${Math.round(f.blob.size/1024)} KB</span></div><button type="button" class="x" data-rm="${i}" aria-label="Remove photo ${i+1}">×</button></div>`).join('');
+    $('#pl2').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{files.splice(+b.dataset.rm,1);draw()});$('#sd').disabled=!files.length};
+  $('#tk').onclick=()=>{const i=document.createElement('input');i.type='file';i.accept='image/*';i.multiple=true;i.onchange=async()=>{for(const f of [...i.files]){if(files.length>=Math.min(8,info.left))break;try{const blob=await fileToJpeg(f);files.push({blob,url:URL.createObjectURL(blob)})}catch(e){}}draw()};i.click()};
+  $('#sd').onclick=async()=>{$('#sd').disabled=true;$('#tk').disabled=true;const m=$('#pm');try{m.textContent='Uploading…';
+      const u=await api('phone_upload',{r,t,files:files.map((f,i)=>({name:'photo-'+(i+1)+'.jpg',type:'image/jpeg',size:f.blob.size}))},false);
+      for(let i=0;i<files.length;i++){m.textContent=`Uploading ${i+1} of ${files.length}…`;const p=await fetch(u.uploads[i].url,{method:'PUT',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'content-type':'image/jpeg','x-upsert':'false'},body:files[i].blob});if(!p.ok)throw new Error('A photo could not be uploaded ('+p.status+'). Try again.')}
+      await api('phone_done',{r,t,paths:u.uploads.map(x=>x.path)},false);
+      app.innerHTML=`<div class="card" style="max-width:520px;margin:20px auto;align-items:center;text-align:center;gap:12px">${svg('ok','#3FB97A',2.2).replace('<svg','<svg style="width:60px;height:60px"')}<h1>${files.length} photo${files.length>1?'s':''} added</h1><p class="mu" style="margin:0">The Oz Machine USA service team has them with your request. You can close this page.</p></div>`}
+    catch(e){m.textContent=e.message;$('#sd').disabled=false;$('#tk').disabled=false}}}
+route();
+</script>
+</body>
+</html>
