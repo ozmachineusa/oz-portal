@@ -331,16 +331,35 @@ async function machinePage(id){
   if($('#mscr'))$('#mscr').onclick=()=>{const b=$('#msbox');if(b.children.length){b.innerHTML='';return}screenBox(b,m)};
   if($('#delm'))$('#delm').onclick=()=>twice($('#delm'),async()=>{const {error}=await sb.from('machines').delete().eq('id',m.id);if(error){toast(error.code==='23503'?'This machine is on a service report; it cannot be deleted':error.message);return}toast('Machine deleted');location.hash='company-'+m.company_id})}
 
-function machineForm(box,companyId,m){m=m||{};box.innerHTML=`<form class="card" id="mf" style="margin-top:10px"><h3>${m.id?'Edit machine':'Add machine'}</h3>
+function machineForm(box,companyId,m){m=m||{};let PL=null;const npOn=isTeam();box.innerHTML=`<form class="card" id="mf" style="margin-top:10px"><h3>${m.id?'Edit machine':'Add machine'}</h3>
+  ${npOn?`<label style="margin-top:0">Nameplate photo</label><div class="acts" style="margin-top:4px"><label class="btn ghost" style="display:inline-flex;align-items:center;cursor:pointer;width:auto;margin:0;color:#fff">Take photo<input id="mnf" type="file" accept="image/*" capture="environment" hidden></label><label class="btn ghost" style="display:inline-flex;align-items:center;cursor:pointer;width:auto;margin:0;color:#fff">Choose from gallery<input id="mng" type="file" accept="image/*" hidden></label></div>
+  <p class="mu sm" id="mns" aria-live="polite" style="margin:0">Model and serial no. are filled in from the photo; the photo is saved on the machine page.</p><img id="mni" alt="Nameplate photo" style="display:none;width:100%;max-height:260px;object-fit:contain;border-radius:8px;background:var(--hd);margin-top:8px"><div id="mnw"></div>`:''}
   <label>Model<select name="model_id" required><option value="">Choose…</option>${MODELS.map(x=>`<option value="${x.id}" ${x.id===m.model_id?'selected':''}>${esc(x.n)} – ${esc(x.c)}</option>`).join('')}</select></label>
   <div class="two"><label>Serial no. (nameplate)<input name="serial_no" value="${esc(m.serial_no||'')}"></label><label>Install date<input name="install_date" type="date" value="${esc(m.install_date||'')}"></label></div>
   <label>Location in the shop<input name="location_note" value="${esc(m.location_note||'')}" placeholder="e.g. Line 1, next to the profile rack"></label>
   ${m.id?`<label>Status<select name="status">${['active','moved','sold','scrapped'].map(s=>`<option ${s===m.status?'selected':''}>${s}</option>`).join('')}</select></label>`:''}
   <div class="acts"><button class="btn">Save</button><button type="button" class="btn ghost" id="mfc">Cancel</button></div></form>`;
   $('#mfc').onclick=()=>box.innerHTML='';
-  $('#mf').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));for(const k in d)if(d[k]==='')d[k]=null;
-    if(m.id){await q(sb.from('machines').update(d).eq('id',m.id),'Save machine');toast('Saved');route()}
-    else{d.company_id=companyId;d.installed_by=isTeam()?me.id:null;const r=await q(sb.from('machines').insert(d).select().single(),'Add machine');toast('Machine added');location.hash='machine-'+r.id}}}
+  if(npOn)$('#mnf').onchange=$('#mng').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const F=$('#mf'),st=$('#mns');$('#mnw').innerHTML='';st.textContent='Preparing photo…';
+    let blob,b64;try{({blob,b64}=await Nameplate.shrink(f))}catch(x){st.textContent='This file is not a photo.';return}
+    PL={blob,d:{}};$('#mni').src=URL.createObjectURL(blob);$('#mni').style.display='block';st.textContent='Reading the nameplate…';
+    try{const d=await Nameplate.read(sb,b64);PL.d=d||{};
+      if(d.readable===false){st.textContent='Could not read the nameplate. The photo is still saved with the machine; fill in the fields by hand.';return}
+      const mm=Nameplate.matchModel(d.model,MODELS);if(mm)F.model_id.value=mm.id;if(d.serial_number)F.serial_no.value=d.serial_number;
+      st.textContent='Read'+(d.model?` (plate: ${d.model})`:'')+'. Check the fields below.'+(d.model&&!mm?' Model not matched: choose it from the list.':'');
+      const hit=d.serial_number&&await findSerial(d.serial_number);if(hit&&hit.id!==m.id)$('#mnw').innerHTML=`<div class="empty" style="margin:8px 0 0">This serial no. is already registered: <b>${esc(mName(hit.model_id))}</b> at <b>${esc(hit.companies?.name||'')}</b>. <a href="#machine-${hit.id}">Open machine →</a></div>`}
+    catch(err){st.textContent='Reading failed: '+err.message+'. The photo is still saved with the machine; fill in the fields by hand.'}};
+  $('#mf').onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector('button.btn:not(.ghost)');if(btn.disabled)return;btn.disabled=true;
+    const d=Object.fromEntries(new FormData(e.target));for(const k in d)if(d[k]==='')d[k]=null;if(d.serial_no)d.serial_no=d.serial_no.trim();
+    if(PL&&PL.d&&PL.d.readable!==false&&(PL.d.model||PL.d.serial_number)){const y=Nameplate.year(PL.d.production_year);if(y)d.production_year=y;
+      d.nameplate={model:PL.d.model||null,serial_number:d.serial_no,production_year:PL.d.production_year||null,...(PL.d.voltage?{voltage:PL.d.voltage}:{})}}
+    let id,cid;
+    if(m.id){const {error}=await sb.from('machines').update(d).eq('id',m.id);if(error){btn.disabled=false;fail(error,'Save machine');return}id=m.id;cid=m.company_id}
+    else{d.company_id=companyId;d.installed_by=isTeam()?me.id:null;const {data:r,error}=await sb.from('machines').insert(d).select('id,company_id').single();
+      if(error){btn.disabled=false;if(error.code==='23505'){toast('This serial no. is already registered');const ex=await findSerial(d.serial_no);if(ex)location.hash='machine-'+ex.id;return}fail(error,'Add machine');return}id=r.id;cid=r.company_id}
+    if(PL?.blob){btn.textContent='Uploading photo…';const path=`${cid}/${id}/nameplate-${Date.now()}.jpg`;const {error}=await sb.storage.from('machine-photos').upload(path,PL.blob,{contentType:'image/jpeg'});
+      if(error)fail(error,'Nameplate photo');else{await q(sb.from('machine_photos').insert({machine_id:id,storage_path:path,caption:'Nameplate',uploaded_by:me.id}),'Photo');await q(sb.from('machines').update({nameplate_path:path}).eq('id',id),'Machine')}}
+    toast(m.id?'Saved':'Machine added');if(m.id)route();else location.hash='machine-'+id}}
 
 /* ---------- QR label ---------- */
 async function labelPage(id){const m=await q(sb.from('machines').select('*, companies(name)').eq('id',id).single(),'Machine');const url=machineUrl(m.qr_code);
