@@ -75,7 +75,7 @@ The form is saved automatically as a draft. You can leave it and come back from 
 ### 4.4 Photos
 [img: t07_form_photos | Adding photos to the form]
 
-1. Choose the **Machine** and a **Label for the next photos**: Before, After, Damage / fault, Installation, Part or Other.
+1. Choose the **Machine** and a **Label for the next photos**: Before, After, Damage / fault, Installation, Part or Other. The machine list shows only machines you ticked under **Machines on this visit**; tick the machine there first.
 2. Press **Take photo**, or **Choose from gallery** for photos you took earlier.
 3. Add a short note under a photo if it needs one.
 
@@ -117,7 +117,7 @@ On a customer page you can press **New service report**, **Schedule visit** and 
 
 [img: t11_machine | A machine page as the team sees it]
 
-On a machine page, **Edit machine** corrects the serial number, install date or location. **QR label** opens the label for this machine: print it and stick it on the machine. Scanning it opens the machine page, for the customer and for us.
+On a machine page, **Edit machine** corrects the serial number, install date or location. Under **Photos** you can add photos of the machine without a service form: choose a label, then press **Take photo** or **Choose from gallery**. **QR label** opens the label for this machine: print it and stick it on the machine. Scanning it opens the machine page, for the customer and for us.
 
 [img: t12_label | The QR label of a machine]
 

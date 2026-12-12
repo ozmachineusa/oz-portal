@@ -75,7 +75,7 @@ Form kendiliğinden taslak olarak kaydedilir. Müşteri imzalayana kadar istedi�
 ### 4.4 Fotoğraflar
 [img: t07_form_photos | Forma fotoğraf ekleme]
 
-1. **Machine** alanında makineyi, **Label for the next photos** alanında etiketi seçin: Before (önce), After (sonra), Damage / fault (hasar / arıza), Installation (kurulum), Part (parça) ya da Other (diğer).
+1. **Machine** alanında makineyi, **Label for the next photos** alanında etiketi seçin: Before (önce), After (sonra), Damage / fault (hasar / arıza), Installation (kurulum), Part (parça) ya da Other (diğer). Makine listesinde yalnız **Machines on this visit** altında işaretlediğiniz makineler çıkar; önce makineyi orada işaretleyin.
 2. **Take photo** butonuna basın; daha önce çektiğiniz fotoğraflar için **Choose from gallery** kullanın.
 3. Gerekiyorsa fotoğrafın altına kısa bir not yazın.
 
@@ -117,7 +117,7 @@ Müşteri sayfasında **New service report**, **Schedule visit** ve **Add machin
 
 [img: t11_machine | Ekibin gördüğü makine sayfası]
 
-Makine sayfasında **Edit machine** seri numarasını, kurulum tarihini ya da yeri düzeltir. **QR label** bu makinenin etiketini açar: yazdırıp makineye yapıştırın. Etiket okutulunca makine sayfası açılır; müşteri için de bizim için de.
+Makine sayfasında **Edit machine** seri numarasını, kurulum tarihini ya da yeri düzeltir. **Photos** bölümünde servis formu açmadan makineye fotoğraf ekleyebilirsiniz: etiketi seçin, sonra **Take photo** ya da **Choose from gallery** butonuna basın. **QR label** bu makinenin etiketini açar: yazdırıp makineye yapıştırın. Etiket okutulunca makine sayfası açılır; müşteri için de bizim için de.
 
 [img: t12_label | Bir makinenin QR etiketi]
 
