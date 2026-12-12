@@ -81,6 +81,10 @@ Form kendiliğinden taslak olarak kaydedilir. Müşteri imzalayana kadar istedi�
 
 İlk 8 fotoğraf rapor PDF'ine girer. Bütün fotoğraflar makinenin sayfasında kalır.
 
+Makine sayfasına daha önce eklediğiniz fotoğraflar da rapora girebilir: **Add from machine photos** butonuna basın, bu rapora ait fotoğraflara dokunun, sonra **Add … photos to this report** butonuna basın. Listede kendi eklediğiniz fotoğraflar çıkar; başkasının eklediği fotoğrafı rapora bir admin koyabilir. **Take out of report** böyle bir fotoğrafı yalnız rapordan çıkarır; fotoğraf makine sayfasında kalır.
+
+Fotoğrafı büyük görmek için üzerine dokunun. Fotoğraflar arasında ekrandaki oklarla, klavyedeki ok tuşlarıyla ya da telefonda parmağınızı kaydırarak geçersiniz.
+
 ### 4.5 İmzalar ve gönderme
 [img: t08_form_sign | İmzalar ve Submit butonu]
 
@@ -117,7 +121,7 @@ Müşteri sayfasında **New service report**, **Schedule visit** ve **Add machin
 
 [img: t11_machine | Ekibin gördüğü makine sayfası]
 
-Makine sayfasında **Edit machine** seri numarasını, kurulum tarihini ya da yeri düzeltir. **Photos** bölümünde servis formu açmadan makineye fotoğraf ekleyebilirsiniz: etiketi seçin, sonra **Take photo** ya da **Choose from gallery** butonuna basın. **QR label** bu makinenin etiketini açar: yazdırıp makineye yapıştırın. Etiket okutulunca makine sayfası açılır; müşteri için de bizim için de.
+Makine sayfasında **Edit machine** seri numarasını, kurulum tarihini ya da yeri düzeltir. **Photos** bölümünde servis formu açmadan makineye fotoğraf ekleyebilirsiniz: etiketi seçin, sonra **Take photo** ya da **Choose from gallery** butonuna basın. Kendi eklediğiniz fotoğrafların etiketini ve notunu sonradan fotoğrafın altından koyabilir ya da değiştirebilirsiniz. **QR label** bu makinenin etiketini açar: yazdırıp makineye yapıştırın. Etiket okutulunca makine sayfası açılır; müşteri için de bizim için de.
 
 [img: t12_label | Bir makinenin QR etiketi]
 

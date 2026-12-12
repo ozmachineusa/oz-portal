@@ -81,6 +81,10 @@ The form is saved automatically as a draft. You can leave it and come back from 
 
 The first 8 photos go into the report PDF. All photos stay on the machine's page.
 
+Photos you already added on the machine page can go into the report as well: press **Add from machine photos**, tap the photos that belong in this report, then press **Add … photos to this report**. You see the photos you added yourself; photos added by someone else can be put in by an admin. **Take out of report** removes such a photo from the report only; it stays on the machine page.
+
+Tap any photo to see it large. Move between photos with the arrows on the screen, the arrow keys, or a swipe on a phone.
+
 ### 4.5 Signatures and submit
 [img: t08_form_sign | Signatures and the Submit button]
 
@@ -117,7 +121,7 @@ On a customer page you can press **New service report**, **Schedule visit** and 
 
 [img: t11_machine | A machine page as the team sees it]
 
-On a machine page, **Edit machine** corrects the serial number, install date or location. Under **Photos** you can add photos of the machine without a service form: choose a label, then press **Take photo** or **Choose from gallery**. **QR label** opens the label for this machine: print it and stick it on the machine. Scanning it opens the machine page, for the customer and for us.
+On a machine page, **Edit machine** corrects the serial number, install date or location. Under **Photos** you can add photos of the machine without a service form: choose a label, then press **Take photo** or **Choose from gallery**. On the photos you added you can set or change the label and the note afterwards, under the photo. **QR label** opens the label for this machine: print it and stick it on the machine. Scanning it opens the machine page, for the customer and for us.
 
 [img: t12_label | The QR label of a machine]
 
