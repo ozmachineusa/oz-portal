@@ -10,8 +10,7 @@ Open **portal.ozmachineusa.com** in the browser of your phone and sign in with y
 | Menu | What it is for |
 | Dashboard | Your visits for today and the coming days, forms that are still open |
 | Schedule | The calendar of all planned visits |
-| Scan plate | Read a machine nameplate with the camera, find or register the machine |
-| Customers | Customers, their machines and portal users |
+| Customers | Customers, their machines and portal users; add a machine with a photo of its nameplate; find a machine by serial number |
 | Requests | Service and spare-parts requests from customers |
 | Service reports | All service reports |
 | Manuals & parts | Manuals, schematics and spare-parts lists by model |
@@ -103,16 +102,18 @@ The form tells you what is missing: a machine that is not ticked, the work done,
 
 ! A submitted report cannot be changed by a technician. If something is wrong, tell the office: an admin can correct the report and send the PDF again.
 
-## 6. Scan plate
-Use **Scan plate** at a machine you have not seen before, or to open a machine quickly.
+## 6. Adding a machine: scan the nameplate
+A machine is always registered under its customer. Open the customer under **Customers** and press **Add machine**.
 
-[img: t09_scan | Scan plate]
+[img: t09_addmachine | Add machine with the nameplate scan]
 
-1. Press **Take photo** and photograph the silver nameplate straight on.
-2. The portal reads model, serial number, production year and voltage. Check the values.
-3. If the serial number is known, press **Open machine**. If not, choose the **Customer**, enter install date and location, and press **Save machine**.
+1. Under **Scan the nameplate** press **Take photo** and photograph the silver nameplate straight on.
+2. The portal fills in model, serial number, production year and voltage. Check the values.
+3. Enter the install date and the location, then press **Save**. The nameplate photo is kept with the machine.
 
-No readable plate? Type the serial number under **No photo? Find by serial no.** and press **Find machine**.
+If the serial number is already registered, the form says so and gives a link to that machine. No readable plate? Fill in the fields by hand. The same scan is under **Edit machine** on a machine page.
+
+To open a machine you only know by its serial number, type it under **Find a machine by serial no.** on the **Customers** page and press **Find**.
 
 ## 7. Customers and machines
 [img: t10_company | A customer page]

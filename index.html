@@ -62,6 +62,13 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 .phg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:0 0 12px}.phc{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:rgba(255,255,255,.02);display:flex;flex-direction:column}.phc img{display:block;width:100%;height:120px;object-fit:cover}.phc .pht{position:absolute;top:6px;left:6px;background:var(--red);color:#fff;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:4px}.phc .phn{padding:6px 8px 0;font-size:13px;line-height:1.35;overflow-wrap:anywhere}.phc .phm{padding:4px 8px 8px;font-size:12px;color:var(--mute)}.phc select,.phc input{margin:6px 8px 0;width:calc(100% - 16px);font-size:13px;padding:6px 8px;min-height:0}.phc .btn{margin:6px 8px 8px;align-self:flex-start}
 .btn.warnb{border-color:var(--red);color:#fff;background:var(--red)}
 .thumbs{display:flex;gap:8px;flex-wrap:wrap}.thumbs img{width:110px;height:82px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+/* a form opened from the button row: the row becomes a tab strip (browser style); the open tab is joined to the panel below and carries a red top bar */
+.acts.tabon{flex-wrap:nowrap;gap:0;margin:10px 0 0;align-items:flex-end;overflow-x:auto;scrollbar-width:none}.acts.tabon::-webkit-scrollbar{display:none}
+.acts.tabon::after{content:"";flex:1 0 12px;align-self:stretch;border-bottom:1px solid var(--line)}
+.acts.tabon .btn{flex:0 0 auto;width:auto;margin:0;min-height:44px;padding:9px 16px 10px;border-radius:10px 10px 0 0;border:1px solid transparent;border-top:3px solid transparent;border-bottom:1px solid var(--line);background:transparent;color:var(--mute);font-weight:500;white-space:nowrap}
+.acts.tabon .btn:not(.on):hover,.acts.tabon .btn:not(.on):focus-visible{background:var(--panel2);color:#fff}
+.acts.tabon .btn.on{background:var(--panel);border-color:var(--line);border-top:3px solid var(--red);border-bottom-color:var(--panel);color:#fff;font-weight:700}
+.tabbox>.card{margin-top:0!important;border-top:0;border-radius:0 0 10px 10px}
 .phc a{cursor:zoom-in}
 .phc.pk{cursor:pointer;padding:0;margin:0;text-align:left;color:inherit;font:inherit;min-height:0}.phc.pk .phn,.phc.pk .phm{display:block}
 .phc.pk[aria-pressed=true]{outline:3px solid var(--red);outline-offset:-3px}.phc.pk[aria-pressed=true]::after{content:"\2713";position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
@@ -236,7 +243,7 @@ function reqAccess(em){const box=document.createElement('div');$('#lf').after(bo
     box.innerHTML=`<div class="card"><h3 style="margin-top:0">Request sent</h3><p>Thank you. Oz Machine USA will review it and send an invitation to <b>${esc(em)}</b>.</p></div>`}}
 async function loadMe(){const {data:{session}}=await sb.auth.getSession();user=session?.user||null;if(!user){me=null;return}
   const {data,error}=await sb.from('profiles').select('*, companies(name)').eq('id',user.id).maybeSingle();if(error)fail(error,'Profile');if(!error&&(!data||data.disabled_at)){gone='Your access to the portal has been removed. If this is a mistake, write to support@ozmachineusa.com.';try{await sb.auth.signOut()}catch(e){}user=null;me=null;return}me=data||{id:user.id,role:'customer'}}
-function chrome(){const L=[['home',isTeam()?'Dashboard':'My machines']];if(isTeam())L.push(['schedule','Schedule'],['scan','Scan plate'],['companies','Customers'],['requests','Requests'],['reports','Service reports']);else L.push(['library','Manuals & parts'],['requests','My requests'],['reports','Service reports']);if(isTeam())L.push(['docs','Manuals & parts']);if(isAdmin())L.push(['users','Users']);L.push(['help','Help']);
+function chrome(){const L=[['home',isTeam()?'Dashboard':'My machines']];if(isTeam())L.push(['schedule','Schedule'],['companies','Customers'],['requests','Requests'],['reports','Service reports']);else L.push(['library','Manuals & parts'],['requests','My requests'],['reports','Service reports']);if(isTeam())L.push(['docs','Manuals & parts']);if(isAdmin())L.push(['users','Users']);L.push(['help','Help']);
   const c0=location.hash.slice(1).split('-')[0]||'home',cur=({report:'reports',company:'companies',newreq:'requests',library:isTeam()?'docs':'library',machine:isTeam()?'companies':'home',m:isTeam()?'companies':'home',label:'companies'})[c0]||c0;$('#nav').innerHTML=L.map(([h,t])=>`<a href="#${h}" class="${cur===h?'on':''}"${cur===h?' aria-current="page"':''}>${t}</a>`).join('');$('#menu').hidden=false;const on=$('#nav a.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'nearest'});
   $('#who').innerHTML=`<span><span class="nm">${`<a href="#account" style="color:inherit" title="My account and password">${esc(me.full_name||user.email)}</a>`}${me.companies?.name?' · '+esc(me.companies.name):''}</span> <span class="pill">${esc(RN(me.role))}</span></span><button class="btn ghost sm" id="out">Sign out</button>`;
   $('#out').onclick=async()=>{await sb.auth.signOut();location.hash='';renderLogin('You are signed out.')}}
@@ -247,7 +254,7 @@ async function route(){if(!user){renderLogin(gone||undefined);gone='';return}if(
   if(h==='home')return isTeam()?teamHome():custHome();
   if(h.startsWith('m-'))return byQr(h.slice(2));
   if(h.startsWith('machine-'))return machinePage(h.slice(8));
-  if(h==='scan'&&isTeam())return scanPage();
+  if(h==='scan'&&isTeam()){location.replace('#companies');return}
   if(h==='companies'&&isTeam())return companies();
   if(h.startsWith('company-')&&isTeam())return companyPage(h.slice(8));
   if(h==='requests')return requestsPage();
@@ -283,7 +290,7 @@ async function custHome(){if(!me.company_id){app.innerHTML=`<div class="rule"></
    <div class="acts"><a class="btn" href="#newreq-">Request service or spare parts</a><button class="btn ghost" id="cadd">Add my machine</button></div><div id="cbox"></div>
    <div id="cvis"></div>
    ${ms.length?`<div class="grid">${ms.map(mcard).join('')}</div>`:'<div class="empty">No machines registered yet. Add your machine with the model and serial number from its nameplate, or our technician adds it at installation.</div>'}`;
-  $('#cadd').onclick=()=>machineForm($('#cbox'),me.company_id);
+  tabBtn($('#cadd'),$('#cbox'),()=>machineForm($('#cbox'),me.company_id));
   const vs=await q(sb.from('service_visits').select('*').eq('status','scheduled').gte('starts_at',new Date(Date.now()-864e5).toISOString()).order('starts_at'),'Visits');
   if(vs.length)$('#cvis').innerHTML=`<h2>Upcoming visits</h2><table>${vs.map(v=>`<tr><td style="white-space:nowrap">${fmtD(v.starts_at)} · ${fmtT(v.starts_at)}</td><td><b>${esc(VTN(v.visit_type))}</b>${v.notes?`<div class="mu sm">${esc(v.notes)}</div>`:''}</td></tr>`).join('')}</table>`}
 const mcard=m=>`<a class="mc" href="#machine-${m.id}"><img src="${mImg(m.model_id)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>${esc(mName(m.model_id))}</b><div class="mu sm">${esc(MB[m.model_id]?.c||'')}</div><div class="sm">Serial ${esc(m.serial_no||'—')} · installed ${fmtD(m.install_date)}</div>${m.status!=='active'?`<span class="pill">${esc(m.status)}</span>`:''}</div></a>`;
@@ -336,20 +343,50 @@ async function machinePage(id){
   for(const p of photos){const u=await signed('machine-photos',p.storage_path,600);if(u)$('#ph').insertAdjacentHTML('beforeend',(canPh(p)?phED:phRO)(p,u,fmtD(p.taken_at)))}
   app.querySelectorAll('[data-doc]').forEach(b=>b.onclick=async()=>{const d=D.find(x=>x.id===b.dataset.doc);const u=await signed('documents',d.storage_path,120);if(!u){toast('Download not available');return}sb.from('document_downloads').insert({document_id:d.id}).then(()=>{});window.open(u,'_blank','noopener')});
   app.querySelectorAll('[data-pdf]').forEach(b=>b.onclick=async()=>{const u=await signed('machine-photos',b.dataset.pdf,120);u?window.open(u,'_blank','noopener'):toast('PDF not available')});
-  if($('#edm'))$('#edm').onclick=()=>machineForm($('#edbox'),m.company_id,m);
-  if($('#mscr'))$('#mscr').onclick=()=>{const b=$('#msbox');if(b.children.length){b.innerHTML='';return}screenBox(b,m)};
+  tabBtn($('#edm'),$('#edbox'),()=>machineForm($('#edbox'),m.company_id,m));
+  tabBtn($('#mscr'),$('#msbox'),()=>screenBox($('#msbox'),m));
   if($('#delm'))$('#delm').onclick=()=>twice($('#delm'),async()=>{const {error}=await sb.from('machines').delete().eq('id',m.id);if(error){toast(error.code==='23503'?'This machine is on a service report; it cannot be deleted':error.message);return}toast('Machine deleted');location.hash='company-'+m.company_id})}
 
-function machineForm(box,companyId,m){m=m||{};box.innerHTML=`<form class="card" id="mf" style="margin-top:10px"><h3>${m.id?'Edit machine':'Add machine'}</h3>
-  <label>Model<select name="model_id" required><option value="">Choose…</option>${MODELS.map(x=>`<option value="${x.id}" ${x.id===m.model_id?'selected':''}>${esc(x.n)} – ${esc(x.c)}</option>`).join('')}</select></label>
+/* buttons that open a form under the button row work like tabs: the open one is red, the others are outlined, and the form
+   carries a red top edge. Pressing the open one again, or Cancel, closes it. */
+function tabBtn(btn,box,open){if(!btn||!box)return;const acts=btn.closest('.acts');box.classList.add('tabbox');btn.setAttribute('aria-expanded','false');
+  const sync=()=>{const on=!!box.firstElementChild&&box.dataset.tab===btn.id;btn.classList.toggle('on',on);btn.setAttribute('aria-expanded',on?'true':'false');if(acts){acts.classList.toggle('tabon',!!acts.querySelector('.btn.on'));if(on&&acts.scrollWidth>acts.clientWidth)acts.scrollLeft=Math.max(0,btn.offsetLeft-acts.offsetLeft-24)}};
+  new MutationObserver(sync).observe(box,{childList:true});
+  btn.onclick=()=>{if(btn.classList.contains('on')){box.innerHTML='';return}if(acts)acts.querySelectorAll('.btn.on').forEach(b=>{if(b!==btn)b.click()});box.dataset.tab=btn.id;open();sync()}}
+function machineForm(box,companyId,m){m=m||{};const T=isTeam(),np0=m.nameplate||{};let NPX=null;
+  box.innerHTML=`<form class="card" id="mf" style="margin-top:10px"><h3>${m.id?'Edit machine':'Add machine'}</h3>
+  ${T?`<div style="border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 14px;background:var(--panel2)"><b>Scan the nameplate</b><p class="mu sm" style="margin:4px 0 8px">A photo of the nameplate fills in model, serial no., production year and voltage. Check the values before you save. The photo is kept with the machine.</p>
+   <div class="acts" style="margin:0"><label class="btn" style="display:inline-flex;align-items:center;cursor:pointer;width:auto">Take photo<input id="npf" type="file" accept="image/*" capture="environment" hidden></label><label class="btn ghost" style="display:inline-flex;align-items:center;cursor:pointer;width:auto">Choose from gallery<input id="npg" type="file" accept="image/*" hidden></label></div>
+   <p class="mu sm" id="nps" aria-live="polite" style="margin:8px 0 0"></p><img id="npi" alt="Nameplate photo" style="display:none;width:100%;max-height:260px;object-fit:contain;border-radius:8px;background:var(--hd);margin-top:8px"><div id="nph"></div></div>`:''}
+  <label>Model <span class="mu sm" id="npmod"></span><select name="model_id" required><option value="">Choose…</option>${MODELS.map(x=>`<option value="${x.id}" ${x.id===m.model_id?'selected':''}>${esc(x.n)} – ${esc(x.c)}</option>`).join('')}</select></label>
   <div class="two"><label>Serial no. (nameplate)<input name="serial_no" value="${esc(m.serial_no||'')}"></label><label>Install date<input name="install_date" type="date" value="${esc(m.install_date||'')}"></label></div>
+  ${T?`<div class="two"><label>Production year<input name="production_year" inputmode="numeric" value="${m.production_year||''}"></label><label>Voltage<input name="np_voltage" value="${esc(np0.voltage||'')}" placeholder="e.g. 400V AC 3P 1N PE"></label></div>`:''}
   <label>Location in the shop<input name="location_note" value="${esc(m.location_note||'')}" placeholder="e.g. Line 1, next to the profile rack"></label>
   ${m.id?`<label>Status<select name="status">${['active','moved','sold','scrapped'].map(s=>`<option ${s===m.status?'selected':''}>${s}</option>`).join('')}</select></label>`:''}
   <div class="acts"><button class="btn">Save</button><button type="button" class="btn ghost" id="mfc">Cancel</button></div></form>`;
+  const F=$('#mf'),known=async sn=>{const hit=sn?await findSerial(sn):null;if($('#nph'))$('#nph').innerHTML=hit&&hit.id!==m.id?`<div class="empty" style="margin:10px 0 0">This serial no. is already registered: <b>${esc(mName(hit.model_id))}</b> at <b>${esc(hit.companies?.name||'')}</b>. <a href="#machine-${hit.id}">Open machine →</a></div>`:'';return hit&&hit.id!==m.id?hit:null};
   $('#mfc').onclick=()=>box.innerHTML='';
-  $('#mf').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));for(const k in d)if(d[k]==='')d[k]=null;
-    if(m.id){await q(sb.from('machines').update(d).eq('id',m.id),'Save machine');toast('Saved');route()}
-    else{d.company_id=companyId;d.installed_by=isTeam()?me.id:null;const r=await q(sb.from('machines').insert(d).select().single(),'Add machine');toast('Machine added');location.hash='machine-'+r.id}}}
+  if(T){$('#npf').onchange=$('#npg').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('#nph').innerHTML='';$('#nps').textContent='Preparing photo…';
+      try{const {blob,b64}=await Nameplate.shrink(f);$('#npi').src=URL.createObjectURL(blob);$('#npi').style.display='block';NPX={blob,d:{}};
+        $('#nps').textContent='Reading the nameplate…';const d=await Nameplate.read(sb,b64);NPX={blob,d};
+        if(d.readable===false){$('#nps').textContent='Could not read a nameplate in this photo. Try again closer and without glare, or fill in the fields by hand.';return}
+        const mm=Nameplate.matchModel(d.model,MODELS);if(mm)F.model_id.value=mm.id;$('#npmod').textContent=d.model?`(plate: ${d.model}${mm?'':', choose the model'})`:'';
+        if(d.serial_number)F.serial_no.value=d.serial_number;const y=Nameplate.year(d.production_year);if(y)F.production_year.value=y;if(d.voltage)F.np_voltage.value=d.voltage;
+        $('#nps').textContent='Read. Check the fields below'+(d.notes?'. Note from the reader: '+d.notes:'.');await known(d.serial_number)}
+      catch(err){$('#nps').textContent='Reading failed: '+err.message+'. You can fill in the fields by hand.'}};
+    F.serial_no.onchange=()=>known(F.serial_no.value.trim())}
+  F.onsubmit=async e=>{e.preventDefault();const btn=F.querySelector('button.btn');if(btn.disabled)return;const f=Object.fromEntries(new FormData(F));
+    const row={model_id:f.model_id,serial_no:(f.serial_no||'').trim()||null,install_date:f.install_date||null,location_note:(f.location_note||'').trim()||null};if(f.status)row.status=f.status;
+    if(T){row.production_year=+f.production_year||null;const np={...np0};if((f.np_voltage||'').trim())np.voltage=f.np_voltage.trim();else delete np.voltage;
+      if(NPX&&NPX.d&&NPX.d.readable!==false&&(NPX.d.model||NPX.d.serial_number)){np.model=NPX.d.model||null;np.serial_number=row.serial_no;np.production_year=NPX.d.production_year||f.production_year||null}
+      row.nameplate=Object.keys(np).length?np:null}
+    btn.disabled=true;btn.textContent='Saving…';const back=()=>{btn.disabled=false;btn.textContent='Save'};let id=m.id,cid=m.company_id||companyId;
+    if(m.id){const {error}=await sb.from('machines').update(row).eq('id',m.id);if(error){back();if(error.code==='23505'){toast('This serial no. is already registered');await known(row.serial_no);return}return fail(error,'Save machine')}}
+    else{row.company_id=companyId;row.installed_by=T?me.id:null;const {data:r,error}=await sb.from('machines').insert(row).select('id').single();
+      if(error){back();if(error.code==='23505'){toast('This serial no. is already registered');if(T)await known(row.serial_no);return}return fail(error,'Add machine')}id=r.id}
+    if(T&&NPX&&NPX.blob){const path=`${cid}/${id}/nameplate-${Date.now()}.jpg`;const {error}=await sb.storage.from('machine-photos').upload(path,NPX.blob,{contentType:'image/jpeg'});
+      if(error)fail(error,'Nameplate photo');else{await q(sb.from('machine_photos').insert({machine_id:id,storage_path:path,caption:'Nameplate',uploaded_by:me.id}),'Photo');await q(sb.from('machines').update({nameplate_path:path}).eq('id',id),'Machine')}}
+    if(m.id){toast('Saved');route()}else{toast('Machine added');location.hash='machine-'+id}}}
 
 /* ---------- QR label ---------- */
 async function labelPage(id){const m=await q(sb.from('machines').select('*, companies(name)').eq('id',id).single(),'Machine');const url=machineUrl(m.qr_code);
@@ -383,44 +420,7 @@ async function teamHome(){const [drafts,reqs]=await Promise.all([
   app.querySelectorAll('[data-rj]').forEach(b=>b.onclick=async()=>{if(!confirm('Reject this access request?'))return;await q(sb.from('access_requests').update({status:'rejected',handled_by:me.id,handled_at:new Date().toISOString()}).eq('id',b.dataset.rj),'Reject');toast('Rejected');route()})}
 /* ---------- nameplate photo → machine (replaces QR scan) ---------- */
 let NP=null;
-async function scanPage(){NP=null;app.innerHTML=`<div class="rule"></div><h1>Scan plate</h1><p class="lede">Take a photo of the nameplate. Model, serial no., production date and voltage are read automatically; check them, then open or register the machine.</p>
-  <div class="card" style="max-width:640px"><div class="acts" style="margin-top:0"><label class="btn" style="display:inline-flex;align-items:center;cursor:pointer;width:auto">Take photo<input id="npf" type="file" accept="image/*" capture="environment" hidden></label><label class="btn ghost" style="display:inline-flex;align-items:center;cursor:pointer;width:auto">Choose from gallery<input id="npg" type="file" accept="image/*" hidden></label></div>
-   <p class="mu sm" id="nps"></p><img id="npi" alt="" style="display:none;width:100%;max-height:340px;object-fit:contain;border-radius:8px;background:var(--hd);margin-top:8px"></div>
-  <div id="npo"></div>
-  <form id="cf" class="card" style="max-width:640px;margin-top:16px"><label>No photo? Find by serial no.<input id="code" autocomplete="off" placeholder="e.g. 029/200069"></label><div class="acts"><button class="btn ghost">Find machine</button></div></form>`;
-  $('#cf').onsubmit=async e=>{e.preventDefault();const v=$('#code').value.trim();if(!v)return;const r=await findSerial(v);r?location.hash='machine-'+r.id:toast('No machine with this serial no.')};
-  $('#npf').onchange=$('#npg').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('#npo').innerHTML='';$('#nps').textContent='Preparing photo…';
-    try{const {blob,b64}=await Nameplate.shrink(f);const u=URL.createObjectURL(blob);$('#npi').src=u;$('#npi').style.display='block';
-      $('#nps').textContent='Reading the nameplate…';const d=await Nameplate.read(sb,b64);NP={blob,d};
-      $('#nps').textContent=d.readable===false?'Could not read a nameplate in this photo. Try again closer, without glare, or fill in the fields below.':'Read. Check the fields below.';
-      npForm(d)}catch(err){$('#nps').textContent='Reading failed: '+err.message+'. You can fill in the fields by hand.';NP={blob:NP?.blob,d:{}};npForm({})}}}
 async function findSerial(v){const k=String(v).trim();if(!k)return null;const r=await q(sb.from('machines').select('id,serial_no,model_id,company_id,companies(name)').ilike('serial_no',k.replace(/[%_]/g,'\\$&')).limit(1),'Find');return r[0]||null}
-const NPF=[['voltage','Voltage']];
-async function npForm(d){const mm=Nameplate.matchModel(d.model,MODELS),hit=await findSerial(d.serial_number);
-  const cs=hit?[]:await q(sb.from('companies').select('id,name').order('name'),'Customers');
-  $('#npo').innerHTML=`<form class="card" id="npm" style="max-width:640px;margin-top:16px">
-   ${hit?`<div class="empty" style="margin:0 0 12px">This serial no. is already registered: <b>${esc(mName(hit.model_id))}</b> at <b>${esc(hit.companies?.name||'')}</b>. <a href="#machine-${hit.id}">Open machine →</a></div>`:''}
-   <label>Model${d.model?` <span class="mu sm">(plate: ${esc(d.model)})</span>`:''}<select name="model_id" required><option value="">Choose…</option>${MODELS.map(x=>`<option value="${x.id}" ${mm&&x.id===mm.id?'selected':''}>${esc(x.n)} – ${esc(x.c)}</option>`).join('')}</select></label>
-   <div class="two"><label>Serial no.<input name="serial_no" value="${esc(d.serial_number||'')}" required></label><label>Production year<input name="production_year" inputmode="numeric" value="${Nameplate.year(d.production_year)||''}"></label></div>
-   <label>Voltage<input name="np_voltage" value="${esc(d.voltage||'')}" placeholder="e.g. 400V AC 3P 1N PE"></label>
-   ${d.notes?`<p class="mu sm">Note from the reader: ${esc(d.notes)}</p>`:''}
-   ${hit?`<div class="acts"><button class="btn">Update this machine with these values</button></div>`:`
-   <h3 style="margin-top:14px">Register the machine</h3>
-   <div class="two"><label>Customer<select name="company_id" required><option value="">Choose…</option>${cs.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('')}</select></label><label>Install date<input name="install_date" type="date"></label></div>
-   <label>Location in the shop<input name="location_note" placeholder="e.g. Line 1"></label>
-   <div class="acts"><button class="btn">Save machine</button>${isStaff()?'<a class="btn ghost" href="#companies">New customer…</a>':''}</div>`}</form>`;
-  $('#npm').onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector('button');if(btn.disabled)return;btn.disabled=true;btn.textContent='Saving…';const f=Object.fromEntries(new FormData(e.target)),np={};
-    for(const [k] of NPF){if(f['np_'+k])np[k]=f['np_'+k];delete f['np_'+k]}
-    np.model=d.model||null;np.serial_number=f.serial_no;np.production_year=d.production_year||f.production_year||null;
-    const row={model_id:f.model_id,serial_no:f.serial_no.trim(),production_year:+f.production_year||null,nameplate:np};
-    let id;if(hit){await q(sb.from('machines').update(row).eq('id',hit.id),'Save machine');id=hit.id}
-    else{for(const k of ['install_date','location_note'])row[k]=f[k]||null;row.company_id=f.company_id;row.installed_by=f.install_date?me.id:null;
-      const {data:r,error:ie}=await sb.from('machines').insert(row).select('id,company_id').single();if(ie){if(ie.code==='23505'){const ex=await findSerial(row.serial_no);toast('This serial no. is already registered');if(ex){location.hash='machine-'+ex.id;return}}btn.disabled=false;btn.textContent='Save machine';fail(ie,'Save machine');return}id=r.id;hit={id,company_id:r.company_id}}
-    if(NP?.blob){const cid=hit.company_id||(await q(sb.from('machines').select('company_id').eq('id',id).single(),'Machine')).company_id;
-      const path=`${cid}/${id}/nameplate-${Date.now()}.jpg`;const {error}=await sb.storage.from('machine-photos').upload(path,NP.blob,{contentType:'image/jpeg'});
-      if(error)fail(error,'Nameplate photo');else{await q(sb.from('machine_photos').insert({machine_id:id,storage_path:path,caption:'Nameplate',uploaded_by:me.id}),'Photo');await q(sb.from('machines').update({nameplate_path:path}).eq('id',id),'Machine')}}
-    toast('Saved');location.hash='machine-'+id}}
-
 const REGIONS={USA:"AL Alabama|AK Alaska|AZ Arizona|AR Arkansas|CA California|CO Colorado|CT Connecticut|DE Delaware|DC District of Columbia|FL Florida|GA Georgia|HI Hawaii|ID Idaho|IL Illinois|IN Indiana|IA Iowa|KS Kansas|KY Kentucky|LA Louisiana|ME Maine|MD Maryland|MA Massachusetts|MI Michigan|MN Minnesota|MS Mississippi|MO Missouri|MT Montana|NE Nebraska|NV Nevada|NH New Hampshire|NJ New Jersey|NM New Mexico|NY New York|NC North Carolina|ND North Dakota|OH Ohio|OK Oklahoma|OR Oregon|PA Pennsylvania|PR Puerto Rico|RI Rhode Island|SC South Carolina|SD South Dakota|TN Tennessee|TX Texas|UT Utah|VT Vermont|VA Virginia|WA Washington|WV West Virginia|WI Wisconsin|WY Wyoming",Canada:"AB Alberta|BC British Columbia|MB Manitoba|NB New Brunswick|NL Newfoundland and Labrador|NS Nova Scotia|NT Northwest Territories|NU Nunavut|ON Ontario|PE Prince Edward Island|QC Quebec|SK Saskatchewan|YT Yukon",Mexico:"AGU Aguascalientes|BCN Baja California|BCS Baja California Sur|CAM Campeche|CHP Chiapas|CHH Chihuahua|CMX Ciudad de México|COA Coahuila|COL Colima|DUR Durango|GUA Guanajuato|GRO Guerrero|HID Hidalgo|JAL Jalisco|MEX Estado de México|MIC Michoacán|MOR Morelos|NAY Nayarit|NLE Nuevo León|OAX Oaxaca|PUE Puebla|QUE Querétaro|ROO Quintana Roo|SLP San Luis Potosí|SIN Sinaloa|SON Sonora|TAB Tabasco|TAM Tamaulipas|TLA Tlaxcala|VER Veracruz|YUC Yucatán|ZAC Zacatecas"};
 const COUNTRIES=[['North America',['USA','Canada','Mexico']],['Central America',['Belize','Costa Rica','El Salvador','Guatemala','Honduras','Nicaragua','Panama']],['Caribbean',['Antigua and Barbuda','Aruba','Bahamas','Barbados','Cayman Islands','Curaçao','Dominica','Dominican Republic','Grenada','Haiti','Jamaica','Saint Kitts and Nevis','Saint Lucia','Saint Vincent and the Grenadines','Trinidad and Tobago','Turks and Caicos Islands','U.S. Virgin Islands']],['South America',['Argentina','Bolivia','Brazil','Chile','Colombia','Ecuador','Guyana','Paraguay','Peru','Suriname','Uruguay','Venezuela']]];
 const countryOpts=cur=>COUNTRIES.map(([g,l])=>`<optgroup label="${g}">${l.map(k=>`<option ${k===cur?'selected':''}>${k}</option>`).join('')}</optgroup>`).join('');
@@ -443,17 +443,18 @@ function companyForm(box,c){c=c||{country:'USA'};const lab2=k=>k==='Canada'?'Pro
     if(c.id){await q(sb.from('companies').update(d).eq('id',c.id),'Save customer');toast('Saved');route()}
     else{const r=await q(sb.from('companies').insert(d).select().single(),'Add customer');location.hash='company-'+r.id}}}
 async function companies(){const cs=await q(sb.from('companies').select('*, machines(count)').order('name'),'Customers');
-  app.innerHTML=`<div class="rule"></div><h1>Customers</h1><input id="fs" placeholder="Search customer…" style="max-width:420px">
+  app.innerHTML=`<div class="rule"></div><h1>Customers</h1><div class="two" style="max-width:860px;align-items:end"><label>Search customer<input id="fs" placeholder="Customer name…" autocomplete="off"></label><form id="sf" style="display:flex;gap:8px;align-items:end"><label style="flex:1">Find a machine by serial no.<input id="sn" autocomplete="off" placeholder="e.g. 029/200069"></label><button class="btn ghost" style="width:auto">Find</button></form></div>
    ${isStaff()?'<div class="acts"><button class="btn" id="addc">Add customer</button></div><div id="cbox"></div>':''}
    <div class="scroll"><table id="ct"><tr><th>Customer</th><th>Location</th><th>Machines</th></tr>${cs.map(c=>`<tr data-n="${esc(c.name.toLowerCase())}"><td><a href="#company-${c.id}">${esc(c.name)}</a></td><td>${esc([c.city,c.state,c.country].filter(Boolean).join(', '))}</td><td>${c.machines?.[0]?.count??0}</td></tr>`).join('')}</table></div>`;
   $('#fs').oninput=e=>{const v=e.target.value.toLowerCase();document.querySelectorAll('#ct tr[data-n]').forEach(r=>r.hidden=!r.dataset.n.includes(v))};
-  if($('#addc'))$('#addc').onclick=()=>companyForm($('#cbox'));}
+  $('#sf').onsubmit=async e=>{e.preventDefault();const v=$('#sn').value.trim();if(!v)return;const r=await findSerial(v);r?location.hash='machine-'+r.id:toast('No machine with this serial no.')};
+  tabBtn($('#addc'),$('#cbox'),()=>companyForm($('#cbox')));}
 async function companyPage(id){const [c,ms,us]=await Promise.all([q(sb.from('companies').select('*').eq('id',id).single(),'Customer'),q(sb.from('machines').select('*').eq('company_id',id).order('created_at'),'Machines'),q(sb.from('profiles').select('full_name,phone,role').eq('company_id',id).is('disabled_at',null),'Users')]);
   app.innerHTML=`<p class="mu sm"><a href="#companies">← Customers</a></p><div class="rule"></div><h1>${esc(c.name)}</h1><p class="lede">${esc(addr(c))}${c.phone?` · <a href="tel:${esc(c.phone)}">${esc(c.phone)}</a>`:''}${c.notes?`<br><span class="sm">${esc(c.notes)}</span>`:''}</p>
    <div class="acts"><a class="btn" href="#report-new-${c.id}">New service report</a><a class="btn ghost" href="#schedule-new-${c.id}">Schedule visit</a><button class="btn ghost" id="addm">Add machine</button>${isStaff()?'<button class="btn ghost" id="addu">Invite user</button><button class="btn ghost" id="edc">Edit customer</button>':''}${isAdmin()?'<button class="btn ghost" id="delc">Delete customer</button>':''}</div><div id="mbox"></div>
    <h2>Machines</h2>${ms.length?`<div class="grid">${ms.map(mcard).join('')}</div>`:'<div class="empty">No machines yet.</div>'}
    <h2>Portal users</h2>${us.length?`<table>${us.map(u=>`<tr><td>${esc(u.full_name||'—')}</td><td>${esc(u.phone||'')}</td><td>${esc(RN(u.role))}</td></tr>`).join('')}</table>`:`<div class="empty">No portal users yet. ${isStaff()?'Use “Invite user” above.':'Invitations are sent by the office: ask the office to invite the customer’s contact.'}</div>`}`;
-  $('#addm').onclick=()=>machineForm($('#mbox'),c.id);if($('#addu'))$('#addu').onclick=()=>inviteForm($('#mbox'),{company_id:c.id});if($('#edc'))$('#edc').onclick=()=>companyForm($('#mbox'),c);
+  tabBtn($('#addm'),$('#mbox'),()=>machineForm($('#mbox'),c.id));tabBtn($('#addu'),$('#mbox'),()=>inviteForm($('#mbox'),{company_id:c.id}));tabBtn($('#edc'),$('#mbox'),()=>companyForm($('#mbox'),c));
   if($('#delc'))$('#delc').onclick=()=>twice($('#delc'),async()=>{const {error}=await sb.from('companies').delete().eq('id',c.id);if(error){toast(error.code==='23503'?'Delete its machines, reports and visits first':error.message);return}toast('Customer deleted');location.hash='companies'})}
 
 /* ---------- machine screen: OZ Support on the machine's own panel PC (kiosk/) ---------- */

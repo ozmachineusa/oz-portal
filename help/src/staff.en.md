@@ -6,7 +6,7 @@ Everyone signs in at **portal.ozmachineusa.com** with an e-mail address and a pa
 
 | Role | Who | What they can do |
 | Customer | The customer's contact | Sees only their own company: machines, documents, requests, signed service reports |
-| Tech | Service technicians | Visits, service forms, scan plate, machines, requests; opens documents |
+| Tech | Service technicians | Visits, service forms, machines (with nameplate scan), requests; opens documents |
 | Staff | Office, sales, warehouse | Everything a Tech does, plus customers, invitations, access requests, document upload |
 | Admin | Portal owner | Everything Staff does, plus the Users page, deleting, correcting a submitted report |
 
@@ -33,7 +33,7 @@ Press **Reject** for a request you do not know. No e-mail is sent.
 Do it in this order, so the customer finds their machines and manuals at the first sign-in:
 
 1. **Customers**, **Add customer**: company name, address, phone.
-2. On the customer page, **Add machine** for each machine: model and serial number from the nameplate, install date. A technician can also do this on site with **Scan plate**.
+2. On the customer page, **Add machine** for each machine: model and serial number from the nameplate, install date. In the form, **Scan the nameplate** fills in these fields from a photo; a technician can do this on site.
 3. On the customer page, **Invite user**: name, e-mail and phone of the contact, then **Send invitation**.
 
 [img: s02_customers | Customers, with the form for a new customer open]

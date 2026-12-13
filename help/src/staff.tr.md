@@ -6,7 +6,7 @@ Herkes **portal.ozmachineusa.com** adresinden e-posta adresi ve şifresiyle giri
 
 | Rol | Kim | Ne yapabilir |
 | Customer | Müşterinin yetkilisi | Yalnız kendi şirketini görür: makineler, dokümanlar, talepler, imzalı servis raporları |
-| Tech | Servis teknisyenleri | Ziyaretler, servis formları, etiket okuma, makineler, talepler; dokümanları açar |
+| Tech | Servis teknisyenleri | Ziyaretler, servis formları, makineler (etiket okutma ile), talepler; dokümanları açar |
 | Staff | Ofis, satış, depo | Tech'in yaptığı her şey, ayrıca müşteriler, davetler, erişim talepleri, doküman yükleme |
 | Admin | Portal sahibi | Staff'ın yaptığı her şey, ayrıca Users sayfası, silme, gönderilmiş raporu düzeltme |
 
@@ -33,7 +33,7 @@ Tanımadığınız bir talep için **Reject** butonuna basın. E-posta gönderil
 Müşteri ilk girişinde makinelerini ve kılavuzlarını bulsun diye şu sırayı izleyin:
 
 1. **Customers**, **Add customer**: şirket adı, adres, telefon.
-2. Müşteri sayfasında her makine için **Add machine**: etiketteki model ve seri numarası, kurulum tarihi. Teknisyen bunu sahada **Scan plate** ile de yapabilir.
+2. Müşteri sayfasında her makine için **Add machine**: etiketteki model ve seri numarası, kurulum tarihi. Formdaki **Scan the nameplate** bölümü bu alanları bir fotoğraftan doldurur; teknisyen bunu sahada yapabilir.
 3. Müşteri sayfasında **Invite user**: yetkilinin adı, e-postası ve telefonu, sonra **Send invitation**.
 
 [img: s02_customers | Customers sayfası, yeni müşteri formu açık]

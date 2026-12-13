@@ -10,8 +10,7 @@ Telefonunuzun tarayıcısında **portal.ozmachineusa.com** adresini açın, e-po
 | Menü | Ne işe yarar |
 | Dashboard | Bugünkü ve önümüzdeki günlerin ziyaretleri, açık kalan formlar |
 | Schedule | Planlanan bütün ziyaretlerin takvimi |
-| Scan plate | Makine etiketini kamerayla okur, makineyi bulur ya da kaydeder |
-| Customers | Müşteriler, makineleri ve portal kullanıcıları |
+| Customers | Müşteriler, makineleri ve portal kullanıcıları; etiket fotoğrafıyla makine ekleme; seri numarasıyla makine bulma |
 | Requests | Müşterilerden gelen servis ve yedek parça talepleri |
 | Service reports | Bütün servis raporları |
 | Manuals & parts | Modele göre kılavuzlar, şemalar ve yedek parça listeleri |
@@ -103,16 +102,18 @@ Eksik bir şey varsa form söyler: işaretlenmemiş makine, yapılan iş ya da m
 
 ! Gönderilmiş raporu teknisyen değiştiremez. Bir hata varsa ofise bildirin: admin raporu düzeltip PDF'i yeniden gönderebilir.
 
-## 6. Scan plate (Etiket okuma)
-**Scan plate** sayfasını daha önce görmediğiniz bir makinede ya da bir makineyi hızlıca açmak için kullanın.
+## 6. Makine ekleme: etiketi okutma
+Makine her zaman müşterisinin altına kaydedilir. **Customers** altında müşteriyi açın ve **Add machine** butonuna basın.
 
-[img: t09_scan | Scan plate]
+[img: t09_addmachine | Etiket okutmalı Add machine formu]
 
-1. **Take photo** butonuna basın ve gümüş renkli etiketi tam karşıdan çekin.
-2. Portal modeli, seri numarasını, üretim yılını ve voltajı okur. Değerleri kontrol edin.
-3. Seri numarası kayıtlıysa **Open machine** bağlantısına basın. Değilse **Customer** alanında müşteriyi seçin, kurulum tarihini ve yeri girin, **Save machine** butonuna basın.
+1. **Scan the nameplate** bölümünde **Take photo** butonuna basın ve gümüş renkli etiketi tam karşıdan çekin.
+2. Portal modeli, seri numarasını, üretim yılını ve voltajı doldurur. Değerleri kontrol edin.
+3. Kurulum tarihini ve yeri girin, **Save** butonuna basın. Etiket fotoğrafı makineyle birlikte saklanır.
 
-Etiket okunmuyorsa seri numarasını **No photo? Find by serial no.** alanına yazıp **Find machine** butonuna basın.
+Seri numarası zaten kayıtlıysa form bunu yazar ve o makinenin bağlantısını verir. Etiket okunmuyorsa alanları elle doldurun. Aynı okutma, makine sayfasındaki **Edit machine** formunda da vardır.
+
+Yalnız seri numarasını bildiğiniz bir makineyi açmak için **Customers** sayfasındaki **Find a machine by serial no.** alanına numarayı yazıp **Find** butonuna basın.
 
 ## 7. Müşteriler ve makineler
 [img: t10_company | Müşteri sayfası]
