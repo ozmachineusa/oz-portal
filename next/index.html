@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>/* visitors who are not signed in start on the public advisor */(function(){try{var l=location;if(l.hash||l.search)return;for(var i=0;i<localStorage.length;i++){if(/^sb-.*-auth-token/.test(localStorage.key(i)))return}l.replace('../advisor/')}catch(e){}})()</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OZ MACHINE USA Portal</title>
+<link rel="manifest" href="../manifest.webmanifest"><meta name="theme-color" content="#07090E">
+<link rel="icon" href="../icons/favicon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="OZ Portal"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, practical shop-floor tool. IDEA: the machine nameplate and the service report clipboard.
+   PICTURE: machine photos on cards; the signature pad. COLOUR and TYPE: portal ground black-navy #0B0E14 (since 05.12.2026; site brand dark is #1A1B1F), red #E31F26, Roboto.
+   LAYOUT: one column on phones (technicians), cards grid on desktop. */
+:root{color-scheme:dark;--bg:#0B0E14;--hd:#07090E;--panel:#121722;--panel2:#1B2230;--line:#283142;--ink:#fff;--mute:#B9BCC4;--red:#E31F26;--ok:#5fc98a;--warn:#f5a524}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,system-ui,sans-serif;overflow-x:clip}
+a{color:#ff6b70}
+header{position:sticky;top:0;z-index:5;background:var(--hd);border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 16px;flex-wrap:wrap}
+.logo{font-weight:900;font-size:20px;letter-spacing:.02em;color:#fff;text-decoration:none}.logo span{color:var(--mute)}
+.menu{background:var(--hd);border-top:1px solid var(--line)}.menu[hidden]{display:none}
+.menu nav{max-width:1180px;margin:auto;padding:0 16px;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.menu nav::-webkit-scrollbar{display:none}
+.menu nav a{flex:none;display:flex;align-items:center;color:#D4D6DC;text-decoration:none;padding:0 16px;min-height:44px;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;border-bottom:3px solid transparent;border-left:1px solid #161B27;transition:background .12s,color .12s}
+.menu nav a:last-child{border-right:1px solid #161B27}
+.menu nav a.on{color:#fff;background:var(--bg);border-bottom-color:var(--red)}
+@media(hover:hover){.menu nav a:hover{color:#fff;background:var(--red)}}
+.menu nav a:focus-visible{color:#fff;background:#1A2130;outline:2px solid #2F7DE1;outline-offset:-2px}
+.who{color:var(--mute);font-size:14px;display:flex;gap:10px;align-items:center}
+main{max-width:1180px;margin:auto;padding:24px 16px 80px}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.1;margin:6px 0 8px}h2{font-size:22px;margin:26px 0 10px}h3{margin:0 0 6px;font-size:18px}
+.rule{width:64px;height:4px;background:var(--red);margin-bottom:10px}
+.lede{color:var(--mute);max-width:70ch;margin:0 0 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 16px;border-radius:8px;border:1px solid var(--red);background:var(--red);color:#fff;font:600 15px Roboto,sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;border-color:var(--line)}.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #ff6b70;outline-offset:2px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+label{display:block;font-size:14px;color:var(--mute);margin:10px 0 0}
+input,select,textarea{width:100%;font:16px Roboto,sans-serif;color:#fff;background:var(--hd);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:4px}
+textarea{min-height:84px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.mc{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#fff;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.mc:hover{border-color:var(--red)}.mc img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#090C12;padding:10px}.mc div{padding:10px 14px 14px}
+.mu{color:var(--mute);font-size:14px}.sm{font-size:13px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--panel2);color:#fff}
+.pill.new{background:var(--red)}.pill.draft{background:var(--warn);color:#111}.pill.ok{background:var(--ok);color:#111}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:500;font-size:13px}
+.scroll{overflow-x:auto}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.calh{display:flex;gap:8px;align-items:center;margin:18px 0 8px}.calh b{min-width:150px;text-align:center}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cdh{font-size:12px;color:var(--mute);text-align:center;padding:2px 0}
+.cd{min-height:74px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;gap:2px}.cd.off{background:none;border:0;cursor:default}.cd.tod{border-color:var(--red)}.cd:hover:not(.off){border-color:#fff}
+.cn{font-size:12px;color:var(--mute)}.cd.tod .cn{color:#fff;font-weight:700}.cv{font-size:11px;line-height:1.25;background:var(--red);color:#fff;border-radius:4px;padding:1px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cv.dn{background:var(--panel2);color:var(--mute)}
+@media(max-width:600px){.cd{min-height:56px;padding:3px}.cv{font-size:10px;padding:1px 3px}}
+.chk2{padding:10px 0;border-bottom:1px solid var(--line)}.chk2>span{display:block;margin-bottom:6px}.chk2 input[type=text]{margin-top:6px;padding:6px 10px;font-size:15px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg label{display:inline-flex;align-items:center;padding:7px 11px;border:1px solid var(--line);border-radius:8px;font-size:14px;color:var(--mute);cursor:pointer;margin:0;min-height:36px}.seg input{display:none}.seg label.on{background:var(--panel2);color:#fff;border-color:#fff}.seg label.warn.on{background:var(--red);border-color:var(--red)}
+.chk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line)}.chk input[type=checkbox]{width:24px;height:24px;margin:2px 0 0}.chk input[type=text]{grid-column:2;padding:6px 10px;font-size:15px}
+.sig{background:#fff;border-radius:8px;width:100%;height:180px;touch-action:none;display:block}
+.phg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:0 0 12px}.phc{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:rgba(255,255,255,.02);display:flex;flex-direction:column}.phc img{display:block;width:100%;height:120px;object-fit:cover}.phc .pht{position:absolute;top:6px;left:6px;background:var(--red);color:#fff;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:4px}.phc .phn{padding:6px 8px 0;font-size:13px;line-height:1.35;overflow-wrap:anywhere}.phc .phm{padding:4px 8px 8px;font-size:12px;color:var(--mute)}.phc select,.phc input{margin:6px 8px 0;width:calc(100% - 16px);font-size:13px;padding:6px 8px;min-height:0}.phc .btn{margin:6px 8px 8px;align-self:flex-start}
+.btn.warnb{border-color:var(--red);color:#fff;background:var(--red)}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}.thumbs img{width:110px;height:82px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+/* a form opened from the button row: the row becomes a tab strip (browser style); the open tab is joined to the panel below and carries a red top bar */
+.acts.tabon{flex-wrap:nowrap;gap:0;margin:10px 0 0;align-items:flex-end;overflow-x:auto;scrollbar-width:none}.acts.tabon::-webkit-scrollbar{display:none}
+.acts.tabon::after{content:"";flex:1 0 12px;align-self:stretch;border-bottom:1px solid var(--line)}
+.acts.tabon .btn{flex:0 0 auto;width:auto;margin:0;min-height:44px;padding:9px 16px 10px;border-radius:10px 10px 0 0;border:1px solid transparent;border-top:3px solid transparent;border-bottom:1px solid var(--line);background:transparent;color:var(--mute);font-weight:500;white-space:nowrap}
+.acts.tabon .btn:not(.on):hover,.acts.tabon .btn:not(.on):focus-visible{background:var(--panel2);color:#fff}
+.acts.tabon .btn.on{background:var(--panel);border-color:var(--line);border-top:3px solid var(--red);border-bottom-color:var(--panel);color:#fff;font-weight:700}
+.tabbox>.card{margin-top:0!important;border-top:0;border-radius:0 0 10px 10px}
+.phc a{cursor:zoom-in}
+.phc.pk{cursor:pointer;padding:0;margin:0;text-align:left;color:inherit;font:inherit;min-height:0}.phc.pk .phn,.phc.pk .phm{display:block}
+.phc.pk[aria-pressed=true]{outline:3px solid var(--red);outline-offset:-3px}.phc.pk[aria-pressed=true]::after{content:"\2713";position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
+.phc.pk:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.lb{position:fixed;inset:0;z-index:1000;background:rgba(5,7,11,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:pan-y}
+.lb img{max-width:calc(100vw - 24px);max-height:calc(100vh - 132px);max-height:calc(100dvh - 132px);object-fit:contain;border-radius:6px;background:#000;user-select:none;-webkit-user-drag:none}
+.lb button{position:absolute;width:52px;height:52px;min-height:0;padding:0;border-radius:50%;border:1px solid var(--line);background:rgba(18,23,34,.88);color:#fff;font-size:30px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lb button:hover,.lb button:focus-visible{border-color:var(--red);outline:none}
+.lb .lbx{top:12px;right:12px;font-size:26px}.lb .lbp{left:12px;top:50%;transform:translateY(-50%)}.lb .lbn{right:12px;top:50%;transform:translateY(-50%)}
+.lb .lbc{position:absolute;left:0;right:0;bottom:0;padding:10px 16px 14px;display:flex;gap:6px 14px;flex-wrap:wrap;align-items:baseline;justify-content:center;font-size:14px;text-align:center;background:linear-gradient(transparent,rgba(5,7,11,.9) 40%)}
+.lb .lbi{font-weight:700;white-space:nowrap}.lb .lbt{color:var(--mute);overflow-wrap:anywhere}.lb .lbo{white-space:nowrap}
+.msg{padding:10px 14px;border-radius:8px;background:var(--panel2);margin:10px 0}.msg.err{background:#4a1d20}.msg.ok{background:#1d3a2a}
+video{width:100%;max-width:480px;border-radius:10px;background:#000}
+.empty{color:var(--mute);padding:20px;border:1px dashed var(--line);border-radius:10px}
+.qr{background:#fff;padding:10px;border-radius:8px;display:inline-block}.qr img{display:block;width:160px;height:160px;image-rendering:pixelated}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#111;padding:10px 16px;border-radius:8px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}#toast.on{opacity:1}
+@media(max-width:600px){.bar{gap:6px;padding:8px 12px}.menu nav{padding:0 4px}.menu nav a{padding:0 12px;min-height:42px;font-size:12px}.who{font-size:13px;gap:6px}.logo img{height:36px!important}.who .btn.sm{padding:6px 10px}.who .nm{max-width:21vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;vertical-align:bottom}main{padding-top:16px}}
+html.tonb{--bg:#2B3036;--hd:#22262B;--panel:#343A41;--panel2:#3E454D;--line:#4A515A}
+.ptag{margin-left:12px;padding:9px 0 9px 12px;border-left:1px solid var(--line);font:700 12px/1 Roboto,system-ui,sans-serif;letter-spacing:.24em;color:#B9BCC4;white-space:nowrap}
+@media(max-width:560px){.ptag{display:none}}
+b.tdy{color:#ff6b70}.vl{display:none}
+@media(max-width:600px){table.vt,table.vt tbody,table.vt tr,table.vt td{display:block;width:auto}table.vt tr:first-child{display:none}table.vt tr{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--panel)}table.vt td{border:0;padding:3px 0;white-space:normal!important}table.vt td:first-child br{display:none}table.vt td:first-child b{margin-right:8px}table.vt td:last-child{margin-top:10px}table.vt td:last-child .btn{width:100%;min-height:44px}.vl{display:inline;color:var(--mute)}}
+.lib{margin-bottom:14px}.libh{display:flex;gap:14px;align-items:center;margin-bottom:12px}.libh img{width:92px;height:62px;object-fit:contain;background:#06080D;border-radius:8px;flex:none}
+.dls{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}.dl{width:100%;text-align:left;display:grid;gap:2px;padding:10px 12px 10px 40px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E31F26' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11m0 0l-4-4m4 4l4-4M5 19h14'/%3E%3C/svg%3E") 12px center/18px no-repeat;color:#fff;font:inherit;cursor:pointer}
+.dl:hover,.dl:focus-visible{border-color:#6b6e78;background-color:#161B27}.dl .dt{font-weight:500}.dl .dm{font-size:13px;color:var(--mute)}
+.schs{display:flex;gap:8px;align-items:stretch;margin:0 0 8px}.schs select{flex:1;min-width:0;margin:0}.schs .btn{flex:none}
+.drop{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;border:2px dashed var(--line);border-radius:10px;padding:22px 14px;cursor:pointer;color:var(--mute);text-align:center}.drop.over,.drop:hover{border-color:var(--red);color:#fff}.drop input{position:absolute;opacity:0;width:1px;height:1px}.drop:focus-within{outline:2px solid #2F7DE1;outline-offset:2px}
+table.bt td{vertical-align:top}table.bt select,table.bt input{min-width:130px;padding:8px}table.bt input[data-k=title]{min-width:230px}table.bt select.need{border-color:var(--red)}.mchips{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px}.mchip{display:inline-flex;align-items:center;gap:2px;background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:2px 4px 2px 10px;font-size:13px;white-space:nowrap}.mchip button{background:none;border:0;color:var(--mute);font-size:16px;line-height:1;cursor:pointer;padding:2px 6px;border-radius:99px}.mchip button:hover{color:#fff;background:var(--red)}tr.bdone{opacity:.6}.bad{color:#ff6b70}.needf{outline:2px solid #ff6b70;outline-offset:2px}#sst.bad{font-size:15px;font-weight:700}.okm{color:#4cc38a;font-weight:700}
+.pwrap{position:relative;display:block}.pwrap input{padding-right:70px}.pwt{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--mute);font:inherit;font-size:14px;padding:8px 10px;cursor:pointer;border-radius:6px}.pwt:hover,.pwt:focus-visible{color:#fff}.lnk{background:none;border:0;padding:0;color:#F2373E;font:inherit;text-decoration:underline;cursor:pointer;text-align:left}.lnk:hover{color:#fff}form[hidden]{display:none}
+.due{background:#3a2f12;border-bottom:1px solid #6b5518;color:#fff}.due.late{background:#4a1d20;border-bottom-color:var(--red)}.due[hidden]{display:none}.duei{max-width:1180px;margin:auto;padding:9px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.duec{border-color:#6b5518;margin-bottom:8px}.duec.late{border-color:var(--red)}
+.dlog{margin:12px 0}.dlt{font-size:14px;color:var(--mute)}.dlr{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px;background:var(--bg)}.dlr.need{border-color:#a8861f}.dlh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.dlh input[type=date]{width:auto;min-width:150px}.dlh input[type=number]{width:96px}.dlh .btn{margin-left:auto}.dlr textarea{min-height:84px}
+/* help guides */
+.hgbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 18px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg a,.seg button{display:flex;align-items:center;min-height:36px;padding:6px 14px;font:600 14px Roboto,sans-serif;color:#D4D6DC;background:transparent;border:0;border-left:1px solid var(--line);text-decoration:none;cursor:pointer}
+.seg a:first-child,.seg button:first-child{border-left:0}.seg .on{background:var(--panel2);color:#fff;box-shadow:inset 0 -3px 0 var(--red)}
+.seg a:focus-visible,.seg button:focus-visible{outline:2px solid #ff6b70;outline-offset:-2px}
+.hg{max-width:860px}.hg h1{margin-top:0}.hg h2{margin:38px 0 10px;padding-top:14px;border-top:1px solid var(--line);scroll-margin-top:120px}.hg h3{margin:22px 0 6px}
+.hg p,.hg li{color:#E4E6EB}.hg b{color:#fff}.hg ul,.hg ol{padding-left:22px;margin:8px 0}.hg li{margin:5px 0}.hg ol li::marker{font-weight:700;color:#fff}
+.hg .toc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:14px 0 6px;columns:2;column-gap:28px}.hg .toc a{display:block;padding:5px 0;color:#E4E6EB;text-decoration:none;break-inside:avoid}.hg .toc a:hover{color:#fff;text-decoration:underline}
+.hg .note{background:var(--panel);border-left:4px solid var(--warn);border-radius:6px;padding:10px 14px;margin:14px 0}
+.hg figure{margin:16px 0 20px}.hg figure a{display:block}.hg figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}.hg figcaption{color:var(--mute);font-size:14px;margin-top:6px}
+.hg .tw{overflow-x:auto;margin:12px 0}.hg table{border-collapse:collapse;width:100%}.hg th,.hg td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}.hg th{color:var(--mute);font-size:13px;letter-spacing:.06em;text-transform:uppercase}.hg td:first-child{font-weight:600;color:#fff}
+.hg .ver{color:var(--mute);font-size:14px;margin-top:34px}
+@media(max-width:560px){.hg .toc{columns:1}}
+
+/* ===== new look, preview (13 Dec 2026) ===== */
+:root{--bg:#0D1017;--hd:#090C12;--panel:#151A23;--panel2:#1A2130;--line:#1F2733;--line2:#2B3443;--mute:#9AA3B2}
+.rule{display:none}
+h1{font-weight:900;letter-spacing:-.01em}
+.card{border-radius:20px;padding:20px 22px}.mc{border-radius:20px}.empty{border-radius:16px}
+.btn{border-radius:99px;padding:10px 20px;font-weight:700}.btn.ghost{border-color:var(--line2);font-weight:500}.btn.sm{padding:6px 14px}
+input,select,textarea{border-radius:12px}
+.cd{border-radius:12px}.dlr{border-radius:14px}.phc{border-radius:14px}
+.acts.tabon .btn{border-radius:14px 14px 0 0;padding:9px 18px 10px}.tabbox>.card{border-radius:0 0 20px 20px}
+.prev{font-size:12.5px;color:#FFB4B7;background:#2A1215;border:1px solid #5A1B20;border-radius:99px;padding:5px 12px;text-decoration:none;white-space:nowrap}
+.bar{max-width:1240px}main{max-width:1240px}.duei{max-width:1240px}
+/* menu: icons with a small label */
+.menu nav a,.menu .more{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:56px;padding:8px 2px;border:0;border-radius:14px;background:transparent;color:var(--mute);font:500 11px/1.15 Roboto,sans-serif;letter-spacing:0;text-transform:none;text-align:center;text-decoration:none;white-space:normal;cursor:pointer}
+.menu nav a:last-child{border-right:0}
+.menu nav a.on,.menu .more.on{color:#fff;font-weight:700;background:#2A1215;border:0}.menu nav a.on svg,.menu .more.on svg{color:#FF6B70}
+@media(hover:hover){.menu nav a:hover,.menu .more:hover{color:#fff;background:var(--panel2)}.menu nav a.on:hover{background:#2A1215}}
+.menu nav a:focus-visible,.menu .more:focus-visible{color:#fff;background:var(--panel2);outline:2px solid #2F7DE1;outline-offset:-2px}
+.menu .nf{display:none}
+@media(min-width:900px){
+ body{padding-left:84px}
+ .menu{position:fixed;left:0;top:0;bottom:0;width:84px;border-top:0;border-right:1px solid var(--line);overflow-y:auto;scrollbar-width:none}
+ .menu nav{flex-direction:column;max-width:none;margin:0;padding:14px 8px;gap:4px;min-height:100%;overflow:visible}
+ .menu .mx{display:contents}.menu .more{display:none}.menu .sp{flex:1;min-height:12px}
+}
+@media(max-width:899px){
+ .menu{position:fixed;left:8px;right:8px;bottom:8px;top:auto;border:1px solid var(--line);border-radius:22px;background:var(--panel);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+ .menu nav{padding:4px;gap:2px;overflow:visible;position:relative}
+ .menu nav>a,.menu .more{flex:1 1 0}
+ .menu .sp{display:none}
+ .menu .mx{display:none;position:absolute;right:0;bottom:calc(100% + 10px);min-width:220px;flex-direction:column;gap:2px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+ .menu .mx.open{display:flex}
+ .menu .mx a{flex-direction:row;justify-content:flex-start;gap:12px;min-height:48px;padding:0 14px;font-size:15px;text-align:left}
+ .menu .mx .ns{display:none}.menu .mx .nf{display:inline}
+ main{padding-bottom:120px}#toast{bottom:96px}
+ .prev{font-size:0;padding:5px 10px}.prev::after{content:"Preview";font-size:12.5px}
+}
+/* dashboard */
+.dh{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:4px 0 18px}.dh>div:first-child{flex:1 1 260px}.dh h1{margin:0;font-size:30px}.dh p{margin:4px 0 0;color:var(--mute)}
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:20px 22px;margin:0 0 18px}.sec h2{margin:0;font-size:18px}
+.sech{display:flex;align-items:center;gap:10px;margin-bottom:14px}.sech h2{flex:1}.sech a{font-size:14px;color:#B4BCCA;text-decoration:none}
+.tv{display:flex;flex-wrap:wrap;gap:14px}
+.vc{flex:1 1 260px;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.vct{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.vct b{font-size:22px;font-weight:900;line-height:1.1}
+.chip{font-size:12.5px;font-weight:500;padding:3px 10px;border-radius:99px;background:var(--panel2);color:#D5DBE5}
+.vcn{font-weight:700;font-size:17px;color:#fff;text-decoration:none}.vcn:hover{text-decoration:underline}
+.vcp{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13.5px}
+.av{flex:none;width:28px;height:28px;border-radius:50%;background:var(--panel2);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.vc .btn{margin-top:auto}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin:0 0 18px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:4px;color:#fff;text-decoration:none}
+.tile b{font-size:40px;font-weight:900;line-height:1}.tile span{font-weight:500}.tile small{font-size:13px;color:var(--mute)}.tile i{height:4px;border-radius:99px;margin-top:8px}
+.tile:hover,.tile:focus-visible{border-color:#3A4556}
+.cols{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;margin:0 0 18px}.cols>.sec{flex:3 1 420px;margin:0;padding-bottom:10px}.cols>.sec+.sec{flex:2 1 320px}
+.lr{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line);color:#fff;text-decoration:none}
+.lr b{display:block;font-weight:700}.lr small{display:block;color:var(--mute);font-size:13.5px}.lrd{flex:0 0 104px}.lrm{flex:1;min-width:0}.lrm a{color:#fff;text-decoration:none}.lrm a:hover{text-decoration:underline}
+a.lr:hover b{text-decoration:underline}
+.dot{flex:0 0 10px;height:10px;border-radius:50%;align-self:flex-start;margin-top:7px}
+.lr .go{color:var(--mute)}
+@media(max-width:600px){.tiles{gap:12px}.tile b{font-size:32px}.lrd{flex-basis:84px}.sec{padding:18px 16px;border-radius:20px}.dh h1{font-size:26px}}
+</style>
+</head>
+<body><script>if(/[?&]ton=b/.test(location.search))document.documentElement.classList.add('tonb')</script>
+<header><div class="bar"><a class="logo" href="#home" style="display:flex;align-items:center;text-decoration:none"><img src="../icons/logo-light.png" alt="OZ MACHINE USA" style="height:42px;display:block"><span class="ptag">PORTAL</span></a><a class="prev" href="../" title="Back to the current portal">Preview of the new look · back to the current portal</a><div class="who" id="who"></div></div><div class="menu" id="menu" hidden><nav id="nav" aria-label="Main menu"></nav></div></header>
+<div id="due" class="due" role="status" hidden></div>
+<main id="app"><p class="mu">Loading…</p></main>
+<div id="toast" role="status"></div>
+<script src="../lib/supabase.js"></script>
+<script src="../lib/qrcode.js"></script>
+<script src="../np.js"></script>
+<script>
+{
+const LIVE=location.pathname.replace(/next\/(index\.html)?$/,'');
+const SB_URL='https://lbrsglqayujvdrzmuork.supabase.co',SB_KEY='sb_publishable_ZV9IN2neqajAupBhi6GjBQ_GySCykxf';
+const LINK=(()=>{const x=location.hash+'&'+location.search.slice(1);return{t:(/[#&]type=([a-z_]+)/.exec(x)||[])[1]||'',err:(/[#&]error_code=([a-z_]+)/.exec(x)||[])[1]||(/[#&]error=([a-z_]+)/.exec(x)||[])[1]||''}})();
+let pwAsk=LINK.t==='invite'||LINK.t==='recovery'||LINK.t==='signup'?'new':LINK.t==='magiclink'?'reset':'';
+const sb=supabase.createClient(SB_URL,SB_KEY);
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1800)};
+const fmtD=d=>d?new Date(d+(String(d).length===10?'T12:00':'')).toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'}):'—';
+const PHT={before:'Before',after:'After',damage:'Damage / fault',installation:'Installation',part:'Part',other:'Other'},phLbl=p=>[PHT[p.tag],p.caption].filter(Boolean).join(' · '),phED=(p,u,sub)=>`<div class="phc" data-ph="${p.id}"><a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="${esc(phLbl(p)||'Photo')}" loading="lazy"></a><select data-pt aria-label="Label"><option value="">No label</option>${Object.entries(PHT).map(([k,v])=>`<option value="${k}" ${p.tag===k?'selected':''}>${v}</option>`).join('')}</select><input data-pc placeholder="Note (optional)" maxlength="140" aria-label="Note" value="${esc(p.caption||'')}"><div class="phm">${esc(sub||'')}</div></div>`,phRO=(p,u,sub)=>`<div class="phc"><a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="${esc(phLbl(p)||'Photo')}" loading="lazy"></a>${p.tag?`<span class="pht">${esc(PHT[p.tag]||p.tag)}</span>`:''}${p.caption?`<div class="phn">${esc(p.caption)}</div>`:''}<div class="phm">${esc(sub||'')}</div></div>`;
+/* ---------- photo viewer: one photo large, arrows / arrow keys / swipe to move between the photos of the same list ---------- */
+let lbClose=()=>{};
+function lbOpen(L,i){lbClose();const back=document.activeElement,o=document.createElement('div');o.className='lb';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Photo viewer');
+  o.innerHTML='<button type="button" class="lbx" aria-label="Close">&times;</button><button type="button" class="lbp" aria-label="Previous photo">&lsaquo;</button><img alt=""><button type="button" class="lbn" aria-label="Next photo">&rsaquo;</button><div class="lbc"><span class="lbi" aria-live="polite"></span><span class="lbt"></span><a class="lbo" target="_blank" rel="noopener">Open full size</a></div>';
+  const im=o.querySelector('img'),show=n=>{i=(n+L.length)%L.length;im.src=L[i].u;im.alt=L[i].t||'Photo';o.querySelector('.lbi').textContent=(i+1)+' / '+L.length;o.querySelector('.lbt').textContent=L[i].t;o.querySelector('.lbo').href=L[i].u;
+    if(L.length>1){new Image().src=L[(i+1)%L.length].u;new Image().src=L[(i-1+L.length)%L.length].u}};
+  if(L.length<2){o.querySelector('.lbp').hidden=o.querySelector('.lbn').hidden=true}
+  const key=e=>{if(e.key==='Escape'){e.preventDefault();lbClose()}else if(e.key==='ArrowLeft'){e.preventDefault();show(i-1)}else if(e.key==='ArrowRight'){e.preventDefault();show(i+1)}
+    else if(e.key==='Tab'){const f=[...o.querySelectorAll('button:not([hidden]),a')],a=f.indexOf(document.activeElement);e.preventDefault();f[(a+(e.shiftKey?-1:1)+f.length)%f.length].focus()}};
+  let x0=null,y0=0;o.addEventListener('touchstart',e=>{x0=e.touches.length===1?e.touches[0].clientX:null;y0=e.touches[0].clientY},{passive:true});
+  o.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)show(i+(dx<0?1:-1))},{passive:true});
+  o.onclick=e=>{if(e.target===o||e.target.closest('.lbx'))lbClose();else if(e.target.closest('.lbp'))show(i-1);else if(e.target.closest('.lbn'))show(i+1)};
+  const ov=document.body.style.overflow;lbClose=()=>{document.removeEventListener('keydown',key,true);window.removeEventListener('hashchange',lbClose);o.remove();document.body.style.overflow=ov;lbClose=()=>{};if(back&&back.isConnected)back.focus({preventScroll:true})};
+  document.addEventListener('keydown',key,true);window.addEventListener('hashchange',lbClose);document.body.style.overflow='hidden';document.body.appendChild(o);show(i);o.querySelector('.lbx').focus()}
+document.addEventListener('click',e=>{const a=e.target.closest('.phg .phc a[href]');if(!a||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();
+  const as=[...a.closest('.phg').querySelectorAll('.phc a[href]')],tx=c=>{const pt=c.querySelector('[data-pt]'),pc=c.querySelector('[data-pc]');
+    return[pt?(pt.value?pt.selectedOptions[0].textContent:''):c.querySelector('.pht')?.textContent,pc?pc.value.trim():c.querySelector('.phn')?.textContent,c.querySelector('.phm')?.textContent].filter(Boolean).join(' · ')};
+  lbOpen(as.map(x=>({u:x.href,t:tx(x.closest('.phc'))})),as.indexOf(a))});
+const fmtT=d=>d?new Date(d).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}):'—';
+const ymd=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+/* the calendar days a visit covers (multi-day visits run on consecutive days) */
+const vDays=v=>{const x=new Date(v.starts_at),off=v.off_days||[],o=[];for(let i=0;i<(v.days||1);i++){const d=new Date(x.getFullYear(),x.getMonth(),x.getDate()+i);if(i===0||!off.includes(ymd(d)))o.push(d)}return o};
+const dShort=k=>{const [y,m,d]=String(k).split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})};
+const vSpan=v=>{if((v.days||1)<2)return'';const ds=vDays(v),off=(v.off_days||[]).filter(k=>k!==ymd(v.starts_at));return`${ds.length} day${ds.length>1?'s':''}, to ${fmtD(ymd(ds[ds.length-1]))}${off.length?` · no work on ${off.length>4?off.length+' days':off.map(k=>dShort(k).replace(',','')).join(', ')}`:''}`};
+/* visit days up to today that have no entry in the service form yet. all=true: every technician (office view) */
+async function dueForms(all){const t0=new Date();t0.setHours(0,0,0,0);
+  let vq=sb.from('service_visits').select('*, companies(name)').in('status',['scheduled','done']).gte('starts_at',new Date(t0.getTime()-45*864e5).toISOString()).lt('starts_at',new Date(t0.getTime()+864e5).toISOString());
+  if(!all)vq=vq.eq('tech_id',me.id);const {data:vs,error}=await vq.order('starts_at');if(error||!vs||!vs.length)return[];
+  const {data:rs}=await sb.from('service_reports').select('id,report_no,visit_id,status,daily_log').in('visit_id',vs.map(v=>v.id)).neq('status','void');
+  const out=[],now=new Date();
+  for(const v of vs){const r=(rs||[]).find(x=>x.visit_id===v.id);if(r&&r.status==='submitted')continue;const days=vDays(v);
+    days.forEach((d,i)=>{if(d>t0)return;const key=ymd(d);if(r&&(r.daily_log||[]).some(e=>e.d===key&&(e.t||'').trim()))return;
+      const today=d.getTime()===t0.getTime();let late=!today;if(today){const end=new Date(new Date(v.starts_at).getTime()+v.duration_min*6e4);late=now.getHours()>=16||(i===0&&end<now)}
+      out.push({v,r,d,key,today,late,i,n:days.length})})}
+  return out}
+async function dueBanner(){const el=$('#due');if(!el)return;if(!user||!isTeam()){el.hidden=true;return}
+  try{const L=await dueForms(false);if(!L.length){el.hidden=true;el.innerHTML='';return}const f=L[0],od=L.filter(x=>!x.today).length;
+    el.className='due'+(L.some(x=>x.late)?' late':'');el.hidden=false;
+    el.innerHTML=`<div class="duei"><span><b>${L.length===1?'Service form to fill in':L.length+' service forms to fill in'}</b> · ${L.length===1?esc(f.v.companies?.name||'')+', '+(f.today?'today':fmtD(f.key))+(f.n>1?` (day ${f.i+1} of ${f.n})`:''):(od?od+' overdue':'')+(od&&L.length>od?', ':'')+(L.length>od?(L.length-od)+' due today':'')}</span><a class="btn sm" href="${L.length===1?'#report-visit-'+f.v.id:'#home'}">${L.length===1?'Fill in now':'Show list'}</a></div>`}catch(e){el.hidden=true}}
+const SR=n=>'SR-'+String(n).padStart(6,'0');
+const lab=s=>String(s||'').replace(/_/g,' ');
+const VTN=t=>{const x=lab(t);return x.charAt(0).toUpperCase()+x.slice(1)};
+const RN=r=>({customer:'Customer',tech:'Tech',staff:'Staff',admin:'Admin'})[r]||String(r||'');
+const PSL={used_from_stock:'used from stock',customer_supplied:'customer supplied',to_order:'to order for this job',requested:'customer asks for a quote'},psl=p=>PSL[p.source]||lab(p.source),isPReq=p=>p.source==='to_order'||p.source==='requested';
+let MODELS=[],MB={},me=null,user=null,gone='';
+const mName=id=>MB[id]?.n||id,mImg=id=>'../cut/'+id+'.webp';
+const fail=(e,where)=>{console.error(where,e);app.insertAdjacentHTML('afterbegin',`<div class="msg err">${esc(where)}: ${esc(e?.message||e)}</div>`)};
+async function q(p,where){const {data,error}=await p;if(error){fail(error,where||'Database');throw error}return data}
+const isTeam=()=>me&&['tech','staff','admin'].includes(me.role),isStaff=()=>me&&['staff','admin'].includes(me.role),isAdmin=()=>me&&me.role==='admin';
+async function signed(bucket,path,sec=300){if(!path)return'';const {data,error}=await sb.storage.from(bucket).createSignedUrl(path,sec);return error?'':data.signedUrl}
+function qrImg(text,cell=4){const qr=qrcode(0,'M');qr.addData(text);qr.make();return qr.createDataURL(cell,2)}
+const machineUrl=code=>location.origin+LIVE+'#m-'+code;
+
+/* ---------- auth ---------- */
+function renderLogin(msg){$('#due').hidden=true;$('#nav').innerHTML='';$('#menu').hidden=true;$('#who').innerHTML='';
+  const expired=/expired|otp|access_denied/.test(LINK.err);if(expired&&!msg)msg='That e-mail link has expired or was already used. Enter your e-mail below and we will send you a new one.';LINK.err='';
+  app.innerHTML=`<div style="max-width:440px;margin:6vh auto"><a class="card" href="../advisor/" style="display:block;margin:0 0 22px;text-decoration:none;color:inherit;border-color:var(--red)"><b style="color:#fff;font-size:18px">New to Oz Machine USA?</b><div class="mu" style="margin-top:6px">Find the right machines for your shop, see technical data and shop sets, build a floor layout and request a quote. No account needed.</div><span class="btn" style="display:inline-block;margin-top:12px">Open the machine advisor</span></a>
+  <div class="rule"></div><h1>Customer &amp; service portal</h1>
+  <p class="lede">Sign in with your e-mail address and password. You stay signed in on this device.</p>
+  ${msg?`<div class="msg">${esc(msg)}</div>`:''}
+  <form id="pf" class="card" ${expired?'hidden':''}><label>E-mail<input id="pe" name="email" type="email" required autocomplete="username" inputmode="email" placeholder="you@company.com"></label>
+   <label>Password<span class="pwrap"><input id="pp" name="password" type="password" required autocomplete="current-password"><button type="button" class="pwt" data-pw="pp" aria-label="Show password">Show</button></span></label>
+   <div class="acts"><button class="btn" id="pb">Sign in</button></div><p class="mu sm" id="pm" aria-live="polite"></p>
+   <p class="sm" style="margin:6px 0 0"><button type="button" class="lnk" id="fl">First time here or forgot your password? Get a sign-in link by e-mail</button></p></form>
+  <form id="lf" class="card" ${expired?'':'hidden'} style="margin-top:12px"><h3 style="margin-top:0">Sign-in link by e-mail</h3><p class="mu sm" style="margin-top:0">We send a one-time link to your registered e-mail address. After you open it, you create your password.</p>
+   <label>E-mail<input id="em" type="email" required autocomplete="email" inputmode="email" placeholder="you@company.com"></label>
+   <div class="acts"><button class="btn" id="lb">Send sign-in link</button><button type="button" class="btn ghost" id="lback">Back to password sign-in</button></div><p class="mu sm" id="lm" aria-live="polite"></p></form>
+  <p class="mu sm">No account yet? Ask your Oz Machine USA contact or email <a href="mailto:support@ozmachineusa.com">support@ozmachineusa.com</a>.</p></div>`;
+  bindPw();pwToggle();
+  const swap=toLink=>{$('#pf').hidden=toLink;$('#lf').hidden=!toLink;if(toLink){if(!$('#em').value)$('#em').value=$('#pe').value;$('#em').focus()}else $('#pe').focus()};
+  $('#fl').onclick=()=>swap(true);$('#lback').onclick=()=>swap(false);
+  $('#lf').onsubmit=async e=>{e.preventDefault();const em=$('#em').value.trim();if(!/^\S+@\S+\.\S+$/.test(em))return;$('#lb').disabled=true;
+    const {error}=await sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:false,emailRedirectTo:location.origin+LIVE+location.hash}});
+    if(error&&/not allowed|signups|not found/i.test(error.message)){let st='';try{const {data:r}=await sb.functions.invoke('resend-invite',{body:{email:em}});st=r?.state||''}catch(x){}
+      $('#lb').disabled=false;if(st==='sent'||st==='recent'){$('#lm').textContent=st==='sent'?'Your invitation was still open, so we have sent it again. Check your inbox (also the spam folder); the link is valid for 24 hours.':'An e-mail with a link was sent to this address a few minutes ago. Check your inbox and the spam folder, or try again in a few minutes.';return}
+      $('#lm').textContent='';reqAccess(em);return}
+    $('#lb').disabled=false;$('#lm').textContent=error?(/rate limit/i.test(error.message)?'Too many sign-in e-mails in a short time. Use the link in the latest e-mail you received, or try again in about an hour.':error.message):'Check your inbox for the sign-in link (also the spam folder). Open it on this device.'}}
+function pwToggle(){document.querySelectorAll('.pwt').forEach(b=>b.onclick=()=>{const i=$('#'+b.dataset.pw),on=i.type==='password';i.type=on?'text':'password';b.textContent=on?'Hide':'Show';b.setAttribute('aria-label',on?'Hide password':'Show password')})}
+function bindPw(){const f=$('#pf');if(!f)return;f.onsubmit=async e=>{e.preventDefault();$('#pb').disabled=true;$('#pm').textContent='';
+  const {error}=await sb.auth.signInWithPassword({email:$('#pe').value.trim(),password:$('#pp').value});$('#pb').disabled=false;
+  if(error)$('#pm').textContent=/invalid/i.test(error.message)?'Wrong e-mail or password. First time here or forgot it? Use the sign-in link by e-mail below.':error.message}}
+/* first sign-in after an invitation (or after a sign-in link): create the password */
+const minPw=()=>isTeam()?10:8;
+function setPwPage(){$('#due').hidden=true;const first=!user.user_metadata?.pw_set,can=!first&&pwAsk==='reset',n=minPw();$('#nav').innerHTML='';$('#menu').hidden=true;$('#who').innerHTML=`<button class="btn ghost sm" id="out">Sign out</button>`;$('#out').onclick=async()=>{await sb.auth.signOut();user=null;me=null;pwAsk='';location.hash='';renderLogin()};
+  app.innerHTML=`<div style="max-width:440px;margin:6vh auto"><div class="rule"></div><h1>${first?'Create your password':'Set a new password'}</h1>
+   <p class="lede">${first?'Welcome'+(me?.full_name?', '+esc(me.full_name.split(' ')[0]):'')+'. ':''}From now on you sign in with your e-mail address and this password, without waiting for an e-mail link.</p>
+   <form id="spf" class="card"><label>E-mail<input name="email" type="email" value="${esc(user.email)}" readonly autocomplete="username"></label>
+    <label>New password<span class="pwrap"><input id="sp1" name="new-password" type="password" minlength="${n}" required autocomplete="new-password"><button type="button" class="pwt" data-pw="sp1" aria-label="Show password">Show</button></span></label>
+    <label>Repeat password<input id="sp2" type="password" minlength="${n}" required autocomplete="new-password"></label>
+    <p class="mu sm" style="margin:0">At least ${n} characters. Let your browser or phone save it: the portal then opens directly next time.</p>
+    <div class="acts"><button class="btn">Save and continue</button>${can?'<button type="button" class="btn ghost" id="spk">Keep my current password</button>':''}</div><p class="mu sm" id="spm" aria-live="polite"></p></form></div>`;
+  pwToggle();const k=$('#spk');if(k)k.onclick=()=>{pwAsk='';route()};
+  $('#spf').onsubmit=async e=>{e.preventDefault();const a=$('#sp1').value,b=$('#sp2').value;if(a!==b){$('#spm').textContent='The two passwords are not the same.';return}if(a.length<n){$('#spm').textContent=`Use at least ${n} characters.`;return}
+    const btn=e.target.querySelector('button.btn:not(.ghost)');btn.disabled=true;const {data,error}=await sb.auth.updateUser({password:a,data:{pw_set:true}});btn.disabled=false;
+    if(error){if(/same|different from the old/i.test(error.message)){const r=await sb.auth.updateUser({data:{pw_set:true}});if(!r.error){user=r.data.user;pwAsk='';toast('Password kept');route();return}}$('#spm').textContent='Not saved: '+error.message;return}
+    user=data.user;pwAsk='';toast('Password saved');if(first)sb.functions.invoke('welcome-guide',{body:{}}).catch(()=>{});route()}}
+function reqAccess(em){const box=document.createElement('div');$('#lf').after(box);$('#lf').remove();
+  box.innerHTML=`<form id="raf" class="card"><h3 style="margin-top:0">Request access</h3><p class="mu sm" style="margin-top:0">${esc(em)} is not registered yet. Send us your details; we will e-mail you an invitation.</p>
+   <label>Your name<input name="full_name" required maxlength="120" autocomplete="name"></label><label>Company<input name="company_name" required maxlength="160" autocomplete="organization"></label>
+   <label>Phone<input name="phone" maxlength="40" autocomplete="tel" inputmode="tel"></label><label>Note (optional)<textarea name="note" maxlength="1000" placeholder="e.g. machines you have, your role"></textarea></label>
+   <div class="acts"><button class="btn">Send request</button></div><p class="mu sm" id="ram"></p></form>`;
+  $('#raf').onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector('button');btn.disabled=true;const d=Object.fromEntries(new FormData(e.target));for(const k in d){d[k]=d[k].trim();if(!d[k])d[k]=null}d.email=em.toLowerCase();
+    const {error}=await sb.from('access_requests').insert(d);
+    if(error&&error.code!=='23505'){btn.disabled=false;$('#ram').textContent='Could not send: '+error.message;return}
+    box.innerHTML=`<div class="card"><h3 style="margin-top:0">Request sent</h3><p>Thank you. Oz Machine USA will review it and send an invitation to <b>${esc(em)}</b>.</p></div>`}}
+async function loadMe(){const {data:{session}}=await sb.auth.getSession();user=session?.user||null;if(!user){me=null;return}
+  const {data,error}=await sb.from('profiles').select('*, companies(name)').eq('id',user.id).maybeSingle();if(error)fail(error,'Profile');if(!error&&(!data||data.disabled_at)){gone='Your access to the portal has been removed. If this is a mistake, write to support@ozmachineusa.com.';try{await sb.auth.signOut()}catch(e){}user=null;me=null;return}me=data||{id:user.id,role:'customer'}}
+const NI={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',schedule:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',companies:'<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h3a1 1 0 0 1 1 1v11M2 21h20M8 8h4M8 12h4M8 16h4"/>',requests:'<path d="M3 13h5l1.5 3h5L16 13h5M5 5h14l2 8v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6z"/>',reports:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/>',docs:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21a2 2 0 0 0 2 2h13v-4"/>',users:'<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 8M22 21a6 6 0 0 0-4-5.6"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>',more:'<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>'};NI.library=NI.docs;
+const nico=k=>`<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${NI[k]||NI.home}</svg>`;
+const NS={'Service reports':'Reports','Manuals & parts':'Manuals','My machines':'Machines','My requests':'Requests'};
+function chrome(){const L=[['home',isTeam()?'Dashboard':'My machines']];if(isTeam())L.push(['schedule','Schedule'],['companies','Customers'],['requests','Requests'],['reports','Service reports']);else L.push(['library','Manuals & parts'],['requests','My requests'],['reports','Service reports']);if(isTeam())L.push(['docs','Manuals & parts']);if(isAdmin())L.push(['users','Users']);L.push(['help','Help']);
+  const c0=location.hash.slice(1).split('-')[0]||'home',cur=({report:'reports',company:'companies',newreq:'requests',library:isTeam()?'docs':'library',machine:isTeam()?'companies':'home',m:isTeam()?'companies':'home',label:'companies'})[c0]||c0;
+  /* narrow menu: on a wide screen every item sits in the left strip (Users and Help at its foot); on a phone the first four sit in the bottom bar and the rest open under More */
+  const many=L.length>5,P=many?L.slice(0,4):L,X=many?L.slice(4):[],foot=L.some(x=>x[0]==='users')?'users':'help';
+  const it=([h,t])=>`${h===foot?'<span class="sp"></span>':''}<a href="#${h}" class="${cur===h?'on':''}"${cur===h?' aria-current="page"':''}>${nico(h)}<span class="ns">${esc(NS[t]||t)}</span><span class="nf">${esc(t)}</span></a>`;
+  $('#nav').innerHTML=P.map(it).join('')+(many?`<div class="mx" id="mx">${X.map(it).join('')}</div><button type="button" class="more${X.some(x=>x[0]===cur)?' on':''}" id="more" aria-expanded="false" aria-controls="mx">${nico('more')}<span>More</span></button>`:'');$('#menu').hidden=false;
+  if($('#more'))$('#more').onclick=()=>{const o=$('#mx').classList.toggle('open');$('#more').setAttribute('aria-expanded',o?'true':'false')};
+  $('#who').innerHTML=`<span><span class="nm">${`<a href="#account" style="color:inherit" title="My account and password">${esc(me.full_name||user.email)}</a>`}${me.companies?.name?' · '+esc(me.companies.name):''}</span> <span class="pill">${esc(RN(me.role))}</span></span><button class="btn ghost sm" id="out">Sign out</button>`;
+  $('#out').onclick=async()=>{await sb.auth.signOut();location.hash='';renderLogin('You are signed out.')}}
+
+/* ---------- router ---------- */
+async function route(){if(!user){renderLogin(gone||undefined);gone='';return}if(!user.user_metadata?.pw_set||pwAsk)return setPwPage();chrome();dueBanner();const h=decodeURIComponent(location.hash.slice(1))||'home';window.scrollTo(0,0);
+  try{
+  if(h==='home')return isTeam()?teamHome():custHome();
+  if(h.startsWith('m-'))return byQr(h.slice(2));
+  if(h.startsWith('machine-'))return machinePage(h.slice(8));
+  if(h==='scan'&&isTeam()){location.replace('#companies');return}
+  if(h==='companies'&&isTeam())return companies();
+  if(h.startsWith('company-')&&isTeam())return companyPage(h.slice(8));
+  if(h==='requests')return requestsPage();
+  if(h.startsWith('newreq-'))return newRequest(h.slice(7));
+  if(h==='reports')return reportsPage();
+  if(h.startsWith('report-'))return reportPage(h.slice(7));
+  if(h==='docs'&&isTeam())return docsPage();
+  if(h==='library')return isTeam()?docsPage():libraryPage();
+  if(h==='users'&&isAdmin())return usersPage();
+  if(h==='schedule'&&isTeam())return schedulePage();
+  if(h.startsWith('schedule-new-')&&isTeam())return schedulePage(h.slice(13));
+  if(h==='account')return accountPage();
+  if(h.startsWith('label-')&&isTeam())return labelPage(h.slice(6));
+  if(h==='help'||h.startsWith('help-'))return helpPage(h.slice(5));
+  app.innerHTML='<div class="empty">Page not found. <a href="#home">Back to start</a>.</div>'}catch(e){}}
+window.addEventListener('hashchange',route);
+
+/* ---------- help: role guides (static files under help/) ---------- */
+const HGN={staff:'Office',tech:'Technician',customer:'Customer'},HGF={staff:'Office',tech:'Technician',customer:'Customer'};
+async function helpPage(g){const own=isStaff()?'staff':isTeam()?'tech':'customer',can=isTeam()?['tech','staff','customer']:['customer'];if(!can.includes(g))g=own;
+  let lg='en';try{lg=localStorage.getItem('oz_help_lang')==='tr'?'tr':'en'}catch(e){}
+  const pdf=`../help/OZ-Portal-${HGF[g]}-Guide-${lg.toUpperCase()}.pdf`;
+  app.innerHTML=`<div class="hgbar">${can.length>1?`<div class="seg" role="group" aria-label="Guide">${can.map(k=>`<a href="#help-${k}" class="${k===g?'on':''}"${k===g?' aria-current="true"':''}>${HGN[k]}</a>`).join('')}</div>`:''}<div class="seg" role="group" aria-label="Language">${[['en','English'],['tr','Türkçe']].map(([k,t])=>`<button type="button" data-hl="${k}" class="${k===lg?'on':''}"${k===lg?' aria-pressed="true"':' aria-pressed="false"'}>${t}</button>`).join('')}</div><a class="btn ghost sm" href="${pdf}" target="_blank" rel="noopener">${lg==='tr'?'PDF indir':'Download PDF'}</a></div><div class="hg" id="hg" lang="${lg}"><div class="empty">Loading…</div></div>`;
+  app.querySelectorAll('[data-hl]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('oz_help_lang',b.dataset.hl)}catch(e){}helpPage(g)});
+  const box=$('#hg');
+  try{const r=await fetch(`../help/${g}.${lg}.html`,{cache:'no-cache'});if(!r.ok)throw 0;box.innerHTML=(await r.text()).replace(/(src|href)="help\//g,'$1="../help/')}catch(e){box.innerHTML='<div class="empty">The guide could not be loaded. Check your connection and try again. Questions: support@ozmachineusa.com · +1 833-390-0060</div>';return}
+  box.querySelectorAll('[data-hs]').forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById(a.dataset.hs);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})})}
+
+/* ---------- customer home ---------- */
+async function custHome(){if(!me.company_id){app.innerHTML=`<div class="rule"></div><h1>Welcome</h1><div class="empty">Your account is not linked to a company yet. Oz Machine USA will set it up shortly. Questions: support@ozmachineusa.com · +1 833-390-0060</div>`;return}
+  const ms=await q(sb.from('machines').select('*').eq('company_id',me.company_id).order('install_date',{ascending:false}),'Machines');
+  app.innerHTML=`<div class="rule"></div><h1>My machines</h1><p class="lede">${esc(me.companies?.name||'')} · manuals, spare-parts lists, service reports and history for each machine.</p>
+   <div class="acts"><a class="btn" href="#newreq-">Request service or spare parts</a><button class="btn ghost" id="cadd">Add my machine</button></div><div id="cbox"></div>
+   <div id="cvis"></div>
+   ${ms.length?`<div class="grid">${ms.map(mcard).join('')}</div>`:'<div class="empty">No machines registered yet. Add your machine with the model and serial number from its nameplate, or our technician adds it at installation.</div>'}`;
+  tabBtn($('#cadd'),$('#cbox'),()=>machineForm($('#cbox'),me.company_id));
+  const vs=await q(sb.from('service_visits').select('*').eq('status','scheduled').gte('starts_at',new Date(Date.now()-864e5).toISOString()).order('starts_at'),'Visits');
+  if(vs.length)$('#cvis').innerHTML=`<h2>Upcoming visits</h2><table>${vs.map(v=>`<tr><td style="white-space:nowrap">${fmtD(v.starts_at)} · ${fmtT(v.starts_at)}</td><td><b>${esc(VTN(v.visit_type))}</b>${v.notes?`<div class="mu sm">${esc(v.notes)}</div>`:''}</td></tr>`).join('')}</table>`}
+const mcard=m=>`<a class="mc" href="#machine-${m.id}"><img src="${mImg(m.model_id)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>${esc(mName(m.model_id))}</b><div class="mu sm">${esc(MB[m.model_id]?.c||'')}</div><div class="sm">Serial ${esc(m.serial_no||'—')} · installed ${fmtD(m.install_date)}</div>${m.status!=='active'?`<span class="pill">${esc(m.status)}</span>`:''}</div></a>`;
+
+/* ---------- machine page ---------- */
+async function byQr(code){const m=await q(sb.from('machines').select('id').eq('qr_code',code).maybeSingle(),'Machine');if(!m){app.innerHTML=`<div class="empty">No machine found for this QR code${isTeam()?'. Register it from the customer page.':' in your account.'}</div>`;return}location.replace('#machine-'+m.id)}
+const inRange=(s,a,b)=>!s||((!a||s>=a)&&(!b||s<=b));
+const npRows=n=>{if(!n)return'';return [['voltage','Voltage']].filter(([k])=>n[k]).map(([k,t])=>`<tr><th>${t}</th><td>${esc(n[k])}</td></tr>`).join('')};
+/* annual preventive maintenance reminder (function pm-reminders): ALCOR, GARNET, DELTA and GEMINI machines, when 12 months in service are complete, then on every anniversary */
+const PM_SERIES=['ALCOR','GARNET','DELTA','GEMINI'],pmIn=id=>PM_SERIES.includes(String(id||'').split('_')[0].toUpperCase());
+const pmAddM=(day,n)=>{const [y,mo,d]=day.split('-').map(Number),t=mo-1+n,yy=y+Math.floor(t/12),mm=((t%12)+12)%12,last=new Date(Date.UTC(yy,mm+1,0)).getUTCDate();return new Date(Date.UTC(yy,mm,Math.min(d,last),12)).toISOString().slice(0,10)};
+const pmDue=(inst,n)=>pmAddM(inst,12*n);
+const pmNext=inst=>{const t=new Date(),today=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');for(let n=1;n<=60;n++){const d=pmDue(inst,n);if(d>=today)return{n,d}}return null};
+async function machinePage(id){
+  const m=await q(sb.from('machines').select('*, companies(name)').eq('id',id).maybeSingle(),'Machine');if(!m){app.innerHTML='<div class="empty">Machine not found.</div>';return}
+  const [docs,hist,reps,photos]=await Promise.all([
+    q(sb.from('documents').select('*').or(`machine_id.eq.${m.id},model_id.eq.${m.model_id}`).order('kind'),'Documents'),
+    q(sb.from('service_records').select('*').eq('machine_id',m.id).order('done_on',{ascending:false}),'History'),
+    q(sb.from('service_report_machines').select('report_id, service_reports(id,report_no,visit_type,visit_date,status,pdf_path)').eq('machine_id',m.id),'Reports'),
+    q(sb.from('machine_photos').select('*').eq('machine_id',m.id).order('taken_at',{ascending:false}).limit(300),'Photos')]);
+  const D=docs.filter(d=>d.machine_id||(d.is_current&&inRange(m.serial_no,d.serial_from,d.serial_to))).sort(dkSort),DKS=DK.filter(k=>D.some(d=>d.kind===k));
+  const R=reps.map(r=>r.service_reports).filter(Boolean).sort((a,b)=>b.report_no-a.report_no);
+  app.innerHTML=`<p class="mu sm"><a href="${isTeam()?'#company-'+m.company_id:'#home'}">← ${esc(m.companies?.name||'Back')}</a></p>
+   <div class="two" style="align-items:start;gap:20px"><div><div class="rule"></div><h1>${esc(mName(m.model_id))}</h1><p class="lede">${esc(MB[m.model_id]?.c||'')}</p>
+    <table><tr><th>Serial no.</th><td>${esc(m.serial_no||'—')}</td></tr>${m.production_year?`<tr><th>Production year</th><td>${m.production_year}</td></tr>`:''}<tr><th>Installed</th><td>${fmtD(m.install_date)}</td></tr>${isTeam()&&pmIn(m.model_id)&&m.status==='active'?`<tr><th>Annual maintenance</th><td id="pmr">${m.install_date?(x=>x?`Reminder to the customer and to sales on ${fmtD(x.d)} (year ${x.n})`:'—')(pmNext(String(m.install_date).slice(0,10))):'<span style="color:var(--warn)">No reminder: the install date is missing. Add it with Edit machine.</span>'}${isAdmin()&&m.install_date?' <button type="button" class="btn ghost sm" id="pmt" style="margin-left:6px">Send test to me</button>':''}<div class="mu sm" id="pml"></div></td></tr>`:''}${npRows(m.nameplate)}<tr><th>Location</th><td>${esc(m.location_note||'—')}</td></tr><tr><th>Status</th><td>${esc(m.status)}</td></tr></table>
+    <div class="acts">${isTeam()?`<a class="btn" href="#report-new-${m.company_id}-${m.id}">New service report</a><button class="btn ghost" id="edm">Edit machine</button><a class="btn ghost" href="#label-${m.id}">QR label</a><button class="btn ghost" id="mscr">Machine screen</button>${isAdmin()?'<button class="btn ghost" id="delm">Delete machine</button>':''}`:`<a class="btn" href="#newreq-${m.id}">Request service or parts</a>`}</div><div id="edbox"></div><div id="msbox"></div></div>
+    <div><img src="${mImg(m.model_id)}" alt="" style="width:100%;border-radius:10px;background:#06080D" onerror="this.remove()"></div></div>
+   <h2>Documents</h2>${D.length?`${DKS.length>1?`<label style="max-width:360px;margin-bottom:10px">Show<select id="dkf" onchange="document.querySelectorAll('#mdt tr[data-k]').forEach(r=>r.hidden=!!this.value&&r.dataset.k!==this.value)"><option value="">All documents (${D.length})</option>${DKS.map(k=>`<option value="${k}">${esc(DKN[k]||lab(k))} (${D.filter(d=>d.kind===k).length})</option>`).join('')}</select></label>`:''}<div class="scroll"><table id="mdt"><tr><th>Document</th><th>Type</th><th>Language</th><th>Version</th><th></th></tr>${D.map(d=>`<tr data-k="${d.kind}"><td>${esc(d.title)}</td><td>${esc(DKN[d.kind]||lab(d.kind))}</td><td>${esc(lng(d))}</td><td>${esc(d.version||'')}</td><td><button class="btn sm" data-doc="${d.id}">Download</button></td></tr>`).join('')}</table></div>`:'<div class="empty">Documents for this machine will appear here.</div>'}
+   <h2>Service reports</h2>${R.length?`<div class="scroll"><table><tr><th>Report</th><th>Type</th><th>Date</th><th></th></tr>${R.map(r=>`<tr><td><a href="#report-${r.id}">${SR(r.report_no)}</a> ${r.status==='draft'?'<span class="pill draft">draft</span>':''}</td><td>${esc(VTN(r.visit_type))}</td><td>${fmtD(r.visit_date)}</td><td>${r.pdf_path?`<button class="btn ghost sm" data-pdf="${esc(r.pdf_path)}">PDF</button>`:''}</td></tr>`).join('')}</table></div>`:'<div class="empty">No service reports yet.</div>'}
+   <h2>History</h2>${hist.length?`<table>${hist.map(h=>`<tr><td style="white-space:nowrap">${fmtD(h.done_on)}</td><td><b>${esc(lab(h.kind))}</b> · ${esc(h.summary)}${h.details?`<div class="mu sm">${esc(h.details)}</div>`:''}</td></tr>`).join('')}</table>`:'<div class="empty">No history yet.</div>'}
+   <h2>Photos${photos.length?` (${photos.length})`:''}</h2>${isTeam()?`<p class="mu sm" style="margin:0 0 8px">Photos of this machine: installation, condition, a part to identify. Photos taken in a service form appear here as well.${isAdmin()?' Label and note can be set before the upload or changed on the photo afterwards.':' Label and note can be set before the upload, or changed afterwards on the photos you added.'}</p>
+    <div class="two" style="max-width:640px"><label>Label for the next photos<select id="mpt"><option value="">No label</option>${Object.entries(PHT).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label><label>Note for the next photos (optional)<input id="mpc" maxlength="140" autocomplete="off"></label></div>
+    <div class="acts" style="margin-top:0"><label class="btn" style="display:inline-flex;align-items:center;cursor:pointer;width:auto">Take photo<input type="file" id="mpf" accept="image/*" capture="environment" hidden></label><label class="btn ghost" style="display:inline-flex;align-items:center;cursor:pointer;width:auto">Choose from gallery<input type="file" id="mpg" accept="image/*" multiple hidden></label></div><p class="mu sm" id="mps" aria-live="polite"></p>`:''}
+   <div class="phg" id="ph">${photos.length?'':'<span class="mu" id="phnone">No photos yet.</span>'}</div>`;
+  const canPh=p=>isTeam()&&(isAdmin()||(!p.report_id&&p.uploaded_by===me.id)||R.some(r=>r.id===p.report_id&&r.status==='draft'));
+  if($('#mpf')){const addMP=async e=>{const fs=[...e.target.files],tag=$('#mpt').value||null,caption=$('#mpc').value.trim()||null;let n=0,ok=0;
+      for(const f of fs){$('#mps').textContent=`Uploading ${++n} of ${fs.length}…`;let blob;try{blob=await shrink(f)}catch(x){toast('This file is not a photo: '+f.name);continue}
+        const path=`${m.company_id}/${m.id}/photo-${Date.now()}-${n}.jpg`;const {error}=await sb.storage.from('machine-photos').upload(path,blob,{contentType:'image/jpeg'});if(error){fail(error,'Photo upload');continue}
+        const p=await q(sb.from('machine_photos').insert({machine_id:m.id,storage_path:path,uploaded_by:me.id,tag,caption}).select().single(),'Photo');if(!p)continue;
+        const u=await signed('machine-photos',p.storage_path,600);if($('#phnone'))$('#phnone').remove();if(u)$('#ph').insertAdjacentHTML('afterbegin',(canPh(p)?phED:phRO)(p,u,fmtD(p.taken_at||new Date().toISOString())));ok++}
+      $('#mps').textContent=ok+' photo'+(ok===1?'':'s')+' added'+(ok?'. You can set or change the label and note on each photo below.':'');e.target.value=''};
+    $('#mpf').onchange=addMP;$('#mpg').onchange=addMP}
+  // label and note can be changed later: photos added on this page and photos of a draft report by the team, photos of a signed report only by admin
+  $('#ph').addEventListener('change',async e=>{const c=e.target.closest('[data-ph]');if(!c||!e.target.matches('[data-pt],[data-pc]'))return;const v={tag:c.querySelector('[data-pt]').value||null,caption:c.querySelector('[data-pc]').value.trim()||null};
+    const {data,error}=await sb.from('machine_photos').update(v).eq('id',c.dataset.ph).select('id');if(error)return fail(error,'Photo');if(!data||!data.length){toast('Not saved: this photo can no longer be changed');return}toast('Saved')});
+  if($('#pml'))sb.from('pm_reminders').select('year_no,status,note,customer_to,sent_at').eq('machine_id',m.id).order('year_no',{ascending:false}).limit(1).then(({data})=>{const l=data&&data[0];if(l&&$('#pml'))$('#pml').textContent=l.status==='sent'?`Year ${l.year_no}: sent ${fmtD(l.sent_at)}${l.customer_to?' to '+l.customer_to:' to sales only'}${l.note?' ('+l.note+')':''}`:`Year ${l.year_no}: not sent, ${l.note||'skipped'}`},()=>{});
+  if($('#pmt'))$('#pmt').onclick=async()=>{const b=$('#pmt');if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Click again: both e-mails go to your address only';setTimeout(()=>{if(b.isConnected&&!b.disabled){delete b.dataset.ok;b.textContent='Send test to me'}},5000);return}
+    b.disabled=true;b.textContent='Sending…';const {data,error}=await sb.functions.invoke('pm-reminders',{body:{test:true,machine_id:m.id}});let msg=error?error.message:'';if(error){try{const j=await error.context.json();msg=j.error+(j.detail?' – '+j.detail:'')}catch(x){}}
+    b.disabled=false;delete b.dataset.ok;b.textContent='Send test to me';toast(error?'Not sent: '+msg:'Test sent to '+data.sent_to+' (customer e-mail and sales notice)')};
+  for(const p of photos){const u=await signed('machine-photos',p.storage_path,600);if(u)$('#ph').insertAdjacentHTML('beforeend',(canPh(p)?phED:phRO)(p,u,fmtD(p.taken_at)))}
+  app.querySelectorAll('[data-doc]').forEach(b=>b.onclick=async()=>{const d=D.find(x=>x.id===b.dataset.doc);const u=await signed('documents',d.storage_path,120);if(!u){toast('Download not available');return}sb.from('document_downloads').insert({document_id:d.id}).then(()=>{});window.open(u,'_blank','noopener')});
+  app.querySelectorAll('[data-pdf]').forEach(b=>b.onclick=async()=>{const u=await signed('machine-photos',b.dataset.pdf,120);u?window.open(u,'_blank','noopener'):toast('PDF not available')});
+  tabBtn($('#edm'),$('#edbox'),()=>machineForm($('#edbox'),m.company_id,m));
+  tabBtn($('#mscr'),$('#msbox'),()=>screenBox($('#msbox'),m));
+  if($('#delm'))$('#delm').onclick=()=>twice($('#delm'),async()=>{const {error}=await sb.from('machines').delete().eq('id',m.id);if(error){toast(error.code==='23503'?'This machine is on a service report; it cannot be deleted':error.message);return}toast('Machine deleted');location.hash='company-'+m.company_id})}
+
+/* buttons that open a form under the button row work like tabs: the open one is red, the others are outlined, and the form
+   carries a red top edge. Pressing the open one again, or Cancel, closes it. */
+function tabBtn(btn,box,open){if(!btn||!box)return;const acts=btn.closest('.acts');box.classList.add('tabbox');btn.setAttribute('aria-expanded','false');
+  const sync=()=>{const on=!!box.firstElementChild&&box.dataset.tab===btn.id;btn.classList.toggle('on',on);btn.setAttribute('aria-expanded',on?'true':'false');if(acts){acts.classList.toggle('tabon',!!acts.querySelector('.btn.on'));if(on&&acts.scrollWidth>acts.clientWidth)acts.scrollLeft=Math.max(0,btn.offsetLeft-acts.offsetLeft-24)}};
+  new MutationObserver(sync).observe(box,{childList:true});
+  btn.onclick=()=>{if(btn.classList.contains('on')){box.innerHTML='';return}if(acts)acts.querySelectorAll('.btn.on').forEach(b=>{if(b!==btn)b.click()});box.dataset.tab=btn.id;open();sync()}}
+function machineForm(box,companyId,m){m=m||{};const T=isTeam(),np0=m.nameplate||{};let NPX=null;
+  box.innerHTML=`<form class="card" id="mf" style="margin-top:10px"><h3>${m.id?'Edit machine':'Add machine'}</h3>
+  ${T?`<div style="border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 14px;background:var(--panel2)"><b>Scan the nameplate</b><p class="mu sm" style="margin:4px 0 8px">A photo of the nameplate fills in model, serial no., production year and voltage. Check the values before you save. The photo is kept with the machine.</p>
+   <div class="acts" style="margin:0"><label class="btn" style="display:inline-flex;align-items:center;cursor:pointer;width:auto">Take photo<input id="npf" type="file" accept="image/*" capture="environment" hidden></label><label class="btn ghost" style="display:inline-flex;align-items:center;cursor:pointer;width:auto">Choose from gallery<input id="npg" type="file" accept="image/*" hidden></label></div>
+   <p class="mu sm" id="nps" aria-live="polite" style="margin:8px 0 0"></p><img id="npi" alt="Nameplate photo" style="display:none;width:100%;max-height:260px;object-fit:contain;border-radius:8px;background:var(--hd);margin-top:8px"><div id="nph"></div></div>`:''}
+  <label>Model <span class="mu sm" id="npmod"></span><select name="model_id" required><option value="">Choose…</option>${MODELS.map(x=>`<option value="${x.id}" ${x.id===m.model_id?'selected':''}>${esc(x.n)} – ${esc(x.c)}</option>`).join('')}</select></label>
+  <div class="two"><label>Serial no. (nameplate)<input name="serial_no" value="${esc(m.serial_no||'')}"></label><label>Install date<input name="install_date" type="date" value="${esc(m.install_date||'')}"></label></div>
+  ${T?`<div class="two"><label>Production year<input name="production_year" inputmode="numeric" value="${m.production_year||''}"></label><label>Voltage<input name="np_voltage" value="${esc(np0.voltage||'')}" placeholder="e.g. 400V AC 3P 1N PE"></label></div>`:''}
+  <label>Location in the shop<input name="location_note" value="${esc(m.location_note||'')}" placeholder="e.g. Line 1, next to the profile rack"></label>
+  ${m.id?`<label>Status<select name="status">${['active','moved','sold','scrapped'].map(s=>`<option ${s===m.status?'selected':''}>${s}</option>`).join('')}</select></label>`:''}
+  <div class="acts"><button class="btn">Save</button><button type="button" class="btn ghost" id="mfc">Cancel</button></div></form>`;
+  const F=$('#mf'),known=async sn=>{const hit=sn?await findSerial(sn):null;if($('#nph'))$('#nph').innerHTML=hit&&hit.id!==m.id?`<div class="empty" style="margin:10px 0 0">This serial no. is already registered: <b>${esc(mName(hit.model_id))}</b> at <b>${esc(hit.companies?.name||'')}</b>. <a href="#machine-${hit.id}">Open machine →</a></div>`:'';return hit&&hit.id!==m.id?hit:null};
+  $('#mfc').onclick=()=>box.innerHTML='';
+  if(T){$('#npf').onchange=$('#npg').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('#nph').innerHTML='';$('#nps').textContent='Preparing photo…';
+      try{const {blob,b64}=await Nameplate.shrink(f);$('#npi').src=URL.createObjectURL(blob);$('#npi').style.display='block';NPX={blob,d:{}};
+        $('#nps').textContent='Reading the nameplate…';const d=await Nameplate.read(sb,b64);NPX={blob,d};
+        if(d.readable===false){$('#nps').textContent='Could not read a nameplate in this photo. Try again closer and without glare, or fill in the fields by hand.';return}
+        const mm=Nameplate.matchModel(d.model,MODELS);if(mm)F.model_id.value=mm.id;$('#npmod').textContent=d.model?`(plate: ${d.model}${mm?'':', choose the model'})`:'';
+        if(d.serial_number)F.serial_no.value=d.serial_number;const y=Nameplate.year(d.production_year);if(y)F.production_year.value=y;if(d.voltage)F.np_voltage.value=d.voltage;
+        $('#nps').textContent='Read. Check the fields below'+(d.notes?'. Note from the reader: '+d.notes:'.');await known(d.serial_number)}
+      catch(err){$('#nps').textContent='Reading failed: '+err.message+'. You can fill in the fields by hand.'}};
+    F.serial_no.onchange=()=>known(F.serial_no.value.trim())}
+  F.onsubmit=async e=>{e.preventDefault();const btn=F.querySelector('button.btn');if(btn.disabled)return;const f=Object.fromEntries(new FormData(F));
+    const row={model_id:f.model_id,serial_no:(f.serial_no||'').trim()||null,install_date:f.install_date||null,location_note:(f.location_note||'').trim()||null};if(f.status)row.status=f.status;
+    if(T){row.production_year=+f.production_year||null;const np={...np0};if((f.np_voltage||'').trim())np.voltage=f.np_voltage.trim();else delete np.voltage;
+      if(NPX&&NPX.d&&NPX.d.readable!==false&&(NPX.d.model||NPX.d.serial_number)){np.model=NPX.d.model||null;np.serial_number=row.serial_no;np.production_year=NPX.d.production_year||f.production_year||null}
+      row.nameplate=Object.keys(np).length?np:null}
+    btn.disabled=true;btn.textContent='Saving…';const back=()=>{btn.disabled=false;btn.textContent='Save'};let id=m.id,cid=m.company_id||companyId;
+    if(m.id){const {error}=await sb.from('machines').update(row).eq('id',m.id);if(error){back();if(error.code==='23505'){toast('This serial no. is already registered');await known(row.serial_no);return}return fail(error,'Save machine')}}
+    else{row.company_id=companyId;row.installed_by=T?me.id:null;const {data:r,error}=await sb.from('machines').insert(row).select('id').single();
+      if(error){back();if(error.code==='23505'){toast('This serial no. is already registered');if(T)await known(row.serial_no);return}return fail(error,'Add machine')}id=r.id}
+    if(T&&NPX&&NPX.blob){const path=`${cid}/${id}/nameplate-${Date.now()}.jpg`;const {error}=await sb.storage.from('machine-photos').upload(path,NPX.blob,{contentType:'image/jpeg'});
+      if(error)fail(error,'Nameplate photo');else{await q(sb.from('machine_photos').insert({machine_id:id,storage_path:path,caption:'Nameplate',uploaded_by:me.id}),'Photo');await q(sb.from('machines').update({nameplate_path:path}).eq('id',id),'Machine')}}
+    if(m.id){toast('Saved');route()}else{toast('Machine added');location.hash='machine-'+id}}}
+
+/* ---------- QR label ---------- */
+async function labelPage(id){const m=await q(sb.from('machines').select('*, companies(name)').eq('id',id).single(),'Machine');const url=machineUrl(m.qr_code);
+  app.innerHTML=`<p class="mu sm"><a href="#machine-${m.id}">← Back to machine</a></p><div class="rule"></div><h1>QR label</h1><p class="lede">Stick this label on the machine. Scanning it opens this machine's page: for the customer the manuals and history, for our technicians the service report.</p>
+   <div class="card" style="display:inline-flex;gap:16px;align-items:center;background:#fff;color:#1A1B1F"><img src="${qrImg(url,6)}" alt="QR code" style="width:180px;height:180px;image-rendering:pixelated"><div><div style="font-weight:900;font-size:20px">OZ MACHINE <span style="color:#6b6e76">USA</span></div><b>${esc(mName(m.model_id))}</b><div>Serial ${esc(m.serial_no||'—')}</div><div style="font-size:13px">Scan for manuals, parts &amp; service<br>support@ozmachineusa.com · +1 833-390-0060</div><div style="font-size:12px;color:#6b6e76">Code ${esc(m.qr_code)}</div></div></div>
+   <p class="mu sm">Label link: ${esc(url)}</p>`}
+
+/* ---------- team: dashboard, scan, companies ---------- */
+async function teamHome(){const [drafts,reqs]=await Promise.all([
+   q(sb.from('service_reports').select('id,report_no,visit_type,visit_date,companies(name)').eq('status','draft').order('created_at',{ascending:false}).limit(20),'Drafts'),
+   q(sb.from('requests').select('id,kind,subject,status,created_at,companies(name),machine_id').in('status',['new','in_progress','waiting_customer']).order('created_at',{ascending:false}).limit(20),'Requests')]);
+  const ars=isStaff()?await q(sb.from('access_requests').select('*').eq('status','pending').order('created_at'),'Access requests'):[];
+  /* today's and upcoming visits: a technician sees their own, the office sees everyone's */
+  const d0=new Date();d0.setHours(0,0,0,0);let vq=sb.from('service_visits').select('*, companies(name,street,city,state,zip,phone)').eq('status','scheduled').gte('starts_at',new Date(d0.getTime()-31*864e5).toISOString());if(!isStaff())vq=vq.eq('tech_id',me.id);
+  const cur=v=>{const ds=vDays(v),i=Math.max(0,ds.findIndex(d=>d>=d0));return{d:ds[i],i,n:ds.length}};
+  const [vis0,due,team]=await Promise.all([q(vq.order('starts_at').limit(200),'Visits'),dueForms(isStaff()),isStaff()?q(sb.from('profiles').select('id,full_name,email').in('role',['tech','staff','admin']).is('disabled_at',null),'Team'):[]]);
+  const tn=id=>{const t=team.find(x=>x.id===id);return t?(t.full_name||t.email):'Unassigned'};
+  const vis=vis0.filter(v=>vDays(v).some(d=>d>=d0)).sort((a,b)=>cur(a).d-cur(b).d||new Date(a.starts_at)-new Date(b.starts_at)).slice(0,20);
+  const dayN=d=>{const x=new Date(d);return Math.round((new Date(x.getFullYear(),x.getMonth(),x.getDate())-d0)/864e5)},dayL=d=>{const n=dayN(d);return n===0?'Today':n===1?'Tomorrow':fmtD(d)};
+  const vrow=v=>{const c=v.companies||{},ad=[c.street,[c.city,c.state].filter(Boolean).join(', '),c.zip].filter(Boolean).join(' · ');const k=cur(v);return`<tr><td style="white-space:nowrap"><b class="${dayN(k.d)===0?'tdy':''}">${dayL(k.d)}</b><br>${k.n>1?`day ${k.i+1} of ${k.n}`:fmtT(v.starts_at)+' · '+(v.duration_min>=60?(v.duration_min/60)+' h':v.duration_min+' min')}</td><td><a href="#company-${v.company_id}">${esc(c.name)}</a>${ad?`<div class="mu sm">${esc(ad)}</div>`:''}${c.phone?`<div class="mu sm"><a href="tel:${esc(String(c.phone).replace(/[^+\d]/g,''))}">${esc(c.phone)}</a></div>`:''}</td><td>${esc(VTN(v.visit_type))}${v.machine_ids?.length?` · ${v.machine_ids.length} machine${v.machine_ids.length>1?'s':''}`:''}${v.notes?`<div class="mu sm">${esc(v.notes)}</div>`:''}</td>${isStaff()?`<td><span class="vl">Technician: </span>${esc(tn(v.tech_id))}</td>`:''}<td style="white-space:nowrap"><a class="btn sm" href="#report-visit-${v.id}">Service form</a></td></tr>`};
+  const nT=vis.filter(v=>dayN(cur(v).d)===0).length;
+  const drow=x=>`<tr><td style="white-space:nowrap"><b class="${x.late?'tdy':''}">${x.today?'Today':fmtD(x.key)}</b><br><span class="${x.late?'bad':'mu'}">${x.today?(x.late?'fill in before you finish':'due at the end of the day'):'overdue'}</span></td><td><a href="#company-${x.v.company_id}">${esc(x.v.companies?.name||'')}</a><div class="mu sm">${esc(VTN(x.v.visit_type))}${x.n>1?` · day ${x.i+1} of ${x.n}`:''}</div></td>${isStaff()?`<td><span class="vl">Technician: </span>${esc(tn(x.v.tech_id))}</td>`:''}<td style="white-space:nowrap"><a class="btn sm" href="#report-visit-${x.v.id}">Fill in form</a></td></tr>`;
+  /* dashboard, new look: greeting, the day's visits as cards, four numbers, the next days and one list of what needs attention */
+  const hr=new Date().getHours(),first=String(me.full_name||'').trim().split(/\s+/)[0]||'',ini=n=>String(n||'?').trim().split(/\s+/).map(w=>w[0]||'').slice(0,2).join('').toUpperCase();
+  const tv=vis.filter(v=>dayN(cur(v).d)===0),nv=vis.filter(v=>dayN(cur(v).d)>0),od=due.filter(x=>!x.today).length;
+  const vcard=(v,i)=>{const c=v.companies||{},k=cur(v),ad=[c.street,[c.city,c.state].filter(Boolean).join(', '),c.zip].filter(Boolean).join(' · ');
+    return`<div class="vc"><div class="vct"><b>${k.n>1?`Day ${k.i+1} of ${k.n}`:fmtT(v.starts_at)}</b><span class="chip">${esc(VTN(v.visit_type))}</span></div>
+     <div><a class="vcn" href="#company-${v.company_id}">${esc(c.name)}</a>${ad?`<div class="mu sm">${esc(ad)}</div>`:''}${c.phone?`<div class="mu sm"><a href="tel:${esc(String(c.phone).replace(/[^+\d]/g,''))}">${esc(c.phone)}</a></div>`:''}</div>
+     <div class="mu sm">${[k.n>1?'':(v.duration_min>=60?(v.duration_min/60)+' h':v.duration_min+' min'),v.machine_ids?.length?`${v.machine_ids.length} machine${v.machine_ids.length>1?'s':''}`:'',v.notes?esc(v.notes):''].filter(Boolean).join(' · ')}</div>
+     ${isStaff()?`<div class="vcp"><span class="av" aria-hidden="true">${esc(ini(tn(v.tech_id)))}</span>${esc(tn(v.tech_id))}</div>`:''}
+     <a class="btn${i?' ghost':''}" href="#report-visit-${v.id}">Service form</a></div>`};
+  const nrow=v=>{const c=v.companies||{},k=cur(v);return`<div class="lr"><span class="lrd"><b>${dayL(k.d)}</b><small>${k.n>1?`day ${k.i+1} of ${k.n}`:fmtT(v.starts_at)}</small></span><span class="lrm"><b><a href="#company-${v.company_id}">${esc(c.name)}</a></b><small>${esc([[c.city,c.state].filter(Boolean).join(', '),VTN(v.visit_type),v.machine_ids?.length?`${v.machine_ids.length} machine${v.machine_ids.length>1?'s':''}`:''].filter(Boolean).join(' · '))}</small></span>${isStaff()?`<span class="av" title="${esc(tn(v.tech_id))}">${esc(ini(tn(v.tech_id)))}</span>`:''}<a class="btn ghost sm" href="#report-visit-${v.id}">Service form</a></div>`};
+  const tile=(n,l,s,c,h)=>`<a class="tile" href="#${h}"><b>${n}</b><span>${l}</span><small>${s}</small><i style="background:${c}"></i></a>`;
+  const A=[...due.map(x=>({c:x.late||!x.today?'#FF5A60':'#F5A524',t:isStaff()?'Service form not filled in':'Service form to fill in',s:[x.v.companies?.name||'',x.today?(x.late?'today, fill in before you finish':'today, due at the end of the day'):fmtD(x.key)+', overdue',x.n>1?`day ${x.i+1} of ${x.n}`:'',isStaff()?tn(x.v.tech_id):''].filter(Boolean).join(' · '),h:'#report-visit-'+x.v.id})),
+    ...ars.map(r=>({c:'#F5A524',t:'Access request',s:[r.full_name,r.company_name].filter(Boolean).join(' · '),h:'#home',sc:'ars'})),
+    ...reqs.slice(0,6).map(r=>({c:r.status==='new'?'#F5A524':'#7FB2FF',t:lab(r.kind).replace(/^./,ch=>ch.toUpperCase())+(r.subject?': '+r.subject:''),s:[r.companies?.name||'',fmtD(r.created_at),r.status==='new'?'new':lab(r.status)].filter(Boolean).join(' · '),h:'#requests'})),
+    ...drafts.slice(0,6).map(r=>({c:'#7FB2FF',t:'Draft '+SR(r.report_no),s:[r.companies?.name||'',VTN(r.visit_type),fmtD(r.visit_date)].filter(Boolean).join(' · '),h:'#report-'+r.id}))];
+  app.innerHTML=`<div class="dh"><div><h1>${hr<12?'Good morning':hr<18?'Good afternoon':'Good evening'}${first?', '+esc(first):''}</h1><p>${new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})} · ${tv.length?`${tv.length} visit${tv.length>1?'s':''} today`:'no visits today'}</p></div><a class="btn ghost" href="#schedule">Open schedule</a></div>
+   <section class="sec"><div class="sech"><h2>${isStaff()?'Today':'My visits today'}${tv.length?` · ${tv.length} visit${tv.length>1?'s':''}`:''}</h2></div>${tv.length?`<div class="tv">${tv.map(vcard).join('')}</div>`:`<div class="empty">${isStaff()?'No visits today.':'No visits for you today.'}</div>`}</section>
+   <div class="tiles">${tile(tv.length,'Visits today',nv.length?`${nv.length} more planned`:'nothing else planned','#3DD68C','schedule')}${tile(due.length,isStaff()?'Forms not filled in':'Forms to fill in',due.length?(od?`${od} overdue`:'due today'):'all filled in','#FF7A7F',due.length?'report-visit-'+due[0].v.id:'reports')}${tile(reqs.length,'Open requests',(n=>n?`${n} spare parts`:'service and other')(reqs.filter(r=>/part/i.test(r.kind)).length),'#F5A524','requests')}${tile(drafts.length,'Draft service reports',drafts.length?'not signed yet':'none open','#7FB2FF','reports')}</div>
+   <div class="cols"><section class="sec"><div class="sech" style="margin-bottom:6px"><h2>Next days</h2><a href="#schedule">Open schedule →</a></div>${nv.length?nv.slice(0,8).map(nrow).join(''):`<div class="lr"><small>${isStaff()?'No more visits planned.':'No more visits planned for you.'}</small></div>`}</section>
+   <section class="sec"><div class="sech" style="margin-bottom:6px"><h2>Needs attention${A.length?` <span class="pill">${A.length}</span>`:''}</h2></div>${A.length?A.map(x=>`<a class="lr" href="${x.h}"${x.sc?` data-sc="${x.sc}"`:''}><span class="dot" style="background:${x.c}"></span><span class="lrm"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span><span class="go" aria-hidden="true">›</span></a>`).join('')+(reqs.length>6?`<a class="lr" href="#requests"><small>All ${reqs.length} open requests →</small></a>`:''):'<div class="lr"><small>Nothing needs attention.</small></div>'}</section></div>
+   ${isStaff()&&ars.length?`<section class="sec" id="ars"><div class="sech"><h2>Access requests <span class="pill">${ars.length}</span></h2></div><div class="scroll"><table><tr><th>Name</th><th>Company</th><th>Contact</th><th>Date</th><th></th></tr>${ars.map(r=>`<tr><td>${esc(r.full_name)}${r.note?`<div class="mu sm">${esc(r.note)}</div>`:''}</td><td>${esc(r.company_name)}</td><td>${esc(r.email)}${r.phone?'<br>'+esc(r.phone):''}</td><td>${fmtD(r.created_at)}</td><td style="white-space:nowrap"><button class="btn sm" data-ar="${r.id}">Approve</button> <button class="btn ghost sm" data-rj="${r.id}">Reject</button></td></tr>`).join('')}</table></div><div id="arbox"></div></section>`:''}`;
+  app.querySelectorAll('[data-sc]').forEach(x=>x.onclick=e=>{e.preventDefault();const t=document.getElementById(x.dataset.sc);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
+  app.querySelectorAll('[data-ar]').forEach(b=>b.onclick=()=>inviteForm($('#arbox'),{req:ars.find(r=>r.id===b.dataset.ar)}));
+  app.querySelectorAll('[data-rj]').forEach(b=>b.onclick=async()=>{if(!confirm('Reject this access request?'))return;await q(sb.from('access_requests').update({status:'rejected',handled_by:me.id,handled_at:new Date().toISOString()}).eq('id',b.dataset.rj),'Reject');toast('Rejected');route()})}
+/* ---------- nameplate photo → machine (replaces QR scan) ---------- */
+let NP=null;
+async function findSerial(v){const k=String(v).trim();if(!k)return null;const r=await q(sb.from('machines').select('id,serial_no,model_id,company_id,companies(name)').ilike('serial_no',k.replace(/[%_]/g,'\\$&')).limit(1),'Find');return r[0]||null}
+const REGIONS={USA:"AL Alabama|AK Alaska|AZ Arizona|AR Arkansas|CA California|CO Colorado|CT Connecticut|DE Delaware|DC District of Columbia|FL Florida|GA Georgia|HI Hawaii|ID Idaho|IL Illinois|IN Indiana|IA Iowa|KS Kansas|KY Kentucky|LA Louisiana|ME Maine|MD Maryland|MA Massachusetts|MI Michigan|MN Minnesota|MS Mississippi|MO Missouri|MT Montana|NE Nebraska|NV Nevada|NH New Hampshire|NJ New Jersey|NM New Mexico|NY New York|NC North Carolina|ND North Dakota|OH Ohio|OK Oklahoma|OR Oregon|PA Pennsylvania|PR Puerto Rico|RI Rhode Island|SC South Carolina|SD South Dakota|TN Tennessee|TX Texas|UT Utah|VT Vermont|VA Virginia|WA Washington|WV West Virginia|WI Wisconsin|WY Wyoming",Canada:"AB Alberta|BC British Columbia|MB Manitoba|NB New Brunswick|NL Newfoundland and Labrador|NS Nova Scotia|NT Northwest Territories|NU Nunavut|ON Ontario|PE Prince Edward Island|QC Quebec|SK Saskatchewan|YT Yukon",Mexico:"AGU Aguascalientes|BCN Baja California|BCS Baja California Sur|CAM Campeche|CHP Chiapas|CHH Chihuahua|CMX Ciudad de México|COA Coahuila|COL Colima|DUR Durango|GUA Guanajuato|GRO Guerrero|HID Hidalgo|JAL Jalisco|MEX Estado de México|MIC Michoacán|MOR Morelos|NAY Nayarit|NLE Nuevo León|OAX Oaxaca|PUE Puebla|QUE Querétaro|ROO Quintana Roo|SLP San Luis Potosí|SIN Sinaloa|SON Sonora|TAB Tabasco|TAM Tamaulipas|TLA Tlaxcala|VER Veracruz|YUC Yucatán|ZAC Zacatecas"};
+const COUNTRIES=[['North America',['USA','Canada','Mexico']],['Central America',['Belize','Costa Rica','El Salvador','Guatemala','Honduras','Nicaragua','Panama']],['Caribbean',['Antigua and Barbuda','Aruba','Bahamas','Barbados','Cayman Islands','Curaçao','Dominica','Dominican Republic','Grenada','Haiti','Jamaica','Saint Kitts and Nevis','Saint Lucia','Saint Vincent and the Grenadines','Trinidad and Tobago','Turks and Caicos Islands','U.S. Virgin Islands']],['South America',['Argentina','Bolivia','Brazil','Chile','Colombia','Ecuador','Guyana','Paraguay','Peru','Suriname','Uruguay','Venezuela']]];
+const countryOpts=cur=>COUNTRIES.map(([g,l])=>`<optgroup label="${g}">${l.map(k=>`<option ${k===cur?'selected':''}>${k}</option>`).join('')}</optgroup>`).join('');
+const regionField=(country,cur)=>REGIONS[country]?`<select name="state" id="cst" required>${regionOpts(country,cur)}</select>`:`<input name="state" id="cst" value="${esc(cur||'')}" placeholder="State / province / department">`;
+const regionOpts=(country,cur)=>'<option value="">Choose…</option>'+REGIONS[country].split('|').map(x=>{const c=x.slice(0,x.indexOf(' ')),n=x.slice(x.indexOf(' ')+1);return `<option value="${c}" ${cur===c||cur===n?'selected':''}>${esc(n)}</option>`}).join('');
+const addr=c=>[c.street,[c.city,[c.state,c.zip].filter(Boolean).join(' ')].filter(Boolean).join(', '),c.country].filter(Boolean).join(', ');
+function companyForm(box,c){c=c||{country:'USA'};const lab2=k=>k==='Canada'?'Province / territory':REGIONS[k]?'State':'State / province / department';
+  box.innerHTML=`<form class="card" id="cfm" style="margin-top:10px"><h3 style="margin-top:0">${c.id?'Edit customer':'New customer'}</h3>
+   <div class="two"><label>Company name<input name="name" value="${esc(c.name||'')}" required></label><label>Phone<input name="phone" value="${esc(c.phone||'')}" inputmode="tel" autocomplete="tel"></label>
+   <label>Country<select name="country" id="cco">${countryOpts(c.country||'USA')}</select></label>
+   <label><span id="cstl">${lab2(c.country||'USA')}</span><span id="cstw">${regionField(c.country||'USA',c.state)}</span></label>
+   <label>City<input name="city" value="${esc(c.city||'')}" required></label><label>ZIP / postal code<input name="zip" value="${esc(c.zip||'')}" autocomplete="postal-code"></label></div>
+   <label>Street address<input name="street" value="${esc(c.street||'')}" autocomplete="street-address" placeholder="e.g. 2690 W 3rd Ct, Suite 4"></label>
+   <label>Notes<textarea name="notes">${esc(c.notes||'')}</textarea></label>
+   <div class="acts"><button class="btn">Save</button><button type="button" class="btn ghost" id="cfx">Cancel</button></div></form>`;
+  $('#cco').onchange=e=>{$('#cstw').innerHTML=regionField(e.target.value,'');$('#cstl').textContent=lab2(e.target.value)};
+  $('#cfx').onclick=()=>box.innerHTML='';
+  $('#cfm').onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector('button');if(btn.disabled)return;btn.disabled=true;
+    const d=Object.fromEntries(new FormData(e.target));for(const k in d){d[k]=d[k].trim();if(d[k]==='')d[k]=null}
+    if(c.id){await q(sb.from('companies').update(d).eq('id',c.id),'Save customer');toast('Saved');route()}
+    else{const r=await q(sb.from('companies').insert(d).select().single(),'Add customer');location.hash='company-'+r.id}}}
+async function companies(){const cs=await q(sb.from('companies').select('*, machines(count)').order('name'),'Customers');
+  app.innerHTML=`<div class="rule"></div><h1>Customers</h1><div class="two" style="max-width:860px;align-items:end"><label>Search customer<input id="fs" placeholder="Customer name…" autocomplete="off"></label><form id="sf" style="display:flex;gap:8px;align-items:end"><label style="flex:1">Find a machine by serial no.<input id="sn" autocomplete="off" placeholder="e.g. 029/200069"></label><button class="btn ghost" style="width:auto">Find</button></form></div>
+   ${isStaff()?'<div class="acts"><button class="btn" id="addc">Add customer</button></div><div id="cbox"></div>':''}
+   <div class="scroll"><table id="ct"><tr><th>Customer</th><th>Location</th><th>Machines</th></tr>${cs.map(c=>`<tr data-n="${esc(c.name.toLowerCase())}"><td><a href="#company-${c.id}">${esc(c.name)}</a></td><td>${esc([c.city,c.state,c.country].filter(Boolean).join(', '))}</td><td>${c.machines?.[0]?.count??0}</td></tr>`).join('')}</table></div>`;
+  $('#fs').oninput=e=>{const v=e.target.value.toLowerCase();document.querySelectorAll('#ct tr[data-n]').forEach(r=>r.hidden=!r.dataset.n.includes(v))};
+  $('#sf').onsubmit=async e=>{e.preventDefault();const v=$('#sn').value.trim();if(!v)return;const r=await findSerial(v);r?location.hash='machine-'+r.id:toast('No machine with this serial no.')};
+  tabBtn($('#addc'),$('#cbox'),()=>companyForm($('#cbox')));}
+async function companyPage(id){const [c,ms,us]=await Promise.all([q(sb.from('companies').select('*').eq('id',id).single(),'Customer'),q(sb.from('machines').select('*').eq('company_id',id).order('created_at'),'Machines'),q(sb.from('profiles').select('full_name,phone,role').eq('company_id',id).is('disabled_at',null),'Users')]);
+  app.innerHTML=`<p class="mu sm"><a href="#companies">← Customers</a></p><div class="rule"></div><h1>${esc(c.name)}</h1><p class="lede">${esc(addr(c))}${c.phone?` · <a href="tel:${esc(c.phone)}">${esc(c.phone)}</a>`:''}${c.notes?`<br><span class="sm">${esc(c.notes)}</span>`:''}</p>
+   <div class="acts"><a class="btn" href="#report-new-${c.id}">New service report</a><a class="btn ghost" href="#schedule-new-${c.id}">Schedule visit</a><button class="btn ghost" id="addm">Add machine</button>${isStaff()?'<button class="btn ghost" id="addu">Invite user</button><button class="btn ghost" id="edc">Edit customer</button>':''}${isAdmin()?'<button class="btn ghost" id="delc">Delete customer</button>':''}</div><div id="mbox"></div>
+   <h2>Machines</h2>${ms.length?`<div class="grid">${ms.map(mcard).join('')}</div>`:'<div class="empty">No machines yet.</div>'}
+   <h2>Portal users</h2>${us.length?`<table>${us.map(u=>`<tr><td>${esc(u.full_name||'—')}</td><td>${esc(u.phone||'')}</td><td>${esc(RN(u.role))}</td></tr>`).join('')}</table>`:`<div class="empty">No portal users yet. ${isStaff()?'Use “Invite user” above.':'Invitations are sent by the office: ask the office to invite the customer’s contact.'}</div>`}`;
+  tabBtn($('#addm'),$('#mbox'),()=>machineForm($('#mbox'),c.id));tabBtn($('#addu'),$('#mbox'),()=>inviteForm($('#mbox'),{company_id:c.id}));tabBtn($('#edc'),$('#mbox'),()=>companyForm($('#mbox'),c));
+  if($('#delc'))$('#delc').onclick=()=>twice($('#delc'),async()=>{const {error}=await sb.from('companies').delete().eq('id',c.id);if(error){toast(error.code==='23503'?'Delete its machines, reports and visits first':error.message);return}toast('Customer deleted');location.hash='companies'})}
+
+/* ---------- machine screen: OZ Support on the machine's own panel PC (kiosk/) ---------- */
+const MSURL='portal.ozmachineusa.com/kiosk';
+async function msCall(body){const {data,error}=await sb.functions.invoke('machine-screen',{body});if(error){let m=error.message;try{const j=await error.context.json();m=j.error||m}catch(e){}throw new Error(m)}return data}
+async function screenBox(box,m,code){box.innerHTML='<div class="card" style="margin-top:14px"><span class="mu">Loading…</span></div>';let list=[];
+  try{list=(await msCall({a:'screens',machine_id:m.id})).screens||[]}catch(e){box.innerHTML=`<div class="card" style="margin-top:14px"><b>Machine screen</b><p class="mu sm">Not available: ${esc(e.message)}</p></div>`;return}
+  const on=list.filter(x=>x.activated_at);
+  box.innerHTML=`<div class="card" style="margin-top:14px"><h3 style="margin-top:0">Machine screen</h3>
+   <p class="mu sm" style="margin-top:0">OZ Support on the machine's own Windows panel PC: the operator reports a problem, sends a screenshot or a log file, asks for spare parts and opens the manuals, without a portal account. The screen is tied to this machine.</p>
+   ${on.length?`<table>${on.map(x=>`<tr><td><b>${esc(x.label||'Panel PC')}</b><div class="mu sm">${x.revoked_at?'Switched off '+fmtD(x.revoked_at):'Active since '+fmtD(x.activated_at)+(x.last_seen_at?' · last used '+fmtD(x.last_seen_at):'')}</div></td><td style="text-align:right">${x.revoked_at?'':`<button class="btn ghost sm" data-msr="${x.id}">Switch off</button>`}</td></tr>`).join('')}</table>`:'<p class="mu sm">No screen is set up for this machine yet.</p>'}
+   ${code?`<div style="margin:12px 0;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)"><div class="mu sm">Set-up code, valid for 20 minutes, works once</div><div style="font-size:34px;font-weight:900;letter-spacing:4px;color:#fff;white-space:nowrap">${esc(code.slice(0,4))} ${esc(code.slice(4))}</div>
+     <ol class="sm" style="margin:8px 0 0;padding-left:20px"><li>On the machine PC open Edge or Chrome and go to <b>${MSURL}</b></li><li>Enter the code and press Activate.</li><li>Put the app on the desktop as the screen shows, so the operator finds it.</li></ol></div>`:''}
+   <div class="acts"><button class="btn" id="msn">${code?'New code':'Get a set-up code'}</button></div></div>`;
+  $('#msn').onclick=async()=>{$('#msn').disabled=true;try{const r=await msCall({a:'pair_new',machine_id:m.id});screenBox(box,m,r.code)}catch(e){toast(e.message);$('#msn').disabled=false}};
+  box.querySelectorAll('[data-msr]').forEach(b=>b.onclick=()=>{if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Click again to switch off';setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.textContent='Switch off'}},4000);return}
+    msCall({a:'revoke',screen_id:b.dataset.msr}).then(()=>{toast('Machine screen switched off');screenBox(box,m)}).catch(e=>toast(e.message))})}
+
+/* ---------- requests ---------- */
+const twice=(b,fn)=>{if(!b.dataset.ok){b.dataset.ok=1;b.dataset.t=b.textContent;b.textContent='Click again to delete';setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.textContent=b.dataset.t}},4000);return}fn()};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-rfl]');if(!b)return;e.preventDefault();const td=b.closest('td');let box=td.querySelector('.rfiles');if(box){box.remove();return}box=td.appendChild(Object.assign(document.createElement('div'),{className:'rfiles sm'}));
+  for(const f of JSON.parse(b.dataset.rfl)){const u=await signed('machine-photos',f.path,600);box.insertAdjacentHTML('beforeend',u?`<div><a href="${u}" target="_blank" rel="noopener">${esc(f.name)}</a> <span class="mu">${Math.max(1,Math.round((f.size||0)/1024))} KB</span></div>`:`<div class="mu">${esc(f.name)}: not available</div>`)}});
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-rph]');if(!b)return;e.preventDefault();const box=b.closest('td').querySelector('.thumbs')||b.closest('td').appendChild(Object.assign(document.createElement('div'),{className:'thumbs'}));if(box.children.length){box.innerHTML='';return}
+  for(const p of JSON.parse(b.dataset.rph)){const u=await signed('machine-photos',p,600);if(u)box.insertAdjacentHTML('beforeend',`<a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt=""></a>`)}});
+const reqTable=rs=>`<div class="scroll"><table><tr><th>Date</th>${isTeam()?'<th>Customer</th>':''}<th>Type</th><th>Subject</th><th>Status</th></tr>${rs.map(r=>`<tr><td>${fmtD(r.created_at)}</td>${isTeam()?`<td>${esc(r.companies?.name)}</td>`:''}<td>${esc(lab(r.kind))}</td><td>${esc(r.subject)}${r.machine_id?` · <a href="#machine-${r.machine_id}">machine</a>`:''}${r.photo_paths?.length?` · <a href="#" data-rph='${esc(JSON.stringify(r.photo_paths))}'>${r.photo_paths.length} photo${r.photo_paths.length>1?'s':''}</a>`:''}${r.files?.length?` · <a href="#" data-rfl='${esc(JSON.stringify(r.files))}'>${r.files.length} file${r.files.length>1?'s':''}</a>`:''}${r.machine_down&&r.status!=='closed'?' <span class="pill new">machine down</span>':''}${r.source==='machine_screen'?`<div class="mu sm">From the machine screen${r.reporter_name?' · '+esc(r.reporter_name):''}${r.reporter_phone?' · '+esc(r.reporter_phone):''}</div>`:''}${r.details?`<div class="mu sm" style="white-space:pre-line">${esc(r.details)}</div>`:''}</td><td>${isTeam()?`<select data-st="${r.id}" style="padding:6px">${['new','in_progress','waiting_customer','quoted','closed'].map(s=>`<option ${s===r.status?'selected':''} value="${s}">${lab(s)}</option>`).join('')}</select>`:`<span class="pill ${r.status==='new'?'new':''}">${lab(r.status)}</span>`}</td></tr>`).join('')}</table></div>`;
+async function requestsPage(){const rs=await q(sb.from('requests').select('*, companies(name), request_items(*)').order('created_at',{ascending:false}).limit(200),'Requests');
+  app.innerHTML=`<div class="rule"></div><h1>${isTeam()?'Requests':'My requests'}</h1>${isTeam()?'':'<div class="acts"><a class="btn" href="#newreq-">New request</a></div>'}${rs.length?reqTable(rs):'<div class="empty">No requests yet.</div>'}`;
+  app.querySelectorAll('[data-st]').forEach(s=>s.onchange=async()=>{await q(sb.from('requests').update({status:s.value,closed_at:s.value==='closed'?new Date().toISOString():null}).eq('id',s.dataset.st),'Status');toast('Status saved')})}
+async function newRequest(mid){let pre=null;const pm=/^(parts|manual|schematic)-(.*)$/.exec(mid||'');if(pm){pre=pm[1];mid=pm[2]}const ms=await q(sb.from('machines').select('id,model_id,serial_no').eq('company_id',me.company_id),'Machines');
+  app.innerHTML=`<div class="rule"></div><h1>Request service or spare parts</h1><p class="lede">Your request goes to the Oz Machine USA service team with your machine and serial number.</p>
+  <form id="rf" class="card" style="max-width:720px"><label>Type<select name="kind"><option value="service">Service / technical support</option><option value="spare_parts" ${pre==='parts'?'selected':''}>Spare parts</option><option value="training">Training</option><option value="other" ${pre==='manual'||pre==='schematic'?'selected':''}>Other</option></select></label>
+   <label>Machine<select name="machine_id"><option value="">Not machine-specific</option>${ms.map(m=>`<option value="${m.id}" ${m.id===mid?'selected':''}>${esc(mName(m.model_id))} · ${esc(m.serial_no||'no serial')}</option>`).join('')}</select></label>
+   <label>Subject<input name="subject" required placeholder="e.g. Saw blade motor makes noise" value="${pre==='manual'||pre==='schematic'?esc((pre==='manual'?'User manual request':'Schematic request (pneumatic / electrical)')+(ms.find(m=>m.id===mid)?': '+mName(ms.find(m=>m.id===mid).model_id):'')):pre==='parts'?'Spare parts':''}"></label><label>Details<textarea name="details" placeholder="What happens, since when, error message on the screen…"></textarea></label>
+   <h3 style="margin-top:16px">Parts (optional)</h3><p class="mu sm">Part number and description from the spare-parts list. If you do not know the number, describe the part and add a photo.</p><div id="pdl" style="margin-bottom:8px"></div><div id="pl"></div><button type="button" class="btn ghost sm" id="ap">Add part</button>
+   <h3 style="margin-top:16px">Photos (optional)</h3><p class="mu sm">A photo of the part, the nameplate or the problem helps us find the right part.</p><input type="file" id="rqf" accept="image/*" multiple><p class="mu sm" id="rqs"></p>
+   <div class="acts"><button class="btn">Send request</button></div></form>`;
+  const addP=()=>$('#pl').insertAdjacentHTML('beforeend',`<div class="two pr" style="grid-template-columns:1fr 2fr 80px"><input placeholder="Part no."><input placeholder="Description"><input type="number" min="1" value="1"></div>`);
+  $('#ap').onclick=addP;if(pre==='parts')addP();
+  const pdl=async()=>{const f=$('#rf'),box=$('#pdl');box.innerHTML='';const m=ms.find(x=>x.id===f.machine_id.value);if(f.kind.value!=='spare_parts'||!m)return;let ds=[];try{ds=(await q(sb.from('documents').select('*').eq('kind','spare_parts_list').or(`machine_id.eq.${m.id},model_id.eq.${m.model_id}`),'Parts lists')).filter(d=>d.machine_id||(d.is_current&&inRange(m.serial_no,d.serial_from,d.serial_to)))}catch(x){return}
+    box.innerHTML=ds.map(d=>`<button type="button" class="btn ghost sm" data-doc="${d.id}">Open: ${esc(d.title)}</button>`).join(' ');box.querySelectorAll('[data-doc]').forEach(b=>b.onclick=()=>openDoc(ds.find(x=>x.id===b.dataset.doc)))};
+  $('#rf').kind.onchange=pdl;$('#rf').machine_id.onchange=pdl;pdl();
+  $('#rf').onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector('button.btn:not(.ghost)');if(btn.disabled)return;btn.disabled=true;const d=Object.fromEntries(new FormData(e.target));if(!d.machine_id)d.machine_id=null;d.company_id=me.company_id;
+    d.id=crypto.randomUUID();d.photo_paths=[];const fs=[...$('#rqf').files].slice(0,8);
+    for(let i=0;i<fs.length;i++){$('#rqs').textContent=`Uploading photo ${i+1} of ${fs.length}…`;try{const {blob}=await Nameplate.shrink(fs[i]);const path=`${me.company_id}/requests/${d.id}/${i+1}.jpg`;const {error}=await sb.storage.from('machine-photos').upload(path,blob,{contentType:'image/jpeg'});if(error)throw error;d.photo_paths.push(path)}catch(x){fail(x,'Photo upload')}}
+    let r;try{r=await q(sb.from('requests').insert(d).select().single(),'Request')}catch(x){btn.disabled=false;return}
+    const items=[...document.querySelectorAll('.pr')].map(x=>{const i=x.querySelectorAll('input');return{request_id:r.id,part_no:i[0].value||null,description:i[1].value,qty:+i[2].value||1}}).filter(x=>x.description);
+    try{if(items.length)await q(sb.from('request_items').insert(items),'Parts')}finally{$('#rqs').textContent='Sending your request…';try{await sb.functions.invoke('notify-request',{body:{request_id:r.id}})}catch(x){}}
+    toast('Request sent');location.hash='requests'}}
+
+/* ---------- service visit schedule ---------- */
+let schedM=null;
+async function schedulePage(newCid){if(!schedM){schedM=new Date();schedM.setDate(1);schedM.setHours(0,0,0,0)}
+  const from=new Date(Math.min(schedM.getTime(),Date.now()-14*864e5));
+  const [vs,cs,ts]=await Promise.all([q(sb.from('service_visits').select('*, companies(name,city,state)').gte('starts_at',from.toISOString()).order('starts_at').limit(500),'Visits'),
+    q(sb.from('companies').select('id,name').order('name'),'Customers'),q(sb.from('profiles').select('id,full_name,email,role').in('role',['tech','staff','admin']).is('disabled_at',null).order('full_name'),'Team')]);
+  const tn=id=>{const t=ts.find(x=>x.id===id);return t?(t.full_name||t.email):'—'};const now=Date.now();
+  const up=vs.filter(v=>v.status==='scheduled'&&vDays(v).at(-1).getTime()>now-2*864e5),past=vs.filter(v=>!up.includes(v)).reverse();
+  const vActs=v=>`${v.status==='scheduled'?`<a class="btn sm" href="#report-visit-${v.id}">Service form</a> <button type="button" class="btn ghost sm" data-vd="${v.id}">Done</button> <button type="button" class="btn ghost sm" data-ve="${v.id}">Edit</button> <button type="button" class="btn ghost sm" data-vc="${v.id}">Cancel visit</button>`:`<span class="pill ${v.status==='done'?'ok':''}">${v.status}</span> <button type="button" class="btn ghost sm" data-ve="${v.id}">Edit</button>`}${isAdmin()?` <button type="button" class="btn ghost sm" data-vx="${v.id}">Delete</button>`:''}`;
+  const row=v=>`<tr><td style="white-space:nowrap"><b>${fmtD(v.starts_at)}</b><br>${fmtT(v.starts_at)} · ${v.duration_min>=60?(v.duration_min/60)+' h':v.duration_min+' min'}${vSpan(v)?`<div class="mu sm">${vSpan(v)}</div>`:''}</td><td><a href="#company-${v.company_id}">${esc(v.companies?.name)}</a><div class="mu sm">${esc([v.companies?.city,v.companies?.state].filter(Boolean).join(', '))}</div></td><td>${esc(VTN(v.visit_type))}${v.machine_ids?.length?` · ${v.machine_ids.length} machine${v.machine_ids.length>1?'s':''}`:''}${v.notes?`<div class="mu sm">${esc(v.notes)}</div>`:''}</td><td>${esc(tn(v.tech_id))}</td>
+    <td style="white-space:nowrap">${vActs(v)}</td></tr>`;
+  const head='<tr><th>When</th><th>Customer</th><th>Visit</th><th>Technician</th><th></th></tr>';
+  app.innerHTML=`<div class="rule"></div><h1>Schedule</h1><p class="lede">Planned service visits. Times are shown in this device's time zone.</p>
+   <div class="acts"><button class="btn" id="vnew">Schedule visit</button></div><div id="vbox"></div>
+   <div class="calh"><button class="btn ghost sm" id="cprev" aria-label="Previous month">‹</button><b>${schedM.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</b><button class="btn ghost sm" id="cnext" aria-label="Next month">›</button><button class="btn ghost sm" id="ctod">Today</button></div>
+   <div class="cal">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<div class="cdh">${d}</div>`).join('')}${(()=>{const y=schedM.getFullYear(),mo=schedM.getMonth(),n=new Date(y,mo+1,0).getDate(),pad0=schedM.getDay(),td=new Date();let h='<div class="cd off"></div>'.repeat(pad0);
+     for(let d=1;d<=n;d++){const dv=vs.filter(v=>v.status!=='cancelled'&&vDays(v).some(x=>x.getFullYear()===y&&x.getMonth()===mo&&x.getDate()===d));const isT=td.getFullYear()===y&&td.getMonth()===mo&&td.getDate()===d;
+       h+=`<div class="cd ${isT?'tod':''}" data-day="${y}-${String(mo+1).padStart(2,'0')}-${String(d).padStart(2,'0')}"><span class="cn">${d}</span>${dv.slice(0,3).map(v=>`<span class="cv ${v.status==='done'?'dn':''}" data-v="${v.id}" title="${esc(v.companies?.name||'')} · ${esc(VTN(v.visit_type))} · ${esc(tn(v.tech_id))}">${fmtT(v.starts_at).replace(':00','').replace(' ','').toLowerCase()} ${esc(v.companies?.name||'')}</span>`).join('')}${dv.length>3?`<span class="mu sm">+${dv.length-3}</span>`:''}</div>`}return h})()}</div>
+   <p class="mu sm">Tap a day to schedule a visit on it. Tap a visit to open it: edit it, mark it done, cancel it${isAdmin()?' or delete it':''}.</p><div id="icsbox"></div>
+   <h2>Upcoming</h2>${up.length?`<div class="scroll"><table>${head}${up.map(row).join('')}</table></div>`:'<div class="empty">No visits planned.</div>'}
+   ${past.length?`<h2>Last 14 days / closed</h2><div class="scroll"><table>${head}${past.map(row).join('')}</table></div>`:''}`;
+  const bindV=root=>{const setSt=(sel,st)=>root.querySelectorAll(sel).forEach(b=>b.onclick=async()=>{await q(sb.from('service_visits').update({status:st,updated_at:new Date().toISOString()}).eq('id',b.dataset.vd||b.dataset.vc),'Visit');toast(st==='cancelled'?'Visit cancelled':'Saved');route()});
+    setSt('[data-vd]','done');setSt('[data-vc]','cancelled');
+    root.querySelectorAll('[data-ve]').forEach(b=>b.onclick=async()=>{const v=vs.find(x=>String(x.id)===String(b.dataset.ve));if(!v)return;await form(null,v);$('#vbox').scrollIntoView({behavior:'smooth',block:'start'})});
+    root.querySelectorAll('[data-vx]').forEach(b=>b.onclick=()=>twice(b,async()=>{await q(sb.from('service_visits').delete().eq('id',b.dataset.vx),'Delete');toast('Deleted');route()}))};
+  bindV(app);
+  const vcard=id=>{const v=vs.find(x=>String(x.id)===String(id));if(!v)return;
+    $('#vbox').innerHTML=`<div class="card" style="margin-top:10px"><h3 style="margin-top:0">${esc(v.companies?.name||'Visit')}</h3>
+     <p style="margin:0 0 4px">${esc(VTN(v.visit_type))} · ${fmtD(v.starts_at)} · ${fmtT(v.starts_at)}${vSpan(v)?` · ${vSpan(v)}`:''}</p>
+     <p class="mu sm" style="margin:0">Technician: ${esc(tn(v.tech_id))}${v.machine_ids?.length?` · ${v.machine_ids.length} machine${v.machine_ids.length>1?'s':''}`:''}</p>${v.notes?`<p class="mu sm" style="margin:6px 0 0">${esc(v.notes)}</p>`:''}
+     <div class="acts">${vActs(v)} <button type="button" class="btn ghost sm" id="vcx">Close</button></div></div>`;
+    bindV($('#vbox'));$('#vcx').onclick=()=>{$('#vbox').innerHTML=''};$('#vbox').scrollIntoView({behavior:'smooth',block:'start'})};
+  const form=async(cid,ev)=>{const d0=ev?new Date(ev.starts_at):new Date();if(!ev){d0.setDate(d0.getDate()+1);d0.setHours(9,0,0,0)}if(ev)cid=ev.company_id;
+    const vt0=ev?ev.visit_type:'service',du0=ev?ev.duration_min:120,dy0=ev?(ev.days||1):1,te0=ev?ev.tech_id:(me.role==='tech'?me.id:null);
+    const DU=[[60,'1 h'],[120,'2 h'],[180,'3 h'],[240,'4 h'],[480,'Full day (8 h)']],DY=[1,2,3,4,5,6,7,8,9,10,12,14];if(!DU.some(x=>x[0]===du0))DU.push([du0,du0>=60?(du0/60)+' h':du0+' min']);if(!DY.includes(dy0)){DY.push(dy0);DY.sort((a,b)=>a-b)}
+    $('#vbox').innerHTML=`<form class="card" id="vf" style="margin-top:10px"><h3 style="margin-top:0">${ev?'Edit visit':'Schedule visit'}</h3>
+     <div class="two"><label>Customer<select name="company_id" id="vco" required><option value="">Choose…</option>${cs.map(c=>`<option value="${c.id}" ${c.id===cid?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>
+     <label>Visit type<select name="visit_type">${VT.map(v=>`<option value="${v}" ${v===vt0?'selected':''}>${VTN(v)}</option>`).join('')}</select></label>
+     <label>Date and time<input type="datetime-local" name="starts_at" value="${dl(d0)}" required></label>
+     <label>Duration<select name="duration_min">${DU.map(([m,t])=>`<option value="${m}" ${m===du0?'selected':''}>${t}</option>`).join('')}</select></label>
+     <label>Days on site<select name="days">${DY.map(n=>`<option value="${n}" ${n===dy0?'selected':''}>${n===1?'1 day':n+' days in a row'}</option>`).join('')}</select></label>
+     <label>Technician<select name="tech_id"><option value="">Not assigned</option>${ts.map(t=>`<option value="${t.id}" ${t.id===te0?'selected':''}>${esc(t.full_name||t.email)} (${RN(t.role)})</option>`).join('')}</select></label>
+     ${ev?`<label>Status<select name="status">${[['scheduled','Scheduled'],['done','Done'],['cancelled','Cancelled']].map(([k,t])=>`<option value="${k}" ${k===ev.status?'selected':''}>${t}</option>`).join('')}</select></label>`:''}</div>
+     <div id="vdays"></div><div id="vms"></div><label>Notes<textarea name="notes" placeholder="Reason for the visit, parts to bring, contact on site…">${esc(ev?.notes||'')}</textarea></label>
+     <div class="acts"><button class="btn">${ev?'Save changes':'Save visit'}</button><button type="button" class="btn ghost" id="vx">${ev?'Close':'Cancel'}</button></div></form>`;
+    const loadM=async()=>{const id=$('#vco').value;if(!id){$('#vms').innerHTML='';return}const ms=await q(sb.from('machines').select('id,model_id,serial_no').eq('company_id',id).order('created_at'),'Machines');
+      $('#vms').innerHTML=ms.length?`<label>Machines</label>${ms.map(m=>`<label style="display:flex;gap:10px;align-items:center;color:#fff;margin:6px 0"><input type="checkbox" name="m" value="${m.id}" ${ev&&id===ev.company_id&&(ev.machine_ids||[]).includes(m.id)?'checked':''} style="width:22px;height:22px;margin:0">${esc(mName(m.model_id))} <span class="mu">· ${esc(m.serial_no||'no serial')}</span></label>`).join('')}`:'<p class="mu sm">This customer has no machines registered yet.</p>'};
+    const offSet=new Set(ev?(ev.off_days||[]):[]),isWk=k=>{const [y,m,d]=k.split('-').map(Number),w=new Date(y,m-1,d).getDay();return w===0||w===6};
+    const drawDays=()=>{const f=$('#vf'),n=+f.days.value||1,s0=f.starts_at.value,box=$('#vdays');if(n<2||!s0){box.innerHTML='';return}
+      const x=new Date(s0),ks=[];for(let i=0;i<n;i++)ks.push(ymd(new Date(x.getFullYear(),x.getMonth(),x.getDate()+i)));
+      box.innerHTML=`<label>On-site days</label><p class="mu sm" style="margin:0 0 8px">Untick a day without work (weekend, holiday). The first day always counts: to drop it, change the date above.</p>
+       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px">${ks.map((k,i)=>`<label style="display:inline-flex;gap:8px;align-items:center;margin:0;padding:7px 11px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;cursor:pointer;color:${isWk(k)?'#AEB3BF':'#fff'}"><input type="checkbox" name="wd" value="${k}" ${i===0?'checked disabled':offSet.has(k)?'':'checked'} style="width:20px;height:20px;margin:0">${dShort(k)}</label>`).join('')}</div>
+       ${ks.slice(1).some(isWk)?'<button type="button" class="btn ghost sm" id="vwk">Skip weekends</button>':''}`;
+      box.querySelectorAll('[name=wd]').forEach(c=>c.onchange=()=>{c.checked?offSet.delete(c.value):offSet.add(c.value)});
+      if($('#vwk'))$('#vwk').onclick=()=>box.querySelectorAll('[name=wd]:not(:disabled)').forEach(c=>{if(isWk(c.value)){c.checked=false;offSet.add(c.value)}})};
+    $('#vf').days.onchange=drawDays;$('#vf').starts_at.onchange=drawDays;drawDays();
+    $('#vco').onchange=loadM;await loadM();$('#vx').onclick=()=>{$('#vbox').innerHTML=''};
+    $('#vf').onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector('button.btn:not(.ghost)');if(btn.disabled)return;btn.disabled=true;const fd=new FormData(e.target);
+      const d={company_id:fd.get('company_id'),visit_type:fd.get('visit_type'),starts_at:new Date(fd.get('starts_at')).toISOString(),duration_min:+fd.get('duration_min'),days:+fd.get('days')||1,tech_id:fd.get('tech_id')||null,notes:fd.get('notes')||null,machine_ids:fd.getAll('m'),off_days:[...$('#vdays').querySelectorAll('[name=wd]')].filter(c=>!c.checked).map(c=>c.value)};
+      if(ev){d.status=fd.get('status')||ev.status;d.updated_at=new Date().toISOString()}
+      try{await q(ev?sb.from('service_visits').update(d).eq('id',ev.id):sb.from('service_visits').insert(d),'Save visit')}catch(x){btn.disabled=false;return}toast(ev?'Visit updated':'Visit scheduled');location.hash==='#schedule'?route():location.hash='schedule'}};
+  $('#vnew').onclick=()=>form();if(newCid)form(newCid);
+  const mv=k=>{if(k===0){schedM=new Date();schedM.setDate(1);schedM.setHours(0,0,0,0)}else schedM=new Date(schedM.getFullYear(),schedM.getMonth()+k,1);route()};
+  if(isStaff()){const {data:tk}=await sb.from('app_settings').select('value').eq('key','calendar_token').maybeSingle();if(tk){const u=SB_URL+'/functions/v1/visits-ics?token='+tk.value;
+    $('#icsbox').innerHTML=`<details class="card" style="margin-top:10px"><summary style="cursor:pointer">Show this schedule in Outlook (service@ / support@)</summary><p class="mu sm">In Outlook on the web, signed in as the mailbox: Calendar → Add calendar → Subscribe from web → paste this link → name it “OZ service visits”. Outlook then updates it by itself (every few hours). Keep the link private.</p><input readonly value="${esc(u)}" onclick="this.select()"><div class="acts"><button type="button" class="btn ghost sm" id="icp">Copy link</button></div></details>`;
+    $('#icp').onclick=async()=>{try{await navigator.clipboard.writeText(u);toast('Link copied')}catch(x){toast('Select the link and copy it')}}}}
+  $('#cprev').onclick=()=>mv(-1);$('#cnext').onclick=()=>mv(1);$('#ctod').onclick=()=>mv(0);
+  app.querySelectorAll('[data-day]').forEach(c=>c.onclick=async e=>{const hit=e.target.closest('[data-v]');if(hit){vcard(hit.dataset.v);return}await form();const i=document.querySelector('#vf [name=starts_at]');i.value=c.dataset.day+'T09:00';$('#vbox').scrollIntoView({behavior:'smooth',block:'start'})})}
+
+/* ---------- service reports ---------- */
+async function reportsPage(){const rs=await q(sb.from('service_reports').select('id,report_no,visit_type,visit_date,status,pdf_path,companies(name)').order('report_no',{ascending:false}).limit(200),'Reports');
+  app.innerHTML=`<div class="rule"></div><h1>Service reports</h1>${rs.length?`<div class="scroll"><table><tr><th>Report</th>${isTeam()?'<th>Customer</th>':''}<th>Type</th><th>Date</th><th>Status</th></tr>${rs.map(r=>`<tr><td><a href="#report-${r.id}">${SR(r.report_no)}</a></td>${isTeam()?`<td>${esc(r.companies?.name)}</td>`:''}<td>${esc(VTN(r.visit_type))}</td><td>${fmtD(r.visit_date)}</td><td><span class="pill ${r.status==='draft'?'draft':'ok'}">${r.status}</span></td></tr>`).join('')}</table></div>`:'<div class="empty">No service reports yet.</div>'}`}
+const VT=['installation','commissioning','service','preventive_maintenance','training','warranty','inspection'];
+const canFix=r=>isAdmin()&&r.status==='submitted';
+const partsMsg=ml=>ml&&ml.parts&&ml.parts.sent?'. Parts request ('+ml.parts.items+') sent to '+ml.parts.sent_to:ml&&ml.parts_error?'. Parts request NOT sent to sales: '+ml.parts_error:'';
+async function mailReport(id){const {data,error}=await sb.functions.invoke('send-report',{body:{report_id:id}});if(error){let m=error.message;let j={};try{j=await error.context.json();m=j.error+(j.detail?' – '+j.detail:'')}catch(x){}return{error:m,parts:j.parts,parts_error:j.parts_error}}return data}
+async function reportPage(arg){
+  if(arg.startsWith('visit-')){const vid=arg.slice(6,42);const ex=await q(sb.from('service_reports').select('id').eq('visit_id',vid).neq('status','void').order('created_at').limit(1),'Report');if(ex.length){location.replace('#report-'+ex[0].id);return}
+    const v=await q(sb.from('service_visits').select('*').eq('id',vid).single(),'Visit');
+    const r=await q(sb.from('service_reports').insert({company_id:v.company_id,visit_type:v.visit_type,visit_id:v.id,visit_date:ymd(v.starts_at),scheduled_time:new Date(v.starts_at).toTimeString().slice(0,5),reported_problem:v.notes||null,arrived_at:new Date().toISOString()}).select().single(),'New report');
+    if(v.machine_ids?.length){const {error}=await sb.from('service_report_machines').insert(v.machine_ids.map(m=>({report_id:r.id,machine_id:m})));if(error)console.warn(error)}location.replace('#report-'+r.id);return}
+  if(arg.startsWith('new-')){const [cid,mid]=[arg.slice(4,40),arg.slice(41)];const r=await q(sb.from('service_reports').insert({company_id:cid,visit_type:mid?'service':'installation',arrived_at:new Date().toISOString()}).select().single(),'New report');
+    if(mid)await q(sb.from('service_report_machines').insert({report_id:r.id,machine_id:mid}),'Add machine');location.replace('#report-'+r.id);return}
+  const edit=arg.endsWith('-edit');if(edit)arg=arg.slice(0,36);
+  const r=await q(sb.from('service_reports').select('*, companies(name), service_report_machines(*), service_report_parts(*)').eq('id',arg).single(),'Report');
+  const fix=edit&&canFix(r);if(!isTeam()||(r.status!=='draft'&&!fix))return reportView(r);
+  const [ms,tpl,photos]=await Promise.all([q(sb.from('machines').select('id,model_id,serial_no').eq('company_id',r.company_id),'Machines'),q(sb.from('checklist_templates').select('*').eq('is_current',true),'Checklists'),q(sb.from('machine_photos').select('*').eq('report_id',r.id).order('taken_at'),'Photos')]);
+  const RM={};r.service_report_machines.forEach(x=>RM[x.machine_id]=x);
+  const vis=r.visit_id?(await sb.from('service_visits').select('*').eq('id',r.visit_id).maybeSingle()).data:null,tdy=ymd(new Date()),vks=vis?vDays(vis).map(ymd):[];
+  const tplFor=(mid)=>{const mm=ms.find(x=>x.id===mid);return tpl.find(t=>t.visit_type===r.visit_type&&t.model_id===mm?.model_id)||tpl.find(t=>t.visit_type===r.visit_type&&!t.model_id)||(['commissioning'].includes(r.visit_type)?tpl.find(t=>t.visit_type==='installation'&&!t.model_id):null)};
+  const local=JSON.parse(localStorage.getItem('ozp_draft_'+r.id)||'null');
+  app.innerHTML=`<p class="mu sm"><a href="#company-${r.company_id}">← ${esc(r.companies?.name)}</a></p><div class="rule"></div><h1>Service report ${SR(r.report_no)} <span class="pill draft">${fix?'correction':'draft'}</span></h1>
+   <p class="lede">${fix?`You are correcting a signed report as admin. The customer signature is kept. Press “Save correction” at the end to update the PDF; it is marked as revised.`:'Saved automatically as a draft; you can leave and come back to it from the Dashboard and change anything while the service is going on. When the work is done, the customer signs here and you submit: the report is then locked and the PDF is e-mailed to the customer contact, service@ and support@.'}</p>
+   <form id="rp" class="card"><div class="two"><label>Visit type<select name="visit_type">${VT.map(v=>`<option value="${v}" ${v===r.visit_type?'selected':''}>${VTN(v)}</option>`).join('')}</select></label><label>Date<input type="date" name="visit_date" value="${r.visit_date}"></label>
+    <label>Arrived<input type="datetime-local" name="arrived_at" value="${dl(r.arrived_at)}"></label><label>Left<input type="datetime-local" name="left_at" value="${dl(r.left_at)}"></label>
+    <label>Scheduled time<input type="time" name="scheduled_time" value="${esc((r.scheduled_time||'').slice(0,5))}"></label><label>Customer contact on site<input name="customer_contact" value="${esc(r.customer_contact||'')}"></label><label>Contact phone<input name="customer_phone" inputmode="tel" value="${esc(r.customer_phone||'')}"></label><label>Contact email (the signed PDF is sent here)<input type="email" name="customer_email" value="${esc(r.customer_email||'')}"></label>
+    <label>Other technicians<input name="other_techs" value="${esc(r.other_techs||'')}"></label><label style="display:flex;gap:16px;align-items:center;margin-top:34px"><span><input type="checkbox" name="warranty" ${r.warranty?'checked':''} style="width:auto"> Warranty</span><span><input type="checkbox" name="billable" ${r.billable?'checked':''} style="width:auto"> Billable</span></label></div>
+    <label>Reported problem / reason for visit<textarea name="reported_problem">${esc(r.reported_problem||'')}</textarea></label>
+    <div class="dlog"><div class="dlt">Work done, by day <span class="mu">· needed to submit the report</span></div><p class="mu sm" style="margin:2px 0 8px">One entry for each day on site${vks.length>1?` (this visit: ${vks.length} days, ${fmtD(vks[0])} to ${fmtD(vks[vks.length-1])})`:''}. Add today's entry before you leave; the customer signs once, when the work is finished.</p><div id="dlog"></div><button type="button" class="btn ghost sm" id="dadd">Add a day</button><input type="hidden" name="work_done" value="${esc(r.work_done||'')}"></div>
+    <div class="two"><label>Cause<textarea name="cause">${esc(r.cause||'')}</textarea></label><label>Open items / next steps<textarea name="open_items">${esc(r.open_items||'')}</textarea></label>
+    <label>Recommendations<textarea name="recommendations">${esc(r.recommendations||'')}</textarea></label><label>Training given<textarea name="training_given">${esc(r.training_given||'')}</textarea></label></div></form>
+   <h2>Machines on this visit</h2><div id="mlist">${ms.length?ms.map(m=>{const x=RM[m.id];return`<div class="card" style="margin-bottom:10px"><label style="display:flex;gap:10px;align-items:center;color:#fff;margin:0"><input type="checkbox" data-inc="${m.id}" ${x?'checked':''} style="width:24px;height:24px;margin:0"><b>${esc(mName(m.model_id))}</b> <span class="mu">· ${esc(m.serial_no||'no serial')}</span></label><div data-mb="${m.id}"></div></div>`}).join(''):`<div class="empty">This customer has no machines yet. <a href="#company-${r.company_id}">Add the machine first</a>.</div>`}</div>
+   <h2>Parts used on this visit</h2><div id="parts"></div><button class="btn ghost sm" id="addp">Add a part used</button>
+   <h2>Spare parts requested</h2><p class="mu sm" style="margin:0 0 8px">Parts that have to be ordered for this job, and parts the customer asked a price for during the visit. When the customer signs the report, this list goes to the sales team by e-mail and is opened as a request in the portal.</p><div id="preq"></div><button class="btn ghost sm" id="addq">Add a part request</button>
+   <h2>Photos</h2><p class="mu sm" style="margin:0 0 8px">Before and after, damage, the finished installation, a part to identify. The first 8 photos go into the report PDF; all of them stay on the machine's page. Photos already added on the machine page can be put into this report with <b>Add from machine photos</b>.</p><div class="phg" id="rph"></div>
+   <div class="two"><label>Machine<select id="phm">${ms.filter(m=>RM[m.id]).map(m=>`<option value="${m.id}">${esc(mName(m.model_id))} · ${esc(m.serial_no||'')}</option>`).join('')}</select></label><label>Label for the next photos<select id="pht"><option value="">No label</option>${Object.entries(PHT).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label></div>
+   <div class="acts" style="margin-top:0"><label class="btn" style="display:inline-flex;align-items:center;cursor:pointer;width:auto">Take photo<input type="file" id="phf" accept="image/*" capture="environment" hidden></label><label class="btn ghost" style="display:inline-flex;align-items:center;cursor:pointer;width:auto">Choose from gallery<input type="file" id="phg" accept="image/*" multiple hidden></label><button type="button" class="btn ghost" id="phx" style="align-self:flex-end;width:auto">Add from machine photos</button></div><div id="phxb"></div><p class="sm" id="phn" style="color:var(--warn);margin:0 0 6px"></p><p class="mu sm" id="phs"></p>
+   ${fix?`<h2>Signature</h2><p class="mu">Signed by ${esc(r.customer_signer||'')} on ${fmtD(r.signed_at)}, ${fmtT(r.signed_at)}. The signature stays as it is.</p>`:''}<div id="sigw" ${fix?'style="display:none"':''}><h2>Signatures</h2><div class="two"><div><label>Customer name<input id="sn" value="${esc(r.customer_signer||r.customer_contact||'')}"></label><label>Customer signature</label><canvas class="sig" id="sc"></canvas><button class="btn ghost sm" data-clr="sc" style="margin-top:6px">Clear</button></div>
+    <div><label>Technician</label><input value="${esc(me.full_name||user.email)}" disabled><label>Technician signature</label><canvas class="sig" id="st"></canvas><button class="btn ghost sm" data-clr="st" style="margin-top:6px">Clear</button></div></div>
+   </div><div class="acts" style="margin-top:20px"><button class="btn" id="sub">${fix?'Save correction &amp; update PDF':'Submit report &amp; create PDF'}</button><button class="btn ghost" id="sv" ${fix?'style="display:none"':''}>Save draft</button><a class="btn ghost" href="#schedule-new-${r.company_id}">Schedule next visit</a>${isStaff()&&!fix?'<button class="btn ghost" id="vd">Void draft</button>':''}</div><p class="mu sm" id="sst"></p>`;
+  // form autosave
+  const F=$('#rp');if(local&&local.form)for(const[k,v]of Object.entries(local.form)){const el=F.elements[k];if(el&&el.name&&!el.value&&el.type!=='checkbox'&&typeof v!=='object')el.value=v}
+  /* work done, by day */
+  let DL=Array.isArray(r.daily_log)&&r.daily_log.length?r.daily_log.map(e=>({d:e.d,h:e.h??'',t:e.t||''})):(r.work_done?[{d:r.visit_date,h:'',t:r.work_done}]:[]);
+  if(local&&Array.isArray(local.form?.daily_log)&&local.at>new Date(r.updated_at).getTime())DL=local.form.daily_log.map(e=>({d:e.d,h:e.h??'',t:e.t||''}));
+  if(!fix){(vks.length?vks.filter(k=>k<=tdy):(DL.length?[]:[tdy>r.visit_date?tdy:r.visit_date])).forEach(k=>{if(!DL.some(e=>e.d===k))DL.push({d:k,h:'',t:''})})}
+  const dSort=()=>DL.sort((a,b)=>String(a.d).localeCompare(String(b.d)));dSort();
+  const wd=()=>{const L=DL.filter(e=>(e.t||'').trim());return L.map(e=>(L.length>1||vks.length>1?fmtD(e.d)+(e.h?` (${e.h} h)`:'')+': ':'')+e.t.trim()).join('\n')};
+  const drawDL=()=>{$('#dlog').innerHTML=DL.map((e,i)=>{const vi=vks.indexOf(e.d),miss=!(e.t||'').trim()&&e.d<=tdy;return`<div class="dlr ${miss?'need':''}" data-i="${i}"><div class="dlh"><input type="date" data-dk="d" value="${esc(e.d||'')}" aria-label="Date"><input type="number" data-dk="h" min="0" max="24" step="0.5" inputmode="decimal" placeholder="Hours" value="${esc(e.h??'')}" aria-label="Hours on site"><span class="mu sm">${e.d===tdy?'Today':''}${vi>=0&&vks.length>1?(e.d===tdy?' · ':'')+`day ${vi+1} of ${vks.length}`:''}${miss?' <span class="bad">· not filled in yet</span>':''}</span>${DL.length>1?`<button type="button" class="btn ghost sm" data-drm="${i}" aria-label="Remove this day">Remove</button>`:''}</div><textarea data-dk="t" placeholder="What was done on this day" aria-label="Work done on this day">${esc(e.t||'')}</textarea></div>`}).join('');
+    $('#dlog').querySelectorAll('[data-dk]').forEach(el=>el.oninput=()=>{const e=DL[+el.closest('.dlr').dataset.i];e[el.dataset.dk]=el.value;if(el.dataset.dk==='t')el.closest('.dlr').classList.toggle('need',!el.value.trim()&&e.d<=tdy)});
+    $('#dlog').querySelectorAll('[data-drm]').forEach(b=>b.onclick=()=>{DL.splice(+b.dataset.drm,1);drawDL();F.oninput()})};
+  drawDL();$('#dadd').onclick=()=>{const last=DL.length?DL[DL.length-1].d:null;let nx=tdy;if(last&&last>=tdy){const x=new Date(last+'T12:00');x.setDate(x.getDate()+1);nx=ymd(x)}if(DL.some(e=>e.d===nx)){const x=new Date(nx+'T12:00');x.setDate(x.getDate()+1);nx=ymd(x)}DL.push({d:nx,h:'',t:''});drawDL();const ta=$('#dlog').querySelectorAll('textarea');ta[ta.length-1].focus()};
+  const formData=()=>{F.elements.work_done.value=wd();const d={};for(const el of F.elements){if(!el.name)continue;d[el.name]=el.type==='checkbox'?el.checked:(el.value===''?null:el.value)}d.daily_log=DL.filter(e=>e.d&&((e.t||'').trim()||e.h)).map(e=>({d:e.d,h:e.h===''||e.h==null?null:+e.h,t:(e.t||'').trim()}));if(d.arrived_at)d.arrived_at=new Date(d.arrived_at).toISOString();if(d.left_at)d.left_at=new Date(d.left_at).toISOString();return d};
+  let tmr;const saveForm=async()=>{const d=formData();localStorage.setItem('ozp_draft_'+r.id,JSON.stringify({form:d,at:Date.now()}));const {error}=await sb.from('service_reports').update(d).eq('id',r.id);const ss=$('#sst');if(ss&&Date.now()-(+ss.dataset.w||0)>8000){ss.classList.remove('bad');ss.textContent=error?'Saved on this phone only (offline). It will be sent when you are online.':'Saved '+fmtT(new Date())}if(!error)dueBanner()};
+  F.oninput=F.onchange=()=>{clearTimeout(tmr);tmr=setTimeout(saveForm,800)};F.elements.visit_type.onchange=async()=>{await saveForm();route()};
+  $('#sv').onclick=saveForm;
+  // machines & checklists
+  const CH=['OK','Adjusted','Replaced','Attention','N/A'];
+  const renderMB=(mid)=>{const box=document.querySelector(`[data-mb="${mid}"]`),x=RM[mid];if(!x){box.innerHTML='';return}const t=tplFor(mid);
+    const choice=!!(t&&t.items.some(i=>String(i).startsWith('## ')));let sec='';
+    const ck=x.checklist||(t?t.items.map(i=>{const s2=String(i);if(s2.startsWith('## ')){sec=s2.slice(3);return{head:sec}}return choice?{item:s2,sec,res:'',note:''}:{item:s2,ok:false,note:''}}):[]);const rd=x.readings||{};
+    const row=(c,i)=>c.head?`<h4 style="margin:16px 0 4px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;font-size:13px">${esc(c.head)} <button type="button" class="btn ghost sm" data-allok="${i}" style="margin-left:8px;padding:2px 10px">All OK</button></h4>`
+      :('res' in c)?`<div class="chk2"><span>${esc(c.item)}</span><div class="seg">${CH.map(o=>`<label class="${c.res===o?'on':''} ${o==='Attention'?'warn':''}"><input type="radio" name="r${mid}_${i}" data-cr="${i}" value="${o}" ${c.res===o?'checked':''}>${o}</label>`).join('')}</div><input type="text" data-cn="${i}" value="${esc(c.note||'')}" placeholder="Note"></div>`
+      :`<div class="chk"><input type="checkbox" data-ck="${i}" ${c.ok?'checked':''}><span>${esc(c.item)}</span><input type="text" data-cn="${i}" value="${esc(c.note||'')}" placeholder="Note"></div>`;
+    box.innerHTML=`${ck.length?`<h3 style="margin-top:12px">${esc(t?.title||'Checklist')}</h3>${ck.map(row).join('')}`:''}
+     <div class="two"><label>Air pressure (psi)<input data-rd="air_psi" value="${esc(rd.air_psi||'')}" inputmode="decimal"></label><label>Voltage measured<input data-rd="voltage" value="${esc(rd.voltage||'')}"></label></div><label>Notes for this machine<textarea data-mn>${esc(x.notes||'')}</textarea></label>`;
+    const collect=()=>ck.map((c,i)=>c.head?{head:c.head}:('res' in c)?{item:c.item,sec:c.sec,res:(box.querySelector(`[data-cr="${i}"]:checked`)||{}).value||'',note:box.querySelector(`[data-cn="${i}"]`).value}:{item:c.item,ok:box.querySelector(`[data-ck="${i}"]`).checked,note:box.querySelector(`[data-cn="${i}"]`).value});
+    box.querySelectorAll('[data-allok]').forEach(bt=>bt.onclick=()=>{for(let j=+bt.dataset.allok+1;j<ck.length&&!ck[j].head;j++){const r0=box.querySelector(`[data-cr="${j}"][value="OK"]`);if(r0&&!box.querySelector(`[data-cr="${j}"]:checked`))r0.checked=true}box.dispatchEvent(new Event('change'))});
+    let t2;box.oninput=box.onchange=()=>{box.querySelectorAll('.seg label').forEach(l=>l.classList.toggle('on',l.querySelector('input').checked));clearTimeout(t2);t2=setTimeout(async()=>{const nck=collect();const nrd={};box.querySelectorAll('[data-rd]').forEach(e=>{if(e.value)nrd[e.dataset.rd]=e.value});
+      await q(sb.from('service_report_machines').update({checklist:nck,readings:nrd,notes:box.querySelector('[data-mn]').value||null}).eq('id',x.id),'Checklist');x.checklist=nck;ck.splice(0,ck.length,...nck);$('#sst').textContent='Saved '+fmtT(new Date())},700)}};
+  ms.forEach(m=>renderMB(m.id));
+  app.querySelectorAll('[data-inc]').forEach(c=>c.onchange=async()=>{const mid=c.dataset.inc;if(c.checked){RM[mid]=await q(sb.from('service_report_machines').insert({report_id:r.id,machine_id:mid}).select().single(),'Add machine')}else{await q(sb.from('service_report_machines').delete().eq('report_id',r.id).eq('machine_id',mid),'Remove machine');delete RM[mid]}renderMB(mid);$('#phm').innerHTML=ms.filter(m=>RM[m.id]).map(m=>`<option value="${m.id}">${esc(mName(m.model_id))} · ${esc(m.serial_no||'')}</option>`).join('');if($('#phn'))phHint()});
+  // parts
+  let P=r.service_report_parts||[];const mOf=id=>{const m=ms.find(x=>x.id===id);return m?mName(m.model_id):''};
+  const drawP=()=>{const U=P.filter(p=>!isPReq(p)),Q=P.filter(isPReq);
+    $('#parts').innerHTML=U.length?`<div class="scroll"><table><tr><th>Part no.</th><th>Description</th><th>Qty</th><th>Machine</th><th>Source</th><th></th></tr>${U.map(p=>`<tr><td>${esc(p.part_no||'')}</td><td>${esc(p.description)}</td><td>${p.qty}</td><td>${esc(mOf(p.machine_id))}</td><td>${esc(psl(p))}</td><td><button class="btn ghost sm" data-dp="${p.id}" aria-label="Remove">×</button></td></tr>`).join('')}</table></div>`:'<p class="mu">No parts used yet.</p>';
+    $('#preq').innerHTML=Q.length?`<div class="scroll"><table><tr><th>Part no.</th><th>Description</th><th>Qty</th><th>Machine</th><th>Type</th><th>Note</th><th></th></tr>${Q.map(p=>`<tr><td>${esc(p.part_no||'')}</td><td>${esc(p.description)}</td><td>${p.qty}</td><td>${esc(mOf(p.machine_id))}</td><td>${esc(psl(p))}</td><td>${esc(p.note||'')}</td><td><button class="btn ghost sm" data-dp="${p.id}" aria-label="Remove">×</button></td></tr>`).join('')}</table></div>`:'<p class="mu">No part requests.</p>';
+    app.querySelectorAll('[data-dp]').forEach(b=>b.onclick=async()=>{await q(sb.from('service_report_parts').delete().eq('id',b.dataset.dp),'Part');P=P.filter(p=>String(p.id)!==b.dataset.dp);drawP()})};drawP();
+  const pForm=req=>{if($('#ptf'))$('#ptf').remove();$(req?'#preq':'#parts').insertAdjacentHTML('beforeend',`<form class="card" id="ptf" style="margin-top:10px"><div class="two"><label>Part no.<input name="part_no" placeholder="if known"></label><label>Description<input name="description" required></label><label>Qty<input name="qty" type="number" min="1" value="1"></label><label>${req?'Type':'Source'}<select name="source">${req?'<option value="requested">customer asks for a quote</option><option value="to_order">needed for this job, to order</option>':'<option value="used_from_stock">used from stock</option><option value="customer_supplied">customer supplied</option>'}</select></label><label>Machine<select name="machine_id"><option value="">—</option>${ms.filter(m=>RM[m.id]).map(m=>`<option value="${m.id}">${esc(mName(m.model_id))} · ${esc(m.serial_no||'')}</option>`).join('')}</select></label>${req?'<label>Note for sales<input name="note" placeholder="urgency, quantity per year, photo taken…"></label>':''}</div><div class="acts"><button class="btn sm">Add</button><button type="button" class="btn ghost sm" id="ptc">Cancel</button></div></form>`);
+    $('#ptc').onclick=()=>$('#ptf').remove();$('#ptf').elements.description.focus();
+    $('#ptf').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));d.report_id=r.id;d.qty=+d.qty||1;if(!d.machine_id)d.machine_id=null;if(!d.part_no)d.part_no=null;if(!d.note)delete d.note;P.push(await q(sb.from('service_report_parts').insert(d).select().single(),'Part'));drawP()}};
+  $('#addp').onclick=()=>pForm(false);$('#addq').onclick=()=>pForm(true);
+  // photos: label, note, remove; camera or gallery
+  const showPh=async p=>{const u=await signed('machine-photos',p.storage_path,600);if(!u)return;$('#rph').insertAdjacentHTML('beforeend',`<div class="phc" data-ph="${p.id}"><a href="${u}" target="_blank" rel="noopener"><img src="${u}" alt="${esc(phLbl(p)||'Photo')}"></a><div class="phm" style="padding-bottom:0">${esc(mOf(p.machine_id))}</div><select data-pt aria-label="Label"><option value="">No label</option>${Object.entries(PHT).map(([k,v])=>`<option value="${k}" ${p.tag===k?'selected':''}>${v}</option>`).join('')}</select><input data-pc placeholder="Note (optional)" maxlength="140" aria-label="Note" value="${esc(p.caption||'')}">${p.storage_path.includes('/'+r.id+'/')?'<button type="button" class="btn ghost sm" data-pd>Remove</button>':'<button type="button" class="btn ghost sm" data-pu title="The photo stays on the machine page">Take out of report</button>'}</div>`)};
+  (async()=>{for(const p of [...photos])await showPh(p)})();
+  $('#rph').addEventListener('change',async e=>{const c=e.target.closest('[data-ph]');if(!c||!e.target.matches('[data-pt],[data-pc]'))return;const v={tag:c.querySelector('[data-pt]').value||null,caption:c.querySelector('[data-pc]').value.trim()||null};
+    const {error}=await sb.from('machine_photos').update(v).eq('id',c.dataset.ph);if(error)return fail(error,'Photo');Object.assign(photos.find(x=>String(x.id)===c.dataset.ph)||{},v)});
+  $('#rph').addEventListener('click',async e=>{const b=e.target.closest('[data-pd]');if(!b)return;const c=b.closest('[data-ph]');if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Click again to remove';setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.textContent='Remove'}},4000);return}
+    const {error}=await sb.from('machine_photos').delete().eq('id',c.dataset.ph);if(error)return fail(error,'Photo');const i=photos.findIndex(x=>String(x.id)===c.dataset.ph);if(i>=0)photos.splice(i,1);c.remove()});
+  // a photo that came from the machine page is not deleted, only taken out of the report
+  $('#rph').addEventListener('click',async e=>{const b=e.target.closest('[data-pu]');if(!b)return;const c=b.closest('[data-ph]');b.disabled=true;
+    const {error}=await sb.from('machine_photos').update({report_id:null}).eq('id',c.dataset.ph).select('id');if(error){b.disabled=false;toast('Only the person who added this photo, or an admin, can take it out of the report');return}
+    const i=photos.findIndex(x=>String(x.id)===c.dataset.ph);if(i>=0)photos.splice(i,1);c.remove();toast('Taken out of the report. The photo stays on the machine page.')});
+  // photos already on the machine page (added without a service form) can be put into this report
+  $('#phx').onclick=async()=>{const box=$('#phxb');if(box.innerHTML){box.innerHTML='';return}
+    const ids=ms.filter(m=>RM[m.id]).map(m=>m.id);if(!ids.length){toast('Tick a machine first');$('#phn').scrollIntoView({block:'center'});return}
+    box.innerHTML='<p class="mu sm">Loading…</p>';let fp;try{fp=await q(sb.from('machine_photos').select('*').in('machine_id',ids).is('report_id',null).order('taken_at').limit(300),'Photos')}catch(x){box.innerHTML='';return}
+    fp=fp.filter(p=>!p.report_id&&(isAdmin()||p.uploaded_by===me.id));
+    if(!fp.length){box.innerHTML=`<p class="mu sm">${isAdmin()?'There are no photos on the machine page of the ticked machines that are not already in a report.':'Nothing to add. You can put into the report the photos you added yourself on the machine page of the machines ticked above; photos added by someone else can be put in by an admin.'}</p>`;return}
+    const us=await Promise.all(fp.map(p=>signed('machine-photos',p.storage_path,600)));
+    box.innerHTML=`<div class="card" style="margin:0 0 12px"><p class="sm" style="margin:0 0 8px"><b>${fp.length} photo${fp.length===1?'':'s'} on the machine page.</b> Tap the ones that belong in this report. The first 8 photos of a report go into the PDF.</p><div class="phg" id="pkg">${fp.map((p,i)=>us[i]?`<button type="button" class="phc pk" data-pk="${p.id}" aria-pressed="false"><img src="${us[i]}" alt="${esc(phLbl(p)||'Photo')}" loading="lazy">${p.tag?`<span class="pht">${esc(PHT[p.tag]||p.tag)}</span>`:''}${p.caption?`<span class="phn">${esc(p.caption)}</span>`:''}<span class="phm">${esc(mOf(p.machine_id))} · ${fmtD(p.taken_at)}</span></button>`:'').join('')}</div>
+      <div class="acts" style="margin:0"><button type="button" class="btn" id="pkok" disabled>Add to this report</button><button type="button" class="btn ghost" id="pkall">Select all</button><button type="button" class="btn ghost" id="pkno">Cancel</button></div></div>`;
+    const sel=()=>[...box.querySelectorAll('[data-pk][aria-pressed=true]')].map(b=>b.dataset.pk),upd=()=>{const n=sel().length;$('#pkok').disabled=!n;$('#pkok').textContent=n?`Add ${n} photo${n===1?'':'s'} to this report`:'Add to this report';$('#pkall').textContent=n===box.querySelectorAll('[data-pk]').length?'Select none':'Select all'};
+    $('#pkg').onclick=e=>{const b=e.target.closest('[data-pk]');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');upd()};
+    $('#pkall').onclick=()=>{const all=box.querySelectorAll('[data-pk]'),on=sel().length!==all.length;all.forEach(b=>b.setAttribute('aria-pressed',on?'true':'false'));upd()};
+    $('#pkno').onclick=()=>{box.innerHTML=''};
+    $('#pkok').onclick=async()=>{const want=sel();$('#pkok').disabled=true;const {data,error}=await sb.from('machine_photos').update({report_id:r.id}).in('id',want).select();if(error){$('#pkok').disabled=false;return fail(error,'Photo')}
+      const got=data||[];photos.push(...got);photos.sort((a,b)=>String(a.taken_at).localeCompare(String(b.taken_at)));$('#rph').innerHTML='';for(const p of [...photos])await showPh(p);box.innerHTML='';
+      $('#phs').textContent=got.length+' photo'+(got.length===1?'':'s')+' added from the machine page'+(got.length<want.length?'; '+(want.length-got.length)+' could not be added':'')+'.'}};
+  const phHint=()=>{$('#phn').textContent=$('#phm').options.length?'':(ms.length?'To add photos, first tick the machine under "Machines on this visit" above.':'To add photos, first add the machine to this customer, then tick it under "Machines on this visit".')};phHint();
+  const addPh=async e=>{const mid=$('#phm').value;if(!mid){toast('Tick a machine first');$('#phn').scrollIntoView({block:'center'});e.target.value='';return}const fs=[...e.target.files],tag=$('#pht').value||null;let n=0,ok=0;
+    for(const f of fs){$('#phs').textContent=`Uploading ${++n} of ${fs.length}…`;let blob;try{blob=await shrink(f)}catch(x){toast('This file is not a photo: '+f.name);continue}const path=`${r.company_id}/${mid}/${r.id}/${Date.now()}-${n}.jpg`;
+      const {error}=await sb.storage.from('machine-photos').upload(path,blob,{contentType:'image/jpeg'});if(error){fail(error,'Photo upload');continue}
+      const p=await q(sb.from('machine_photos').insert({machine_id:mid,report_id:r.id,storage_path:path,uploaded_by:me.id,tag}).select().single(),'Photo');photos.push(p);await showPh(p);ok++}
+    $('#phs').textContent=ok+' photo'+(ok===1?'':'s')+' added'+(ok?'. Add a note under the photo if it helps.':'');e.target.value=''};
+  $('#phf').onchange=addPh;$('#phg').onchange=addPh;
+  // signatures
+  const pads={sc:pad($('#sc')),st:pad($('#st'))};app.querySelectorAll('[data-clr]').forEach(b=>b.onclick=()=>pads[b.dataset.clr].clear());
+  if(isStaff()&&$('#vd'))$('#vd').onclick=async()=>{if(!$('#vd').dataset.ok){$('#vd').dataset.ok=1;$('#vd').textContent='Click again to void';return}await q(sb.from('service_reports').update({status:'void'}).eq('id',r.id),'Void');toast('Report voided');location.hash='reports'};
+  $('#sub').onclick=async()=>{const st=$('#sst');st.classList.remove('bad');await saveForm();
+    /* a missing item: say it in red next to the button and take the technician to the field */
+    const need=(msg,el)=>{st.textContent=msg;st.classList.add('bad');st.dataset.w=Date.now();if(el){el.scrollIntoView({block:'center',behavior:'smooth'});el.classList.add('needf');setTimeout(()=>el.classList.remove('needf'),6000);try{el.focus({preventScroll:true})}catch(e){}}};
+    if(fix){if(!F.elements.work_done.value.trim()){st.textContent='Please describe the work done.';return}$('#sub').disabled=true;st.textContent='Updating PDF…';
+      try{const durl=async p=>{if(!p)return null;const u=await signed('machine-photos',p,120);const b=await (await fetch(u)).blob();return await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(b)})};
+        const full=await q(sb.from('service_reports').select('*, companies(name), service_report_machines(*), service_report_parts(*)').eq('id',r.id).single(),'Report');full.revised_at=new Date().toISOString();
+        const pdf=await reportPdf(full,ms,{customer:await durl(r.customer_sign_path),tech:await durl(r.tech_sign_path)},photos);
+        const pdfPath=r.pdf_path||`${r.company_id}/reports/${SR(r.report_no)}.pdf`;const {error:pe}=await sb.storage.from('machine-photos').upload(pdfPath,pdf,{contentType:'application/pdf',upsert:true});if(pe)throw pe;
+        await q(sb.from('service_reports').update({pdf_path:pdfPath,revised_at:full.revised_at}).eq('id',r.id),'Save correction');await sb.from('service_records').update({details:full.work_done}).eq('report_id',r.id);
+        localStorage.removeItem('ozp_draft_'+r.id);toast('Correction saved');location.hash='report-'+r.id}catch(e){st.textContent='Not saved: '+(e.message||e);$('#sub').disabled=false}return}
+    if(!Object.keys(RM).length){need('Tick at least one machine under "Machines on this visit".',$('#mlist'));return}
+    if(!F.elements.work_done.value.trim()){if(!DL.length)$('#dadd').click();need('Not submitted yet: write what was done under "Work done, by day" (the box is marked in red higher up), then press Submit again.',$('#dlog textarea'));return}
+    if(!$('#sn').value.trim()||pads.sc.empty()){need('Not submitted yet: the customer needs to sign and type their name.',!$('#sn').value.trim()?$('#sn'):$('#sc'));return}
+    const gap=vks.filter(k=>k<=tdy&&!DL.some(e=>e.d===k&&(e.t||'').trim()));if(gap.length&&$('#sub').dataset.gap!==gap.join()){$('#sub').dataset.gap=gap.join();st.textContent='No work entry for '+gap.map(fmtD).join(', ')+'. Add it, or press Submit again to send the report without it.';return}
+    $('#sub').disabled=true;st.textContent='Saving signatures…';
+    try{const up=async(k,name)=>{const b=await new Promise(res=>pads[k].canvas.toBlob(res,'image/png'));const path=`${r.company_id}/signatures/${r.id}-${name}.png`;const {error}=await sb.storage.from('machine-photos').upload(path,b,{contentType:'image/png',upsert:true});if(error)throw error;return path};
+      const cs=await up('sc','customer'),ts=pads.st.empty()?null:await up('st','tech');
+      st.textContent='Creating PDF…';const full=await q(sb.from('service_reports').select('*, companies(name), service_report_machines(*), service_report_parts(*)').eq('id',r.id).single(),'Report');
+      full.customer_signer=$('#sn').value.trim();const pdf=await reportPdf(full,ms,{customer:pads.sc.canvas.toDataURL('image/png'),tech:ts?pads.st.canvas.toDataURL('image/png'):null},photos);
+      const pdfPath=`${r.company_id}/reports/${SR(r.report_no)}.pdf`;const {error:pe}=await sb.storage.from('machine-photos').upload(pdfPath,pdf,{contentType:'application/pdf',upsert:true});if(pe)throw pe;
+      await q(sb.from('service_reports').update({status:'submitted',customer_signer:full.customer_signer,customer_sign_path:cs,tech_sign_path:ts,pdf_path:pdfPath,signed_at:new Date().toISOString()}).eq('id',r.id),'Submit');
+      if(r.visit_id)await sb.from('service_visits').update({status:'done',updated_at:new Date().toISOString()}).eq('id',r.visit_id);
+      localStorage.removeItem('ozp_draft_'+r.id);st.textContent='Sending the PDF by e-mail…';const ml=await mailReport(r.id);
+      toast((ml.error?'Report submitted. E-mail not sent: '+ml.error:'Report submitted and e-mailed'+(ml.customer?'':' (no customer e-mail on the report; sent to service and support only)'))+partsMsg(ml));route()}
+    catch(e){fail(e,'Submit');st.textContent='Could not submit. Your draft is saved; try again.';$('#sub').disabled=false}}}
+const dl=d=>{if(!d)return'';const x=new Date(d);x.setMinutes(x.getMinutes()-x.getTimezoneOffset());return x.toISOString().slice(0,16)};
+function pad(c){const r=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;c.width=r.width*dpr;c.height=r.height*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);x.lineWidth=2.2;x.lineCap='round';x.strokeStyle='#111';let dn=false,used=false;
+  const p=e=>{const b=c.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+  c.onpointerdown=e=>{dn=true;used=true;c.setPointerCapture(e.pointerId);const[a,b]=p(e);x.beginPath();x.moveTo(a,b)};c.onpointermove=e=>{if(!dn)return;const[a,b]=p(e);x.lineTo(a,b);x.stroke()};c.onpointerup=()=>dn=false;
+  return{canvas:c,empty:()=>!used,clear:()=>{x.clearRect(0,0,c.width,c.height);used=false}}}
+async function shrink(f,max=1600){const img=await createImageBitmap(f);const k=Math.min(1,max/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return new Promise(res=>c.toBlob(res,'image/jpeg',.82))}
+async function reportView(r){const mids=r.service_report_machines.map(x=>x.machine_id);const ms=mids.length?await q(sb.from('machines').select('id,model_id,serial_no').in('id',mids),'Machines'):[];
+  const pU=r.service_report_parts.filter(p=>!isPReq(p)),pQ=r.service_report_parts.filter(isPReq);let pm=null;if(pQ.length&&isTeam()){try{pm=(await sb.from('report_parts_mail').select('*').eq('report_id',r.id).maybeSingle()).data}catch(e){}}
+  let vph=[];try{vph=(await sb.from('machine_photos').select('*').eq('report_id',r.id).order('taken_at')).data||[]}catch(e){}
+  app.innerHTML=`<p class="mu sm"><a href="#reports">← Service reports</a></p><div class="rule"></div><h1>Service report ${SR(r.report_no)} <span class="pill ${r.status==='submitted'?'ok':''}">${r.status}</span></h1>
+   <p class="lede">${esc(r.companies?.name)} · ${esc(VTN(r.visit_type))} · ${fmtD(r.visit_date)}${r.signed_at?' · signed by '+esc(r.customer_signer):''}${r.revised_at?' · revised '+fmtD(r.revised_at):''}${isTeam()&&r.status==='submitted'?(r.emailed_at?' · e-mailed '+fmtD(r.emailed_at)+' to '+esc(r.emailed_to||''):' · not e-mailed yet'):''}</p>
+   <div class="acts">${r.pdf_path?'<button class="btn" id="pdf">Download PDF</button>':''}${isTeam()&&r.status==='submitted'&&r.pdf_path?`<button class="btn ghost" id="rml">${r.emailed_at?(pQ.length&&!(pm&&pm.sent_at)?'E-mail the PDF again and send the parts request':'E-mail the PDF again'):'E-mail the PDF'}</button>`:''}${canFix(r)?`<a class="btn ghost" href="#report-${r.id}-edit">Correct report (admin)</a>`:''}</div>
+   <div class="card"><table>${[['Machines',ms.map(m=>mName(m.model_id)+' · '+(m.serial_no||'')).join('; ')],['Reported problem',r.reported_problem],['Work done',r.work_done],['Cause',r.cause],['Open items',r.open_items],['Recommendations',r.recommendations],['Training given',r.training_given]].filter(x=>x[1]).map(([k,v])=>`<tr><th style="width:180px">${k}</th><td style="white-space:pre-wrap">${esc(v)}</td></tr>`).join('')}</table></div>
+   ${pU.length?`<h2>Parts used</h2><div class="scroll"><table><tr><th>Part no.</th><th>Description</th><th>Qty</th><th>Source</th></tr>${pU.map(p=>`<tr><td>${esc(p.part_no||'')}</td><td>${esc(p.description)}</td><td>${p.qty}</td><td>${esc(psl(p))}</td></tr>`).join('')}</table></div>`:''}
+   ${pQ.length?`<h2>Spare parts requested</h2>${isTeam()&&r.status==='submitted'?`<p class="mu sm" style="margin:0 0 8px">${pm&&pm.sent_at?'Sent to '+esc(pm.sent_to||'sales')+' on '+fmtD(pm.sent_at)+', '+fmtT(pm.sent_at)+(pm.request_id?' · <a href="#requests">open in Requests</a>':''):'Not sent to the sales team yet. Use the e-mail button above to send it.'}</p>`:''}<div class="scroll"><table><tr><th>Part no.</th><th>Description</th><th>Qty</th><th>Type</th><th>Note</th></tr>${pQ.map(p=>`<tr><td>${esc(p.part_no||'')}</td><td>${esc(p.description)}</td><td>${p.qty}</td><td>${esc(psl(p))}</td><td>${esc(p.note||'')}</td></tr>`).join('')}</table></div>`:''}
+   ${vph.length?`<h2>Photos (${vph.length})</h2><div class="phg" id="vph"></div>`:''}`;
+  (async()=>{for(const p of vph){const u=await signed('machine-photos',p.storage_path,600);if(u&&$('#vph'))$('#vph').insertAdjacentHTML('beforeend',phRO(p,u,(m=>m?mName(m.model_id)+' · '+(m.serial_no||''):'')(ms.find(m=>m.id===p.machine_id))))}})();
+  if($('#pdf'))$('#pdf').onclick=async()=>{const u=await signed('machine-photos',r.pdf_path,120);u?window.open(u,'_blank','noopener'):toast('PDF not available')};
+  if($('#rml'))$('#rml').onclick=async()=>{$('#rml').disabled=true;$('#rml').textContent='Sending…';const ml=await mailReport(r.id);toast((ml.error?'Not sent: '+ml.error:'Sent to '+ml.sent_to.join(', '))+partsMsg(ml));route()}}
+
+/* ---------- report PDF ---------- */
+let pdfLibs;const loadJs=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+const pt=s=>String(s??'').replace(/[′’‘]/g,"'").replace(/[″“”]/g,'"').replace(/[^\x00-\xFF–—•…]/g,'');
+async function reportPdf(r,ms,sig,photos){pdfLibs=pdfLibs||Promise.all([loadJs('../lib/jspdf.umd.min.js')]).then(()=>loadJs('../lib/jspdf.plugin.autotable.min.js'));await pdfLibs;
+  const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'pt',format:'letter'}),W=612,INK=[26,27,31],RED=[227,31,38],GR=[107,110,118];const mm=id=>ms.find(m=>m.id===id);
+  let logo=null;try{const lb=await (await fetch('../icons/logo-light.png')).blob();logo=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(lb)})}catch(e){}
+  const head=()=>{doc.setFillColor(...INK);doc.rect(0,0,W,96,'F');
+    doc.setFillColor(47,125,225);doc.rect(W-26,26,26,1.6,'F');doc.setFillColor(...RED);doc.rect(W-26,31,26,1.6,'F');
+    if(logo)doc.addImage(logo,'PNG',W-48-112,14,112,43.5);else{doc.setFont('helvetica','bold');doc.setFontSize(16);doc.setTextColor(255);doc.text('OZ MACHINE USA',W-48,40,{align:'right'})}
+    doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(242,55,62);doc.text('SERVICE REPORT',36,26,{charSpace:2.2});
+    doc.setFontSize(20);doc.setTextColor(255);doc.text(SR(r.report_no),36,49);const nw=doc.getTextWidth(SR(r.report_no));doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(185,188,196);doc.text(pt(fmtD(r.visit_date)),36+nw+10,49);
+    doc.setFillColor(...RED);doc.rect(36,57,42,3,'F');
+    doc.setFontSize(8.2);doc.setTextColor(212,214,220);doc.text('Oz Machine USA  ·  2690 West 3rd Court, Hialeah, FL 33010  ·  +1 833-390-0060  ·  support@ozmachineusa.com  ·  ozmachineusa.com',36,82)};
+  head();const T=(o)=>doc.autoTable(Object.assign({margin:{left:36,right:36,top:110,bottom:56},styles:{font:'helvetica',fontSize:9,cellPadding:4,textColor:INK,lineColor:[220,221,225],lineWidth:.5},headStyles:{fillColor:INK,textColor:255}},o));
+  T({startY:110,theme:'plain',body:[['Customer',pt(r.companies?.name),'Visit type',pt(VTN(r.visit_type))],['Contact on site',pt([r.customer_contact,r.customer_phone].filter(Boolean).join(' · ')),'Date',pt(fmtD(r.visit_date)+(r.scheduled_time?' · scheduled '+r.scheduled_time.slice(0,5):''))],['Technician',pt(me.full_name||user.email)+(r.other_techs?', '+pt(r.other_techs):''),'Time on site',pt(fmtT(r.arrived_at)+' – '+fmtT(r.left_at))],['Warranty',r.warranty?'Yes':'No','Billable',r.billable?'Yes':'No']].concat(r.revised_at?[['Revised',pt(fmtD(r.revised_at)+', '+fmtT(r.revised_at)+' (corrected after signature)'),'','']]:[]),columnStyles:{0:{textColor:GR,cellWidth:90},2:{textColor:GR,cellWidth:80}}});
+  T({startY:doc.lastAutoTable.finalY+10,head:[['Machine','Serial no.','Checklist','Readings / notes']],body:r.service_report_machines.map(x=>{const m=mm(x.machine_id)||{};const ck=x.checklist||[];const rd=x.readings||{};return[pt(mName(m.model_id)),pt(m.serial_no||''),ck.length?pt(ck.filter(c=>c.head||c.res!==''||'ok' in c).map(c=>c.head?'— '+c.head.toUpperCase()+' —':('res' in c)?(c.res==='Attention'?'!! ':'')+c.item+': '+c.res+(c.note?' – '+c.note:''):(c.ok?'[x] ':'[ ] ')+c.item+(c.note?' – '+c.note:'')).join('\n')):'—',pt([rd.air_psi?'Air '+rd.air_psi+' psi':'',rd.voltage?'Voltage '+rd.voltage:'',x.notes||''].filter(Boolean).join('\n'))]}),columnStyles:{0:{cellWidth:90,fontStyle:'bold'},1:{cellWidth:70},2:{cellWidth:230,fontSize:8}}});
+  const txt=[['Reported problem',r.reported_problem],['Work done',r.work_done],['Cause',r.cause],['Open items / next steps',r.open_items],['Recommendations',r.recommendations],['Training given',r.training_given]].filter(x=>x[1]);
+  if(txt.length)T({startY:doc.lastAutoTable.finalY+10,body:txt.map(([k,v])=>[k,pt(v)]),columnStyles:{0:{cellWidth:120,textColor:GR}}});
+  const pU=r.service_report_parts.filter(p=>!isPReq(p)),pQ=r.service_report_parts.filter(isPReq);
+  if(pU.length)T({startY:doc.lastAutoTable.finalY+10,head:[['Parts used: part no.','Description','Qty','Source']],body:pU.map(p=>[pt(p.part_no||''),pt(p.description),p.qty,pt(psl(p))]),columnStyles:{2:{halign:'right',cellWidth:40}}});
+  if(pQ.length)T({startY:doc.lastAutoTable.finalY+10,head:[['Spare parts requested: part no.','Description','Qty','Type / note']],body:pQ.map(p=>[pt(p.part_no||''),pt(p.description),p.qty,pt(psl(p)+(p.note?' – '+p.note:''))]),columnStyles:{2:{halign:'right',cellWidth:40}}});
+  let y=doc.lastAutoTable.finalY+20;if(y>620){doc.addPage();head();y=86}
+  doc.setFontSize(8);doc.setTextColor(...GR);doc.text('CUSTOMER SIGNATURE',36,y);doc.text('TECHNICIAN SIGNATURE',320,y);doc.addImage(sig.customer,'PNG',36,y+6,220,90);if(sig.tech)doc.addImage(sig.tech,'PNG',320,y+6,220,90);
+  doc.setDrawColor(...GR);doc.line(36,y+98,256,y+98);doc.line(320,y+98,540,y+98);doc.setFontSize(9);doc.setTextColor(...INK);doc.text(pt(r.customer_signer||''),36,y+110);doc.text(pt(me.full_name||user.email),320,y+110);
+  doc.setFontSize(7.6);doc.setTextColor(...GR);doc.text(pt('Signed '+new Date().toLocaleString('en-US')),36,y+122);
+  // photos (up to 8)
+  const ph=photos.slice(0,8);if(ph.length){doc.addPage();head();doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(...INK);doc.text('Photos',36,118);let i=0;
+    for(const p of ph){const u=await signed('machine-photos',p.storage_path,120);if(!u)continue;try{const b=await (await fetch(u)).blob();const d=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(b)});const col=i%2,row=Math.floor(i/2),x=36+col*276,y=130+row*156,ip=doc.getImageProperties(d),k=Math.min(264/ip.width,132/ip.height),w=ip.width*k,h=ip.height*k;doc.setFillColor(244,245,247);doc.rect(x,y,264,132,'F');doc.addImage(d,'JPEG',x+(264-w)/2,y+(132-h)/2,w,h,undefined,'FAST');const mm=ms.find(m=>m.id===p.machine_id),cap=pt([PHT[p.tag],p.caption,mm?mName(mm.model_id):''].filter(Boolean).join(' · '));if(cap){doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(...GR);doc.text(doc.splitTextToSize(cap,264)[0],x,y+143)}i++}catch(e){}}}
+  const n=doc.getNumberOfPages();for(let k=1;k<=n;k++){doc.setPage(k);doc.setDrawColor(220,221,225);doc.line(36,758,576,758);doc.setFont('helvetica','normal');doc.setFontSize(7.6);doc.setTextColor(...GR);doc.text('Oz Machine USA · support@ozmachineusa.com · +1 833-390-0060 · ozmachineusa.com',36,770);doc.text('Page '+k+' of '+n,576,770,{align:'right'})}
+  return doc.output('blob')}
+
+/* ---------- staff: documents, users ---------- */
+const DK=['user_manual','operator_manual','pneumatic_diagram','electrical_diagram','spare_parts_list','datasheet','maintenance','software','certificate','other'];
+const openDoc=async d=>{if(!d)return;const w=window.open('about:blank','_blank');const u=await signed('documents',d.storage_path,300);if(!u){if(w)w.close();toast('Download not available');return}sb.from('document_downloads').insert({document_id:d.id}).then(()=>{});if(w)w.location.href=u;else location.href=u};
+const DKN={user_manual:'User manual',operator_manual:'Operator manual',spare_parts_list:'Spare-parts list',datasheet:'Datasheet',pneumatic_diagram:'Pneumatic / hydraulic schematic',electrical_diagram:'Electrical diagram',maintenance:'Maintenance',software:'Software',certificate:'Certificate',other:'Other'};
+/* customer: manuals and spare-parts lists for the machines the company owns */
+const SCHK=['pneumatic_diagram','electrical_diagram'],isSch=d=>SCHK.includes(d.kind),LNG={en:'EN',es:'ES',fr:'FR','en-es':'EN + ES'},lng=d=>LNG[d.lang]||String(d.lang||'').toUpperCase(),dkSort=(a,b)=>(DK.indexOf(a.kind)-DK.indexOf(b.kind))||String(a.title).localeCompare(String(b.title),undefined,{numeric:true});
+async function libraryPage(){
+  if(!me.company_id){app.innerHTML='<div class="rule"></div><h1>Manuals and spare parts</h1><div class="empty">Your account is not linked to a company yet. Please contact <a href="mailto:support@ozmachineusa.com">support@ozmachineusa.com</a>.</div>';return}
+  const [ms,ds]=await Promise.all([q(sb.from('machines').select('id,model_id,serial_no').eq('company_id',me.company_id).order('model_id'),'Machines'),q(sb.from('documents').select('*').order('kind').order('title'),'Documents')]);
+  const G={};ms.forEach(m=>(G[m.model_id]=G[m.model_id]||[]).push(m));
+  const forModel=(mid,list)=>ds.filter(d=>d.machine_id?list.some(m=>m.id===d.machine_id):(d.model_id===mid&&d.is_current&&list.some(m=>inRange(m.serial_no,d.serial_from,d.serial_to))));
+  const drow=d=>`<li><button type="button" class="dl" data-doc="${d.id}"><span class="dt">${esc(d.title)}</span><span class="dm">${esc(DKN[d.kind]||lab(d.kind))} · ${esc(lng(d))}${d.version?' · '+esc(d.version):''} · PDF</span></button></li>`;
+  const card=([mid,list])=>{const D=forModel(mid,list).sort(dkSort),sch=D.filter(isSch),man=D.filter(d=>d.kind!=='spare_parts_list'&&!isSch(d)),par=D.filter(d=>d.kind==='spare_parts_list'),m0=list[0];
+    const sgrp=k=>{const a=sch.filter(d=>d.kind===k);return`<optgroup label="${k==='pneumatic_diagram'?'Pneumatic / hydraulic':'Electrical'}">${a.length?a.map(d=>`<option value="${d.id}">${esc(String(d.title).startsWith(mName(mid)+' – ')?String(d.title).slice(mName(mid).length+3):d.title)} (${esc(lng(d))})</option>`).join(''):'<option disabled>Not available here yet</option>'}</optgroup>`};
+    const schB=`<div><h3>Schematics</h3>${sch.length?`<div class="schs"><select data-sch aria-label="Schematics for ${esc(mName(mid))}">${sch.length>1?'<option value="">Choose a schematic…</option>':''}${SCHK.map(sgrp).join('')}</select><button type="button" class="btn sm" data-schgo ${sch.length>1?'disabled':''}>Download</button></div><p class="mu sm">Pneumatic and electrical schematics as separate files. They are also in the appendix of the user manual.</p>`:'<p class="mu sm">Pneumatic and electrical schematics are not available here yet. Ask us and we will send them.</p>'}${SCHK.every(k=>sch.some(d=>d.kind===k))?'':`<a class="btn ghost sm" href="#newreq-schematic-${m0.id}">Ask for a schematic</a>`}</div>`;
+    return`<section class="card lib" data-s="${esc((mName(mid)+' '+D.map(d=>d.title).join(' ')).toLowerCase())}"><div class="libh"><img src="${mImg(mid)}" alt="" onerror="this.remove()"><div><h2 style="margin:0"><a href="#machine-${m0.id}" style="color:inherit;text-decoration:none">${esc(mName(mid))}</a></h2><div class="mu sm">${list.length>1?list.length+' machines · ':''}Serial ${list.map(m=>esc(m.serial_no||'not recorded')).join(', ')}</div></div></div>
+     <div class="two" style="align-items:start;gap:14px 24px"><div><h3>Manuals and documents</h3>${man.length?`<ul class="dls">${man.map(drow).join('')}</ul>`:`<p class="mu sm">Not available here yet. Ask us and we will send it.</p><a class="btn ghost sm" href="#newreq-manual-${m0.id}">Ask for the manual</a>`}</div>
+      ${schB}
+      <div><h3>Spare parts</h3>${par.length?`<ul class="dls">${par.map(drow).join('')}</ul>`:'<p class="mu sm">The parts list is not available here yet. Send us a photo of the part and we will identify it.</p>'}<a class="btn sm" href="#newreq-parts-${m0.id}">Request spare parts</a></div></div></section>`};
+  const E=Object.entries(G).sort((a,b)=>mName(a[0]).localeCompare(mName(b[0]),undefined,{numeric:true}));
+  app.innerHTML=`<div class="rule"></div><h1>Manuals and spare parts</h1><p class="lede">User manuals, pneumatic and electrical schematics, spare-parts lists and other documents for the machines registered to your company. Find the part number in the list, then send a parts request.</p>${E.length>3?'<input type="search" id="lq" placeholder="Search model or document" aria-label="Search model or document" style="max-width:420px;margin-bottom:12px">':''}${E.length?E.map(card).join(''):'<div class="empty">No machines are registered to your company yet. <a href="#home">Add your machine</a> to see its manuals and parts lists.</div>'}`;
+  app.querySelectorAll('[data-doc]').forEach(b=>b.onclick=()=>openDoc(ds.find(x=>x.id===b.dataset.doc)));
+  app.querySelectorAll('[data-sch]').forEach(sel=>{const b=sel.parentElement.querySelector('[data-schgo]');sel.onchange=()=>b.disabled=!sel.value;b.onclick=()=>{const d=ds.find(x=>x.id===sel.value);if(d)openDoc(d)}});
+  const lq=$('#lq');if(lq)lq.oninput=()=>{const v=lq.value.trim().toLowerCase();app.querySelectorAll('.lib').forEach(x=>x.hidden=!!v&&!x.dataset.s.includes(v))}}
+/* team: the archive. Office uploads, admin deletes, everyone on the team can open the files */
+const nz=x=>String(x).toUpperCase().replace(/[^A-Z0-9]/g,'');
+function guessDoc(name){const base=name.replace(/\.pdf$/i,''),tk=base.toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean),l=' '+base.toLowerCase().replace(/[_\-.]+/g,' ')+' ';
+  const MS=[...MODELS].sort((a,b)=>nz(b.n).length-nz(a.n).length);
+  const seq=m=>{const t=m.n.toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean);for(let i=0;i+t.length<=tk.length;i++)if(t.every((x,j)=>tk[i+j]===x))return true;return false};
+  const AL={METEORII420:'METEOR_420',METEORII500:'METEOR_500',METEORI600:'METEOR_600',LEPUSIIL:'LEPUS_II',GARNETMINIDIGITALSTOP:'GARNET_Mini_DS',GARNETMINICOMETPLUS:'GARNET_Mini_CP',LEOPLUS:'LEOplus',K3000:'K_3000'},nb=nz(base),ak=Object.keys(AL).sort((a,b)=>b.length-a.length).find(k=>nb.includes(k));
+  const m=(ak&&MB[AL[ak]])||MS.find(seq)||MS.find(m=>nz(m.n).length>=5&&nb.includes(nz(m.n)))||(f0=>f0.length===1?f0[0]:null)(MODELS.filter(x=>x.n.toUpperCase().split(/[^A-Z0-9]+/)[0]===tk[0]))||(tk[0]==='GARNET'&&MB.GARNET_8000)||null;
+  const pn=/pneumat|pn[oö]mat|hydraul|hidrolik/.test(l),el=/electr|elektrik|wiring|schem|[sş]ema/.test(l);
+  const kind=/part|spare|yedek|par[cç]a/.test(l)?'spare_parts_list':pn?'pneumatic_diagram':el?'electrical_diagram':/mainten|bak[ıi]m/.test(l)?'maintenance':/data ?sheet|technical sheet|f[oö]y/.test(l)?'datasheet':/certif|sertifika| ce /.test(l)?'certificate':/software|yaz[ıi]l[ıi]m/.test(l)?'software':/ operator | operat[oö]r /.test(l)?'operator_manual':'user_manual';
+  const lang=/ en es | es en |bilingual|biling[uü]e/.test(l)?'en-es':/ (es|esp|spanish|espa[nñ]ol) /.test(l)?'es':/ (fr|french|fran[cç]ais) /.test(l)?'fr':kind==='pneumatic_diagram'?'en-es':'en';
+  /* schematics come one file per model variant (LEPUS_II_L, SPACER_I, LEPUS_XL): keep the variant in the title */
+  const part=base.replace(/[\s_\-]*(pneumat|pn[oö]mat|hydraul|hidrolik|electr|elektrik|wiring|schem|[sş]ema).*$/i,'').replace(/[_\-]+/g,' ').trim(),label=isSch({kind})&&m&&nz(part).startsWith(nz(m.n))&&nz(part).length>nz(m.n).length?part:'',kn=kind==='pneumatic_diagram'?(/hydraul|hidrolik/.test(l)?'Hydraulic schematic':'Pneumatic schematic'):kind==='software'?'Software manual':'';
+  const si=tk.findIndex(x=>/^(SERIES|SERIE|SERISI)$/.test(x)),fam=si>0?tk[si-1]:'',SX={ALCOR:['ALCOR_IV','ALCOR_V'],GARNET:['GARNET_Mini','GARNET_Mini_DS','GARNET_Mini_CP']},fm=fam?MODELS.filter(x=>{const t0=x.n.toUpperCase().split(/[^A-Z0-9]+/)[0];return t0===fam||(t0.startsWith(fam)&&/^(\d+|PLUS)$/.test(t0.slice(fam.length)))}).map(x=>x.id).filter(id=>!(SX[fam]||[]).includes(id)):[];
+  const one=m?(m.id==='GARNET_Mini'&&(kind==='user_manual'||kind==='operator_manual')?['GARNET_Mini','GARNET_Mini_DS','GARNET_Mini_CP'].filter(i=>MB[i]):[m.id]):[];
+  return{model_id:m?m.id:'',models:fm.length?fm:one,kind,lang,label,kn,grp:!fm.length&&one.length>1?m.n:''}}
+async function docsPage(){const ds=await q(sb.from('documents').select('*').order('model_id').order('kind'),'Documents');
+  const has=(id,k)=>ds.some(d=>d.model_id===id&&d.is_current&&d.kind===k),oth=id=>[...new Set(ds.filter(d=>d.model_id===id&&d.is_current&&!['user_manual','operator_manual','spare_parts_list'].includes(d.kind)&&!isSch(d)).map(d=>DKN[d.kind]||lab(d.kind)))].join(', '),nS=k=>MODELS.filter(m=>has(m.id,k)).length;
+  const nM=MODELS.filter(m=>has(m.id,'user_manual')).length,nP=MODELS.filter(m=>has(m.id,'spare_parts_list')).length,yes='<span class="okm">✓</span>',no='<span class="mu">—</span>';
+  const ksel=v=>DK.map(k=>`<option value="${k}" ${k===v?'selected':''}>${DKN[k]}</option>`).join('');
+  app.innerHTML=`<div class="rule"></div><h1>Manuals and spare parts</h1><p class="lede">The archive of user manuals, spare-parts lists and other documents by model. A customer sees only the documents for the models registered to their company.</p>
+   ${isStaff()?`<div class="card" id="bu"><h2 style="margin-top:0">Upload documents</h2><p class="mu sm">Choose or drop several PDF files at once. Model, type and language are read from the file name: check each row before uploading. A series manual can be given to several models; the file is stored once. Up to 50 MB per file. A new file replaces the current one with the same model, type, language and title; the old one stays as a previous version. Pneumatic, hydraulic and electrical schematics are listed separately for the customer, so upload them as their own files even when they are also inside the manual.</p>
+     <label class="drop" id="bdrop"><input type="file" id="bfiles" accept="application/pdf,.pdf" multiple><span><b>Choose PDF files</b> or drop them here</span></label>
+     <div id="brows"></div><div class="acts" id="bact" hidden><button class="btn" id="bgo">Upload all</button><button class="btn ghost" id="bclr">Clear list</button></div><p class="mu sm" id="bmsg" aria-live="polite"></p>
+     <details style="margin-top:8px"><summary class="mu sm" style="cursor:pointer">Upload one document for a serial-number range</summary>
+     <form id="df" style="margin-top:10px"><div class="two"><label>Model<select name="model_id" required><option value="">Choose…</option>${MODELS.map(x=>`<option value="${x.id}">${esc(x.n)}</option>`).join('')}</select></label><label>Type<select name="kind">${ksel('user_manual')}</select></label>
+      <label>Title<input name="title" required placeholder="GEMINI V R – User manual"></label><label>Language<select name="lang"><option value="en">English</option><option value="es">Spanish</option><option value="fr">French</option><option value="en-es">English + Spanish</option></select></label>
+      <label>Version<input name="version" placeholder="Rev. 3 – 2026"></label><label>Valid from serial (optional)<input name="serial_from"></label><label>Valid to serial (optional)<input name="serial_to"></label><label>PDF file<input type="file" id="dfile" accept="application/pdf" required></label></div>
+      <div class="acts"><button class="btn ghost">Upload</button></div><p class="mu sm" id="dm"></p></form></details></div>`:''}
+   <h2>Coverage by model</h2><p class="mu">User manuals: <b>${nM}</b> of ${MODELS.length} models · Operator manuals: <b>${nS('operator_manual')}</b> models · Spare-parts lists: <b>${nP}</b> of ${MODELS.length} models · Pneumatic / hydraulic schematics: <b>${nS('pneumatic_diagram')}</b> models · Electrical diagrams: <b>${nS('electrical_diagram')}</b> models</p>
+   <div class="acts" style="margin:8px 0" id="cvf"><button class="btn sm" data-f="all">All models</button><button class="btn ghost sm" data-f="m">Missing manual (${MODELS.length-nM})</button><button class="btn ghost sm" data-f="p">Missing parts list (${MODELS.length-nP})</button></div>
+   <div class="scroll" style="max-height:420px;overflow:auto"><table id="cvt"><tr><th>Model</th><th>Category</th><th>User manual</th><th>Operator manual</th><th>Pneumatic</th><th>Electrical</th><th>Parts list</th><th>Other documents</th></tr>${MODELS.map(m=>{const a=has(m.id,'user_manual'),b=has(m.id,'spare_parts_list'),o=oth(m.id);return`<tr data-m="${a?1:0}" data-p="${b?1:0}"><td><b>${esc(m.n)}</b></td><td class="mu">${esc(m.c||'')}</td><td>${a?yes:no}</td><td>${has(m.id,'operator_manual')?yes:no}</td><td>${has(m.id,'pneumatic_diagram')?yes:no}</td><td>${has(m.id,'electrical_diagram')?yes:no}</td><td>${b?yes:no}</td><td>${o?esc(o):no}</td></tr>`}).join('')}</table></div>
+   <h2>All documents (${ds.length})</h2>${ds.length?`<div class="schs" style="max-width:720px;margin-bottom:10px"><input type="search" id="dq" placeholder="Search model or title" aria-label="Search documents" style="flex:1;margin:0"><select id="dkq" aria-label="Document type" style="flex:1">${`<option value="">All types</option>`+DK.filter(k=>ds.some(d=>d.kind===k)).map(k=>`<option value="${k}">${DKN[k]} (${ds.filter(d=>d.kind===k).length})</option>`).join('')}</select></div><div class="scroll"><table id="dtb"><tr><th>Model</th><th>Title</th><th>Type</th><th>Lang</th><th>Version</th><th>Current</th><th></th></tr>${ds.map(d=>`<tr data-k="${d.kind}" data-s="${esc((mName(d.model_id)+' '+d.title+' '+(DKN[d.kind]||'')).toLowerCase())}"><td>${esc(d.model_id?mName(d.model_id):'machine-specific')}</td><td>${esc(d.title)}</td><td>${esc(DKN[d.kind]||lab(d.kind))}</td><td>${esc(lng(d))}</td><td>${esc(d.version||'')}${d.serial_from||d.serial_to?`<div class="mu sm">serial ${esc(d.serial_from||'…')} to ${esc(d.serial_to||'…')}</div>`:''}</td><td>${isStaff()?`<input type="checkbox" data-cur="${d.id}" ${d.is_current?'checked':''} aria-label="Current version" style="width:22px;height:22px">`:(d.is_current?yes:no)}</td><td style="white-space:nowrap"><button class="btn sm" data-doc="${d.id}">Open</button>${isAdmin()?` <button class="btn ghost sm" data-del="${d.id}">Delete</button>`:''}</td></tr>`).join('')}</table></div>`:'<div class="empty">No documents uploaded yet.</div>'}`;
+  app.querySelectorAll('[data-doc]').forEach(b=>b.onclick=()=>openDoc(ds.find(x=>x.id===b.dataset.doc)));
+  app.querySelectorAll('[data-cur]').forEach(c=>c.onchange=async()=>{await q(sb.from('documents').update({is_current:c.checked}).eq('id',c.dataset.cur),'Document');toast('Saved')});
+  app.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>twice(b,async()=>{const d=ds.find(x=>x.id===b.dataset.del);await q(sb.from('documents').delete().eq('id',d.id),'Delete');if(!ds.some(x=>x.id!==d.id&&x.storage_path===d.storage_path))await sb.storage.from('documents').remove([d.storage_path]);toast('Deleted');route()}));
+  $('#cvf').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('#cvf').querySelectorAll('button').forEach(x=>x.classList.toggle('ghost',x!==b));const f=b.dataset.f;$('#cvt').querySelectorAll('tr[data-m]').forEach(r=>r.hidden=f==='m'?r.dataset.m==='1':f==='p'?r.dataset.p==='1':false)});
+  const dq=$('#dq'),dkq=$('#dkq');if(dq)dq.oninput=dkq.onchange=()=>{const v=dq.value.trim().toLowerCase(),k=dkq.value;$('#dtb').querySelectorAll('tr[data-s]').forEach(r=>r.hidden=(!!v&&!r.dataset.s.includes(v))||(!!k&&r.dataset.k!==k))};
+  if(!isStaff())return;
+  /* bulk upload */
+  let Q=[];const MAXB=50*1024*1024,fam1=ids=>{const f=ids.map(i=>mName(i).split(/[\s\-]+/)[0].replace(/\d+$/,'')).filter(Boolean),b=f.reduce((a,x)=>x.length<a.length?x:a,f[0]||'');return b&&f.length===ids.length&&f.every(x=>x.toUpperCase().startsWith(b.toUpperCase()))?b:''},ttl=r=>!r.models.length?'':(r.models.length===1?(r.label&&r.models[0]===r.model_id&&isSch(r)?r.label:mName(r.models[0])):r.grp&&r.models.every(i=>mName(i).startsWith(r.grp))?r.grp:fam1(r.models)?fam1(r.models)+' series':r.models.map(mName).join(' / '))+' – '+(r.kn&&(r.kind===r.kind0)?r.kn:DKN[r.kind]);
+  const draw=()=>{$('#bact').hidden=!Q.length;$('#brows').innerHTML=Q.length?`<div class="scroll"><table class="bt"><tr><th>File</th><th>Model</th><th>Type</th><th>Lang</th><th>Title</th><th>Version</th><th></th></tr>${Q.map((r,i)=>`<tr data-i="${i}" class="${r.st==='done'?'bdone':''}"><td><b>${esc(r.f.name)}</b><div class="mu sm">${(r.f.size/1048576).toFixed(1)} MB${r.f.size>MAXB?' · <span class="bad">over 50 MB</span>':''}${r.msg?' · '+r.msg:''}</div></td>
+      <td><div class="mchips">${r.models.map(id=>`<span class="mchip">${esc(mName(id))}${r.st==='done'?'':`<button type="button" data-mx="${id}" aria-label="Remove ${esc(mName(id))}">×</button>`}</span>`).join('')}</div>${r.st==='done'?'':`<select data-add class="${r.models.length?'':'need'}" aria-label="Add model"><option value="">${r.models.length?'+ Add another model…':'Choose model…'}</option>${MODELS.filter(x=>!r.models.includes(x.id)).map(x=>`<option value="${x.id}">${esc(x.n)}</option>`).join('')}</select>`}</td><td><select data-k="kind" aria-label="Type">${ksel(r.kind)}</select></td>
+      <td><select data-k="lang" aria-label="Language">${['en','es','fr','en-es'].map(x=>`<option ${x===r.lang?'selected':''}>${x}</option>`).join('')}</select></td><td><input data-k="title" value="${esc(r.title)}" aria-label="Title"></td><td><input data-k="version" value="${esc(r.version)}" placeholder="Rev. / year" aria-label="Version" style="min-width:90px"></td>
+      <td>${r.st==='done'?yes:`<button type="button" class="btn ghost sm" data-rm="${i}" aria-label="Remove ${esc(r.f.name)}">×</button>`}</td></tr>`).join('')}</table></div>`:'';
+    $('#brows').querySelectorAll('[data-k]').forEach(el=>el.onchange=()=>{const r=Q[+el.closest('tr').dataset.i],k=el.dataset.k;r[k]=el.value;if(k==='title')r.auto=false;else if(r.auto&&k==='kind'){r.title=ttl(r);draw()}});
+    const chg=(r)=>{if(r.auto)r.title=ttl(r);draw();note()};
+    $('#brows').querySelectorAll('[data-add]').forEach(el=>el.onchange=()=>{const r=Q[+el.closest('tr').dataset.i];if(el.value){r.models.push(el.value);chg(r)}});
+    $('#brows').querySelectorAll('[data-mx]').forEach(b=>b.onclick=()=>{const r=Q[+b.closest('tr').dataset.i];r.models=r.models.filter(x=>x!==b.dataset.mx);chg(r)});
+    $('#brows').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{Q.splice(+b.dataset.rm,1);draw()})};
+  const add=fl=>{[...fl].filter(f=>/\.pdf$/i.test(f.name)||f.type==='application/pdf').forEach(f=>{if(Q.some(r=>r.f.name===f.name&&r.f.size===f.size))return;const g=guessDoc(f.name),r={f,...g,kind0:g.kind,version:'',auto:true,st:'',msg:''};r.title=ttl(r);Q.push(r)});draw();note()};
+  const note=()=>{const n=Q.filter(r=>!r.models.length&&r.st!=='done').length;$('#bmsg').textContent=Q.length?`${Q.length} file${Q.length>1?'s':''} in the list${n?` · choose the model for ${n} file${n>1?'s':''}`:''}`:''};
+  $('#bfiles').onchange=e=>{add(e.target.files);e.target.value=''};
+  const dz=$('#bdrop');['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('over')}));['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('over')}));dz.addEventListener('drop',e=>add(e.dataTransfer.files));
+  $('#bclr').onclick=()=>{Q=[];draw();$('#bmsg').textContent=''};
+  $('#bgo').onclick=async()=>{const todo=Q.filter(r=>r.st!=='done');if(todo.some(r=>!r.models.length||!r.title.trim())){toast('Choose the model and title for every file');return}if(todo.some(r=>r.f.size>MAXB)){toast('Remove or shrink the files over 50 MB first');return}
+    const btn=$('#bgo');btn.disabled=true;let ok=0,bad=0;
+    for(let i=0;i<todo.length;i++){const r=todo[i];$('#bmsg').textContent=`Uploading ${i+1} of ${todo.length}: ${r.f.name}`;
+      try{const path=`${r.models.length>1?(fam1(r.models)||'shared')+'_series':r.models[0]}/${Date.now()}-${r.f.name.replace(/[^\w.\-]+/g,'_')}`;const {error}=await sb.storage.from('documents').upload(path,r.f,{contentType:'application/pdf'});if(error)throw error;
+        const tl=r.title.trim().toLowerCase(),old=ds.filter(d=>r.models.includes(d.model_id)&&d.kind===r.kind&&d.lang===r.lang&&d.is_current&&!d.machine_id&&!d.serial_from&&!d.serial_to&&String(d.title).trim().toLowerCase()===tl).map(d=>d.id);
+        const {error:e2}=await sb.from('documents').insert(r.models.map(id=>({model_id:id,kind:r.kind,title:r.title.trim(),lang:r.lang,version:r.version.trim()||null,storage_path:path})));if(e2){await sb.storage.from('documents').remove([path]);throw e2}
+        if(old.length)await sb.from('documents').update({is_current:false}).in('id',old);r.st='done';r.msg='uploaded';ok++}catch(x){r.st='err';r.msg='<span class="bad">'+esc(x.message||String(x))+'</span>';bad++}
+      draw()}
+    btn.disabled=false;$('#bmsg').textContent=`${ok} uploaded${bad?`, ${bad} failed (see the rows)`:''}.`;if(ok&&!bad){toast(ok+' document'+(ok>1?'s':'')+' uploaded');route()}};
+  $('#df').onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));for(const k in d)if(d[k]==='')d[k]=null;const f=$('#dfile').files[0];if(!f)return;
+    $('#dm').textContent='Uploading…';const path=`${d.model_id}/${Date.now()}-${f.name.replace(/[^\w.\-]+/g,'_')}`;const {error}=await sb.storage.from('documents').upload(path,f,{contentType:'application/pdf'});if(error){fail(error,'Upload');$('#dm').textContent='';return}
+    d.storage_path=path;await q(sb.from('documents').insert(d),'Document');toast('Uploaded');route()}}
+async function inviteForm(box,o){o=o||{};const r=o.req||{};
+  const cs=o.company_id?[]:await q(sb.from('companies').select('id,name').order('name'),'Customers');
+  const guess=r.company_name?cs.find(c=>c.name.trim().toLowerCase()===r.company_name.trim().toLowerCase()):null;
+  box.innerHTML=`<form class="card" id="ivf" style="margin-top:10px"><h3 style="margin-top:0">${r.id?'Approve & invite':'Invite user'}</h3>
+   <div class="two"><label>Name<input name="full_name" value="${esc(r.full_name||'')}" required></label><label>E-mail<input name="email" type="email" value="${esc(r.email||'')}" required></label>
+   <label>Phone<input name="phone" value="${esc(r.phone||'')}"></label>
+   ${o.company_id||!isAdmin()?'':`<label>Role<select name="role"><option value="customer">Customer</option><option value="tech">Tech (service)</option><option value="staff">Staff (office / sales / warehouse)</option><option value="admin">Admin</option></select></label>`}</div>
+   ${o.company_id?'':`<label id="ivc">Customer company<select name="company_id"><option value="">Choose…</option>${r.company_name&&!guess?`<option value="__new" selected>+ New customer: ${esc(r.company_name)}</option>`:''}${cs.map(c=>`<option value="${c.id}" ${guess&&guess.id===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>`}
+   <div class="acts"><button class="btn">Send invitation</button><button type="button" class="btn ghost" id="ivx">Cancel</button></div><p class="mu sm" id="ivm"></p></form>`;
+  $('#ivx').onclick=()=>box.innerHTML='';
+  const rs=box.querySelector('[name=role]');if(rs)rs.onchange=()=>{$('#ivc').style.display=rs.value==='customer'?'':'none'};
+  $('#ivf').onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector('button');if(btn.disabled)return;btn.disabled=true;btn.textContent='Sending…';
+    const f=Object.fromEntries(new FormData(e.target));const body={email:f.email.trim(),full_name:f.full_name.trim(),phone:f.phone.trim()||null,role:f.role||'customer',company_id:o.company_id||f.company_id||null,request_id:r.id||null};
+    const back=()=>{btn.disabled=false;btn.textContent='Send invitation'};
+    if(body.role!=='customer'&&!o.company_id)body.company_id=null;
+    if(body.company_id==='__new'){const c=await q(sb.from('companies').insert({name:r.company_name.trim()}).select('id').single(),'New customer');body.company_id=c.id}
+    if(body.role==='customer'&&!body.company_id){$('#ivm').textContent='Choose the customer company.';back();return}
+    const {data,error}=await sb.functions.invoke('invite-user',{body});
+    if(error){let m=error.message;try{m=(await error.context.json()).error}catch(x){}$('#ivm').textContent='Not sent: '+m;back();return}
+    toast(data.existing?'Account already existed; now linked':'Invitation sent to '+body.email);box.innerHTML='';o.done?o.done():route()}}
+function accountPage(){const n=minPw();app.innerHTML=`<div class="rule"></div><h1>My account</h1><p class="lede">${esc(me.full_name||'')} · ${esc(user.email)}${me.companies?.name?' · '+esc(me.companies.name):''} · ${esc(RN(me.role))}</p>
+  <form class="card" id="pwf" style="max-width:480px"><h3 style="margin-top:0">Change password</h3><p class="mu sm" style="margin-top:0">At least ${n} characters. You stay signed in on this device; other devices ask for the new password the next time they sign in.</p>
+   <input type="email" name="email" value="${esc(user.email)}" readonly autocomplete="username" hidden>
+   <label>New password<span class="pwrap"><input id="np1" type="password" minlength="${n}" required autocomplete="new-password"><button type="button" class="pwt" data-pw="np1" aria-label="Show password">Show</button></span></label><label>Repeat password<input id="np2" type="password" minlength="${n}" required autocomplete="new-password"></label>
+   <div class="acts"><button class="btn">Save password</button></div><p class="mu sm" id="pwm" aria-live="polite"></p></form>
+  <div class="card" style="max-width:480px;margin-top:14px"><h3 style="margin-top:0">This device</h3><p class="mu sm" style="margin-top:0">You stay signed in here until you sign out. On a shared computer, sign out when you finish.</p><div class="acts"><button class="btn ghost" id="aout">Sign out</button></div></div>`;
+  pwToggle();$('#aout').onclick=()=>$('#out').click();
+  $('#pwf').onsubmit=async e=>{e.preventDefault();const a=$('#np1').value,b=$('#np2').value;if(a!==b){$('#pwm').textContent='The two passwords are not the same.';return}
+    const btn=e.target.querySelector('button.btn');btn.disabled=true;const {data,error}=await sb.auth.updateUser({password:a,data:{pw_set:true}});btn.disabled=false;
+    if(error){$('#pwm').textContent='Not saved: '+error.message;return}user=data.user;e.target.reset();$('#pwm').textContent='Saved. Use it the next time you sign in.';toast('Password saved')}}
+async function usersPage(){const [us0,cs]=await Promise.all([q(sb.from('profiles').select('*').order('created_at',{ascending:false}),'Users'),q(sb.from('companies').select('id,name').order('name'),'Customers')]);
+  const us=us0.filter(u=>!u.disabled_at).concat(us0.filter(u=>u.disabled_at)),nOff=us0.filter(u=>u.disabled_at).length;
+  app.innerHTML=`<div class="rule"></div><h1>Users</h1><p class="lede">Invite people here; the invitation e-mail comes from Oz Machine USA. Change a person's company or role in the table. "Remove" takes the person's access away at once: an account that was never used is deleted, an account with service reports, visits or requests is kept in the records and can be restored. A person who has not signed in yet shows "Invited …, not signed in yet": "Resend invitation" sends a fresh link (each link is valid for 24 hours). Under "Guide", EN or TR e-mails the person the portal guide for their role (PDF) in that language; new users get the English guide automatically when they set their password.</p><div class="acts"><button class="btn" id="ivb">Invite user</button></div><div id="ivbox"></div>
+   <div class="scroll"><table><tr><th>Name</th><th>E-mail</th><th>Phone</th><th>Company</th><th>Role</th><th>Guide</th><th>Access</th></tr>${us.map(u=>{const off=!!u.disabled_at,dis=off?'disabled':'';return`<tr${off?' style="opacity:.6"':''}><td><input data-u="${u.id}" data-f="full_name" value="${esc(u.full_name||'')}" placeholder="Name" ${dis}></td><td class="sm">${esc(u.email||'')}</td><td><input data-u="${u.id}" data-f="phone" value="${esc(u.phone||'')}" ${dis}></td><td><select data-u="${u.id}" data-f="company_id" ${dis}><option value="">— Oz Machine USA —</option>${cs.map(c=>`<option value="${c.id}" ${c.id===u.company_id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></td><td><select data-u="${u.id}" data-f="role" ${dis}>${['customer','tech','staff','admin'].map(r=>`<option value="${r}" ${r===u.role?'selected':''}>${RN(r)}</option>`).join('')}</select></td><td style="white-space:nowrap">${off||!u.email?'':['en','tr'].map(l=>`<button type="button" class="btn ghost sm" data-ug="${l}" data-id="${u.id}" data-e="${esc(u.email)}" aria-label="E-mail the ${l==='tr'?'Turkish':'English'} guide to ${esc(u.full_name||u.email)}">${l.toUpperCase()}</button>`).join(' ')}</td><td class="sm" style="white-space:nowrap">${off?`Removed ${fmtD(u.disabled_at)}<br><button type="button" class="btn ghost sm" data-ua="restore" data-id="${u.id}" style="margin-top:4px">Restore access</button>`:u.id===me.id?'<span class="mu">You</span>':`<button type="button" class="btn ghost sm" data-ua="remove" data-id="${u.id}" data-n="${esc(u.full_name||u.email||'this user')}">Remove</button>`}</td></tr>`}).join('')}</table></div>${nOff?`<p class="mu sm">${nOff} removed ${nOff===1?'user is':'users are'} kept at the end of the list because their name is on service records.</p>`:''}`;
+  $('#ivb').onclick=()=>inviteForm($('#ivbox'));
+  app.querySelectorAll('[data-u]').forEach(el=>el.onchange=async()=>{if(el.dataset.u===me.id&&el.dataset.f==='role'&&el.value!=='admin'){toast('You cannot remove your own admin role');el.value='admin';return}await q(sb.from('profiles').update({[el.dataset.f]:el.value||null}).eq('id',el.dataset.u),'User');toast('Saved')});
+  sb.functions.invoke('resend-invite',{body:{list:true}}).then(({data})=>{(data?.pending||[]).forEach(x=>{const rb=app.querySelector('[data-ua="remove"][data-id="'+x.id+'"]');if(!rb||rb.parentElement.querySelector('[data-ri]'))return;
+      const d=document.createElement('div');d.className='mu sm';d.style.cssText='margin-bottom:4px;white-space:normal';d.textContent='Invited'+(x.invited_at?' '+fmtD(x.invited_at):'')+', not signed in yet';
+      const nb=document.createElement('button');nb.type='button';nb.className='btn ghost sm';nb.dataset.ri=x.id;nb.textContent='Resend invitation';nb.style.marginRight='6px';rb.before(d,nb);
+      nb.onclick=async()=>{nb.disabled=true;nb.textContent='Sending…';const {data:r,error}=await sb.functions.invoke('resend-invite',{body:{user_id:x.id}});nb.disabled=false;nb.textContent='Resend invitation';
+        if(error||r?.state!=='sent'){let m=error?.message||'no e-mail was sent';try{const j=await error.context.json();m=j.error||m}catch(e){}toast('Not sent: '+m);return}
+        toast('Invitation sent again to '+r.sent_to);d.textContent='Invited '+fmtD(new Date().toISOString())+', not signed in yet'}})}).catch(()=>{});
+  app.querySelectorAll('[data-ug]').forEach(b=>b.onclick=async()=>{const t=b.dataset.ug.toUpperCase();if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Send '+t+'?';b.classList.add('warnb');setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.textContent=t;b.classList.remove('warnb')}},5000);return}
+    b.disabled=true;b.textContent='Sending…';const {data,error}=await sb.functions.invoke('welcome-guide',{body:{user_id:b.dataset.id,lang:b.dataset.ug}});delete b.dataset.ok;b.classList.remove('warnb');b.disabled=false;b.textContent=t;
+    if(error||!data?.sent_to){let m=error?.message||'no e-mail was sent';try{const j=await error.context.json();m=j.error||m}catch(x){}toast('Not sent: '+String(m).replace(/^Not sent: /,''));return}
+    toast((b.dataset.ug==='tr'?'Turkish':'English')+' guide sent to '+data.sent_to)});
+  app.querySelectorAll('[data-ua]').forEach(b=>b.onclick=async()=>{const act=b.dataset.ua;if(act==='remove'&&!b.dataset.ok){b.dataset.ok=1;b.textContent='Click again to remove';b.classList.add('warnb');setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.textContent='Remove';b.classList.remove('warnb')}},5000);return}
+    b.disabled=true;b.textContent='Working…';const {data,error}=await sb.functions.invoke('manage-user',{body:{user_id:b.dataset.id,action:act}});
+    if(error){let m=error.message;try{const j=await error.context.json();m=j.error||m}catch(x){}toast('Not done: '+m);b.disabled=false;b.textContent=act==='remove'?'Remove':'Restore access';delete b.dataset.ok;return}
+    toast(act==='restore'?'Access restored':data.deleted?'User deleted':'Access removed. The account is kept because it has '+data.kept_for+'.');usersPage()})}
+
+/* ---------- start ---------- */
+if('serviceWorker' in navigator)void 0;
+(async()=>{try{MODELS=await (await fetch('../models.json')).json();MODELS.forEach(m=>MB[m.id]=m)}catch(e){}
+  await loadMe();route();
+  sb.auth.onAuthStateChange(async(ev)=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT'){await loadMe();route()}})})();
+}
+</script>
+</body>
+</html>
