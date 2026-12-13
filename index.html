@@ -292,10 +292,10 @@ const mcard=m=>`<a class="mc" href="#machine-${m.id}"><img src="${mImg(m.model_i
 async function byQr(code){const m=await q(sb.from('machines').select('id').eq('qr_code',code).maybeSingle(),'Machine');if(!m){app.innerHTML=`<div class="empty">No machine found for this QR code${isTeam()?'. Register it from the customer page.':' in your account.'}</div>`;return}location.replace('#machine-'+m.id)}
 const inRange=(s,a,b)=>!s||((!a||s>=a)&&(!b||s<=b));
 const npRows=n=>{if(!n)return'';return [['voltage','Voltage']].filter(([k])=>n[k]).map(([k,t])=>`<tr><th>${t}</th><td>${esc(n[k])}</td></tr>`).join('')};
-/* annual preventive maintenance reminder (function pm-reminders): ALCOR, GARNET, DELTA and GEMINI machines, 11 months and 2 weeks after the installation, then every year */
+/* annual preventive maintenance reminder (function pm-reminders): ALCOR, GARNET, DELTA and GEMINI machines, when 12 months in service are complete, then on every anniversary */
 const PM_SERIES=['ALCOR','GARNET','DELTA','GEMINI'],pmIn=id=>PM_SERIES.includes(String(id||'').split('_')[0].toUpperCase());
 const pmAddM=(day,n)=>{const [y,mo,d]=day.split('-').map(Number),t=mo-1+n,yy=y+Math.floor(t/12),mm=((t%12)+12)%12,last=new Date(Date.UTC(yy,mm+1,0)).getUTCDate();return new Date(Date.UTC(yy,mm,Math.min(d,last),12)).toISOString().slice(0,10)};
-const pmDue=(inst,n)=>{const d=new Date(pmAddM(inst,12*n-1)+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+14);return d.toISOString().slice(0,10)};
+const pmDue=(inst,n)=>pmAddM(inst,12*n);
 const pmNext=inst=>{const t=new Date(),today=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');for(let n=1;n<=60;n++){const d=pmDue(inst,n);if(d>=today)return{n,d}}return null};
 async function machinePage(id){
   const m=await q(sb.from('machines').select('*, companies(name)').eq('id',id).maybeSingle(),'Machine');if(!m){app.innerHTML='<div class="empty">Machine not found.</div>';return}
