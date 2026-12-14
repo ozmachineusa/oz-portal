@@ -269,7 +269,7 @@ function renderLogin(msg){$('#due').hidden=true;$('#nav').innerHTML='';$('#menu'
   const swap=toLink=>{$('#pf').hidden=toLink;$('#lf').hidden=!toLink;if(toLink){if(!$('#em').value)$('#em').value=$('#pe').value;$('#em').focus()}else $('#pe').focus()};
   $('#fl').onclick=()=>swap(true);$('#lback').onclick=()=>swap(false);
   $('#lf').onsubmit=async e=>{e.preventDefault();const em=$('#em').value.trim();if(!/^\S+@\S+\.\S+$/.test(em))return;$('#lb').disabled=true;
-    const {error}=await sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:false,emailRedirectTo:location.origin+LIVE+location.hash}});
+    const {error}=await sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname+location.hash}});
     if(error&&/not allowed|signups|not found/i.test(error.message)){let st='';try{const {data:r}=await sb.functions.invoke('resend-invite',{body:{email:em}});st=r?.state||''}catch(x){}
       $('#lb').disabled=false;if(st==='sent'||st==='recent'){$('#lm').textContent=st==='sent'?'Your invitation was still open, so we have sent it again. Check your inbox (also the spam folder); the link is valid for 24 hours.':'An e-mail with a link was sent to this address a few minutes ago. Check your inbox and the spam folder, or try again in a few minutes.';return}
       $('#lm').textContent='';reqAccess(em);return}
