@@ -115,6 +115,64 @@ table.bt td{vertical-align:top}table.bt select,table.bt input{min-width:130px;pa
 .hg .tw{overflow-x:auto;margin:12px 0}.hg table{border-collapse:collapse;width:100%}.hg th,.hg td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}.hg th{color:var(--mute);font-size:13px;letter-spacing:.06em;text-transform:uppercase}.hg td:first-child{font-weight:600;color:#fff}
 .hg .ver{color:var(--mute);font-size:14px;margin-top:34px}
 @media(max-width:560px){.hg .toc{columns:1}}
+
+/* ===== new look (live since 13 Dec 2026): A1 colours, A5 cards and buttons, A4 narrow icon menu ===== */
+:root{--bg:#0D1017;--hd:#090C12;--panel:#151A23;--panel2:#1A2130;--line:#1F2733;--line2:#2B3443;--mute:#9AA3B2}
+.rule{display:none}
+h1{font-weight:900;letter-spacing:-.01em}
+.card{border-radius:20px;padding:20px 22px}.mc{border-radius:20px}.empty{border-radius:16px}
+.btn{border-radius:99px;padding:10px 20px;font-weight:700}.btn.ghost{border-color:var(--line2);font-weight:500}.btn.sm{padding:6px 14px}
+input,select,textarea{border-radius:12px}
+.cd{border-radius:12px}.dlr{border-radius:14px}.phc{border-radius:14px}
+.acts.tabon .btn{border-radius:14px 14px 0 0;padding:9px 18px 10px}.tabbox>.card{border-radius:0 0 20px 20px}
+.bar{max-width:1240px}main{max-width:1240px}.duei{max-width:1240px}
+/* menu: icons with a small label */
+.menu nav a,.menu .more{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:56px;padding:8px 2px;border:0;border-radius:14px;background:transparent;color:var(--mute);font:500 11px/1.15 Roboto,sans-serif;letter-spacing:0;text-transform:none;text-align:center;text-decoration:none;white-space:normal;cursor:pointer}
+.menu nav a:last-child{border-right:0}
+.menu nav a.on,.menu .more.on{color:#fff;font-weight:700;background:#2A1215;border:0}.menu nav a.on svg,.menu .more.on svg{color:#FF6B70}
+@media(hover:hover){.menu nav a:hover,.menu .more:hover{color:#fff;background:var(--panel2)}.menu nav a.on:hover{background:#2A1215}}
+.menu nav a:focus-visible,.menu .more:focus-visible{color:#fff;background:var(--panel2);outline:2px solid #2F7DE1;outline-offset:-2px}
+.menu .nf{display:none}
+@media(min-width:900px){
+ body{padding-left:84px}
+ .menu{position:fixed;left:0;top:0;bottom:0;width:84px;border-top:0;border-right:1px solid var(--line);overflow-y:auto;scrollbar-width:none}
+ .menu nav{flex-direction:column;max-width:none;margin:0;padding:14px 8px;gap:4px;min-height:100%;overflow:visible}
+ .menu .mx{display:contents}.menu .more{display:none}.menu .sp{flex:1;min-height:12px}
+}
+@media(max-width:899px){
+ .menu{position:fixed;left:8px;right:8px;bottom:8px;top:auto;border:1px solid var(--line);border-radius:22px;background:var(--panel);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+ .menu nav{padding:4px;gap:2px;overflow:visible;position:relative}
+ .menu nav>a,.menu .more{flex:1 1 0}
+ .menu .sp{display:none}
+ .menu .mx{display:none;position:absolute;right:0;bottom:calc(100% + 10px);min-width:220px;flex-direction:column;gap:2px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+ .menu .mx.open{display:flex}
+ .menu .mx a{flex-direction:row;justify-content:flex-start;gap:12px;min-height:48px;padding:0 14px;font-size:15px;text-align:left}
+ .menu .mx .ns{display:none}.menu .mx .nf{display:inline}
+ main{padding-bottom:120px}#toast{bottom:96px}
+}
+/* dashboard */
+.dh{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:4px 0 18px}.dh>div:first-child{flex:1 1 260px}.dh h1{margin:0;font-size:30px}.dh p{margin:4px 0 0;color:var(--mute)}
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:20px 22px;margin:0 0 18px}.sec h2{margin:0;font-size:18px}
+.sech{display:flex;align-items:center;gap:10px;margin-bottom:14px}.sech h2{flex:1}.sech a{font-size:14px;color:#B4BCCA;text-decoration:none}
+.tv{display:flex;flex-wrap:wrap;gap:14px}
+.vc{flex:1 1 260px;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.vct{display:flex;flex-direction:column;align-items:flex-start;gap:6px}.vct b{font-size:22px;font-weight:900;line-height:1.1}
+.chip{font-size:12.5px;font-weight:500;padding:3px 10px;border-radius:99px;background:var(--panel2);color:#D5DBE5}
+.vcn{font-weight:700;font-size:17px;color:#fff;text-decoration:none}.vcn:hover{text-decoration:underline}
+.vcp{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:13.5px}
+.av{flex:none;width:28px;height:28px;border-radius:50%;background:var(--panel2);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
+.vc .btn{margin-top:auto}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin:0 0 18px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px 20px 16px;display:flex;flex-direction:column;gap:4px;color:#fff;text-decoration:none}
+.tile b{font-size:40px;font-weight:900;line-height:1}.tile span{font-weight:500}.tile small{font-size:13px;color:var(--mute)}.tile i{height:4px;border-radius:99px;margin-top:8px}
+.tile:hover,.tile:focus-visible{border-color:#3A4556}
+.cols{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;margin:0 0 18px}.cols>.sec{flex:3 1 420px;margin:0;padding-bottom:10px}.cols>.sec+.sec{flex:2 1 320px}
+.lr{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line);color:#fff;text-decoration:none}
+.lr b{display:block;font-weight:700}.lr small{display:block;color:var(--mute);font-size:13.5px}.lrd{flex:0 0 104px}.lrm{flex:1;min-width:0}.lrm a{color:#fff;text-decoration:none}.lrm a:hover{text-decoration:underline}
+a.lr:hover b{text-decoration:underline}
+.dot{flex:0 0 10px;height:10px;border-radius:50%;align-self:flex-start;margin-top:7px}
+.lr .go{color:var(--mute)}
+@media(max-width:600px){.tiles{gap:12px}.tile b{font-size:32px}.lrd{flex-basis:84px}.sec{padding:18px 16px;border-radius:20px}.dh h1{font-size:26px}}
 </style>
 </head>
 <body><script>if(/[?&]ton=b/.test(location.search))document.documentElement.classList.add('tonb')</script>
@@ -243,8 +301,16 @@ function reqAccess(em){const box=document.createElement('div');$('#lf').after(bo
     box.innerHTML=`<div class="card"><h3 style="margin-top:0">Request sent</h3><p>Thank you. Oz Machine USA will review it and send an invitation to <b>${esc(em)}</b>.</p></div>`}}
 async function loadMe(){const {data:{session}}=await sb.auth.getSession();user=session?.user||null;if(!user){me=null;return}
   const {data,error}=await sb.from('profiles').select('*, companies(name)').eq('id',user.id).maybeSingle();if(error)fail(error,'Profile');if(!error&&(!data||data.disabled_at)){gone='Your access to the portal has been removed. If this is a mistake, write to support@ozmachineusa.com.';try{await sb.auth.signOut()}catch(e){}user=null;me=null;return}me=data||{id:user.id,role:'customer'}}
+const NI={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',schedule:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',companies:'<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h3a1 1 0 0 1 1 1v11M2 21h20M8 8h4M8 12h4M8 16h4"/>',requests:'<path d="M3 13h5l1.5 3h5L16 13h5M5 5h14l2 8v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6z"/>',reports:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/>',docs:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21a2 2 0 0 0 2 2h13v-4"/>',users:'<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 8M22 21a6 6 0 0 0-4-5.6"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>',more:'<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>'};NI.library=NI.docs;
+const nico=k=>`<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${NI[k]||NI.home}</svg>`;
+const NS={'Service reports':'Reports','Manuals & parts':'Manuals','My machines':'Machines','My requests':'Requests'};
 function chrome(){const L=[['home',isTeam()?'Dashboard':'My machines']];if(isTeam())L.push(['schedule','Schedule'],['companies','Customers'],['requests','Requests'],['reports','Service reports']);else L.push(['library','Manuals & parts'],['requests','My requests'],['reports','Service reports']);if(isTeam())L.push(['docs','Manuals & parts']);if(isAdmin())L.push(['users','Users']);L.push(['help','Help']);
-  const c0=location.hash.slice(1).split('-')[0]||'home',cur=({report:'reports',company:'companies',newreq:'requests',library:isTeam()?'docs':'library',machine:isTeam()?'companies':'home',m:isTeam()?'companies':'home',label:'companies'})[c0]||c0;$('#nav').innerHTML=L.map(([h,t])=>`<a href="#${h}" class="${cur===h?'on':''}"${cur===h?' aria-current="page"':''}>${t}</a>`).join('');$('#menu').hidden=false;const on=$('#nav a.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'nearest'});
+  const c0=location.hash.slice(1).split('-')[0]||'home',cur=({report:'reports',company:'companies',newreq:'requests',library:isTeam()?'docs':'library',machine:isTeam()?'companies':'home',m:isTeam()?'companies':'home',label:'companies'})[c0]||c0;
+  /* narrow menu: on a wide screen every item sits in the left strip (Users and Help at its foot); on a phone the first four sit in the bottom bar and the rest open under More */
+  const many=L.length>5,P=many?L.slice(0,4):L,X=many?L.slice(4):[],foot=L.some(x=>x[0]==='users')?'users':'help';
+  const it=([h,t])=>`${h===foot?'<span class="sp"></span>':''}<a href="#${h}" class="${cur===h?'on':''}"${cur===h?' aria-current="page"':''}>${nico(h)}<span class="ns">${esc(NS[t]||t)}</span><span class="nf">${esc(t)}</span></a>`;
+  $('#nav').innerHTML=P.map(it).join('')+(many?`<div class="mx" id="mx">${X.map(it).join('')}</div><button type="button" class="more${X.some(x=>x[0]===cur)?' on':''}" id="more" aria-expanded="false" aria-controls="mx">${nico('more')}<span>More</span></button>`:'');$('#menu').hidden=false;
+  if($('#more'))$('#more').onclick=()=>{const o=$('#mx').classList.toggle('open');$('#more').setAttribute('aria-expanded',o?'true':'false')};
   $('#who').innerHTML=`<span><span class="nm">${`<a href="#account" style="color:inherit" title="My account and password">${esc(me.full_name||user.email)}</a>`}${me.companies?.name?' · '+esc(me.companies.name):''}</span> <span class="pill">${esc(RN(me.role))}</span></span><button class="btn ghost sm" id="out">Sign out</button>`;
   $('#out').onclick=async()=>{await sb.auth.signOut();location.hash='';renderLogin('You are signed out.')}}
 
@@ -409,13 +475,28 @@ async function teamHome(){const [drafts,reqs]=await Promise.all([
   const vrow=v=>{const c=v.companies||{},ad=[c.street,[c.city,c.state].filter(Boolean).join(', '),c.zip].filter(Boolean).join(' · ');const k=cur(v);return`<tr><td style="white-space:nowrap"><b class="${dayN(k.d)===0?'tdy':''}">${dayL(k.d)}</b><br>${k.n>1?`day ${k.i+1} of ${k.n}`:fmtT(v.starts_at)+' · '+(v.duration_min>=60?(v.duration_min/60)+' h':v.duration_min+' min')}</td><td><a href="#company-${v.company_id}">${esc(c.name)}</a>${ad?`<div class="mu sm">${esc(ad)}</div>`:''}${c.phone?`<div class="mu sm"><a href="tel:${esc(String(c.phone).replace(/[^+\d]/g,''))}">${esc(c.phone)}</a></div>`:''}</td><td>${esc(VTN(v.visit_type))}${v.machine_ids?.length?` · ${v.machine_ids.length} machine${v.machine_ids.length>1?'s':''}`:''}${v.notes?`<div class="mu sm">${esc(v.notes)}</div>`:''}</td>${isStaff()?`<td><span class="vl">Technician: </span>${esc(tn(v.tech_id))}</td>`:''}<td style="white-space:nowrap"><a class="btn sm" href="#report-visit-${v.id}">Service form</a></td></tr>`};
   const nT=vis.filter(v=>dayN(cur(v).d)===0).length;
   const drow=x=>`<tr><td style="white-space:nowrap"><b class="${x.late?'tdy':''}">${x.today?'Today':fmtD(x.key)}</b><br><span class="${x.late?'bad':'mu'}">${x.today?(x.late?'fill in before you finish':'due at the end of the day'):'overdue'}</span></td><td><a href="#company-${x.v.company_id}">${esc(x.v.companies?.name||'')}</a><div class="mu sm">${esc(VTN(x.v.visit_type))}${x.n>1?` · day ${x.i+1} of ${x.n}`:''}</div></td>${isStaff()?`<td><span class="vl">Technician: </span>${esc(tn(x.v.tech_id))}</td>`:''}<td style="white-space:nowrap"><a class="btn sm" href="#report-visit-${x.v.id}">Fill in form</a></td></tr>`;
-  app.innerHTML=`<div class="rule"></div><h1>Dashboard</h1>
-   ${due.length?`<div class="card duec ${due.some(x=>x.late)?'late':''}"><h2 style="margin-top:0">${isStaff()?'Service forms not filled in':'Service forms to fill in'} <span class="pill">${due.length}</span></h2><p class="mu sm" style="margin-top:0">Every day on site needs an entry in the service form. A visit of several days keeps one form; each day is added to it with its date.</p><div class="scroll"><table class="vt"><tr><th>Day</th><th>Customer</th>${isStaff()?'<th>Technician</th>':''}<th></th></tr>${due.map(drow).join('')}</table></div></div>`:''}
-   <h2>${isStaff()?'Visits':'My visits'}: today and upcoming${nT?` <span class="pill">${nT} today</span>`:''}</h2>${vis.length?`<div class="scroll"><table class="vt"><tr><th>When</th><th>Customer</th><th>Visit</th>${isStaff()?'<th>Technician</th>':''}<th></th></tr>${vis.map(vrow).join('')}</table></div>`:`<div class="empty">${isStaff()?'No visits planned.':'No visits planned for you.'}</div>`}
-   <p class="mu sm" style="margin-top:8px"><a href="#schedule">Open the full schedule →</a></p>
-   ${isStaff()?`<h2>Access requests${ars.length?` <span class="pill">${ars.length}</span>`:''}</h2>${ars.length?`<div class="scroll"><table><tr><th>Name</th><th>Company</th><th>Contact</th><th>Date</th><th></th></tr>${ars.map(r=>`<tr><td>${esc(r.full_name)}${r.note?`<div class="mu sm">${esc(r.note)}</div>`:''}</td><td>${esc(r.company_name)}</td><td>${esc(r.email)}${r.phone?'<br>'+esc(r.phone):''}</td><td>${fmtD(r.created_at)}</td><td style="white-space:nowrap"><button class="btn sm" data-ar="${r.id}">Approve</button> <button class="btn ghost sm" data-rj="${r.id}">Reject</button></td></tr>`).join('')}</table></div><div id="arbox"></div>`:'<div class="empty">No access requests.</div>'}`:''}
-   <h2>Open requests</h2>${reqs.length?reqTable(reqs):'<div class="empty">No open requests.</div>'}
-   <h2>Draft service reports</h2>${drafts.length?`<table>${drafts.map(r=>`<tr><td><a href="#report-${r.id}">${SR(r.report_no)}</a></td><td>${esc(r.companies?.name)}</td><td>${esc(VTN(r.visit_type))}</td><td>${fmtD(r.visit_date)}</td></tr>`).join('')}</table>`:'<div class="empty">No drafts.</div>'}`;
+  /* dashboard, new look: greeting, the day's visits as cards, four numbers, the next days and one list of what needs attention */
+  const hr=new Date().getHours(),first=String(me.full_name||'').trim().split(/\s+/)[0]||'',ini=n=>String(n||'?').trim().split(/\s+/).map(w=>w[0]||'').slice(0,2).join('').toUpperCase();
+  const tv=vis.filter(v=>dayN(cur(v).d)===0),nv=vis.filter(v=>dayN(cur(v).d)>0),od=due.filter(x=>!x.today).length;
+  const vcard=(v,i)=>{const c=v.companies||{},k=cur(v),ad=[c.street,[c.city,c.state].filter(Boolean).join(', '),c.zip].filter(Boolean).join(' · ');
+    return`<div class="vc"><div class="vct"><b>${k.n>1?`Day ${k.i+1} of ${k.n}`:fmtT(v.starts_at)}</b><span class="chip">${esc(VTN(v.visit_type))}</span></div>
+     <div><a class="vcn" href="#company-${v.company_id}">${esc(c.name)}</a>${ad?`<div class="mu sm">${esc(ad)}</div>`:''}${c.phone?`<div class="mu sm"><a href="tel:${esc(String(c.phone).replace(/[^+\d]/g,''))}">${esc(c.phone)}</a></div>`:''}</div>
+     <div class="mu sm">${[k.n>1?'':(v.duration_min>=60?(v.duration_min/60)+' h':v.duration_min+' min'),v.machine_ids?.length?`${v.machine_ids.length} machine${v.machine_ids.length>1?'s':''}`:'',v.notes?esc(v.notes):''].filter(Boolean).join(' · ')}</div>
+     ${isStaff()?`<div class="vcp"><span class="av" aria-hidden="true">${esc(ini(tn(v.tech_id)))}</span>${esc(tn(v.tech_id))}</div>`:''}
+     <a class="btn${i?' ghost':''}" href="#report-visit-${v.id}">Service form</a></div>`};
+  const nrow=v=>{const c=v.companies||{},k=cur(v);return`<div class="lr"><span class="lrd"><b>${dayL(k.d)}</b><small>${k.n>1?`day ${k.i+1} of ${k.n}`:fmtT(v.starts_at)}</small></span><span class="lrm"><b><a href="#company-${v.company_id}">${esc(c.name)}</a></b><small>${esc([[c.city,c.state].filter(Boolean).join(', '),VTN(v.visit_type),v.machine_ids?.length?`${v.machine_ids.length} machine${v.machine_ids.length>1?'s':''}`:''].filter(Boolean).join(' · '))}</small></span>${isStaff()?`<span class="av" title="${esc(tn(v.tech_id))}">${esc(ini(tn(v.tech_id)))}</span>`:''}<a class="btn ghost sm" href="#report-visit-${v.id}">Service form</a></div>`};
+  const tile=(n,l,s,c,h)=>`<a class="tile" href="#${h}"><b>${n}</b><span>${l}</span><small>${s}</small><i style="background:${c}"></i></a>`;
+  const A=[...due.map(x=>({c:x.late||!x.today?'#FF5A60':'#F5A524',t:isStaff()?'Service form not filled in':'Service form to fill in',s:[x.v.companies?.name||'',x.today?(x.late?'today, fill in before you finish':'today, due at the end of the day'):fmtD(x.key)+', overdue',x.n>1?`day ${x.i+1} of ${x.n}`:'',isStaff()?tn(x.v.tech_id):''].filter(Boolean).join(' · '),h:'#report-visit-'+x.v.id})),
+    ...ars.map(r=>({c:'#F5A524',t:'Access request',s:[r.full_name,r.company_name].filter(Boolean).join(' · '),h:'#home',sc:'ars'})),
+    ...reqs.slice(0,6).map(r=>({c:r.status==='new'?'#F5A524':'#7FB2FF',t:lab(r.kind).replace(/^./,ch=>ch.toUpperCase())+(r.subject?': '+r.subject:''),s:[r.companies?.name||'',fmtD(r.created_at),r.status==='new'?'new':lab(r.status)].filter(Boolean).join(' · '),h:'#requests'})),
+    ...drafts.slice(0,6).map(r=>({c:'#7FB2FF',t:'Draft '+SR(r.report_no),s:[r.companies?.name||'',VTN(r.visit_type),fmtD(r.visit_date)].filter(Boolean).join(' · '),h:'#report-'+r.id}))];
+  app.innerHTML=`<div class="dh"><div><h1>${hr<12?'Good morning':hr<18?'Good afternoon':'Good evening'}${first?', '+esc(first):''}</h1><p>${new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})} · ${tv.length?`${tv.length} visit${tv.length>1?'s':''} today`:'no visits today'}</p></div><a class="btn ghost" href="#schedule">Open schedule</a></div>
+   <section class="sec"><div class="sech"><h2>${isStaff()?'Today':'My visits today'}${tv.length?` · ${tv.length} visit${tv.length>1?'s':''}`:''}</h2></div>${tv.length?`<div class="tv">${tv.map(vcard).join('')}</div>`:`<div class="empty">${isStaff()?'No visits today.':'No visits for you today.'}</div>`}</section>
+   <div class="tiles">${tile(tv.length,'Visits today',nv.length?`${nv.length} more planned`:'nothing else planned','#3DD68C','schedule')}${tile(due.length,isStaff()?'Forms not filled in':'Forms to fill in',due.length?(od?`${od} overdue`:'due today'):'all filled in','#FF7A7F',due.length?'report-visit-'+due[0].v.id:'reports')}${tile(reqs.length,'Open requests',(n=>n?`${n} spare parts`:'service and other')(reqs.filter(r=>/part/i.test(r.kind)).length),'#F5A524','requests')}${tile(drafts.length,'Draft service reports',drafts.length?'not signed yet':'none open','#7FB2FF','reports')}</div>
+   <div class="cols"><section class="sec"><div class="sech" style="margin-bottom:6px"><h2>Next days</h2><a href="#schedule">Open schedule →</a></div>${nv.length?nv.slice(0,8).map(nrow).join(''):`<div class="lr"><small>${isStaff()?'No more visits planned.':'No more visits planned for you.'}</small></div>`}</section>
+   <section class="sec"><div class="sech" style="margin-bottom:6px"><h2>Needs attention${A.length?` <span class="pill">${A.length}</span>`:''}</h2></div>${A.length?A.map(x=>`<a class="lr" href="${x.h}"${x.sc?` data-sc="${x.sc}"`:''}><span class="dot" style="background:${x.c}"></span><span class="lrm"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></span><span class="go" aria-hidden="true">›</span></a>`).join('')+(reqs.length>6?`<a class="lr" href="#requests"><small>All ${reqs.length} open requests →</small></a>`:''):'<div class="lr"><small>Nothing needs attention.</small></div>'}</section></div>
+   ${isStaff()&&ars.length?`<section class="sec" id="ars"><div class="sech"><h2>Access requests <span class="pill">${ars.length}</span></h2></div><div class="scroll"><table><tr><th>Name</th><th>Company</th><th>Contact</th><th>Date</th><th></th></tr>${ars.map(r=>`<tr><td>${esc(r.full_name)}${r.note?`<div class="mu sm">${esc(r.note)}</div>`:''}</td><td>${esc(r.company_name)}</td><td>${esc(r.email)}${r.phone?'<br>'+esc(r.phone):''}</td><td>${fmtD(r.created_at)}</td><td style="white-space:nowrap"><button class="btn sm" data-ar="${r.id}">Approve</button> <button class="btn ghost sm" data-rj="${r.id}">Reject</button></td></tr>`).join('')}</table></div><div id="arbox"></div></section>`:''}`;
+  app.querySelectorAll('[data-sc]').forEach(x=>x.onclick=e=>{e.preventDefault();const t=document.getElementById(x.dataset.sc);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
   app.querySelectorAll('[data-ar]').forEach(b=>b.onclick=()=>inviteForm($('#arbox'),{req:ars.find(r=>r.id===b.dataset.ar)}));
   app.querySelectorAll('[data-rj]').forEach(b=>b.onclick=async()=>{if(!confirm('Reject this access request?'))return;await q(sb.from('access_requests').update({status:'rejected',handled_by:me.id,handled_at:new Date().toISOString()}).eq('id',b.dataset.rj),'Reject');toast('Rejected');route()})}
 /* ---------- nameplate photo → machine (replaces QR scan) ---------- */
