@@ -12,13 +12,16 @@ Herkes **portal.ozmachineusa.com** adresinden e-posta adresi ve şifresiyle giri
 
 Bu kılavuzda **Yalnız Admin** yazan satırlar Staff hesabında görünmez.
 
+Bilgisayarda menü soldaki dar ikon şerididir. Telefonda ekranın altındaki şerittir; sığmayan sayfalar **More** altında açılır.
+
 ## 2. Dashboard
 [img: s01_dashboard | Ofis Dashboard'u]
 
-- **Visits: today and upcoming**: bütün teknisyenlerin ziyaretleri. Bir teknisyenin sahadaki bir günü için kayıt girilmediyse bunun üstünde **Service forms not filled in** kutusu çıkar.
-- **Access requests**: giriş sayfasından hesap isteyen kişiler.
-- **Open requests**: kapanmamış müşteri talepleri.
-- **Draft service reports**: başlanmış, henüz imzalanmamış formlar.
+- **Today**: bütün teknisyenler için günün her ziyaretine bir kart: saat, ziyaret türü, müşteri, adres, telefon, notlar ve teknisyen.
+- **Dört sayı**: bugünkü ziyaretler, doldurulmamış formlar, açık talepler ve taslak servis raporları. İlgili sayfayı açmak için sayıya basın.
+- **Next days**: bütün teknisyenlerin önümüzdeki ziyaretleri.
+- **Needs attention**: bekleyen işler tek listede: servis formuna kayıt girilmemiş saha günleri, erişim talepleri, açık müşteri talepleri ve henüz imzalanmamış taslaklar.
+- **Access requests**: giriş sayfasından hesap isteyen kişiler. Talep olduğunda tablo Dashboard'un en altında görünür.
 
 ### Erişim talepleri
 [img: s09_access | Erişim talebini onaylama]

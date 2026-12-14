@@ -7,6 +7,8 @@ Telefonunuzun tarayıcısında **portal.ozmachineusa.com** adresini açın, e-po
 - İlk giriş ya da unutulan şifre: giriş sayfasında **First time here or forgot your password? Get a sign-in link by e-mail** yazısına basın. E-postadaki bağlantı 24 saat geçerlidir; ardından şifrenizi belirlersiniz.
 - Sayfayı telefonun ana ekranına ekleyin (tarayıcı menüsü, **Add to Home screen**). Böylece uygulama gibi açılır.
 
+Telefonda menü ekranın altındaki şerittir; sığmayan sayfalar **More** altında açılır. Bilgisayarda menü soldaki dar ikon şerididir.
+
 | Menü | Ne işe yarar |
 | Dashboard | Bugünkü ve önümüzdeki günlerin ziyaretleri, açık kalan formlar |
 | Schedule | Planlanan bütün ziyaretlerin takvimi |
@@ -19,9 +21,10 @@ Telefonunuzun tarayıcısında **portal.ozmachineusa.com** adresini açın, e-po
 [img: t01_dashboard | Doldurulmayı bekleyen bir servis formuyla Dashboard]
 
 - **Service forms to fill in**: sahadaki her gün için servis formuna bir kayıt girilir. Üstteki sarı şerit bunu hatırlatır; **Fill in now** butonuna basın.
-- **My visits: today and upcoming**: müşteri, adres ve telefon (aramak için numaraya dokunun), ziyaret türü ve ofisin notları. O ziyaretin formunu açmak için **Service form** butonuna basın.
-- **Open requests**: müşterilerin yanıt beklediği talepler.
-- **Draft service reports**: başlayıp göndermediğiniz formlar.
+- **My visits today**: her ziyaret için bir kart; saat, ziyaret türü, müşteri, adres ve telefon (aramak için numaraya dokunun) ve ofisin notları. O ziyaretin formunu açmak için **Service form** butonuna basın.
+- **Dört sayı**: bugünkü ziyaretler, doldurulacak formlar, açık talepler ve taslak servis raporları. İlgili sayfayı açmak için sayıya basın.
+- **Next days**: önümüzdeki ziyaretleriniz; her birinin yanında **Service form** butonu vardır.
+- **Needs attention**: doldurulmamış formlar, açık talepler ve göndermediğiniz taslaklar tek listede. Açmak için satıra basın.
 
 ! Sahadaki bir gün için ABD Doğu saatiyle 18:00'e kadar kayıt girilmediyse portal o gün için size hatırlatma e-postası gönderir.
 

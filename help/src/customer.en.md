@@ -29,6 +29,8 @@ The first page after sign-in lists your machines. **Upcoming visits** shows the 
 
 Tap a machine to open its page.
 
+The menu is the bar at the bottom of the screen on a phone, and the narrow strip of icons on the left on a computer.
+
 ### Adding a machine yourself
 Our technician registers the machines at installation. If one is missing, add it yourself:
 

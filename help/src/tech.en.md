@@ -7,6 +7,8 @@ Open **portal.ozmachineusa.com** in the browser of your phone and sign in with y
 - First sign-in or forgotten password: on the sign-in page press **First time here or forgot your password? Get a sign-in link by e-mail**. The link in the e-mail is valid for 24 hours, then you set your password.
 - Add the page to the home screen of the phone (browser menu, **Add to Home screen**). It then opens like an app.
 
+On a phone the menu is the bar at the bottom of the screen; **More** opens the pages that do not fit. On a computer it is the narrow strip of icons on the left.
+
 | Menu | What it is for |
 | Dashboard | Your visits for today and the coming days, forms that are still open |
 | Schedule | The calendar of all planned visits |
@@ -19,9 +21,10 @@ Open **portal.ozmachineusa.com** in the browser of your phone and sign in with y
 [img: t01_dashboard | The Dashboard with one service form still to fill in]
 
 - **Service forms to fill in**: every day on site needs an entry in the service form. A yellow bar at the top reminds you; press **Fill in now**.
-- **My visits: today and upcoming**: customer, address and phone (tap the phone number to call), visit type and notes from the office. Press **Service form** to open the form of that visit.
-- **Open requests**: what customers are waiting for.
-- **Draft service reports**: forms you started and have not submitted.
+- **My visits today**: one card for each visit, with the time, visit type, customer, address and phone (tap the phone number to call) and the notes from the office. Press **Service form** to open the form of that visit.
+- **The four numbers**: visits today, forms to fill in, open requests and draft service reports. Press a number to open that page.
+- **Next days**: your coming visits, each with its **Service form** button.
+- **Needs attention**: forms not filled in, open requests and the drafts you have not submitted, in one list. Press a line to open it.
 
 ! If a day on site has no entry by 6:00 PM Eastern Time, the portal sends you a reminder e-mail for that day.
 

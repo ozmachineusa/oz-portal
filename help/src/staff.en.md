@@ -12,13 +12,16 @@ Everyone signs in at **portal.ozmachineusa.com** with an e-mail address and a pa
 
 Lines marked **Admin only** in this guide are not shown to Staff.
 
+On a computer the menu is the narrow strip of icons on the left. On a phone it is the bar at the bottom of the screen; **More** opens the pages that do not fit.
+
 ## 2. Dashboard
 [img: s01_dashboard | The office Dashboard]
 
-- **Visits: today and upcoming**: all technicians' visits. **Service forms not filled in** appears above it when a technician has a day on site without an entry.
-- **Access requests**: people who asked for an account on the sign-in page.
-- **Open requests**: customer requests that are not closed.
-- **Draft service reports**: forms that are started and not yet signed.
+- **Today**: one card for each visit of the day, for all technicians: time, visit type, customer, address, phone, notes and the technician.
+- **The four numbers**: visits today, forms not filled in, open requests and draft service reports. Press a number to open that page.
+- **Next days**: the coming visits of all technicians.
+- **Needs attention**: one list of what is waiting: days on site without an entry in the service form, access requests, open customer requests and drafts that are not yet signed.
+- **Access requests**: people who asked for an account on the sign-in page. The table appears at the bottom of the Dashboard when there is a request.
 
 ### Access requests
 [img: s09_access | Approving an access request]

@@ -29,6 +29,8 @@ Girişten sonraki ilk sayfa makinelerinizi listeler. **Upcoming visits** bölüm
 
 Sayfasını açmak için bir makineye dokunun.
 
+Menü telefonda ekranın altındaki şerit, bilgisayarda soldaki dar ikon şerididir.
+
 ### Makineyi kendiniz eklemek
 Makineleri kurulumda teknisyenimiz kaydeder. Eksik bir makine varsa kendiniz ekleyebilirsiniz:
 
