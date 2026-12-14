@@ -125,9 +125,7 @@ Müşteri sayfasında **New service report**, **Schedule visit** ve **Add machin
 
 [img: t11_machine | Ekibin gördüğü makine sayfası]
 
-Makine sayfasında **Edit machine** seri numarasını, kurulum tarihini ya da yeri düzeltir. **Photos** bölümünde servis formu açmadan makineye fotoğraf ekleyebilirsiniz: etiketi seçin, sonra **Take photo** ya da **Choose from gallery** butonuna basın. Kendi eklediğiniz fotoğrafların etiketini ve notunu sonradan fotoğrafın altından koyabilir ya da değiştirebilirsiniz. **QR label** bu makinenin etiketini açar: yazdırıp makineye yapıştırın. Etiket okutulunca makine sayfası açılır; müşteri için de bizim için de.
-
-[img: t12_label | Bir makinenin QR etiketi]
+Makine sayfasında **Edit machine** seri numarasını, kurulum tarihini ya da yeri düzeltir. **Photos** bölümünde servis formu açmadan makineye fotoğraf ekleyebilirsiniz: etiketi seçin, sonra **Take photo** ya da **Choose from gallery** butonuna basın. Kendi eklediğiniz fotoğrafların etiketini ve notunu sonradan fotoğrafın altından koyabilir ya da değiştirebilirsiniz.
 
 ## 8. Requests (Talepler)
 [img: t13_requests | Müşterilerden gelen talepler]

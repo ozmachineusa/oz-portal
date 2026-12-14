@@ -83,7 +83,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 .msg{padding:10px 14px;border-radius:8px;background:var(--panel2);margin:10px 0}.msg.err{background:#4a1d20}.msg.ok{background:#1d3a2a}
 video{width:100%;max-width:480px;border-radius:10px;background:#000}
 .empty{color:var(--mute);padding:20px;border:1px dashed var(--line);border-radius:10px}
-.qr{background:#fff;padding:10px;border-radius:8px;display:inline-block}.qr img{display:block;width:160px;height:160px;image-rendering:pixelated}
+
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#111;padding:10px 16px;border-radius:8px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}#toast.on{opacity:1}
 @media(max-width:600px){.bar{gap:6px;padding:8px 12px}.menu nav{padding:0 4px}.menu nav a{padding:0 12px;min-height:42px;font-size:12px}.who{font-size:13px;gap:6px}.logo img{height:36px!important}.who .btn.sm{padding:6px 10px}.who .nm{max-width:21vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;vertical-align:bottom}main{padding-top:16px}}
 html.tonb{--bg:#2B3036;--hd:#22262B;--panel:#343A41;--panel2:#3E454D;--line:#4A515A}
@@ -181,7 +181,6 @@ a.lr:hover b{text-decoration:underline}
 <main id="app"><p class="mu">Loading…</p></main>
 <div id="toast" role="status"></div>
 <script src="lib/supabase.js"></script>
-<script src="lib/qrcode.js"></script>
 <script src="np.js"></script>
 <script>
 {
@@ -244,8 +243,6 @@ const fail=(e,where)=>{console.error(where,e);app.insertAdjacentHTML('afterbegin
 async function q(p,where){const {data,error}=await p;if(error){fail(error,where||'Database');throw error}return data}
 const isTeam=()=>me&&['tech','staff','admin'].includes(me.role),isStaff=()=>me&&['staff','admin'].includes(me.role),isAdmin=()=>me&&me.role==='admin';
 async function signed(bucket,path,sec=300){if(!path)return'';const {data,error}=await sb.storage.from(bucket).createSignedUrl(path,sec);return error?'':data.signedUrl}
-function qrImg(text,cell=4){const qr=qrcode(0,'M');qr.addData(text);qr.make();return qr.createDataURL(cell,2)}
-const machineUrl=code=>location.origin+location.pathname+'#m-'+code;
 
 /* ---------- auth ---------- */
 function renderLogin(msg){$('#due').hidden=true;$('#nav').innerHTML='';$('#menu').hidden=true;$('#who').innerHTML='';
@@ -305,7 +302,7 @@ const NI={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-
 const nico=k=>`<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${NI[k]||NI.home}</svg>`;
 const NS={'Service reports':'Reports','Manuals & parts':'Manuals','My machines':'Machines','My requests':'Requests'};
 function chrome(){const L=[['home',isTeam()?'Dashboard':'My machines']];if(isTeam())L.push(['schedule','Schedule'],['companies','Customers'],['requests','Requests'],['reports','Service reports']);else L.push(['library','Manuals & parts'],['requests','My requests'],['reports','Service reports']);if(isTeam())L.push(['docs','Manuals & parts']);if(isAdmin())L.push(['users','Users']);L.push(['help','Help']);
-  const c0=location.hash.slice(1).split('-')[0]||'home',cur=({report:'reports',company:'companies',newreq:'requests',library:isTeam()?'docs':'library',machine:isTeam()?'companies':'home',m:isTeam()?'companies':'home',label:'companies'})[c0]||c0;
+  const c0=location.hash.slice(1).split('-')[0]||'home',cur=({report:'reports',company:'companies',newreq:'requests',library:isTeam()?'docs':'library',machine:isTeam()?'companies':'home'})[c0]||c0;
   /* narrow menu: on a wide screen every item sits in the left strip (Users and Help at its foot); on a phone the first four sit in the bottom bar and the rest open under More */
   const many=L.length>5,P=many?L.slice(0,4):L,X=many?L.slice(4):[],foot=L.some(x=>x[0]==='users')?'users':'help';
   const it=([h,t])=>`${h===foot?'<span class="sp"></span>':''}<a href="#${h}" class="${cur===h?'on':''}"${cur===h?' aria-current="page"':''}>${nico(h)}<span class="ns">${esc(NS[t]||t)}</span><span class="nf">${esc(t)}</span></a>`;
@@ -318,7 +315,6 @@ function chrome(){const L=[['home',isTeam()?'Dashboard':'My machines']];if(isTea
 async function route(){if(!user){renderLogin(gone||undefined);gone='';return}if(!user.user_metadata?.pw_set||pwAsk)return setPwPage();chrome();dueBanner();const h=decodeURIComponent(location.hash.slice(1))||'home';window.scrollTo(0,0);
   try{
   if(h==='home')return isTeam()?teamHome():custHome();
-  if(h.startsWith('m-'))return byQr(h.slice(2));
   if(h.startsWith('machine-'))return machinePage(h.slice(8));
   if(h==='scan'&&isTeam()){location.replace('#companies');return}
   if(h==='companies'&&isTeam())return companies();
@@ -333,7 +329,6 @@ async function route(){if(!user){renderLogin(gone||undefined);gone='';return}if(
   if(h==='schedule'&&isTeam())return schedulePage();
   if(h.startsWith('schedule-new-')&&isTeam())return schedulePage(h.slice(13));
   if(h==='account')return accountPage();
-  if(h.startsWith('label-')&&isTeam())return labelPage(h.slice(6));
   if(h==='help'||h.startsWith('help-'))return helpPage(h.slice(5));
   app.innerHTML='<div class="empty">Page not found. <a href="#home">Back to start</a>.</div>'}catch(e){}}
 window.addEventListener('hashchange',route);
@@ -362,7 +357,6 @@ async function custHome(){if(!me.company_id){app.innerHTML=`<div class="rule"></
 const mcard=m=>`<a class="mc" href="#machine-${m.id}"><img src="${mImg(m.model_id)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>${esc(mName(m.model_id))}</b><div class="mu sm">${esc(MB[m.model_id]?.c||'')}</div><div class="sm">Serial ${esc(m.serial_no||'—')} · installed ${fmtD(m.install_date)}</div>${m.status!=='active'?`<span class="pill">${esc(m.status)}</span>`:''}</div></a>`;
 
 /* ---------- machine page ---------- */
-async function byQr(code){const m=await q(sb.from('machines').select('id').eq('qr_code',code).maybeSingle(),'Machine');if(!m){app.innerHTML=`<div class="empty">No machine found for this QR code${isTeam()?'. Register it from the customer page.':' in your account.'}</div>`;return}location.replace('#machine-'+m.id)}
 const inRange=(s,a,b)=>!s||((!a||s>=a)&&(!b||s<=b));
 const npRows=n=>{if(!n)return'';return [['voltage','Voltage']].filter(([k])=>n[k]).map(([k,t])=>`<tr><th>${t}</th><td>${esc(n[k])}</td></tr>`).join('')};
 /* annual preventive maintenance reminder (function pm-reminders): ALCOR, GARNET, DELTA and GEMINI machines, when 12 months in service are complete, then on every anniversary */
@@ -382,7 +376,7 @@ async function machinePage(id){
   app.innerHTML=`<p class="mu sm"><a href="${isTeam()?'#company-'+m.company_id:'#home'}">← ${esc(m.companies?.name||'Back')}</a></p>
    <div class="two" style="align-items:start;gap:20px"><div><div class="rule"></div><h1>${esc(mName(m.model_id))}</h1><p class="lede">${esc(MB[m.model_id]?.c||'')}</p>
     <table><tr><th>Serial no.</th><td>${esc(m.serial_no||'—')}</td></tr>${m.production_year?`<tr><th>Production year</th><td>${m.production_year}</td></tr>`:''}<tr><th>Installed</th><td>${fmtD(m.install_date)}</td></tr>${isTeam()&&pmIn(m.model_id)&&m.status==='active'?`<tr><th>Annual maintenance</th><td id="pmr">${m.install_date?(x=>x?`Reminder to the customer and to sales on ${fmtD(x.d)} (year ${x.n})`:'—')(pmNext(String(m.install_date).slice(0,10))):'<span style="color:var(--warn)">No reminder: the install date is missing. Add it with Edit machine.</span>'}${isAdmin()&&m.install_date?' <button type="button" class="btn ghost sm" id="pmt" style="margin-left:6px">Send test to me</button>':''}<div class="mu sm" id="pml"></div></td></tr>`:''}${npRows(m.nameplate)}<tr><th>Location</th><td>${esc(m.location_note||'—')}</td></tr><tr><th>Status</th><td>${esc(m.status)}</td></tr></table>
-    <div class="acts">${isTeam()?`<a class="btn" href="#report-new-${m.company_id}-${m.id}">New service report</a><button class="btn ghost" id="edm">Edit machine</button><a class="btn ghost" href="#label-${m.id}">QR label</a><button class="btn ghost" id="mscr">Machine screen</button>${isAdmin()?'<button class="btn ghost" id="delm">Delete machine</button>':''}`:`<a class="btn" href="#newreq-${m.id}">Request service or parts</a>`}</div><div id="edbox"></div><div id="msbox"></div></div>
+    <div class="acts">${isTeam()?`<a class="btn" href="#report-new-${m.company_id}-${m.id}">New service report</a><button class="btn ghost" id="edm">Edit machine</button><button class="btn ghost" id="mscr">Machine screen</button>${isAdmin()?'<button class="btn ghost" id="delm">Delete machine</button>':''}`:`<a class="btn" href="#newreq-${m.id}">Request service or parts</a>`}</div><div id="edbox"></div><div id="msbox"></div></div>
     <div><img src="${mImg(m.model_id)}" alt="" style="width:100%;border-radius:10px;background:#06080D" onerror="this.remove()"></div></div>
    <h2>Documents</h2>${D.length?`${DKS.length>1?`<label style="max-width:360px;margin-bottom:10px">Show<select id="dkf" onchange="document.querySelectorAll('#mdt tr[data-k]').forEach(r=>r.hidden=!!this.value&&r.dataset.k!==this.value)"><option value="">All documents (${D.length})</option>${DKS.map(k=>`<option value="${k}">${esc(DKN[k]||lab(k))} (${D.filter(d=>d.kind===k).length})</option>`).join('')}</select></label>`:''}<div class="scroll"><table id="mdt"><tr><th>Document</th><th>Type</th><th>Language</th><th>Version</th><th></th></tr>${D.map(d=>`<tr data-k="${d.kind}"><td>${esc(d.title)}</td><td>${esc(DKN[d.kind]||lab(d.kind))}</td><td>${esc(lng(d))}</td><td>${esc(d.version||'')}</td><td><button class="btn sm" data-doc="${d.id}">Download</button></td></tr>`).join('')}</table></div>`:'<div class="empty">Documents for this machine will appear here.</div>'}
    <h2>Service reports</h2>${R.length?`<div class="scroll"><table><tr><th>Report</th><th>Type</th><th>Date</th><th></th></tr>${R.map(r=>`<tr><td><a href="#report-${r.id}">${SR(r.report_no)}</a> ${r.status==='draft'?'<span class="pill draft">draft</span>':''}</td><td>${esc(VTN(r.visit_type))}</td><td>${fmtD(r.visit_date)}</td><td>${r.pdf_path?`<button class="btn ghost sm" data-pdf="${esc(r.pdf_path)}">PDF</button>`:''}</td></tr>`).join('')}</table></div>`:'<div class="empty">No service reports yet.</div>'}
@@ -454,12 +448,6 @@ function machineForm(box,companyId,m){m=m||{};const T=isTeam(),np0=m.nameplate||
       if(error)fail(error,'Nameplate photo');else{await q(sb.from('machine_photos').insert({machine_id:id,storage_path:path,caption:'Nameplate',uploaded_by:me.id}),'Photo');await q(sb.from('machines').update({nameplate_path:path}).eq('id',id),'Machine')}}
     if(m.id){toast('Saved');route()}else{toast('Machine added');location.hash='machine-'+id}}}
 
-/* ---------- QR label ---------- */
-async function labelPage(id){const m=await q(sb.from('machines').select('*, companies(name)').eq('id',id).single(),'Machine');const url=machineUrl(m.qr_code);
-  app.innerHTML=`<p class="mu sm"><a href="#machine-${m.id}">← Back to machine</a></p><div class="rule"></div><h1>QR label</h1><p class="lede">Stick this label on the machine. Scanning it opens this machine's page: for the customer the manuals and history, for our technicians the service report.</p>
-   <div class="card" style="display:inline-flex;gap:16px;align-items:center;background:#fff;color:#1A1B1F"><img src="${qrImg(url,6)}" alt="QR code" style="width:180px;height:180px;image-rendering:pixelated"><div><div style="font-weight:900;font-size:20px">OZ MACHINE <span style="color:#6b6e76">USA</span></div><b>${esc(mName(m.model_id))}</b><div>Serial ${esc(m.serial_no||'—')}</div><div style="font-size:13px">Scan for manuals, parts &amp; service<br>support@ozmachineusa.com · +1 833-390-0060</div><div style="font-size:12px;color:#6b6e76">Code ${esc(m.qr_code)}</div></div></div>
-   <p class="mu sm">Label link: ${esc(url)}</p>`}
-
 /* ---------- team: dashboard, scan, companies ---------- */
 async function teamHome(){const [drafts,reqs]=await Promise.all([
    q(sb.from('service_reports').select('id,report_no,visit_type,visit_date,companies(name)').eq('status','draft').order('created_at',{ascending:false}).limit(20),'Drafts'),
@@ -499,7 +487,7 @@ async function teamHome(){const [drafts,reqs]=await Promise.all([
   app.querySelectorAll('[data-sc]').forEach(x=>x.onclick=e=>{e.preventDefault();const t=document.getElementById(x.dataset.sc);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
   app.querySelectorAll('[data-ar]').forEach(b=>b.onclick=()=>inviteForm($('#arbox'),{req:ars.find(r=>r.id===b.dataset.ar)}));
   app.querySelectorAll('[data-rj]').forEach(b=>b.onclick=async()=>{if(!confirm('Reject this access request?'))return;await q(sb.from('access_requests').update({status:'rejected',handled_by:me.id,handled_at:new Date().toISOString()}).eq('id',b.dataset.rj),'Reject');toast('Rejected');route()})}
-/* ---------- nameplate photo → machine (replaces QR scan) ---------- */
+/* ---------- nameplate photo → machine ---------- */
 let NP=null;
 async function findSerial(v){const k=String(v).trim();if(!k)return null;const r=await q(sb.from('machines').select('id,serial_no,model_id,company_id,companies(name)').ilike('serial_no',k.replace(/[%_]/g,'\\$&')).limit(1),'Find');return r[0]||null}
 const REGIONS={USA:"AL Alabama|AK Alaska|AZ Arizona|AR Arkansas|CA California|CO Colorado|CT Connecticut|DE Delaware|DC District of Columbia|FL Florida|GA Georgia|HI Hawaii|ID Idaho|IL Illinois|IN Indiana|IA Iowa|KS Kansas|KY Kentucky|LA Louisiana|ME Maine|MD Maryland|MA Massachusetts|MI Michigan|MN Minnesota|MS Mississippi|MO Missouri|MT Montana|NE Nebraska|NV Nevada|NH New Hampshire|NJ New Jersey|NM New Mexico|NY New York|NC North Carolina|ND North Dakota|OH Ohio|OK Oklahoma|OR Oregon|PA Pennsylvania|PR Puerto Rico|RI Rhode Island|SC South Carolina|SD South Dakota|TN Tennessee|TX Texas|UT Utah|VT Vermont|VA Virginia|WA Washington|WV West Virginia|WI Wisconsin|WY Wyoming",Canada:"AB Alberta|BC British Columbia|MB Manitoba|NB New Brunswick|NL Newfoundland and Labrador|NS Nova Scotia|NT Northwest Territories|NU Nunavut|ON Ontario|PE Prince Edward Island|QC Quebec|SK Saskatchewan|YT Yukon",Mexico:"AGU Aguascalientes|BCN Baja California|BCS Baja California Sur|CAM Campeche|CHP Chiapas|CHH Chihuahua|CMX Ciudad de México|COA Coahuila|COL Colima|DUR Durango|GUA Guanajuato|GRO Guerrero|HID Hidalgo|JAL Jalisco|MEX Estado de México|MIC Michoacán|MOR Morelos|NAY Nayarit|NLE Nuevo León|OAX Oaxaca|PUE Puebla|QUE Querétaro|ROO Quintana Roo|SLP San Luis Potosí|SIN Sinaloa|SON Sonora|TAB Tabasco|TAM Tamaulipas|TLA Tlaxcala|VER Veracruz|YUC Yucatán|ZAC Zacatecas"};

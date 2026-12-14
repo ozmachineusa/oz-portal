@@ -51,8 +51,6 @@ Each machine has its own page with everything that belongs to it.
 - **History**: what was done on this machine and when.
 - **Request service or parts**: opens a request that already carries this machine and its serial number.
 
-! Machines carry a QR label. Scan it with a phone camera to open this page directly. You are asked to sign in first if you are not signed in on that phone.
-
 ## 5. Manuals and spare-parts lists
 **Manuals & parts** in the menu shows the documents for all your machines on one page.
 

@@ -51,8 +51,6 @@ Her makinenin, kendisine ait her şeyin bulunduğu bir sayfası vardır.
 - **History**: bu makinede ne zaman ne yapıldığı.
 - **Request service or parts**: makine ve seri numarası hazır gelen bir talep açar.
 
-! Makinelerin üzerinde QR etiketi bulunur. Telefon kamerasıyla okutunca doğrudan bu sayfa açılır. O telefonda oturum açık değilse önce giriş yapmanız istenir.
-
 ## 5. Kılavuzlar ve yedek parça listeleri
 Menüdeki **Manuals & parts** sayfası bütün makinelerinizin dokümanlarını tek sayfada gösterir.
 
