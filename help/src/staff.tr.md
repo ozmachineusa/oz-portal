@@ -81,6 +81,7 @@ Talepler portala üç yoldan gelir:
 [img: s07_report_admin | Admin'in gördüğü gönderilmiş rapor]
 
 - Açık bir formdaki **Void draft**, yanlışlıkla başlatılan formu iptal eder.
+- **Delete report** (yalnız Admin) bir taslağı ya da iptal edilmiş bir raporu kalıcı olarak siler: iki kez basın. Buton açık formun en altında ve iptal edilmiş raporun üstündedir. Fotoğraflar makinede kalır; imzalanmış raporlar silinemez.
 - **Correct report (admin)** imzalı raporu yeniden açar. **Save correction & update PDF** sonrasında PDF yeniden oluşturulur; müşterinin imzası olduğu gibi kalır. **Yalnız Admin.**
 - Rapor numaraları 2026 için SR-26xxxx biçimindedir; 2027'de SR-270001'den yeniden başlar.
 

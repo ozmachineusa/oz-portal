@@ -81,6 +81,7 @@ Set the **Status** as you work: new, in progress, waiting customer, quoted, clos
 [img: s07_report_admin | A submitted report as an Admin sees it]
 
 - **Void draft** on an open form cancels a form that was started by mistake.
+- **Delete report** (Admin only) removes a draft or a voided report for good: press it twice. It is at the bottom of an open form and at the top of a voided report. The photos stay on the machine; signed reports cannot be deleted.
 - **Correct report (admin)** reopens a signed report. After **Save correction & update PDF** the PDF is made again; the customer's signature stays. **Admin only.**
 - Report numbers run SR-26xxxx for 2026 and start again at SR-270001 in 2027.
 
