@@ -10,7 +10,7 @@ Open **portal.ozmachineusa.com** in the browser of your phone and sign in with y
 On a phone the menu is the bar at the bottom of the screen; **More** opens the pages that do not fit. On a computer it is the narrow strip of icons on the left.
 
 | Menu | What it is for |
-| Dashboard | Your visits for today and the coming days, forms that are still open |
+| Dashboard | Your visits for today and the coming days, days still to enter in a service form |
 | Schedule | The calendar of all planned visits |
 | Customers | Customers, their machines and portal users; add a machine with a photo of its nameplate; find a machine by serial number |
 | Requests | Service and spare-parts requests from customers |
@@ -18,13 +18,13 @@ On a phone the menu is the bar at the bottom of the screen; **More** opens the p
 | Manuals & parts | Manuals, schematics and spare-parts lists by model |
 
 ## 2. Dashboard: your day
-[img: t01_dashboard | The Dashboard with one service form still to fill in]
+[img: t01_dashboard | The Dashboard with a day still to enter in the service form]
 
-- **Service forms to fill in**: every day on site needs an entry in the service form. A yellow bar at the top reminds you; press **Fill in now**.
+- **Days to enter**: one job has one service form, and every day on site gets an entry in it. A yellow bar at the top reminds you when a day is missing; press **Fill in now**.
 - **My visits today**: one card for each visit, with the time, visit type, customer, address and phone (tap the phone number to call) and the notes from the office. Press **Service form** to open the form of that visit.
-- **The four numbers**: visits today, forms to fill in, open requests and draft service reports. Press a number to open that page.
+- **The four numbers**: visits today, days to enter in a service form, open requests and draft service reports. Press a number to open that page.
 - **Next days**: your coming visits, each with its **Service form** button.
-- **Needs attention**: forms not filled in, open requests and the drafts you have not submitted, in one list. Press a line to open it.
+- **Needs attention**: service forms with days not entered, open requests and the drafts you have not submitted, in one list. Press a line to open it.
 
 ! If a day on site has no entry by 6:00 PM Eastern Time, the portal sends you a reminder e-mail for that day.
 
@@ -47,6 +47,8 @@ A visit of several days is one visit. In **Edit**, **On-site days** lists each d
 ## 4. The service form
 One visit has one form, also when the visit lasts several days. Open it with **Service form** on the Dashboard or in the Schedule. For work without a planned visit, open the customer under **Customers** and press **New service report**.
 
+One job is one report, also an installation of four or five days. If a report is already open for the customer, or a planned visit is running, the portal shows it first: press **Continue this report**. Press **Start a separate report** only for a different job.
+
 The form is saved automatically as a draft. You can leave it and come back from the Dashboard at any time until the customer signs.
 
 ### 4.1 Visit details and work done
@@ -56,7 +58,7 @@ The form is saved automatically as a draft. You can leave it and come back from 
 2. Enter the **Customer contact on site** and the **Contact email**. The signed PDF is sent to this address.
 3. Tick **Warranty** or **Billable** as it applies.
 4. Write the **Reported problem / reason for visit**.
-5. Under **Work done, by day**, write the hours and what you did. On a visit of several days press **Add a day** and make one entry for each day, before you leave the site.
+5. Under **Work done, by day**, each day on site has its own tab. Open the tab of the day and write the hours and what you did, before you leave the site. **+ Add a day** adds a tab for one more day. It stays one report: the customer signs once, when the work is finished.
 6. Fill in **Cause**, **Open items / next steps**, **Recommendations** and **Training given** where they apply.
 
 ### 4.2 Machines and checklist

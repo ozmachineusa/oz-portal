@@ -18,7 +18,7 @@ Bilgisayarda menü soldaki dar ikon şerididir. Telefonda ekranın altındaki ş
 [img: s01_dashboard | Ofis Dashboard'u]
 
 - **Today**: bütün teknisyenler için günün her ziyaretine bir kart: saat, ziyaret türü, müşteri, adres, telefon, notlar ve teknisyen.
-- **Dört sayı**: bugünkü ziyaretler, doldurulmamış formlar, açık talepler ve taslak servis raporları. İlgili sayfayı açmak için sayıya basın.
+- **Dört sayı**: bugünkü ziyaretler, servis formuna girilmemiş günler, açık talepler ve taslak servis raporları. İlgili sayfayı açmak için sayıya basın.
 - **Next days**: bütün teknisyenlerin önümüzdeki ziyaretleri.
 - **Needs attention**: bekleyen işler tek listede: servis formuna kayıt girilmemiş saha günleri, erişim talepleri, açık müşteri talepleri ve henüz imzalanmamış taslaklar.
 - **Access requests**: giriş sayfasından hesap isteyen kişiler. Talep olduğunda tablo Dashboard'un en altında görünür.

@@ -10,7 +10,7 @@ Telefonunuzun tarayıcısında **portal.ozmachineusa.com** adresini açın, e-po
 Telefonda menü ekranın altındaki şerittir; sığmayan sayfalar **More** altında açılır. Bilgisayarda menü soldaki dar ikon şerididir.
 
 | Menü | Ne işe yarar |
-| Dashboard | Bugünkü ve önümüzdeki günlerin ziyaretleri, açık kalan formlar |
+| Dashboard | Bugünkü ve önümüzdeki günlerin ziyaretleri, servis formuna girilecek günler |
 | Schedule | Planlanan bütün ziyaretlerin takvimi |
 | Customers | Müşteriler, makineleri ve portal kullanıcıları; etiket fotoğrafıyla makine ekleme; seri numarasıyla makine bulma |
 | Requests | Müşterilerden gelen servis ve yedek parça talepleri |
@@ -18,13 +18,13 @@ Telefonda menü ekranın altındaki şerittir; sığmayan sayfalar **More** alt�
 | Manuals & parts | Modele göre kılavuzlar, şemalar ve yedek parça listeleri |
 
 ## 2. Dashboard: gününüz
-[img: t01_dashboard | Doldurulmayı bekleyen bir servis formuyla Dashboard]
+[img: t01_dashboard | Servis formuna girilmesi gereken bir günle Dashboard]
 
-- **Service forms to fill in**: sahadaki her gün için servis formuna bir kayıt girilir. Üstteki sarı şerit bunu hatırlatır; **Fill in now** butonuna basın.
+- **Days to enter**: bir işin tek servis formu vardır; sahadaki her gün için o forma bir kayıt girilir. Eksik gün olduğunda üstteki sarı şerit hatırlatır; **Fill in now** butonuna basın.
 - **My visits today**: her ziyaret için bir kart; saat, ziyaret türü, müşteri, adres ve telefon (aramak için numaraya dokunun) ve ofisin notları. O ziyaretin formunu açmak için **Service form** butonuna basın.
-- **Dört sayı**: bugünkü ziyaretler, doldurulacak formlar, açık talepler ve taslak servis raporları. İlgili sayfayı açmak için sayıya basın.
+- **Dört sayı**: bugünkü ziyaretler, servis formuna girilecek günler, açık talepler ve taslak servis raporları. İlgili sayfayı açmak için sayıya basın.
 - **Next days**: önümüzdeki ziyaretleriniz; her birinin yanında **Service form** butonu vardır.
-- **Needs attention**: doldurulmamış formlar, açık talepler ve göndermediğiniz taslaklar tek listede. Açmak için satıra basın.
+- **Needs attention**: günü girilmemiş servis formları, açık talepler ve göndermediğiniz taslaklar tek listede. Açmak için satıra basın.
 
 ! Sahadaki bir gün için ABD Doğu saatiyle 18:00'e kadar kayıt girilmediyse portal o gün için size hatırlatma e-postası gönderir.
 
@@ -47,6 +47,8 @@ Birkaç gün süren ziyaret tek ziyarettir. **Edit** içinde **On-site days** he
 ## 4. Servis formu
 Bir ziyaretin tek formu vardır; ziyaret birkaç gün sürse de aynı form kullanılır. Formu Dashboard'da ya da Schedule'da **Service form** butonuyla açın. Planlı ziyareti olmayan bir iş için **Customers** altında müşteriyi açıp **New service report** butonuna basın.
 
+Bir iş tek rapordur; dört beş günlük bir kurulum da öyle. Müşteri için açık bir rapor ya da süren planlı bir ziyaret varsa portal önce onu gösterir: **Continue this report** butonuna basın. **Start a separate report** yalnız farklı bir iş içindir.
+
 Form kendiliğinden taslak olarak kaydedilir. Müşteri imzalayana kadar istediğiniz zaman çıkıp Dashboard'dan geri dönebilirsiniz.
 
 ### 4.1 Ziyaret bilgileri ve yapılan iş
@@ -56,7 +58,7 @@ Form kendiliğinden taslak olarak kaydedilir. Müşteri imzalayana kadar istedi�
 2. **Customer contact on site** (sahadaki müşteri yetkilisi) ve **Contact email** alanlarını doldurun. İmzalı PDF bu adrese gönderilir.
 3. Duruma göre **Warranty** (garanti) ya da **Billable** (ücretli) kutusunu işaretleyin.
 4. **Reported problem / reason for visit** alanına bildirilen sorunu ya da ziyaret nedenini yazın.
-5. **Work done, by day** bölümüne saati ve yaptığınız işi yazın. Birkaç günlük ziyarette **Add a day** butonuna basın ve sahadan ayrılmadan önce her gün için bir kayıt girin.
+5. **Work done, by day** bölümünde sahadaki her günün kendi sekmesi vardır. Sahadan ayrılmadan önce o günün sekmesini açıp saati ve yaptığınız işi yazın. **+ Add a day** bir gün daha ekler. Rapor tek kalır: müşteri iş bitince bir kez imzalar.
 6. Gerekiyorsa **Cause** (neden), **Open items / next steps** (açık kalanlar), **Recommendations** (öneriler) ve **Training given** (verilen eğitim) alanlarını doldurun.
 
 ### 4.2 Makineler ve kontrol listesi

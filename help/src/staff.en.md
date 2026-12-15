@@ -18,7 +18,7 @@ On a computer the menu is the narrow strip of icons on the left. On a phone it i
 [img: s01_dashboard | The office Dashboard]
 
 - **Today**: one card for each visit of the day, for all technicians: time, visit type, customer, address, phone, notes and the technician.
-- **The four numbers**: visits today, forms not filled in, open requests and draft service reports. Press a number to open that page.
+- **The four numbers**: visits today, days not entered in a service form, open requests and draft service reports. Press a number to open that page.
 - **Next days**: the coming visits of all technicians.
 - **Needs attention**: one list of what is waiting: days on site without an entry in the service form, access requests, open customer requests and drafts that are not yet signed.
 - **Access requests**: people who asked for an account on the sign-in page. The table appears at the bottom of the Dashboard when there is a request.
