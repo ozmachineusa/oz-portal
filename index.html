@@ -179,6 +179,17 @@ a.lr:hover b{text-decoration:underline}
 .dot{flex:0 0 10px;height:10px;border-radius:50%;align-self:flex-start;margin-top:7px}
 .lr .go{color:var(--mute)}
 @media(max-width:600px){.tiles{gap:12px}.tile b{font-size:32px}.lrd{flex-basis:84px}.sec{padding:18px 16px;border-radius:20px}.dh h1{font-size:26px}}
+.ibk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:4px 0 14px}.ibk .card{padding:12px 16px}.ibk b{display:block;font-size:26px;line-height:1.1}.ibk span{color:var(--mute);font-size:13px}
+.ibbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;justify-content:space-between;margin-bottom:12px}.ibchips{display:flex;flex-wrap:wrap;gap:6px}
+.ibch{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 12px;border-radius:99px;border:1px solid #fff;background:var(--panel2);color:#fff;font:500 14px Roboto,sans-serif;cursor:pointer}.ibch small{color:var(--mute)}.ibch[aria-pressed=false]{opacity:.45;border-color:var(--line);background:none}.ibq{flex:1 1 260px;max-width:360px}
+.ibw{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:start}.ibm{position:relative;padding:0;overflow:hidden}#ibmap{display:block;width:100%;height:560px;background:#070A10;cursor:grab;touch-action:none}
+.ibc{fill:#1B2230;stroke:#3A4558;stroke-width:.6}.ibmk{cursor:pointer;outline:none}.ibmk>*{stroke:#070A10;stroke-width:1.2}.ibmk.on>*,.ibmk:focus-visible>*{stroke:#fff;stroke-width:2.4}
+.ibz{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}.ibz .btn{min-width:44px;background:var(--panel)}
+.ibside{display:flex;flex-direction:column;gap:14px}.ibml{list-style:none;margin:0;padding:0}.ibml li{display:grid;grid-template-columns:18px 1fr;gap:2px 8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}.ibml li small{grid-column:2;color:var(--mute);font-size:12px}
+.ibl #ibl{max-height:330px;overflow:auto;margin:0 -8px}.ibl button{display:flex;width:100%;justify-content:space-between;gap:8px;align-items:center;text-align:left;background:none;border:0;border-radius:8px;color:#fff;font:inherit;padding:7px 8px;cursor:pointer}.ibl button:hover,.ibl button[aria-current=true]{background:var(--panel2)}.ibl .nm{display:block;font-weight:500}.ibl .ic{display:flex;gap:2px;flex:none}
+.ibst{max-width:760px}.ibr{display:grid;grid-template-columns:150px 1fr 40px;gap:10px;align-items:center;padding:4px 0;font-size:14px}.ibtr{display:flex;height:12px;border-radius:3px;overflow:hidden}.ibtr i{display:block;height:100%}.ibr b{text-align:right}
+@media(max-width:900px){.ibw{grid-template-columns:1fr}#ibmap{height:400px}.ibk{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.ibk{grid-template-columns:repeat(2,minmax(0,1fr))}.ibr{grid-template-columns:110px 1fr 34px}}
 </style>
 </head>
 <body><script>if(/[?&]ton=b/.test(location.search))document.documentElement.classList.add('tonb')</script>
@@ -305,10 +316,10 @@ function reqAccess(em){const box=document.createElement('div');$('#lf').after(bo
     box.innerHTML=`<div class="card"><h3 style="margin-top:0">Request sent</h3><p>Thank you. Oz Machine USA will review it and send an invitation to <b>${esc(em)}</b>.</p></div>`}}
 async function loadMe(){const {data:{session}}=await sb.auth.getSession();user=session?.user||null;if(!user){me=null;return}
   const {data,error}=await sb.from('profiles').select('*, companies(name)').eq('id',user.id).maybeSingle();if(error)fail(error,'Profile');if(!error&&(!data||data.disabled_at)){gone='Your access to the portal has been removed. If this is a mistake, write to support@ozmachineusa.com.';try{await sb.auth.signOut()}catch(e){}user=null;me=null;return}me=data||{id:user.id,role:'customer'}}
-const NI={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',schedule:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',companies:'<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h3a1 1 0 0 1 1 1v11M2 21h20M8 8h4M8 12h4M8 16h4"/>',requests:'<path d="M3 13h5l1.5 3h5L16 13h5M5 5h14l2 8v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6z"/>',reports:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/>',docs:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21a2 2 0 0 0 2 2h13v-4"/>',users:'<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 8M22 21a6 6 0 0 0-4-5.6"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>',more:'<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>'};NI.library=NI.docs;
+const NI={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',schedule:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',companies:'<path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h3a1 1 0 0 1 1 1v11M2 21h20M8 8h4M8 12h4M8 16h4"/>',requests:'<path d="M3 13h5l1.5 3h5L16 13h5M5 5h14l2 8v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6z"/>',reports:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/>',docs:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21a2 2 0 0 0 2 2h13v-4"/>',users:'<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 8M22 21a6 6 0 0 0-4-5.6"/>',map:'<path d="M12 21s-7-6.3-7-11.5a7 7 0 0 1 14 0C19 14.7 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>',more:'<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>'};NI.library=NI.docs;
 const nico=k=>`<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${NI[k]||NI.home}</svg>`;
-const NS={'Service reports':'Reports','Manuals & parts':'Manuals','My machines':'Machines','My requests':'Requests'};
-function chrome(){const L=[['home',isTeam()?'Dashboard':'My machines']];if(isTeam())L.push(['schedule','Schedule'],['companies','Customers'],['requests','Requests'],['reports','Service reports']);else L.push(['library','Manuals & parts'],['requests','My requests'],['reports','Service reports']);if(isTeam())L.push(['docs','Manuals & parts']);if(isAdmin())L.push(['users','Users']);L.push(['help','Help']);
+const NS={'Installed base':'Map','Service reports':'Reports','Manuals & parts':'Manuals','My machines':'Machines','My requests':'Requests'};
+function chrome(){const L=[['home',isTeam()?'Dashboard':'My machines']];if(isTeam())L.push(['schedule','Schedule'],['companies','Customers'],['requests','Requests'],['reports','Service reports']);else L.push(['library','Manuals & parts'],['requests','My requests'],['reports','Service reports']);if(isTeam())L.push(['docs','Manuals & parts']);if(isAdmin())L.push(['map','Installed base'],['users','Users']);L.push(['help','Help']);
   const c0=location.hash.slice(1).split('-')[0]||'home',cur=({report:'reports',company:'companies',newreq:'requests',library:isTeam()?'docs':'library',machine:isTeam()?'companies':'home'})[c0]||c0;
   /* narrow menu: on a wide screen every item sits in the left strip (Users and Help at its foot); on a phone the first four sit in the bottom bar and the rest open under More */
   const many=L.length>5,P=many?L.slice(0,4):L,X=many?L.slice(4):[],foot=L.some(x=>x[0]==='users')?'users':'help';
@@ -332,6 +343,7 @@ async function route(){if(!user){renderLogin(gone||undefined);gone='';return}if(
   if(h.startsWith('report-'))return reportPage(h.slice(7));
   if(h==='docs'&&isTeam())return docsPage();
   if(h==='library')return isTeam()?docsPage():libraryPage();
+  if(h==='map'&&isAdmin())return installedPage();
   if(h==='users'&&isAdmin())return usersPage();
   if(h==='schedule'&&isTeam())return schedulePage();
   if(h.startsWith('schedule-new-')&&isTeam())return schedulePage(h.slice(13));
@@ -339,6 +351,80 @@ async function route(){if(!user){renderLogin(gone||undefined);gone='';return}if(
   if(h==='help'||h.startsWith('help-'))return helpPage(h.slice(5));
   app.innerHTML='<div class="empty">Page not found. <a href="#home">Back to start</a>.</div>'}catch(e){}}
 window.addEventListener('hashchange',route);
+
+/* ---------- installed base map (admin only): customers and their machines from the portal's own records ----------
+   Positions come from the customer's ZIP (US: first 3 digits, Canada: FSA), else the state or province, else the country;
+   no address leaves the browser. Groups follow the model: CNC, double head, single head, other equipment. */
+const IBG={cnc:{t:'CNC',c:'#E31F26'},double:{t:'Double head',c:'#F5A524'},single:{t:'Single head',c:'#5AA9FF'},other:{t:'Other equipment',c:'#A3ABB9'}},IBO=['cnc','double','single','other'];
+const ibGroup=id=>{id=String(id||'');const c=MB[id]?.c||'';
+  if(/^(GARNET|ALCOR|LEPUS|LYNX|LEOplus)/.test(id))return 'cnc';
+  if(/^(GEMINI|ORION_II|ORION_IV|APEX_II|SIRIUS)/.test(id))return 'double';
+  if(id==='SAS_I'||id==='ALTAIR'||['Packaging','Workshop equipment','Conveyors & vacuums'].includes(c)&&id!=='COMET_DD')return 'other';
+  return 'single'};
+const ibShape=(g,r)=>{const c=IBG[g].c;
+  if(g==='single')return `<circle r="${r}" fill="${c}"/>`;
+  if(g==='double')return `<path d="M${-r*1.55},0a${r*.8},${r*.8} 0 1,0 ${r*1.6},0a${r*.8},${r*.8} 0 1,0 ${-r*1.6},0M${-r*.05},0a${r*.8},${r*.8} 0 1,0 ${r*1.6},0a${r*.8},${r*.8} 0 1,0 ${-r*1.6},0" fill="${c}"/>`;
+  if(g==='cnc')return `<rect x="${-r}" y="${-r}" width="${2*r}" height="${2*r}" rx="2" fill="${c}"/>`;
+  return `<path d="M0,${-r*1.15}L${r*1.1},${r*.8}L${-r*1.1},${r*.8}Z" fill="${c}"/>`};
+const ibIcon=(g,s=16)=>`<svg width="${s}" height="${s}" viewBox="${-s/2} ${-s/2} ${s} ${s}" aria-hidden="true">${ibShape(g,s*.32)}</svg>`;
+const ibLoad=src=>new Promise((ok,no)=>{if(document.querySelector(`script[src="${src}"]`)&&window[src.includes('d3')?'d3':'topojson'])return ok();const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+let IBGEO=null;
+function ibWhere(c,P){const ct=(c.country||'USA').trim(),z=String(c.zip||'').trim().toUpperCase(),st=(c.state||'').trim();
+  if(ct==='USA'){if(/^\d{3}/.test(z)&&P.u[z.slice(0,3)])return P.u[z.slice(0,3)];if(P.s['USA|'+st])return P.s['USA|'+st];return null}
+  if(ct==='Canada'){const f=z.replace(/\s/g,'').slice(0,3);if(P.c[f])return P.c[f];if(P.s['Canada|'+st])return P.s['Canada|'+st];return P.k.Canada}
+  return P.t[ct+'|'+(c.city||'').trim()]||P.k[ct]||null}
+async function installedPage(){
+  app.innerHTML=`<div class="rule"></div><h1>Installed base</h1><p class="lede" id="ibsub">Loading…</p>`;
+  let cs,ms;
+  try{[cs,ms]=await Promise.all([q(sb.from('companies').select('id,name,city,state,country,zip').order('name'),'Customers'),q(sb.from('machines').select('id,company_id,model_id,serial_no,install_date,status').limit(5000),'Machines'),ibLoad('lib/d3.min.js'),ibLoad('lib/topojson-client.min.js')]);
+    if(!IBGEO){const r=await fetch('installed-geo.json');if(!r.ok)throw 0;IBGEO=await r.json()}}catch(e){$('#ibsub').textContent='The map could not be loaded. Check your connection and try again.';return}
+  const byC={};for(const m of ms){m.g=ibGroup(m.model_id);(byC[m.company_id]||=[]).push(m)}
+  const P=IBGEO.pts,on={cnc:true,double:true,single:true,other:true};let qs='',sel=null;
+  const all=cs.map(c=>{const M=(byC[c.id]||[]).sort((a,b)=>IBO.indexOf(a.g)-IBO.indexOf(b.g)||mName(a.model_id).localeCompare(mName(b.model_id)));const by={};for(const m of M)(by[m.g]||=[]).push(m);
+    const ll=ibWhere(c,P),place=[c.city,c.state,c.country&&c.country!=='USA'?c.country:''].filter(Boolean).join(', ');
+    return {...c,M,by,ll,place,reg:c.country==='USA'||!c.country?(c.state||'—'):c.country,text:(c.name+' '+place+' '+M.map(m=>mName(m.model_id)+' '+(m.serial_no||'')).join(' ')).toLowerCase()}});
+  const withM=all.filter(c=>c.M.length),onMap=withM.filter(c=>c.ll),off=withM.filter(c=>!c.ll),none=all.filter(c=>!c.M.length);
+  const n={cnc:0,double:0,single:0,other:0};for(const m of ms)if(byC[m.company_id])n[m.g]++;
+  const noSer=ms.filter(m=>!m.serial_no).length;
+  $('#ibsub').textContent=`${withM.length} customers with ${ms.length} machines. Each mark is a customer; shape and colour show the machine group. Updates as customers and machines are added in the portal.`;
+  app.insertAdjacentHTML('beforeend',`<div class="ibk">${[[withM.length,'customers'],[n.cnc,'CNC'],[n.double,'double head'],[n.single,'single head'],[n.other,'other equipment']].map(([v,l])=>`<div class="card"><b>${v}</b><span>${l}</span></div>`).join('')}</div>
+   <div class="ibbar"><div class="ibchips">${IBO.map(g=>`<button type="button" class="ibch" data-g="${g}" aria-pressed="true">${ibIcon(g)}${IBG[g].t} <small>${n[g]}</small></button>`).join('')}</div><label class="ibq">Search<input id="ibq" placeholder="Customer, city, model or serial no." autocomplete="off"></label></div>
+   <div class="ibw"><div class="card ibm"><svg id="ibmap" role="img" aria-label="Map of customers with installed machines"></svg><div class="ibz"><button type="button" class="btn ghost sm" id="ibzi" aria-label="Zoom in">+</button><button type="button" class="btn ghost sm" id="ibzo" aria-label="Zoom out">−</button><button type="button" class="btn ghost sm" id="ibzf">Fit</button></div></div>
+    <div class="ibside"><div class="card" id="ibinfo"><p class="mu" style="margin:0">Select a mark or a customer in the list to see its machines.</p></div><div class="card ibl"><h3 id="iblh" style="margin:0 0 8px"></h3><div id="ibl"></div></div></div></div>
+   <h2>By state and country</h2><div id="ibst" class="ibst"></div>
+   ${off.length?`<h2>Not on the map (${off.length})</h2><p class="mu sm" style="margin-top:0">No ZIP, state or country on the customer record. Add it with Edit customer.</p><p>${off.map(c=>`<a href="#company-${c.id}">${esc(c.name)}</a> (${c.M.length})`).join(' · ')}</p>`:''}
+   <p class="mu sm">${noSer} of ${ms.length} machines have no serial no. yet${none.length?` · ${none.length} customer${none.length===1?' has':'s have'} no machine registered`:''}. Positions are approximate (ZIP area).</p>`);
+  const svg=d3.select('#ibmap'),box=svg.node().getBoundingClientRect(),W=box.width,H=box.height;
+  const proj=d3.geoConicConformal().parallels([20,50]).rotate([95,0]);
+  const pts=onMap.filter(c=>c.ll[1]>-140).map(c=>[c.ll[1],c.ll[0]]);
+  proj.fitExtent([[24,24],[W-24,H-24]],{type:'MultiPoint',coordinates:pts.length?pts:[[-125,25],[-66,49]]});
+  const path=d3.geoPath(proj),gMap=svg.append('g'),gMk=svg.append('g');
+  gMap.append('g').selectAll('path').data(topojson.feature(IBGEO,IBGEO.objects.countries).features).join('path').attr('class','ibc').attr('d',path);
+  gMap.append('g').selectAll('path').data(topojson.feature(IBGEO,IBGEO.objects.states).features).join('path').attr('class','ibc').attr('d',path);
+  for(const c of onMap)[c.x,c.y]=proj([c.ll[1],c.ll[0]]);
+  let t=d3.zoomIdentity;
+  const place=()=>gMk.selectAll('.ibmk').attr('transform',m=>`translate(${t.applyX(m.c.x)+m.dx},${t.applyY(m.c.y)+m.dy})`);
+  const zoom=d3.zoom().scaleExtent([.6,40]).on('zoom',e=>{t=e.transform;gMap.attr('transform',t);gMap.selectAll('path').attr('stroke-width',.6/t.k);place()});
+  svg.call(zoom);$('#ibzi').onclick=()=>svg.transition().call(zoom.scaleBy,1.6);$('#ibzo').onclick=()=>svg.transition().call(zoom.scaleBy,1/1.6);$('#ibzf').onclick=()=>svg.transition().call(zoom.transform,d3.zoomIdentity);
+  const vis=()=>withM.filter(c=>IBO.some(g=>on[g]&&c.by[g])&&(!qs||c.text.includes(qs)));
+  const pick=c=>{sel=c;gMk.selectAll('.ibmk').classed('on',m=>m.c===c).filter(m=>m.c===c).raise();
+    $('#ibinfo').innerHTML=`<h3 style="margin:0"><a href="#company-${c.id}">${esc(c.name)}</a></h3><p class="mu sm" style="margin:2px 0 10px">${esc(c.place||'No address')}</p><ul class="ibml">${c.M.map(m=>`<li>${ibIcon(m.g)}<a href="#machine-${m.id}">${esc(mName(m.model_id))}</a><small>${m.serial_no?'Serial '+esc(m.serial_no):'No serial no.'} · ${m.install_date?'installed '+fmtD(m.install_date):'install date missing'}${m.status!=='active'?' · '+esc(m.status):''}</small></li>`).join('')}</ul>`;
+    document.querySelectorAll('#ibl button').forEach(b=>b.setAttribute('aria-current',b.dataset.id===c.id?'true':'false'));
+    if(innerWidth<=900)$('#ibinfo').scrollIntoView({behavior:'smooth',block:'nearest'})};
+  const render=()=>{const V=vis(),mk=[];
+    for(const c of V.filter(c=>c.ll)){const gs=IBO.filter(g=>on[g]&&c.by[g]);gs.forEach((g,i)=>{const a=gs.length>1?i/gs.length*2*Math.PI-Math.PI/2:0,d=gs.length>1?7:0;mk.push({c,g,dx:Math.cos(a)*d,dy:Math.sin(a)*d,n:c.by[g].length})})}
+    mk.sort((a,b)=>b.n-a.n);
+    gMk.html(mk.map(m=>`<g class="ibmk${sel===m.c?' on':''}" tabindex="0" role="button" aria-label="${esc(m.c.name)}, ${IBG[m.g].t}">${ibShape(m.g,4.5+Math.min(5,Math.sqrt(m.n)*1.6))}<title>${esc(m.c.name)} · ${IBG[m.g].t} · ${m.n}</title></g>`).join(''));
+    gMk.selectAll('.ibmk').data(mk).on('click',(e,m)=>pick(m.c)).on('keydown',(e,m)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(m.c)}});place();
+    $('#iblh').textContent=`Customers (${V.length})`;
+    $('#ibl').innerHTML=V.map(c=>`<button type="button" data-id="${c.id}" aria-current="${sel===c}"><span><span class="nm">${esc(c.name)}</span><span class="mu sm">${esc(c.place||'—')}</span></span><span class="ic">${IBO.filter(g=>on[g]&&c.by[g]).map(g=>ibIcon(g)).join('')}</span></button>`).join('')||'<p class="mu" style="margin:0">No matching customer.</p>';
+    $('#ibl').querySelectorAll('button').forEach(b=>b.onclick=()=>{const c=V.find(x=>x.id===b.dataset.id);pick(c);if(!c.ll)return;const bx=svg.node().getBoundingClientRect(),s=Math.max(t.k,4);svg.transition().duration(600).call(zoom.transform,d3.zoomIdentity.translate(bx.width/2-c.x*s,bx.height/2-c.y*s).scale(s))});
+    const R={};for(const c of V){const o=R[c.reg]||(R[c.reg]={cnc:0,double:0,single:0,other:0,t:0});for(const m of c.M)if(on[m.g]){o[m.g]++;o.t++}}
+    const rows=Object.entries(R).filter(([,o])=>o.t).sort((a,b)=>b[1].t-a[1].t),max=rows.length?rows[0][1].t:1;
+    const all2=$('#ibst').dataset.all==='1',shown=all2?rows:rows.slice(0,12);$('#ibst').innerHTML=shown.map(([r,o])=>`<div class="ibr"><span>${esc(r)}</span><span class="ibtr" style="width:${Math.max(4,o.t/max*100)}%">${IBO.filter(g=>o[g]).map(g=>`<i style="width:${o[g]/o.t*100}%;background:${IBG[g].c}" title="${IBG[g].t}: ${o[g]}"></i>`).join('')}</span><b>${o.t}</b></div>`).join('')+(rows.length>12?`<button type="button" class="btn ghost sm" id="ibsa" style="margin-top:8px">${all2?'Show the first 12':'Show all '+rows.length}</button>`:'')||'<p class="mu">—</p>';if($('#ibsa'))$('#ibsa').onclick=()=>{$('#ibst').dataset.all=all2?'':'1';render()}};
+  app.querySelectorAll('.ibch').forEach(b=>b.onclick=()=>{on[b.dataset.g]=!on[b.dataset.g];b.setAttribute('aria-pressed',on[b.dataset.g]);render()});
+  $('#ibq').oninput=e=>{qs=e.target.value.trim().toLowerCase();render()};
+  render()}
 
 /* ---------- help: role guides (static files under help/) ---------- */
 const HGN={staff:'Office',tech:'Technician',customer:'Customer'},HGF={staff:'Office',tech:'Technician',customer:'Customer'};
