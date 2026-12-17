@@ -35,11 +35,12 @@ The menu is the bar at the bottom of the screen on a phone, and the narrow strip
 Our technician registers the machines at installation. If one is missing, add it yourself:
 
 1. Press **Add my machine**.
-2. Choose the **Model** and type the **Serial no.** exactly as on the silver nameplate of the machine.
-3. Add the install date and where the machine stands in your shop, if you wish.
-4. Press **Save**.
+2. Under **Scan the nameplate**, press **Take photo** and photograph the nameplate of the machine. The model and the serial number are filled in for you. Check both against the plate.
+3. If the photo cannot be read, choose the **Model** and type the **Serial no.** exactly as on the nameplate.
+4. Add the install date and where the machine stands in your shop, if you wish.
+5. Press **Save**. The photo of the nameplate is kept with the machine.
 
-[img: c03_addmachine | Adding a machine with the model and the serial number from the nameplate]
+[img: c03_addmachine | Adding a machine: a photo of the nameplate fills in the model and the serial number]
 
 ## 4. The machine page
 Each machine has its own page with everything that belongs to it.

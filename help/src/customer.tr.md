@@ -35,11 +35,12 @@ Menü telefonda ekranın altındaki şerit, bilgisayarda soldaki dar ikon şerid
 Makineleri kurulumda teknisyenimiz kaydeder. Eksik bir makine varsa kendiniz ekleyebilirsiniz:
 
 1. **Add my machine** butonuna basın.
-2. **Model** seçin ve **Serial no.** alanına seri numarasını makinenin gümüş renkli etiketinde yazdığı gibi girin.
-3. İsterseniz kurulum tarihini ve makinenin atölyedeki yerini ekleyin.
-4. **Save** butonuna basın.
+2. **Scan the nameplate** bölümünde **Take photo** butonuna basıp makinenin isim plakasının fotoğrafını çekin. Model ve seri numarası kendiliğinden dolar. İkisini de plakayla karşılaştırın.
+3. Fotoğraf okunamazsa **Model** seçin ve **Serial no.** alanına seri numarasını plakada yazdığı gibi girin.
+4. İsterseniz kurulum tarihini ve makinenin atölyedeki yerini ekleyin.
+5. **Save** butonuna basın. Plaka fotoğrafı makineyle birlikte saklanır.
 
-[img: c03_addmachine | Model ve etiketteki seri numarasıyla makine ekleme]
+[img: c03_addmachine | Makine ekleme: isim plakası fotoğrafı modeli ve seri numarasını doldurur]
 
 ## 4. Makine sayfası
 Her makinenin, kendisine ait her şeyin bulunduğu bir sayfası vardır.
