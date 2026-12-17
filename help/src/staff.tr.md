@@ -109,7 +109,8 @@ Requests sayfasındaki **Advisor requests** sekmesi her teklif listesini ve yede
 - Açık formun üstündeki **Technician (owns this draft)** alanı taslağı başka bir teknisyene devreder.
 - Açık bir formdaki **Void draft**, yanlışlıkla başlatılan formu iptal eder.
 - **Delete report** (yalnız Admin) bir taslağı ya da iptal edilmiş bir raporu kalıcı olarak siler: iki kez basın. Buton açık formun en altında ve iptal edilmiş raporun üstündedir. Fotoğraflar makinede kalır; imzalanmış raporlar silinemez.
-- **Correct report (admin)** imzalı raporu yeniden açar. **Save correction & update PDF** sonrasında PDF yeniden oluşturulur; müşterinin imzası ve imza tarihi olduğu gibi kalır. Buradaki **Technician** alanı imzalı raporun teknisyenini değiştirir. **Yalnız Admin.**
+- **Edit report** imzalı raporu yeniden açar. **Save correction & update PDF** sonrasında PDF yeniden oluşturulur; müşterinin imzası ve imza tarihi olduğu gibi kalır. Buradaki **Technician** alanı imzalı raporun teknisyenini değiştirir. **Yalnız Admin.**
+- Kaydetmeden önce **Send the revised report by e-mail?** sorusunu yanıtlayın. **Yes, send it** düzeltilmiş PDF'i rapordaki iletişim e-postasına, service@ ve support@ kopyasıyla gönderir; **No, only save** hiçbir şey göndermez. Sonradan **E-mail the PDF again** ile yine gönderebilirsiniz.
 - Rapor numaraları 2026 için SR-26xxxx biçimindedir; 2027'de SR-270001'den yeniden başlar.
 
 ## 7. Kılavuzlar, şemalar ve yedek parça listeleri
@@ -146,6 +147,7 @@ Requests sayfasındaki **Advisor requests** sekmesi her teklif listesini ve yede
 | Hoş geldin e-postası ve kılavuz (PDF) | Yeni kullanıcı | Bir kez, daveti kabul edip şifresini belirlediğinde |
 | Giriş bağlantısı | İlgili kişi | Giriş sayfasından bağlantı istediğinde |
 | Servis raporu (PDF) | Müşteri yetkilisi, service@, support@ | Müşteri servis formunu imzaladığında |
+| Düzeltilmiş servis raporu (PDF) | Müşteri yetkilisi, service@, support@ | Admin imzalı raporu düzenleyip **Yes, send it** seçtiğinde |
 | Talep edilen yedek parçalar | sales@, bilgi için support@ | Müşteri, parça talebi içeren formu imzaladığında |
 | Yeni müşteri talebi | support@ | Müşteri portaldan talep gönderdiğinde |
 | Servis formu hatırlatması | Teknisyen | ABD Doğu saatiyle 18:00, kayıt girilmemiş saha günü için |
@@ -159,5 +161,5 @@ Requests sayfasındaki **Advisor requests** sekmesi her teklif listesini ve yede
 | "Makine göremiyorum." | Şirkete kayıtlı makine yoktur ya da kişi yanlış şirkete bağlıdır. Müşteri sayfasını kontrol edin (Admin: Users sayfası). |
 | "Kılavuz yok." | **Coverage by model** tablosuna bakın; o modelin dosyasını yükleyin. |
 | "Rapor PDF'i gelmedi." | Raporu açıp **E-mail the PDF again** butonuna basın. Rapordaki e-posta adresi yanlışsa önce Admin düzeltir. |
-| Raporda hata var. | Admin **Correct report (admin)** bağlantısını kullanır. |
-| Raporda yanlış teknisyen yazıyor. | Taslakta: formun üstündeki **Technician (owns this draft)** alanını değiştirin. İmzalı raporda: Admin **Correct report (admin)** ile açar, **Technician** alanını değiştirip kaydeder. |
+| Raporda hata var. | Admin **Edit report** bağlantısını kullanır. |
+| Raporda yanlış teknisyen yazıyor. | Taslakta: formun üstündeki **Technician (owns this draft)** alanını değiştirin. İmzalı raporda: Admin **Edit report** ile açar, **Technician** alanını değiştirip kaydeder. |

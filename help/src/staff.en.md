@@ -109,7 +109,8 @@ The **Advisor requests** tab on the Requests page shows each quote list and spar
 - **Technician (owns this draft)**, at the top of an open form, hands the draft over to another technician.
 - **Void draft** on an open form cancels a form that was started by mistake.
 - **Delete report** (Admin only) removes a draft or a voided report for good: press it twice. It is at the bottom of an open form and at the top of a voided report. The photos stay on the machine; signed reports cannot be deleted.
-- **Correct report (admin)** reopens a signed report. After **Save correction & update PDF** the PDF is made again; the customer's signature and the date of signing stay. The **Technician** field there changes the technician of a signed report. **Admin only.**
+- **Edit report** reopens a signed report. After **Save correction & update PDF** the PDF is made again; the customer's signature and the date of signing stay. The **Technician** field there changes the technician of a signed report. **Admin only.**
+- Before you save, answer **Send the revised report by e-mail?** **Yes, send it** e-mails the revised PDF to the contact e-mail on the report, with a copy to service@ and support@; **No, only save** sends nothing. You can still send it later with **E-mail the PDF again**.
 - Report numbers run SR-26xxxx for 2026 and start again at SR-270001 in 2027.
 
 ## 7. Manuals, schematics and spare-parts lists
@@ -146,6 +147,7 @@ The **Advisor requests** tab on the Requests page shows each quote list and spar
 | Welcome with the guide (PDF) | The new user | Once, when they accept the invitation and set their password |
 | Sign-in link | The person | They ask for a link on the sign-in page |
 | Service report (PDF) | Customer contact, service@, support@ | The customer signs the service form |
+| Revised service report (PDF) | Customer contact, service@, support@ | An Admin edits a signed report and chooses **Yes, send it** |
 | Spare parts requested | sales@, copy to support@ | The customer signs a form that lists part requests |
 | New customer request | support@ | A customer sends a request in the portal |
 | Service form reminder | The technician | 6:00 PM Eastern, for a day on site without an entry |
@@ -159,5 +161,5 @@ The **Advisor requests** tab on the Requests page shows each quote list and spar
 | "I see no machines." | No machine is registered for the company, or the person is linked to the wrong company. Check the customer page (Admin: the Users page). |
 | "The manual is missing." | Check **Coverage by model**; upload the file for that model. |
 | "The report PDF did not arrive." | Open the report and press **E-mail the PDF again**. If the contact e-mail on the report is wrong, an Admin corrects it first. |
-| A report has a mistake. | An Admin uses **Correct report (admin)**. |
-| The wrong technician is on a report. | Draft: change **Technician (owns this draft)** at the top of the form. Signed report: an Admin opens **Correct report (admin)**, changes **Technician** and saves. |
+| A report has a mistake. | An Admin uses **Edit report**. |
+| The wrong technician is on a report. | Draft: change **Technician (owns this draft)** at the top of the form. Signed report: an Admin opens **Edit report**, changes **Technician** and saves. |
