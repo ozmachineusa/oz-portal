@@ -116,7 +116,7 @@ A machine is always registered under its customer. Open the customer under **Cus
 2. The portal fills in model, serial number, production year and voltage. Check the values.
 3. Enter the install date and the location, then press **Save**. The nameplate photo is kept with the machine.
 
-If the serial number is already registered, the form says so and gives a link to that machine. No readable plate? Fill in the fields by hand. The same scan is under **Edit machine** on a machine page.
+If the serial number is already registered, the form says so and gives a link to that machine. If the customer already has a machine of this model without a serial number, the form says that too: open that machine and add the serial number with **Edit machine**, so the machine is not listed twice. No readable plate? Fill in the fields by hand. The same scan is under **Edit machine** on a machine page.
 
 To open a machine you only know by its serial number, type it under **Find a machine by serial no.** on the **Customers** page and press **Find**.
 

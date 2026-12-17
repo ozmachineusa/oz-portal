@@ -31,8 +31,11 @@ Tap a machine to open its page.
 
 The menu is the bar at the bottom of the screen on a phone, and the narrow strip of icons on the left on a computer.
 
+### A machine on your list without a serial number
+Open the machine and press **Add serial no.** Take a photo of the nameplate, or type the serial number, and press **Save**. With the serial number on file, the manuals and parts lists match your machine. The serial number can be entered once; to change it later, write to support@ozmachineusa.com.
+
 ### Adding a machine yourself
-Our technician registers the machines at installation. If one is missing, add it yourself:
+Our technician registers the machines at installation. If one is missing, add it yourself. If the form says that this model is already on your list without a serial number, open that machine and add the serial number there instead.
 
 1. Press **Add my machine**.
 2. Under **Scan the nameplate**, press **Take photo** and photograph the nameplate of the machine. The model and the serial number are filled in for you. Check both against the plate.

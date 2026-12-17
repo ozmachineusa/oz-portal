@@ -31,8 +31,11 @@ Sayfasını açmak için bir makineye dokunun.
 
 Menü telefonda ekranın altındaki şerit, bilgisayarda soldaki dar ikon şerididir.
 
+### Listenizde seri numarası olmayan makine
+Makineyi açıp **Add serial no.** butonuna basın. İsim plakasının fotoğrafını çekin ya da seri numarasını yazın ve **Save** butonuna basın. Seri numarası kayıtlı olunca kılavuzlar ve parça listeleri makinenizle eşleşir. Seri numarası bir kez girilir; sonradan değiştirmek için support@ozmachineusa.com adresine yazın.
+
 ### Makineyi kendiniz eklemek
-Makineleri kurulumda teknisyenimiz kaydeder. Eksik bir makine varsa kendiniz ekleyebilirsiniz:
+Makineleri kurulumda teknisyenimiz kaydeder. Eksik bir makine varsa kendiniz ekleyebilirsiniz. Form bu modelin listenizde seri numarasız durduğunu yazarsa yeni kayıt açmak yerine o makineyi açıp seri numarasını oraya ekleyin.
 
 1. **Add my machine** butonuna basın.
 2. **Scan the nameplate** bölümünde **Take photo** butonuna basıp makinenin isim plakasının fotoğrafını çekin. Model ve seri numarası kendiliğinden dolar. İkisini de plakayla karşılaştırın.

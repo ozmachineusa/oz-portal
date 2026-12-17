@@ -116,7 +116,7 @@ Makine her zaman müşterisinin altına kaydedilir. **Customers** altında müş
 2. Portal modeli, seri numarasını, üretim yılını ve voltajı doldurur. Değerleri kontrol edin.
 3. Kurulum tarihini ve yeri girin, **Save** butonuna basın. Etiket fotoğrafı makineyle birlikte saklanır.
 
-Seri numarası zaten kayıtlıysa form bunu yazar ve o makinenin bağlantısını verir. Etiket okunmuyorsa alanları elle doldurun. Aynı okutma, makine sayfasındaki **Edit machine** formunda da vardır.
+Seri numarası zaten kayıtlıysa form bunu yazar ve o makinenin bağlantısını verir. Müşteride bu modelden seri numarası girilmemiş bir makine varsa form onu da yazar: o makineyi açıp seri numarasını **Edit machine** ile ekleyin; böylece makine listede iki kez görünmez. Etiket okunmuyorsa alanları elle doldurun. Aynı okutma, makine sayfasındaki **Edit machine** formunda da vardır.
 
 Yalnız seri numarasını bildiğiniz bir makineyi açmak için **Customers** sayfasındaki **Find a machine by serial no.** alanına numarayı yazıp **Find** butonuna basın.
 
