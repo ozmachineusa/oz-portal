@@ -104,11 +104,12 @@ The **Advisor requests** tab on the Requests page shows each quote list and spar
 
 [img: s07_report_admin | A submitted report as an Admin sees it]
 
-- A draft belongs to one technician. A technician can change only their own drafts and reads the others; Staff and Admin can change every draft. A form opened by the office from a planned visit belongs to the technician of that visit.
+- A report is always in the name of a technician, a user with the Tech role. When the office starts a form, the portal takes the technician of the planned visit; without one it asks you to choose the technician first. That name is on the PDF and in the list of reports.
+- A technician can change only their own drafts and reads the others; Staff and Admin can change every draft.
 - **Technician (owns this draft)**, at the top of an open form, hands the draft over to another technician.
 - **Void draft** on an open form cancels a form that was started by mistake.
 - **Delete report** (Admin only) removes a draft or a voided report for good: press it twice. It is at the bottom of an open form and at the top of a voided report. The photos stay on the machine; signed reports cannot be deleted.
-- **Correct report (admin)** reopens a signed report. After **Save correction & update PDF** the PDF is made again; the customer's signature stays. **Admin only.**
+- **Correct report (admin)** reopens a signed report. After **Save correction & update PDF** the PDF is made again; the customer's signature and the date of signing stay. The **Technician** field there changes the technician of a signed report. **Admin only.**
 - Report numbers run SR-26xxxx for 2026 and start again at SR-270001 in 2027.
 
 ## 7. Manuals, schematics and spare-parts lists
@@ -159,3 +160,4 @@ The **Advisor requests** tab on the Requests page shows each quote list and spar
 | "The manual is missing." | Check **Coverage by model**; upload the file for that model. |
 | "The report PDF did not arrive." | Open the report and press **E-mail the PDF again**. If the contact e-mail on the report is wrong, an Admin corrects it first. |
 | A report has a mistake. | An Admin uses **Correct report (admin)**. |
+| The wrong technician is on a report. | Draft: change **Technician (owns this draft)** at the top of the form. Signed report: an Admin opens **Correct report (admin)**, changes **Technician** and saves. |

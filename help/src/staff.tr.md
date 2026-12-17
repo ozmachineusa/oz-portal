@@ -104,11 +104,12 @@ Requests sayfasındaki **Advisor requests** sekmesi her teklif listesini ve yede
 
 [img: s07_report_admin | Admin'in gördüğü gönderilmiş rapor]
 
-- Taslak tek bir teknisyene aittir. Teknisyen yalnız kendi taslağını değiştirir, diğerlerini okur; Staff ve Admin her taslağı değiştirebilir. Ofisin planlı bir ziyaretten açtığı form o ziyaretin teknisyenine ait olur.
+- Rapor her zaman bir teknisyenin (Tech rolündeki bir kullanıcının) adınadır. Formu ofis başlattığında portal planlı ziyaretin teknisyenini alır; teknisyen yoksa önce teknisyeni seçmenizi ister. Bu ad PDF'te ve rapor listesinde görünür.
+- Teknisyen yalnız kendi taslağını değiştirir, diğerlerini okur; Staff ve Admin her taslağı değiştirebilir.
 - Açık formun üstündeki **Technician (owns this draft)** alanı taslağı başka bir teknisyene devreder.
 - Açık bir formdaki **Void draft**, yanlışlıkla başlatılan formu iptal eder.
 - **Delete report** (yalnız Admin) bir taslağı ya da iptal edilmiş bir raporu kalıcı olarak siler: iki kez basın. Buton açık formun en altında ve iptal edilmiş raporun üstündedir. Fotoğraflar makinede kalır; imzalanmış raporlar silinemez.
-- **Correct report (admin)** imzalı raporu yeniden açar. **Save correction & update PDF** sonrasında PDF yeniden oluşturulur; müşterinin imzası olduğu gibi kalır. **Yalnız Admin.**
+- **Correct report (admin)** imzalı raporu yeniden açar. **Save correction & update PDF** sonrasında PDF yeniden oluşturulur; müşterinin imzası ve imza tarihi olduğu gibi kalır. Buradaki **Technician** alanı imzalı raporun teknisyenini değiştirir. **Yalnız Admin.**
 - Rapor numaraları 2026 için SR-26xxxx biçimindedir; 2027'de SR-270001'den yeniden başlar.
 
 ## 7. Kılavuzlar, şemalar ve yedek parça listeleri
@@ -159,3 +160,4 @@ Requests sayfasındaki **Advisor requests** sekmesi her teklif listesini ve yede
 | "Kılavuz yok." | **Coverage by model** tablosuna bakın; o modelin dosyasını yükleyin. |
 | "Rapor PDF'i gelmedi." | Raporu açıp **E-mail the PDF again** butonuna basın. Rapordaki e-posta adresi yanlışsa önce Admin düzeltir. |
 | Raporda hata var. | Admin **Correct report (admin)** bağlantısını kullanır. |
+| Raporda yanlış teknisyen yazıyor. | Taslakta: formun üstündeki **Technician (owns this draft)** alanını değiştirin. İmzalı raporda: Admin **Correct report (admin)** ile açar, **Technician** alanını değiştirip kaydeder. |
