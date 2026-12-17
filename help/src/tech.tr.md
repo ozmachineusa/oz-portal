@@ -25,6 +25,9 @@ Telefonda menü ekranın altındaki şerittir; sığmayan sayfalar **More** alt�
 - **Dört sayı**: bugünkü ziyaretler, servis formuna girilecek günler, açık talepler ve taslak servis raporları. İlgili sayfayı açmak için sayıya basın.
 - **Next days**: önümüzdeki ziyaretleriniz; her birinin yanında **Service form** butonu vardır.
 - **Needs attention**: günü girilmemiş servis formları, açık talepler ve göndermediğiniz taslaklar tek listede. Açmak için satıra basın.
+- **Search**, her sayfanın üstünde: müşteri adı ya da şehir, seri numarası ya da model, rapor numarası ya da kişi adı yazın. Bilgisayarda **/** tuşu aramayı açar.
+
+[img: t15_search | Search müşterileri, makineleri, raporları ve kişileri bulur]
 
 ! Sahadaki bir gün için ABD Doğu saatiyle 18:00'e kadar kayıt girilmediyse portal o gün için size hatırlatma e-postası gönderir.
 
@@ -50,6 +53,10 @@ Bir ziyaretin tek formu vardır; ziyaret birkaç gün sürse de aynı form kulla
 Bir iş tek rapordur; dört beş günlük bir kurulum da öyle. Müşteri için açık bir rapor ya da süren planlı bir ziyaret varsa portal önce onu gösterir: **Continue this report** butonuna basın. **Start a separate report** yalnız farklı bir iş içindir.
 
 Form kendiliğinden taslak olarak kaydedilir. Müşteri imzalayana kadar istediğiniz zaman çıkıp Dashboard'dan geri dönebilirsiniz.
+
+Taslak, ziyaretin teknisyenine aittir. Bir arkadaşınızın taslağını okuyabilirsiniz ama değiştiremezsiniz; ofis bir taslağı size devredebilir. Dashboard yalnız kendi taslaklarınızı listeler.
+
+! Müşterinin bir makinesinde seri numarası ya da kurulum tarihi kayıtlı değilse form bunu en üstte **Records to complete at this customer** başlığıyla söyler. Sahadayken makineyi açıp isim plakasından doldurun.
 
 ### 4.1 Ziyaret bilgileri ve yapılan iş
 [img: t04_form_top | Servis formunun üst bölümü]
@@ -127,7 +134,7 @@ Müşteri sayfasında **New service report**, **Schedule visit** ve **Add machin
 
 [img: t11_machine | Ekibin gördüğü makine sayfası]
 
-Makine sayfasında **Edit machine** seri numarasını, kurulum tarihini ya da yeri düzeltir. **Photos** bölümünde servis formu açmadan makineye fotoğraf ekleyebilirsiniz: etiketi seçin, sonra **Take photo** ya da **Choose from gallery** butonuna basın. Kendi eklediğiniz fotoğrafların etiketini ve notunu sonradan fotoğrafın altından koyabilir ya da değiştirebilirsiniz.
+Makine sayfasında **Overview**, **Documents**, **Service history** ve **Photos** sekmeleri vardır; sekmenin altındaki sayı içinde kaç kayıt olduğunu gösterir. **Edit machine** seri numarasını, kurulum tarihini ya da yeri düzeltir. **Photos** sekmesinde servis formu açmadan makineye fotoğraf ekleyebilirsiniz: etiketi seçin, sonra **Take photo** ya da **Choose from gallery** butonuna basın. Kendi eklediğiniz fotoğrafların etiketini ve notunu sonradan fotoğrafın altından koyabilir ya da değiştirebilirsiniz.
 
 ## 8. Requests (Talepler)
 [img: t13_requests | Müşterilerden gelen talepler]

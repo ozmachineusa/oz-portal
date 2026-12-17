@@ -48,11 +48,14 @@ Makineleri kurulumda teknisyenimiz kaydeder. Eksik bir makine varsa kendiniz ekl
 ## 4. Makine sayfası
 Her makinenin, kendisine ait her şeyin bulunduğu bir sayfası vardır.
 
-[img: c04_machine | Makine sayfası: bilgiler, dokümanlar, servis raporları ve geçmiş]
+[img: c04_machine | Makine sayfası: Overview, Documents, Service history ve Photos sekmeleri]
 
+Sayfada dört sekme vardır; sekmenin altındaki sayı içinde kaç kayıt olduğunu gösterir.
+
+- **Overview**: seri numarası, üretim yılı, kurulum tarihi ve makinenin yeri.
 - **Documents**: bu modelin bütün dosyaları. **Show** ile yalnız bir türü listeleyin, **Download** ile dosyayı açın.
-- **Service reports**: her ziyaretin imzalı raporu. İndirmek için **PDF** butonuna basın.
-- **History**: bu makinede ne zaman ne yapıldığı.
+- **Service history**: her ziyaretin imzalı raporu (indirmek için **PDF** butonuna basın) ve bu makinede ne zaman ne yapıldığı.
+- **Photos**: teknisyenlerimizin bu makinede çektiği fotoğraflar.
 - **Request service or parts**: makine ve seri numarası hazır gelen bir talep açar.
 
 ## 5. Kılavuzlar ve yedek parça listeleri

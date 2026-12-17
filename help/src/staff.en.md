@@ -20,7 +20,10 @@ On a computer the menu is the narrow strip of icons on the left. On a phone it i
 - **Today**: one card for each visit of the day, for all technicians: time, visit type, customer, address, phone, notes and the technician.
 - **The four numbers**: visits today, days not entered in a service form, open requests and draft service reports. Press a number to open that page.
 - **Next days**: the coming visits of all technicians.
-- **Needs attention**: one list of what is waiting: days on site without an entry in the service form, access requests, open customer requests and drafts that are not yet signed.
+- **Needs attention**: one list of what is waiting: days on site without an entry in the service form, access requests, open customer requests, Advisor requests that are not answered, drafts that are not yet signed and the records to complete.
+- **Search**, at the top of every page: type a customer name or city, a serial number or model, a report number or a person's name. On a computer the **/** key or Ctrl+K opens it.
+
+[img: s12_search | Search finds customers, machines, reports and people]
 - **Access requests**: people who asked for an account on the sign-in page. The table appears at the bottom of the Dashboard when there is a request.
 
 ### Access requests
@@ -47,6 +50,22 @@ Do it in this order, so the customer finds their machines and manuals at the fir
 - Manuals, schematics and spare-parts lists appear for the customer by model. A customer with no machine registered sees an empty page.
 - **Edit customer** changes the address or phone. **Delete customer** is Admin only.
 
+### Who has been invited
+[img: s02b_portal | Customers: the Portal column shows who is invited and who has signed in]
+
+The **Portal** column on the Customers page shows the state of each customer: **Not invited**, **Invited, not signed in** or **Signed in**. Under **Show** you can list one group only, for example the customers nobody has been invited for.
+
+On a customer page each portal user is listed with the e-mail address and the same state. When a contact e-mail is stored in the customer's notes, **Invite user** opens with that address filled in: check it with the customer before you press **Send invitation**.
+
+### Records to complete
+[img: s10_records | Records to complete: missing serial numbers and install dates]
+
+**Records to complete**, a button on the Customers page, lists every machine without a serial number or an install date. Type the value in the table and it is saved at once; a serial number that already belongs to another machine is refused.
+
+- The serial number matches the manuals and spare-parts lists to the machine.
+- The install date starts the yearly maintenance reminder for the ALCOR, GARNET, DELTA and GEMINI series. Without it no reminder is sent.
+- Under **Show**, **Customers not invited** lists the customers without a portal user and the e-mail address on file.
+
 ## 4. Planning visits
 [img: s04_schedule_form | Scheduling a visit of several days without the weekend]
 
@@ -69,17 +88,24 @@ Requests reach the portal in three ways:
 | Source | Where it goes |
 | A customer sends a request in the portal | **Requests**, and an e-mail to support@ |
 | A technician lists spare parts requested in a service form | **Requests**, and an e-mail to sales@ and support@ when the customer signs |
-| A visitor uses the public machine advisor | E-mail only: quote requests to sales@, spare-parts requests with photos to support@ |
+| A visitor uses the public machine advisor | The **Advisor requests** tab, and an e-mail: quote requests to sales@, spare-parts requests with photos to support@ |
 
 Set the **Status** as you work: new, in progress, waiting customer, quoted, closed. The customer sees it under **My requests**. A reply to a customer's request e-mail, or to an advisor e-mail, goes straight to the person who sent it.
 
 ! The confirmation the advisor sends to a visitor says that a specialist replies, usually within one business day.
+
+### Advisor requests
+[img: s11_advisor | Advisor requests: quote lists and spare-parts requests from the public Advisor]
+
+The **Advisor requests** tab on the Requests page shows each quote list and spare-parts request with the contact, the machines or parts and the message. **Reply by e-mail** opens your mail program with the address filled in. Press **Mark as answered** when the customer has a reply; the request then leaves the list and the Dashboard. **Show**, **All** brings the answered ones back.
 
 ## 6. Service reports
 **Service reports** lists every report. A submitted report opens with **Download PDF** and **E-mail the PDF again**, which sends the report e-mail once more.
 
 [img: s07_report_admin | A submitted report as an Admin sees it]
 
+- A draft belongs to one technician. A technician can change only their own drafts and reads the others; Staff and Admin can change every draft. A form opened by the office from a planned visit belongs to the technician of that visit.
+- **Technician (owns this draft)**, at the top of an open form, hands the draft over to another technician.
 - **Void draft** on an open form cancels a form that was started by mistake.
 - **Delete report** (Admin only) removes a draft or a voided report for good: press it twice. It is at the bottom of an open form and at the top of a voided report. The photos stay on the machine; signed reports cannot be deleted.
 - **Correct report (admin)** reopens a signed report. After **Save correction & update PDF** the PDF is made again; the customer's signature stays. **Admin only.**

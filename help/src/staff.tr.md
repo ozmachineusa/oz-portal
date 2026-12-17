@@ -20,7 +20,10 @@ Bilgisayarda menü soldaki dar ikon şerididir. Telefonda ekranın altındaki ş
 - **Today**: bütün teknisyenler için günün her ziyaretine bir kart: saat, ziyaret türü, müşteri, adres, telefon, notlar ve teknisyen.
 - **Dört sayı**: bugünkü ziyaretler, servis formuna girilmemiş günler, açık talepler ve taslak servis raporları. İlgili sayfayı açmak için sayıya basın.
 - **Next days**: bütün teknisyenlerin önümüzdeki ziyaretleri.
-- **Needs attention**: bekleyen işler tek listede: servis formuna kayıt girilmemiş saha günleri, erişim talepleri, açık müşteri talepleri ve henüz imzalanmamış taslaklar.
+- **Needs attention**: bekleyen işler tek listede: servis formuna kayıt girilmemiş saha günleri, erişim talepleri, açık müşteri talepleri, yanıtlanmamış Advisor talepleri, henüz imzalanmamış taslaklar ve tamamlanacak kayıtlar.
+- **Search**, her sayfanın üstünde: müşteri adı ya da şehir, seri numarası ya da model, rapor numarası ya da kişi adı yazın. Bilgisayarda **/** tuşu ya da Ctrl+K aramayı açar.
+
+[img: s12_search | Search müşterileri, makineleri, raporları ve kişileri bulur]
 - **Access requests**: giriş sayfasından hesap isteyen kişiler. Talep olduğunda tablo Dashboard'un en altında görünür.
 
 ### Erişim talepleri
@@ -47,6 +50,22 @@ Müşteri ilk girişinde makinelerini ve kılavuzlarını bulsun diye şu sıray
 - Kılavuzlar, şemalar ve yedek parça listeleri müşteriye modele göre görünür. Kayıtlı makinesi olmayan müşteri boş bir sayfa görür.
 - **Edit customer** adresi ya da telefonu değiştirir. **Delete customer** yalnız Admin içindir.
 
+### Kim davet edildi
+[img: s02b_portal | Customers: Portal sütunu kimin davet edildiğini ve kimin giriş yaptığını gösterir]
+
+Customers sayfasındaki **Portal** sütunu her müşterinin durumunu gösterir: **Not invited** (davet edilmedi), **Invited, not signed in** (davet edildi, giriş yapmadı) ya da **Signed in** (giriş yaptı). **Show** altından yalnız bir grubu listeleyebilirsiniz; örneğin kimsenin davet edilmediği müşterileri.
+
+Müşteri sayfasında her portal kullanıcısı e-posta adresi ve aynı durumla listelenir. Müşterinin notlarında bir iletişim e-postası kayıtlıysa **Invite user** formu o adres dolu olarak açılır: **Send invitation** butonuna basmadan önce adresi müşteriyle teyit edin.
+
+### Tamamlanacak kayıtlar (Records to complete)
+[img: s10_records | Records to complete: eksik seri numaraları ve kurulum tarihleri]
+
+Customers sayfasındaki **Records to complete** butonu, seri numarası ya da kurulum tarihi olmayan bütün makineleri listeler. Değeri tabloya yazın, hemen kaydedilir; başka bir makineye ait seri numarası kabul edilmez.
+
+- Seri numarası, kılavuzları ve yedek parça listelerini makineyle eşleştirir.
+- Kurulum tarihi, ALCOR, GARNET, DELTA ve GEMINI serilerinde yıllık bakım hatırlatmasını başlatır. Tarih yoksa hatırlatma gitmez.
+- **Show** altındaki **Customers not invited**, portal kullanıcısı olmayan müşterileri ve kayıtlı e-posta adresini listeler.
+
 ## 4. Ziyaret planlama
 [img: s04_schedule_form | Hafta sonu hariç, birkaç günlük ziyaret planlama]
 
@@ -69,17 +88,24 @@ Talepler portala üç yoldan gelir:
 | Kaynak | Nereye düşer |
 | Müşteri portaldan talep gönderir | **Requests** sayfası ve support@ adresine e-posta |
 | Teknisyen servis formunda talep edilen yedek parçaları yazar | **Requests** sayfası; müşteri imzalayınca sales@ ve support@ adreslerine e-posta |
-| Bir ziyaretçi herkese açık makine danışmanını (Advisor) kullanır | Yalnız e-posta: teklif istekleri sales@, fotoğraflı yedek parça istekleri support@ |
+| Bir ziyaretçi herkese açık makine danışmanını (Advisor) kullanır | **Advisor requests** sekmesi ve e-posta: teklif istekleri sales@, fotoğraflı yedek parça istekleri support@ |
 
 Çalışırken **Status** alanını güncelleyin: new, in progress, waiting customer, quoted, closed. Müşteri durumu **My requests** sayfasında görür. Müşteri talebi e-postasına ya da Advisor e-postasına verilen yanıt doğrudan gönderen kişiye gider.
 
 ! Advisor'ın ziyaretçiye gönderdiği onay e-postasında bir uzmanın genellikle bir iş günü içinde döneceği yazar.
+
+### Advisor talepleri
+[img: s11_advisor | Advisor requests: herkese açık Advisor'dan gelen teklif listeleri ve yedek parça talepleri]
+
+Requests sayfasındaki **Advisor requests** sekmesi her teklif listesini ve yedek parça talebini iletişim bilgisi, makineler ya da parçalar ve mesajla gösterir. **Reply by e-mail** e-posta programınızı adres dolu olarak açar. Müşteriye yanıt verildiğinde **Mark as answered** butonuna basın; talep listeden ve Dashboard'dan çıkar. **Show** altındaki **All** yanıtlananları geri getirir.
 
 ## 6. Servis raporları
 **Service reports** sayfası bütün raporları listeler. Gönderilmiş raporda **Download PDF** ve **E-mail the PDF again** butonları bulunur; ikincisi rapor e-postasını bir kez daha gönderir.
 
 [img: s07_report_admin | Admin'in gördüğü gönderilmiş rapor]
 
+- Taslak tek bir teknisyene aittir. Teknisyen yalnız kendi taslağını değiştirir, diğerlerini okur; Staff ve Admin her taslağı değiştirebilir. Ofisin planlı bir ziyaretten açtığı form o ziyaretin teknisyenine ait olur.
+- Açık formun üstündeki **Technician (owns this draft)** alanı taslağı başka bir teknisyene devreder.
 - Açık bir formdaki **Void draft**, yanlışlıkla başlatılan formu iptal eder.
 - **Delete report** (yalnız Admin) bir taslağı ya da iptal edilmiş bir raporu kalıcı olarak siler: iki kez basın. Buton açık formun en altında ve iptal edilmiş raporun üstündedir. Fotoğraflar makinede kalır; imzalanmış raporlar silinemez.
 - **Correct report (admin)** imzalı raporu yeniden açar. **Save correction & update PDF** sonrasında PDF yeniden oluşturulur; müşterinin imzası olduğu gibi kalır. **Yalnız Admin.**

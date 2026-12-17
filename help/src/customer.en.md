@@ -48,11 +48,14 @@ Our technician registers the machines at installation. If one is missing, add it
 ## 4. The machine page
 Each machine has its own page with everything that belongs to it.
 
-[img: c04_machine | A machine page: data, documents, service reports and history]
+[img: c04_machine | A machine page: the tabs Overview, Documents, Service history and Photos]
 
+The page has four tabs; the number under a tab says how many entries it holds.
+
+- **Overview**: serial number, production year, install date and location.
 - **Documents**: all files for this model. Use **Show** to list one type only, and **Download** to open a file.
-- **Service reports**: the signed report of every visit. Press **PDF** to download it.
-- **History**: what was done on this machine and when.
+- **Service history**: the signed report of every visit (press **PDF** to download it) and what was done on this machine and when.
+- **Photos**: the photos our technicians took of this machine.
 - **Request service or parts**: opens a request that already carries this machine and its serial number.
 
 ## 5. Manuals and spare-parts lists

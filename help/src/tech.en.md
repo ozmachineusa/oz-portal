@@ -25,6 +25,9 @@ On a phone the menu is the bar at the bottom of the screen; **More** opens the p
 - **The four numbers**: visits today, days to enter in a service form, open requests and draft service reports. Press a number to open that page.
 - **Next days**: your coming visits, each with its **Service form** button.
 - **Needs attention**: service forms with days not entered, open requests and the drafts you have not submitted, in one list. Press a line to open it.
+- **Search**, at the top of every page: type a customer name or city, a serial number or model, a report number or a person's name. On a computer the **/** key opens it.
+
+[img: t15_search | Search finds customers, machines, reports and people]
 
 ! If a day on site has no entry by 6:00 PM Eastern Time, the portal sends you a reminder e-mail for that day.
 
@@ -50,6 +53,10 @@ One visit has one form, also when the visit lasts several days. Open it with **S
 One job is one report, also an installation of four or five days. If a report is already open for the customer, or a planned visit is running, the portal shows it first: press **Continue this report**. Press **Start a separate report** only for a different job.
 
 The form is saved automatically as a draft. You can leave it and come back from the Dashboard at any time until the customer signs.
+
+A draft belongs to the technician of the visit. You can read a colleague's draft but not change it; the office can hand a draft over to you. The Dashboard lists your own drafts only.
+
+! When a machine of the customer has no serial number or install date on file, the form says so at the top under **Records to complete at this customer**. Open the machine and fill it in from the nameplate while you are on site.
 
 ### 4.1 Visit details and work done
 [img: t04_form_top | The top of the service form]
@@ -127,7 +134,7 @@ On a customer page you can press **New service report**, **Schedule visit** and 
 
 [img: t11_machine | A machine page as the team sees it]
 
-On a machine page, **Edit machine** corrects the serial number, install date or location. Under **Photos** you can add photos of the machine without a service form: choose a label, then press **Take photo** or **Choose from gallery**. On the photos you added you can set or change the label and the note afterwards, under the photo.
+A machine page has the tabs **Overview**, **Documents**, **Service history** and **Photos**; the number under a tab says how many entries it holds. **Edit machine** corrects the serial number, install date or location. Under **Photos** you can add photos of the machine without a service form: choose a label, then press **Take photo** or **Choose from gallery**. On the photos you added you can set or change the label and the note afterwards, under the photo.
 
 ## 8. Requests
 [img: t13_requests | Requests from customers]
