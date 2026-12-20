@@ -45,6 +45,17 @@ Makineleri kurulumda teknisyenimiz kaydeder. Eksik bir makine varsa kendiniz ekl
 
 [img: c03_addmachine | Makine ekleme: isim plakası fotoğrafı modeli ve seri numarasını doldurur]
 
+### İş arkadaşınızı davet etmek
+Operatörler, bakım ekibi ve üretim müdürü kendi erişimlerine sahip olabilir. Onları siz davet edersiniz.
+
+1. **My machines** sayfasında **Invite a colleague** butonuna basın.
+2. İş arkadaşınızın adını ve e-posta adresini yazın.
+3. **Send invitation** butonuna basın. İş arkadaşınıza portal bağlantısı içeren bir e-posta gider. Bağlantı 24 saat geçerlidir; sonrasında giriş sayfasından yenisi istenebilir.
+
+[img: c11_invite | Şirketinizden bir iş arkadaşını davet etme]
+
+! İş arkadaşınız sizinle aynı makineleri, kılavuzları, yedek parça listelerini ve servis raporlarını görür; servis ya da yedek parça talebi açabilir. Bir erişimi kaldırmak için support@ozmachineusa.com adresine yazın.
+
 ## 4. Makine sayfası
 Her makinenin, kendisine ait her şeyin bulunduğu bir sayfası vardır.
 

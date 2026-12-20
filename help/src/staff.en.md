@@ -57,6 +57,8 @@ The **Portal** column on the Customers page shows the state of each customer: **
 
 On a customer page each portal user is listed with the e-mail address and the same state. When a contact e-mail is stored in the customer's notes, **Invite user** opens with that address filled in: check it with the customer before you press **Send invitation**.
 
+A customer user can also invite colleagues of the same company with **Invite a colleague** on their My machines page. The invitation goes out at once, without approval, and support@ gets an e-mail that names both people. The new user appears in the list on the customer page. A person who already has a portal account cannot be invited this way, and an Admin removes a user on the Users page.
+
 ### Records to complete
 [img: s10_records | Records to complete: missing serial numbers and install dates]
 
@@ -145,6 +147,7 @@ The **Advisor requests** tab on the Requests page shows each quote list and spar
 | E-mail | To | When |
 | Invitation | The invited person | Invite user, or an approved access request |
 | Welcome with the guide (PDF) | The new user | Once, when they accept the invitation and set their password |
+| A customer invited a colleague | support@ | A customer user sends an invitation with **Invite a colleague** |
 | Sign-in link | The person | They ask for a link on the sign-in page |
 | Service report (PDF) | Customer contact, service@, support@ | The customer signs the service form |
 | Revised service report (PDF) | Customer contact, service@, support@ | An Admin edits a signed report and chooses **Yes, send it** |

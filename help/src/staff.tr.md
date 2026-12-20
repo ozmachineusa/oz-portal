@@ -57,6 +57,8 @@ Customers sayfasındaki **Portal** sütunu her müşterinin durumunu gösterir: 
 
 Müşteri sayfasında her portal kullanıcısı e-posta adresi ve aynı durumla listelenir. Müşterinin notlarında bir iletişim e-postası kayıtlıysa **Invite user** formu o adres dolu olarak açılır: **Send invitation** butonuna basmadan önce adresi müşteriyle teyit edin.
 
+Müşteri kullanıcısı da kendi My machines sayfasındaki **Invite a colleague** ile aynı şirketten iş arkadaşlarını davet edebilir. Davet onay beklemeden hemen gider; support@ adresine iki kişinin adını yazan bir e-posta düşer. Yeni kullanıcı müşteri sayfasındaki listede görünür. Portal hesabı olan biri bu yolla davet edilemez; kullanıcıyı Admin, Users sayfasından kaldırır.
+
 ### Tamamlanacak kayıtlar (Records to complete)
 [img: s10_records | Records to complete: eksik seri numaraları ve kurulum tarihleri]
 
@@ -145,6 +147,7 @@ Requests sayfasındaki **Advisor requests** sekmesi her teklif listesini ve yede
 | E-posta | Kime | Ne zaman |
 | Davet | Davet edilen kişi | Invite user ya da onaylanan erişim talebi |
 | Hoş geldin e-postası ve kılavuz (PDF) | Yeni kullanıcı | Bir kez, daveti kabul edip şifresini belirlediğinde |
+| Müşteri bir iş arkadaşını davet etti | support@ | Müşteri kullanıcısı **Invite a colleague** ile davet gönderdiğinde |
 | Giriş bağlantısı | İlgili kişi | Giriş sayfasından bağlantı istediğinde |
 | Servis raporu (PDF) | Müşteri yetkilisi, service@, support@ | Müşteri servis formunu imzaladığında |
 | Düzeltilmiş servis raporu (PDF) | Müşteri yetkilisi, service@, support@ | Admin imzalı raporu düzenleyip **Yes, send it** seçtiğinde |

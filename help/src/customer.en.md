@@ -45,6 +45,17 @@ Our technician registers the machines at installation. If one is missing, add it
 
 [img: c03_addmachine | Adding a machine: a photo of the nameplate fills in the model and the serial number]
 
+### Inviting a colleague
+The operators, the maintenance team and the production manager can have their own access. You invite them yourself.
+
+1. On **My machines**, press **Invite a colleague**.
+2. Type the name and the e-mail address of your colleague.
+3. Press **Send invitation**. Your colleague gets an e-mail with a link to the portal. The link is valid for 24 hours; after that a new one can be asked for on the sign-in page.
+
+[img: c11_invite | Inviting a colleague of your company]
+
+! Your colleague sees the same machines, manuals, spare-parts lists and service reports as you, and can ask for service or spare parts. To take an access away, write to support@ozmachineusa.com.
+
 ## 4. The machine page
 Each machine has its own page with everything that belongs to it.
 
