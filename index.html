@@ -456,13 +456,31 @@ async function helpPage(g){const own=isStaff()?'staff':isTeam()?'tech':'customer
 async function custHome(){if(!me.company_id){app.innerHTML=`<div class="rule"></div><h1>Welcome</h1><div class="empty">Your account is not linked to a company yet. Oz Machine USA will set it up shortly. Questions: support@ozmachineusa.com · +1 833-390-0060</div>`;return}
   const ms=await q(sb.from('machines').select('*').eq('company_id',me.company_id).order('install_date',{ascending:false}),'Machines');
   app.innerHTML=`<div class="rule"></div><h1>My machines</h1><p class="lede">${esc(me.companies?.name||'')} · manuals, spare-parts lists, service reports and history for each machine.</p>
-   <div class="acts"><a class="btn" href="#newreq-">Request service or spare parts</a><button class="btn ghost" id="cadd">Add my machine</button></div><div id="cbox"></div>
+   <div class="acts"><a class="btn" href="#newreq-">Request service or spare parts</a><button class="btn ghost" id="cadd">Add my machine</button><button class="btn ghost" id="cinv">Invite a colleague</button></div><div id="cbox"></div>
    <div id="cvis"></div>
    ${ms.length?`<div class="grid">${ms.map(mcard).join('')}</div>`:'<div class="empty">No machines registered yet. Add your machine with the model and serial number from its nameplate, or our technician adds it at installation.</div>'}`;
   tabBtn($('#cadd'),$('#cbox'),()=>machineForm($('#cbox'),me.company_id));
+  tabBtn($('#cinv'),$('#cbox'),()=>colleagueForm($('#cbox')));
   const vs=await q(sb.from('service_visits').select('*').eq('status','scheduled').gte('starts_at',new Date(Date.now()-864e5).toISOString()).order('starts_at'),'Visits');
   if(vs.length)$('#cvis').innerHTML=`<h2>Upcoming visits</h2><table>${vs.map(v=>`<tr><td style="white-space:nowrap">${fmtD(v.starts_at)} · ${fmtT(v.starts_at)}</td><td><b>${esc(VTN(v.visit_type))}</b>${v.notes?`<div class="mu sm">${esc(v.notes)}</div>`:''}</td></tr>`).join('')}</table>`}
-const mcard=m=>`<a class="mc" href="#machine-${m.id}"><img src="${mImg(m.model_id)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>${esc(mName(m.model_id))}</b><div class="mu sm">${esc(MB[m.model_id]?.c||'')}</div><div class="sm">Serial ${esc(m.serial_no||'—')} · installed ${fmtD(m.install_date)}</div>${m.status!=='active'?`<span class="pill">${esc(m.status)}</span>`:''}</div></a>`;
+/* a customer invites a colleague of the own company. The function invite-user fixes company and role, refuses an e-mail that already has an account, and tells the office */
+function colleagueForm(box){const co=me.companies?.name||'your company';
+  box.innerHTML=`<form class="card" id="clf" style="margin-top:10px;max-width:680px"><h3 style="margin-top:0">Invite a colleague</h3>
+   <p class="mu sm" style="margin-top:0">For the people at ${esc(co)} who work with the machines: operators, maintenance, production managers. Your colleague gets an e-mail with a link to this portal and sees the same machines, manuals, spare-parts lists and service reports as you. The link is valid for 24 hours.</p>
+   <div class="two"><label>Name<input name="full_name" required minlength="2" maxlength="120" autocomplete="off"></label><label>E-mail of your colleague<input name="email" type="email" required maxlength="200" autocomplete="off"></label></div>
+   <div class="acts"><button class="btn">Send invitation</button><button type="button" class="btn ghost" id="clx">Cancel</button></div><p class="sm" id="clm" role="status" style="margin:8px 0 0"></p></form>`;
+  const f=$('#clf'),m=$('#clm'),say=(t,bad)=>{m.textContent=t;m.style.color=bad?'var(--warn)':''};
+  $('#clx').onclick=()=>{box.innerHTML=''};
+  f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button.btn'),email=f.elements.email.value.trim().toLowerCase(),name=f.elements.full_name.value.trim();
+    if(email===String(user.email||'').toLowerCase()){say('This is your own e-mail address.',1);return}
+    b.disabled=true;say('Sending…');
+    const {data,error}=await sb.functions.invoke('invite-user',{body:{email,full_name:name}});b.disabled=false;
+    if(error){let t=error.message;try{t=(await error.context.json()).error}catch(x){}say('Not sent: '+t,1);return}
+    if(data&&data.existing&&!data.pending){say(name+' already has access to the portal for your company.');return}
+    if(data&&data.existing){const {data:rs}=await sb.functions.invoke('resend-invite',{body:{email}});
+      say(rs&&rs.state==='sent'?name+' was already invited. The invitation was sent again to '+email+'.':name+' was already invited a short while ago. The e-mail is on its way; your colleague can also ask for a new link on the sign-in page.');f.reset();return}
+    toast('Invitation sent to '+email);f.reset();say('Invitation sent to '+email+'. You can invite another colleague.')}}
+const mcard=m=>`<a class="mc\" href="#machine-${m.id}"><img src="${mImg(m.model_id)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>${esc(mName(m.model_id))}</b><div class="mu sm">${esc(MB[m.model_id]?.c||'')}</div><div class="sm">Serial ${esc(m.serial_no||'—')} · installed ${fmtD(m.install_date)}</div>${m.status!=='active'?`<span class="pill">${esc(m.status)}</span>`:''}</div></a>`;
 
 /* ---------- machine page ---------- */
 const inRange=(s,a,b)=>!s||((!a||s>=a)&&(!b||s<=b));
