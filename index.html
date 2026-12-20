@@ -824,6 +824,12 @@ async function newRequest(mid){let pre=null;const pm=/^(parts|manual|schematic)-
 
 /* ---------- service visit schedule ---------- */
 let schedM=null;
+/* tells the customer about a visit (function visit-notify) and says in a few words what happened */
+async function visitNotify(id,event){try{const {data,error}=await sb.functions.invoke('visit-notify',{body:{visit_id:id,event}});
+    if(error){let m=error.message;try{const j=await error.context.json();m=j.error||m}catch(e){}return '. The customer was NOT notified: '+m}
+    if(data&&data.sent_to&&data.sent_to.length)return '. Customer notified: '+data.sent_to.join(', ');
+    if(data&&data.no_recipient)return '. No portal user at this customer: no e-mail was sent';
+    return ''}catch(e){return '. The customer was NOT notified: '+e.message}}
 async function schedulePage(newCid){if(!schedM){schedM=new Date();schedM.setDate(1);schedM.setHours(0,0,0,0)}
   const from=new Date(Math.min(schedM.getTime(),Date.now()-14*864e5));
   const [vs,cs,ts]=await Promise.all([q(sb.from('service_visits').select('*, companies(name,city,state)').gte('starts_at',from.toISOString()).order('starts_at').limit(500),'Visits'),
@@ -843,7 +849,7 @@ async function schedulePage(newCid){if(!schedM){schedM=new Date();schedM.setDate
    <p class="mu sm">Tap a day to schedule a visit on it. Tap a visit to open it: edit it, mark it done, cancel it${isAdmin()?' or delete it':''}.</p><div id="icsbox"></div>
    <h2>Upcoming</h2>${up.length?`<div class="scroll"><table>${head}${up.map(row).join('')}</table></div>`:'<div class="empty">No visits planned.</div>'}
    ${past.length?`<h2>Last 14 days / closed</h2><div class="scroll"><table>${head}${past.map(row).join('')}</table></div>`:''}`;
-  const bindV=root=>{const setSt=(sel,st)=>root.querySelectorAll(sel).forEach(b=>b.onclick=async()=>{await q(sb.from('service_visits').update({status:st,updated_at:new Date().toISOString()}).eq('id',b.dataset.vd||b.dataset.vc),'Visit');toast(st==='cancelled'?'Visit cancelled':'Saved');route()});
+  const bindV=root=>{const setSt=(sel,st)=>root.querySelectorAll(sel).forEach(b=>b.onclick=async()=>{const id=b.dataset.vd||b.dataset.vc,v0=vs.find(x=>String(x.id)===String(id));await q(sb.from('service_visits').update({status:st,updated_at:new Date().toISOString()}).eq('id',id),'Visit');const note=st==='cancelled'&&v0&&v0.notify_customer?await visitNotify(id,'cancelled'):'';toast((st==='cancelled'?'Visit cancelled':'Saved')+note);route()});
     setSt('[data-vd]','done');setSt('[data-vc]','cancelled');
     root.querySelectorAll('[data-ve]').forEach(b=>b.onclick=async()=>{const v=vs.find(x=>String(x.id)===String(b.dataset.ve));if(!v)return;await form(null,v);$('#vbox').scrollIntoView({behavior:'smooth',block:'start'})});
     root.querySelectorAll('[data-vx]').forEach(b=>b.onclick=()=>twice(b,async()=>{await q(sb.from('service_visits').delete().eq('id',b.dataset.vx),'Delete');toast('Deleted');route()}))};
@@ -866,6 +872,7 @@ async function schedulePage(newCid){if(!schedM){schedM=new Date();schedM.setDate
      <label>Technician<select name="tech_id"><option value="">Not assigned</option>${ts.map(t=>`<option value="${t.id}" ${t.id===te0?'selected':''}>${esc(t.full_name||t.email)} (${RN(t.role)})</option>`).join('')}</select></label>
      ${ev?`<label>Status<select name="status">${[['scheduled','Scheduled'],['done','Done'],['cancelled','Cancelled']].map(([k,t])=>`<option value="${k}" ${k===ev.status?'selected':''}>${t}</option>`).join('')}</select></label>`:''}</div>
      <div id="vdays"></div><div id="vms"></div><label>Notes<textarea name="notes" placeholder="Reason for the visit, parts to bring, contact on site…">${esc(ev?.notes||'')}</textarea></label>
+     <label style="display:flex;gap:10px;align-items:flex-start;color:#fff;margin:4px 0 2px"><input type="checkbox" name="notify" ${ev?(ev.notify_customer?'checked':''):'checked'} style="width:22px;height:22px;margin:2px 0 0;flex:none"><span>E-mail the customer about this visit<span class="mu sm" style="display:block">The customer's portal users get the date now, again if it changes, and a reminder the day before. Your notes are not sent. No portal user at the customer: no e-mail.</span></span></label>
      <div class="acts"><button class="btn">${ev?'Save changes':'Save visit'}</button><button type="button" class="btn ghost" id="vx">${ev?'Close':'Cancel'}</button></div></form>`;
     const loadM=async()=>{const id=$('#vco').value;if(!id){$('#vms').innerHTML='';return}const ms=await q(sb.from('machines').select('id,model_id,serial_no').eq('company_id',id).order('created_at'),'Machines');
       $('#vms').innerHTML=ms.length?`<label>Machines</label>${ms.map(m=>`<label style="display:flex;gap:10px;align-items:center;color:#fff;margin:6px 0"><input type="checkbox" name="m" value="${m.id}" ${ev&&id===ev.company_id&&(ev.machine_ids||[]).includes(m.id)?'checked':''} style="width:22px;height:22px;margin:0">${esc(mName(m.model_id))} <span class="mu">· ${esc(m.serial_no||'no serial')}</span></label>`).join('')}`:'<p class="mu sm">This customer has no machines registered yet.</p>'};
@@ -880,9 +887,11 @@ async function schedulePage(newCid){if(!schedM){schedM=new Date();schedM.setDate
     $('#vf').days.onchange=drawDays;$('#vf').starts_at.onchange=drawDays;drawDays();
     $('#vco').onchange=loadM;await loadM();$('#vx').onclick=()=>{$('#vbox').innerHTML=''};
     $('#vf').onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector('button.btn:not(.ghost)');if(btn.disabled)return;btn.disabled=true;const fd=new FormData(e.target);
-      const d={company_id:fd.get('company_id'),visit_type:fd.get('visit_type'),starts_at:new Date(fd.get('starts_at')).toISOString(),duration_min:+fd.get('duration_min'),days:+fd.get('days')||1,tech_id:fd.get('tech_id')||null,notes:fd.get('notes')||null,machine_ids:fd.getAll('m'),off_days:[...$('#vdays').querySelectorAll('[name=wd]')].filter(c=>!c.checked).map(c=>c.value)};
+      const d={company_id:fd.get('company_id'),visit_type:fd.get('visit_type'),starts_at:new Date(fd.get('starts_at')).toISOString(),duration_min:+fd.get('duration_min'),days:+fd.get('days')||1,tech_id:fd.get('tech_id')||null,notes:fd.get('notes')||null,machine_ids:fd.getAll('m'),off_days:[...$('#vdays').querySelectorAll('[name=wd]')].filter(c=>!c.checked).map(c=>c.value),notify_customer:fd.get('notify')==='on'};
       if(ev){d.status=fd.get('status')||ev.status;d.updated_at=new Date().toISOString()}
-      try{await q(ev?sb.from('service_visits').update(d).eq('id',ev.id):sb.from('service_visits').insert(d),'Save visit')}catch(x){btn.disabled=false;return}toast(ev?'Visit updated':'Visit scheduled');location.hash==='#schedule'?route():location.hash='schedule'}};
+      let vid=ev&&ev.id;try{if(ev)await q(sb.from('service_visits').update(d).eq('id',ev.id),'Save visit');else vid=(await q(sb.from('service_visits').insert(d).select('id').single(),'Save visit')).id}catch(x){btn.disabled=false;return}
+      const note=(d.notify_customer||(ev&&ev.notify_customer))&&(d.status||'scheduled')!=='done'?await visitNotify(vid,d.status==='cancelled'?'cancelled':ev?'changed':'scheduled'):'';
+      toast((ev?'Visit updated':'Visit scheduled')+note);location.hash==='#schedule'?route():location.hash='schedule'}};
   $('#vnew').onclick=()=>form();if(newCid)form(newCid);
   const mv=k=>{if(k===0){schedM=new Date();schedM.setDate(1);schedM.setHours(0,0,0,0)}else schedM=new Date(schedM.getFullYear(),schedM.getMonth()+k,1);route()};
   if(isStaff()){const {data:tk}=await sb.from('app_settings').select('value').eq('key','calendar_token').maybeSingle();if(tk){const u=SB_URL+'/functions/v1/visits-ics?token='+tk.value;
