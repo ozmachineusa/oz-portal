@@ -1060,7 +1060,7 @@ window.addEventListener('hashchange',route);
 initReport();counts();route();
 }
 </script>
-<script>(function(){try{for(var i=0;i<localStorage.length;i++){if(/^sb-.*-auth-token/.test(localStorage.key(i))){var a=document.getElementById('plogin');if(a){a.href='../'}break}}}catch(e){}})()</script>
+<script>(function(){try{for(var i=0;i<localStorage.length;i++){if(/^sb-.*-auth-token/.test(localStorage.key(i))){var a=document.getElementById('plogin');if(a){a.href='../';a.textContent='Portal';a.title='Back to the customer & service portal'}break}}}catch(e){}})()</script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(function(){})</script>
 </body>
 </html>
