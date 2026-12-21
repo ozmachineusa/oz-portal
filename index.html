@@ -1274,7 +1274,7 @@ async function inviteForm(box,o){o=o||{};const r=o.req||{};
   const cs=o.company_id?[]:await q(sb.from('companies').select('id,name').order('name'),'Customers');
   const guess=r.company_name?cs.find(c=>c.name.trim().toLowerCase()===r.company_name.trim().toLowerCase()):null;
   box.innerHTML=`<form class="card" id="ivf" style="margin-top:10px"><h3 style="margin-top:0">${r.id?'Approve & invite':'Invite user'}</h3>
-   <div class="two"><label>Name<input name="full_name" value="${esc(r.full_name||'')}" required></label><label>E-mail<input name="email" type="email" value="${esc(r.email||'')}" required></label>
+   <div class="two"><label>Name (optional)<input name="full_name" value="${esc(r.full_name||'')}"></label><label>E-mail<input name="email" type="email" value="${esc(r.email||'')}" required></label>
    <label>Phone<input name="phone" value="${esc(r.phone||'')}"></label>
    ${o.company_id||!isAdmin()?'':`<label>Role<select name="role"><option value="customer">Customer</option><option value="tech">Tech (service)</option><option value="staff">Staff (office / sales / warehouse)</option><option value="admin">Admin</option></select></label>`}</div>
    ${o.company_id?'':`<label id="ivc">Customer company<select name="company_id"><option value="">Choose…</option>${r.company_name&&!guess?`<option value="__new" selected>+ New customer: ${esc(r.company_name)}</option>`:''}${cs.map(c=>`<option value="${c.id}" ${guess&&guess.id===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>`}
