@@ -55,7 +55,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 .cd{min-height:74px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;gap:2px}.cd.off{background:none;border:0;cursor:default}.cd.tod{border-color:var(--red)}.cd:hover:not(.off){border-color:#fff}
 .cn{font-size:12px;color:var(--mute)}.cd.tod .cn{color:#fff;font-weight:700}.cv{font-size:11px;line-height:1.25;background:var(--red);color:#fff;border-radius:4px;padding:1px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cv.dn{background:var(--panel2);color:var(--mute)}
 @media(max-width:600px){.cd{min-height:56px;padding:3px}.cv{font-size:10px;padding:1px 3px}}
-.chk2{padding:10px 0;border-bottom:1px solid var(--line)}.chk2>span{display:block;margin-bottom:6px}.chk2 input[type=text]{margin-top:6px;padding:6px 10px;font-size:15px}.chk2.miss{border-left:3px solid var(--red);padding-left:10px}.chk2.miss>span{color:#FF7A7F}.cprog{font-weight:400;font-size:14px;color:var(--mute);margin-left:4px}.cprog.ok{color:#5BD08A}
+.chk2{padding:10px 0;border-bottom:1px solid var(--line)}.chk2>span{display:block;margin-bottom:6px}.chk2 input[type=text]{margin-top:6px;padding:6px 10px;font-size:15px}.chk2.miss{border-left:3px solid var(--red);padding-left:10px}.chk2.miss>span{color:#FF7A7F}.cprog{font-weight:400;font-size:14px;color:var(--mute);margin-left:4px}.cprog.ok{color:#5BD08A}#asbox{scroll-margin-top:90px}.snc{border-color:var(--warn);margin:0 0 18px}.snc h2{margin:0 0 6px;font-size:19px}.snc p{margin:0 0 10px}.snr{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}.snr .btn{flex:none;min-height:40px}.snc summary{cursor:pointer;padding:12px 0 8px;color:#D4D6DC;border-top:1px solid var(--line)}
 .seg{display:flex;flex-wrap:wrap;gap:6px}.seg label{display:inline-flex;align-items:center;padding:7px 11px;border:1px solid var(--line);border-radius:8px;font-size:14px;color:var(--mute);cursor:pointer;margin:0;min-height:36px}.seg input{display:none}.seg label.on{background:var(--panel2);color:#fff;border-color:#fff}.seg label.warn.on{background:var(--red);border-color:var(--red)}
 .chk{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line)}.chk input[type=checkbox]{width:24px;height:24px;margin:2px 0 0}.chk input[type=text]{grid-column:2;padding:6px 10px;font-size:15px}
 .sig{background:#fff;border-radius:8px;width:100%;height:180px;touch-action:none;display:block}
@@ -548,13 +548,19 @@ async function helpPage(g){const own=isStaff()?'staff':isTeam()?'tech':'customer
   box.querySelectorAll('[data-hs]').forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById(a.dataset.hs);if(t)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})})}
 
 /* ---------- customer home ---------- */
+/* customer: machines on file without a serial no. The button opens the machine with its label scan already open */
+let snOpen='';
+const snCard=L=>{if(!L.length)return'';const one=L.length===1,row=m=>`<div class="snr"><span><b>${esc(mName(m.model_id))}</b>${m.location_note?` <span class="mu sm">· ${esc(m.location_note)}</span>`:''}</span><button class="btn sm" data-sn="${m.id}" aria-label="Scan the label of ${esc(mName(m.model_id))}">Scan the label</button></div>`;
+  return`<section class="card snc" aria-labelledby="snh"><h2 id="snh">Please update your machine record${one?'':'s'}</h2><p>${one?'One machine has':L.length+' machines have'} no serial number on file yet. Take a photo of the label (nameplate) on the machine and the portal reads the number for you. With it, the manuals and parts lists match your exact machine.</p>${L.slice(0,4).map(row).join('')}${L.length>4?`<details><summary>Show ${L.length-4} more</summary>${L.slice(4).map(row).join('')}</details>`:''}</section>`};
 async function custHome(){if(!me.company_id){app.innerHTML=`<div class="rule"></div><h1>Welcome</h1><div class="empty">Your account is not linked to a company yet. Oz Machine USA will set it up shortly. Questions: support@ozmachineusa.com · +1 833-390-0060</div>`;return}
   const ms=await q(sb.from('machines').select('*').eq('company_id',me.company_id).order('install_date',{ascending:false}),'Machines');
   app.innerHTML=`<div class="rule"></div><h1>My machines</h1><p class="lede">${esc(me.companies?.name||'')} · manuals, spare-parts lists, service reports and history for each machine.</p>
    <div class="acts"><a class="btn" href="#newreq-">Request service or spare parts</a><button class="btn ghost" id="cadd">Add my machine</button><button class="btn ghost" id="cinv">Invite a colleague</button></div><div id="cbox"></div>
+   ${snCard(ms.filter(m=>!m.serial_no&&m.status==='active'))}
    <div id="cvis"></div>
    ${ms.length?`<div class="grid">${ms.map(mcard).join('')}</div>`:'<div class="empty">No machines registered yet. Add your machine with the model and serial number from its nameplate, or our technician adds it at installation.</div>'}`;
   tabBtn($('#cadd'),$('#cbox'),()=>machineForm($('#cbox'),me.company_id));
+  app.querySelectorAll('[data-sn]').forEach(b=>b.onclick=()=>{snOpen=b.dataset.sn;location.hash='machine-'+b.dataset.sn});
   tabBtn($('#cinv'),$('#cbox'),()=>colleagueForm($('#cbox')));
   const vs=await q(sb.from('service_visits').select('*').eq('status','scheduled').gte('starts_at',new Date(Date.now()-864e5).toISOString()).order('starts_at'),'Visits');
   if(vs.length)$('#cvis').innerHTML=`<h2>Upcoming visits</h2><table>${vs.map(v=>`<tr><td style="white-space:nowrap">${fmtD(v.starts_at)} · ${fmtT(v.starts_at)}</td><td><b>${esc(VTN(v.visit_type))}</b>${v.notes?`<div class="mu sm">${esc(v.notes)}</div>`:''}</td></tr>`).join('')}</table>`}
@@ -656,7 +662,7 @@ async function machinePage(id){
   for(const p of photos){const u=await signed('machine-photos',p.storage_path,600);if(u)$('#ph').insertAdjacentHTML('beforeend',(canPh(p)?phED:phRO)(p,u,fmtD(p.taken_at)))}
   app.querySelectorAll('[data-doc]').forEach(b=>b.onclick=async()=>{const d=D.find(x=>x.id===b.dataset.doc);const u=await signed('documents',d.storage_path,120);if(!u){toast('Download not available');return}sb.from('document_downloads').insert({document_id:d.id}).then(()=>{});window.open(u,'_blank','noopener')});
   app.querySelectorAll('[data-pdf]').forEach(b=>b.onclick=async()=>{const u=await signed('machine-photos',b.dataset.pdf,120);u?window.open(u,'_blank','noopener'):toast('PDF not available')});
-  tabBtn($('#asn'),$('#asbox'),()=>serialForm($('#asbox')));tabBtn($('#edm'),$('#edbox'),()=>machineForm($('#edbox'),m.company_id,m));
+  tabBtn($('#asn'),$('#asbox'),()=>serialForm($('#asbox')));if(snOpen===m.id&&$('#asn')){$('#asn').click();$('#asbox').scrollIntoView({block:'start'})}snOpen='';tabBtn($('#edm'),$('#edbox'),()=>machineForm($('#edbox'),m.company_id,m));
   tabBtn($('#mscr'),$('#msbox'),()=>screenBox($('#msbox'),m));
   if($('#delm'))$('#delm').onclick=()=>twice($('#delm'),async()=>{const {error}=await sb.from('machines').delete().eq('id',m.id);if(error){toast(error.code==='23503'?'This machine is on a service report; it cannot be deleted':error.message);return}toast('Machine deleted');location.hash='company-'+m.company_id})}
 
