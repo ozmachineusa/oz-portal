@@ -343,6 +343,8 @@ const NI={wizard:'<path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8l1.4 1.4M17.8 
 const nico=k=>`<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${NI[k]||NI.home}</svg>`;
 const NS={'Tech Wizard':'Wizard','Machine advisor':'Advisor','Installed base':'Map','Service reports':'Reports','Manuals & parts':'Manuals','My machines':'Machines','My requests':'Requests'};
 function chrome(){const L=[['home',isTeam()?'Dashboard':'My machines']];if(isTeam())L.push(['schedule','Schedule'],['companies','Customers'],['requests','Requests'],['reports','Service reports']);else L.push(['library','Manuals & parts'],['wizard','Tech Wizard'],['requests','My requests'],['reports','Service reports']);if(isTeam())L.push(['docs','Manuals & parts'],['wizard','Tech Wizard'],['adv','Machine advisor']);if(isAdmin())L.push(['map','Installed base'],['users','Users']);L.push(['help','Help']);
+  /* the Machine Advisor is a page of its own: it draws this same menu from here, so nobody gets stuck there */
+  try{localStorage.setItem('oz_pnav',JSON.stringify(L.map(([h,t])=>[h,t,NS[t]||t,NI[h]||NI.home])))}catch(e){}
   const c0=location.hash.slice(1).split('-')[0]||'home',cur=({data:'companies',advisor:'requests',report:'reports',company:'companies',newreq:'requests',library:isTeam()?'docs':'library',machine:isTeam()?'companies':'home'})[c0]||c0;
   /* narrow menu: on a wide screen every item sits in the left strip (Users and Help at its foot); on a phone the first four sit in the bottom bar and the rest open under More */
   const many=L.length>5,P=many?L.slice(0,4):L,X=many?L.slice(4):[],foot=L.some(x=>x[0]==='users')?'users':'help';

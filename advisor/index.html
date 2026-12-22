@@ -208,6 +208,19 @@ header .bar{justify-content:space-between;flex-wrap:nowrap;padding-top:10px;padd
 .mp-o input{width:18px;height:18px;padding:0;flex:none;accent-color:var(--red)}
 .mp-o[hidden],.mp-g[hidden]{display:none}
 .mp-foot{display:flex;gap:8px;flex-wrap:wrap}.mp-foot .btn:first-child{flex:1}
+/* portal menu for signed-in users (same strip as the portal: left on a wide screen, bottom bar on a phone) */
+.pnav{display:none}
+.haspn .pnav{display:block;position:fixed;z-index:35;background:#090C12}
+.pnav a,.pnav .more{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:56px;padding:8px 2px;border:0;border-radius:14px;background:transparent;color:#9AA3B2;font:500 11px/1.15 Roboto,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.pnav a.on,.pnav .more.on{color:#fff;font-weight:700;background:#2A1215}.pnav a.on svg,.pnav .more.on svg{color:#FF6B70}
+@media(hover:hover){.pnav a:hover,.pnav .more:hover{color:#fff;background:#1A2130}.pnav a.on:hover{background:#2A1215}}
+.pnav a:focus-visible,.pnav .more:focus-visible{color:#fff;background:#1A2130;outline:2px solid #2F7DE1;outline-offset:-2px}
+.pnav .nf{display:none}
+@media(min-width:900px){.haspn body{padding-left:84px}.haspn .pnav{left:0;top:0;bottom:0;width:84px;border-right:1px solid #1F2733;overflow-y:auto;scrollbar-width:none}.pnav nav{display:flex;flex-direction:column;flex-wrap:nowrap;padding:14px 8px;gap:4px;min-height:100%;box-sizing:border-box}.pnav .mx{display:contents}.pnav .more{display:none}.pnav .sp{flex:1;min-height:12px}}
+@media(max-width:899px){.haspn .pnav{left:8px;right:8px;bottom:8px;border:1px solid #1F2733;border-radius:22px;background:#151A23;box-shadow:0 8px 24px rgba(0,0,0,.45)}.pnav nav{display:flex;flex-wrap:nowrap;padding:4px;gap:2px;overflow:visible;position:relative}.pnav nav>a,.pnav .more{flex:1 1 0}.pnav .sp{display:none}
+.pnav .mx{display:none;position:absolute;right:0;bottom:calc(100% + 10px);min-width:220px;flex-direction:column;gap:2px;padding:6px;background:#151A23;border:1px solid #1F2733;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.45)}.pnav .mx.open{display:flex}.pnav .mx a{flex-direction:row;justify-content:flex-start;gap:12px;min-height:48px;padding:0 14px;font-size:15px;text-align:left;white-space:nowrap}.pnav .mx .ns{display:none}.pnav .mx .nf{display:inline}
+.haspn main{padding-bottom:190px}.haspn .contact{bottom:88px}.haspn .toast{bottom:148px}}
+@media print{.haspn .pnav{display:none}.haspn body{padding-left:0}}
 </style>
 </head>
 <body>
@@ -1060,7 +1073,21 @@ window.addEventListener('hashchange',route);
 initReport();counts();route();
 }
 </script>
-<script>(function(){try{for(var i=0;i<localStorage.length;i++){if(/^sb-.*-auth-token/.test(localStorage.key(i))){var a=document.getElementById('plogin');if(a){a.href='../';a.textContent='Portal';a.title='Back to the customer & service portal'}break}}}catch(e){}})()</script>
+<script>(function(){try{var on=false;for(var i=0;i<localStorage.length;i++){if(/^sb-.*-auth-token$/.test(localStorage.key(i)))on=true}if(!on)return;
+  var a=document.getElementById('plogin');if(a){a.href='../';a.textContent='\u2190 Portal';a.title='Back to the customer & service portal'}
+  /* the menu the portal saved for this user (see chrome() in ../index.html); without it at least the way home */
+  var L=null;try{L=JSON.parse(localStorage.getItem('oz_pnav'))}catch(e){}
+  if(!Array.isArray(L)||!L.length)L=[['home','Back to the portal','Portal','<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>']];
+  var E=function(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var ic=function(p){return'<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'};
+  var foot=L.some(function(x){return x[0]==='users'})?'users':'help';
+  var it=function(x){var me=x[0]==='adv';return(x[0]===foot?'<span class="sp"></span>':'')+'<a href="'+(me?'#advisor':'../#'+E(x[0]))+'"'+(me?' class="on" aria-current="page"':'')+'>'+ic(x[3])+'<span class="ns">'+E(x[2])+'</span><span class="nf">'+E(x[1])+'</span></a>'};
+  var many=L.length>5,P=many?L.slice(0,4):L,X=many?L.slice(4):[];
+  var d=document.createElement('div');d.className='pnav';
+  d.innerHTML='<nav aria-label="Portal menu">'+P.map(it).join('')+(many?'<div class="mx" id="pmx">'+X.map(it).join('')+'</div><button type="button" class="more'+(X.some(function(x){return x[0]==='adv'})?' on':'')+'" aria-expanded="false" aria-controls="pmx">'+ic('<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>')+'<span>More</span></button>':'')+'</nav>';
+  document.body.insertBefore(d,document.body.firstChild);document.documentElement.classList.add('haspn');
+  var b=d.querySelector('.more');if(b)b.onclick=function(){var o=d.querySelector('.mx').classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')};
+}catch(e){}})()</script>
 <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(function(){})</script>
 </body>
 </html>
