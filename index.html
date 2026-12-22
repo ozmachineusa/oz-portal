@@ -209,7 +209,7 @@ a.lr:hover b{text-decoration:underline}
 .wza{max-width:92%;border-left:3px solid var(--red);padding:2px 0 2px 13px}.wza p{margin:0 0 8px;line-height:1.5}
 .wzcite{display:inline;border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:6px;padding:0 5px;font-size:.8em;cursor:pointer;margin:0 2px;vertical-align:baseline}.wzcite:hover{color:var(--ink);border-color:var(--mute)}
 .wzsl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}.wzsrc{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:4px 9px;font-size:.85em;cursor:pointer;text-align:left}.wzsrc:hover{border-color:var(--mute)}
-.wzr{display:flex;gap:6px;margin-top:8px}.wzr .btn,.wzex .btn{width:auto}.wzex{display:flex;flex-wrap:wrap;gap:6px}.wzex[hidden]{display:none}
+.wzr{display:flex;gap:6px;margin-top:8px}.wzr .btn,.wzex .btn{width:auto}.wzex{display:flex;flex-wrap:wrap;gap:6px}.wzex[hidden]{display:none}.wzfq input[data-f^=q_]{min-width:280px;width:100%}.wzfq input[type=number]{min-width:0;width:70px}
 .wzf{display:flex;gap:8px;align-items:flex-end}.wzf textarea{flex:1;resize:vertical;min-height:46px}.wzf .btn{width:auto}
 .wzft{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}.wzft .btn{width:auto;flex:none}
 @media(max-width:640px){.wzq,.wza{max-width:100%}.wzft{flex-direction:column}}
@@ -381,15 +381,15 @@ window.addEventListener('hashchange',route);
 /* ---------- Tech Wizard: questions answered from the portal's own manuals, schematics and parts catalogs ----------
    The edge function tech-wizard runs as the signed-in user, so a customer only gets answers from the documents of
    their own machines; the team asks about every model. Page text lives in doc_pages (filled by the office with pdf.js). */
-const WT={en:{t:'Tech Wizard',sub:'Technical assistant',lede:'Ask about operation, setup, maintenance, troubleshooting and spare parts. Answers come only from the manuals, schematics and parts catalogs in this portal, with the page they come from.',all:'All my machines',allT:'All models',m:'Machine',ask:'Ask',ph:'e.g. How do I replace the saw blade?',ex:['How do I replace the saw blade?','What is the daily maintenance?','What is the part number of the clamp cylinder?','The machine does not start. What should I check?'],wait:'Searching the documents…',err:'No answer: ',safe:'Check the machine nameplate voltage before electrical work and let a qualified electrician do it. Switch off and lock out power and air before maintenance. If the answer is not clear, write to support@ozmachineusa.com.',none:'No documents for your machines are in the portal yet.',up:'Helpful',dn:'Not helpful',thx:'Thanks for the feedback',src:'Sources',p:'p.',clr:'New conversation',nomach:'Your account is not linked to a company yet. Please contact support@ozmachineusa.com.'},
- es:{t:'Tech Wizard',sub:'Asistente técnico',lede:'Pregunte sobre operación, ajuste, mantenimiento, fallas y repuestos. Las respuestas salen solo de los manuales, esquemas y catálogos de repuestos de este portal, con la página de origen.',all:'Todas mis máquinas',allT:'Todos los modelos',m:'Máquina',ask:'Preguntar',ph:'p. ej. ¿Cómo cambio el disco de corte?',ex:['¿Cómo cambio el disco de corte?','¿Cuál es el mantenimiento diario?','¿Cuál es el número de parte del cilindro de prensa?','La máquina no arranca. ¿Qué debo revisar?'],wait:'Buscando en los documentos…',err:'Sin respuesta: ',safe:'Verifique el voltaje de la placa de la máquina antes de trabajos eléctricos y deje que los haga un electricista calificado. Apague y bloquee la energía y el aire antes del mantenimiento. Si la respuesta no es clara, escriba a support@ozmachineusa.com.',none:'Todavía no hay documentos de sus máquinas en el portal.',up:'Útil',dn:'No útil',thx:'Gracias por su opinión',src:'Fuentes',p:'pág.',clr:'Nueva conversación',nomach:'Su cuenta todavía no está vinculada a una empresa. Escriba a support@ozmachineusa.com.'}};
+const WT={en:{t:'Tech Wizard',sub:'Technical assistant',lede:'Ask about operation, setup, maintenance, troubleshooting and spare parts. Answers come only from the manuals, schematics and parts catalogs in this portal, with the page they come from.',all:'All my machines',allT:'All models',m:'Machine',ask:'Ask',ph:'e.g. How do I replace the saw blade?',ex:['How do I replace the saw blade?','What is the daily maintenance?','What is the part number of the clamp cylinder?','The machine does not start. What should I check?'],wait:'Searching the documents…',err:'No answer: ',safe:'Check the machine nameplate voltage before electrical work and let a qualified electrician do it. Switch off and lock out power and air before maintenance. If the answer is not clear, write to support@ozmachineusa.com.',none:'No documents for your machines are in the portal yet.',up:'Helpful',dn:'Not helpful',thx:'Thanks for the feedback',src:'Sources',p:'p.',clr:'New conversation',more:'More questions',less:'Fewer questions',nomach:'Your account is not linked to a company yet. Please contact support@ozmachineusa.com.'},
+ es:{t:'Tech Wizard',sub:'Asistente técnico',lede:'Pregunte sobre operación, ajuste, mantenimiento, fallas y repuestos. Las respuestas salen solo de los manuales, esquemas y catálogos de repuestos de este portal, con la página de origen.',all:'Todas mis máquinas',allT:'Todos los modelos',m:'Máquina',ask:'Preguntar',ph:'p. ej. ¿Cómo cambio el disco de corte?',ex:['¿Cómo cambio el disco de corte?','¿Cuál es el mantenimiento diario?','¿Cuál es el número de parte del cilindro de prensa?','La máquina no arranca. ¿Qué debo revisar?'],wait:'Buscando en los documentos…',err:'Sin respuesta: ',safe:'Verifique el voltaje de la placa de la máquina antes de trabajos eléctricos y deje que los haga un electricista calificado. Apague y bloquee la energía y el aire antes del mantenimiento. Si la respuesta no es clara, escriba a support@ozmachineusa.com.',none:'Todavía no hay documentos de sus máquinas en el portal.',up:'Útil',dn:'No útil',thx:'Gracias por su opinión',src:'Fuentes',p:'pág.',clr:'Nueva conversación',more:'Más preguntas',less:'Menos preguntas',nomach:'Su cuenta todavía no está vinculada a una empresa. Escriba a support@ozmachineusa.com.'}};
 let WZ={lang:null,model:'',hist:[]};
 const wzLang=()=>{if(!WZ.lang){let l='';try{l=localStorage.getItem('wzlang')||''}catch(e){}WZ.lang=l||(/^es/i.test(navigator.language||'')?'es':'en')}return WZ.lang};
 async function wizardPage(arg){
   const L=wzLang(),T=WT[L];
   if(!isTeam()&&!me.company_id){app.innerHTML=`<div class="rule"></div><h1>${T.t}</h1><div class="empty">${esc(T.nomach)}</div>`;return}
   const ms=isTeam()?null:await q(sb.from('machines').select('model_id').eq('company_id',me.company_id),'Machines');
-  const ds=await q(sb.from('documents').select('model_id,storage_path,is_current').eq('is_current',true),'Documents');
+  const [ds,FQ]=await Promise.all([q(sb.from('documents').select('model_id,storage_path,is_current').eq('is_current',true),'Documents'),sb.from('wizard_faq').select('scope,q_en,q_es,sort').eq('active',true).order('sort').then(r=>r.data||[])]);
   const mids=[...new Set((isTeam()?ds.map(d=>d.model_id):ms.map(m=>m.model_id)).filter(Boolean))].sort((a,b)=>mName(a).localeCompare(mName(b),undefined,{numeric:true}));
   if(arg&&mids.includes(arg))WZ.model=arg;else if(arg)WZ.model='';
   if(WZ.model&&!mids.includes(WZ.model))WZ.model='';
@@ -398,15 +398,21 @@ async function wizardPage(arg){
    ${!isTeam()&&!ds.length?`<div class="empty">${esc(T.none)}</div>`:''}
    <div class="card wzc"><label class="wzm">${T.m}<select id="wzm"><option value="">${isTeam()?T.allT:T.all}</option>${mids.map(id=>`<option value="${esc(id)}" ${id===WZ.model?'selected':''}>${esc(mName(id))}</option>`).join('')}</select></label>
     <div id="wzlog" class="wzlog" aria-live="polite"></div>
-    <div class="wzex" id="wzex">${T.ex.map(x=>`<button type="button" class="btn ghost sm" data-ex="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+    <div class="wzex" id="wzex"></div>
     <form id="wzf" class="wzf"><textarea id="wzq" rows="2" maxlength="1500" placeholder="${esc(T.ph)}" aria-label="${esc(T.ph)}"></textarea><button class="btn" id="wzb">${T.ask}</button></form>
     <div class="wzft"><p class="mu sm" style="margin:0">${esc(T.safe)}</p><button type="button" class="btn ghost sm" id="wzclr">${T.clr}</button></div></div>
-   ${isStaff()?'<div class="card" id="wzidx" style="margin-top:16px"></div>':''}`;
+   ${isStaff()?'<div class="card" id="wzfaq" style="margin-top:16px"></div><div class="card" id="wzidx" style="margin-top:16px"></div>':''}`;
   const log=$('#wzlog'),F=$('#wzf'),Q=$('#wzq'),B=$('#wzb');
   app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{WZ.lang=b.dataset.l;try{localStorage.setItem('wzlang',WZ.lang)}catch(e){}wizardPage(WZ.model)});
-  $('#wzm').onchange=e=>{WZ.model=e.target.value;WZ.hist=[];log.innerHTML='';$('#wzex').hidden=false};
+  /* suggested questions: the model's own, then its category's, then the ones for every machine */
+  const faq=()=>{const m=WZ.model,sc=m?[m,'c:'+(MB[m]?.c||''),'*']:['*'],seen=new Set(),out=[];
+    sc.forEach(k=>FQ.filter(f=>f.scope===k).forEach(f=>{const t=(L==='es'&&f.q_es)?f.q_es:f.q_en,key=f.q_en.trim().toLowerCase();if(!seen.has(key)){seen.add(key);out.push(t)}}));
+    return out.length?out:T.ex};
+  const drawEx=(all)=>{const E=faq(),N=6,sh=all?E:E.slice(0,N);$('#wzex').innerHTML=sh.map(x=>`<button type="button" class="btn ghost sm" data-ex="${esc(x)}">${esc(x)}</button>`).join('')+(E.length>N?`<button type="button" class="btn ghost sm wzmore" data-more="${all?0:1}">${all?T.less:T.more+' ('+(E.length-N)+')'}</button>`:'');
+    $('#wzex').querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{Q.value=b.dataset.ex;F.requestSubmit()});$('#wzex').querySelector('[data-more]')?.addEventListener('click',e=>drawEx(e.target.dataset.more==='1'))};
+  drawEx(false);
+  $('#wzm').onchange=e=>{WZ.model=e.target.value;WZ.hist=[];log.innerHTML='';$('#wzex').hidden=false;drawEx(false)};
   $('#wzclr').onclick=()=>{WZ.hist=[];log.innerHTML='';$('#wzex').hidden=false;Q.focus()};
-  app.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{Q.value=b.dataset.ex;F.requestSubmit()});
   Q.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();F.requestSubmit()}};
   const fmt=(a,docs)=>{let h=esc(a).replace(/\*\*(.+?)\*\*/g,'$1');const used=[];
     h=h.replace(/\[\[(d\d+):(\d+)\]\]/g,(x,d,p)=>{const o=docs[d];if(!o)return'';const k=d+':'+p;if(!used.includes(k))used.push(k);return`<button type="button" class="wzcite" data-d="${d}" data-p="${p}" title="${esc(o.title)}, ${T.p} ${p}">${T.p} ${p}</button>`});
@@ -424,7 +430,22 @@ async function wizardPage(arg){
     ad.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>openAt(data.docs[b.dataset.d],b.dataset.p));
     ad.querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{await sb.from('wizard_log').update({rating:+b.dataset.r}).eq('id',data.id);b.parentElement.innerHTML=`<span class="mu sm">${T.thx}</span>`});
     Q.focus()};
-  if(isStaff())wizIndexCard($('#wzidx'));}
+  if(isStaff()){wizIndexCard($('#wzidx'));wizFaqCard($('#wzfaq'))}}
+/* office: the suggested questions. Scope '*' every machine, 'c:<category>' a model group, or one model */
+async function wizFaqCard(box,sc){sc=sc||box.dataset.sc||'*';box.dataset.sc=sc;const rows=await q(sb.from('wizard_faq').select('*').eq('scope',sc).order('sort'),'FAQ');
+  const cats=[...new Set(MODELS.map(m=>m.c).filter(Boolean))].sort(),ms=[...MODELS].sort((a,b)=>a.n.localeCompare(b.n,undefined,{numeric:true}));
+  const all=await q(sb.from('wizard_faq').select('scope'),'FAQ'),cnt=k=>all.filter(r=>r.scope===k).length,lb=(t,k)=>`${esc(t)}${cnt(k)?' ('+cnt(k)+')':''}`;
+  const row=r=>`<tr data-id="${r.id||''}"><td><input data-f="sort" type="number" value="${r.sort??100}" style="width:70px" aria-label="Order"></td><td><input data-f="q_en" value="${esc(r.q_en||'')}" aria-label="Question (English)"></td><td><input data-f="q_es" value="${esc(r.q_es||'')}" aria-label="Question (Spanish)"></td><td style="text-align:center"><input data-f="active" type="checkbox" ${r.active===false?'':'checked'} aria-label="Shown"></td><td style="white-space:nowrap"><button type="button" class="btn sm" data-sv>Save</button> <button type="button" class="btn ghost sm" data-dl aria-label="Delete">×</button></td></tr>`;
+  box.innerHTML=`<h3 style="margin-top:0">Tech Wizard questions (office)</h3><p class="mu sm">The suggested questions under Tech Wizard. A machine shows its own questions first, then its group's, then the ones for every machine (the first 6, the rest under "More questions"). Write each question so the answer is in the manual.</p>
+   <label style="max-width:420px">Show for<select id="fqs"><option value="*" ${sc==='*'?'selected':''}>${lb('Every machine','*')}</option><optgroup label="Machine group">${cats.map(c=>`<option value="c:${esc(c)}" ${sc==='c:'+c?'selected':''}>${lb(c,'c:'+c)}</option>`).join('')}</optgroup><optgroup label="One model">${ms.map(m=>`<option value="${esc(m.id)}" ${sc===m.id?'selected':''}>${lb(m.n,m.id)}</option>`).join('')}</optgroup></select></label>
+   <div class="scroll"><table class="bt wzfq"><tr><th>Order</th><th>English</th><th>Español</th><th>Shown</th><th></th></tr><tbody id="fqb">${rows.map(row).join('')}</tbody></table></div>
+   <div class="acts"><button type="button" class="btn ghost sm" id="fqa">+ Add question</button></div>`;
+  $('#fqs').onchange=e=>wizFaqCard(box,e.target.value);
+  const wire=()=>{box.querySelectorAll('#fqb tr').forEach(tr=>{const g=f=>tr.querySelector(`[data-f="${f}"]`);
+    tr.querySelector('[data-sv]').onclick=async()=>{const d={scope:sc,sort:+g('sort').value||100,q_en:g('q_en').value.trim(),q_es:g('q_es').value.trim(),active:g('active').checked,updated_at:new Date().toISOString()};if(!d.q_en){toast('Write the English question');return}
+      const r=tr.dataset.id?await sb.from('wizard_faq').update(d).eq('id',tr.dataset.id):await sb.from('wizard_faq').insert(d).select('id').single();if(r.error){fail(r.error,'Question');return}if(r.data?.id)tr.dataset.id=r.data.id;toast('Saved')};
+    tr.querySelector('[data-dl]').onclick=async()=>{if(tr.dataset.id){const {error}=await sb.from('wizard_faq').delete().eq('id',tr.dataset.id);if(error){fail(error,'Question');return}}tr.remove();toast('Removed')}})};
+  wire();$('#fqa').onclick=()=>{const n=box.querySelectorAll('#fqb tr').length;$('#fqb').insertAdjacentHTML('beforeend',row({sort:(n+1)*10}));wire();box.querySelector('#fqb tr:last-child [data-f="q_en"]').focus()}}
 /* office: page text for the search. pdf.js reads each stored PDF once; new uploads are read after the upload */
 let PDFJS=null;
 async function pdfjs(){if(!PDFJS){PDFJS=await import('./lib/pdfjs/pdf.min.mjs');PDFJS.GlobalWorkerOptions.workerSrc='lib/pdfjs/pdf.worker.min.mjs'}return PDFJS}
