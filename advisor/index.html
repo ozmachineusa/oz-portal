@@ -505,7 +505,7 @@ const DEF_OPS={wd:{alu:['cut','machine','route','crimp'],pvc:['cut','route','wel
 function defOps(){const m=A.mat==='both'?['alu','pvc']:[A.mat];const s=new Set();m.forEach(x=>(DEF_OPS[A.prod]?.[x]||[]).forEach(o=>s.add(o)));return[...s]}
 
 const ANG={'45':'45° miter','22.5':'22.5° miter','30':'30° miter','other':'other miter angle'};
-function profLab(){const sz=A.pw&&A.ph?A.pw+'" wide × '+A.ph+'" tall':'size not given';return sz+' · '+(A.cut==='miter'?ANG[A.ang||'45']:'straight 90° cuts')+(A.plen?' · parts up to '+A.plen+'"':'')}
+function profLab(){const sz=A.pw&&A.ph?A.pw+'" wide × '+A.ph+'" tall':'size not given';return sz+' · '+(A.cut==='miter'?ANG[A.ang||'45']:'straight 90° cuts')+(A.smin?' · shortest part '+A.smin+'"':'')}
 function qLab(x){return x.size?profLab():x.multi?A[x.k].map(o=>OPS[o][0]).join(', '):x.o.find(o=>o[0]===A[x.k])?.[1]}
 const qDone=x=>x.size?!!A.cut:A[x.k]&&(x.multi?A[x.k].length:1);
 function answer(k,v,multi){
@@ -525,11 +525,16 @@ function recommend(){
   // capacity check against cutting diagrams (CAP); unknown = not checked
   const PW=+A.pw||0,PH=+A.ph||0,ANGK=A.cut==='miter'?A.ang||'45':'90';
   const fits=id=>{if(!PW||!PH||ANGK==='other')return null;const c=CAP[id]&&CAP[id][ANGK];if(!c)return null;return capOK(c,PW,PH)};
-  const lenOK=id=>!(id==='GEMINI_II_A'&&+A.plen>179.1);
-  const pool=list=>{const l=list.filter(i=>lenOK(i)&&fits(i)!==false);return l.filter(i=>fits(i)===true).concat(l.filter(i=>fits(i)!==true))};
+  // shortest part: min. cutting length [90°, 45°] in inches from the technical sheets. A saw below its minimum is left out,
+  // unless it has a slicing mode (or, on ALCOR, the figure is the min. unloading length): then it stays, after the others, with a remark
+  const MINL={GEMINI_II_A:[24,24],GEMINI_IV_SA:[15.7,22],GEMINI_V_SA:[18.9,28.3],GEMINI_V_R:[18.9,28.3],GEMINI_VI:[18.9,28.3],GEMINI_X:[18.1,18.1],LEO_R:[11.8,11.8],ALCOR_I:[10.6,10.6],ALCOR_II_C:[10.6,10.6],ALCOR_II_R:[10.6,10.6],DELTA_D:[.2,.2]},SLICE=['GEMINI_V_SA','GEMINI_V_R','GEMINI_VI','GEMINI_X'];
+  const SM=+A.smin||0,minL=id=>MINL[id]?MINL[id][A.cut==='miter'?1:0]:0,isShort=id=>SM>0&&SM<minL(id),isAlcor=id=>id.startsWith('ALCOR');
+  const lenOK=id=>!isShort(id)||SLICE.includes(id)||isAlcor(id);
+  const lenNote=id=>!isShort(id)?(id==='LEOplus'&&SM&&SM<minL('GEMINI_V_R')?' Its slicing mode works at any angle, which suits short parts like your '+SM+'" one.':''):isAlcor(id)?' Its minimum unloading length is '+minL(id)+'"; our team will check your '+SM+'" part.':' Your '+SM+'" part is under its '+minL(id)+'" minimum for cutting both ends at once, so it is cut in slicing mode; our team will confirm.';
+  const pool=list=>{const l=list.filter(i=>lenOK(i)&&fits(i)!==false),o=l.filter(i=>fits(i)===true).concat(l.filter(i=>fits(i)!==true));return o.filter(i=>!isShort(i)).concat(o.filter(isShort))};
   const WHY={VEGA_II:'Simple, reliable 16" single head saw for small batches.',METEOR_420:'16" upcut saw, cuts at any angle from 0° to 135°.',METEOR_500:'20" upcut saw for taller and wider profiles.',METEOR_600:'24" upcut saw for large profiles.',METEOR_700:'28" upcut saw for the widest and tallest profiles.',LEO_X:'Radial 22" blade travels across wide profiles; servo angle positioning.',LEO_R:'Automatic single head saw: two servo axes set the angle and the length stop.',GEMINI_II_A:'Semi-automatic double head saw with digital X axis; cuts up to 179.1" (no push-and-cut).',GEMINI_IV_SA:'Semi-automatic double head saw, 18" blades, servo X axis.',GEMINI_V_SA:'Semi-automatic double head saw, 22" blades, servo X axis and slicing mode.',GEMINI_V_R:'Three servo axes position and tilt both heads; cuts straight from cutting lists.',GEMINI_VI:'Fully automatic double head saw with 24" blades for tall and wide profiles.',GEMINI_X:'Fully automatic radial double head saw for wide profiles.',LEOplus:'Automatic cutting with a servo robotic loading gripper.',ALCOR_I:'Servo cutting center with a 10-profile loading magazine for batch production.',ALCOR_II_C:'Cuts and machines aluminum in one line; 10-profile magazine and gripper robot.',ALCOR_II_R:'Built for vinyl window lines: machines every opening and weep hole, then cuts the finished part.',ALCOR_IV:'One CNC line cuts and machines on 4 surfaces; 4-axis saw unit for wide profiles.',ALCOR_V:'5-axis saw unit for compound cuts on wide profiles, machining on 4 surfaces.',DELTA_D:'Straight cutting and drilling in one pass with 0.008" accuracy; suits repeat industrial parts.'};
   const pickCut=(list,fb)=>{let c=pool(list);if(!c.length&&fb)c=pool(fb);if(!c.length){c=list.filter(lenOK);if(PW&&PH)notes.push('None of these saws is confirmed for a '+PW+'" × '+PH+'" profile at '+(ANGK==='90'?'90°':ANGK+'°')+'. Our team will check your profile drawing.')}
-    const p=c[0]||list[0],a=c.find(i=>i!==p)||pool(fb||FULL).find(i=>i!==p)||null,fp=fits(p),ang=(ANGK==='90'?'90°':ANGK+'°'),hasD=CAP[p]&&CAP[p][ANGK];st('cut',p,a,WHY[p]+(PW&&PH?(fp===true?' Your '+PW+'" × '+PH+'" profile fits its cutting diagram at '+ang+'.':fp===null&&hasD?' Your '+PW+'" × '+PH+'" profile is close to the limit of its cutting diagram at '+ang+'; our team will confirm.':' Our team will check your profile against its cutting diagram.'):''));return p};
+    const p=c[0]||list[0],a=c.find(i=>i!==p)||pool(fb||FULL).find(i=>i!==p)||null,fp=fits(p),ang=(ANGK==='90'?'90°':ANGK+'°'),hasD=CAP[p]&&CAP[p][ANGK];st('cut',p,a,WHY[p]+(PW&&PH?(fp===true?' Your '+PW+'" × '+PH+'" profile fits its cutting diagram at '+ang+'.':fp===null&&hasD?' Your '+PW+'" × '+PH+'" profile is close to the limit of its cutting diagram at '+ang+'; our team will confirm.':' Our team will check your profile against its cutting diagram.'):'')+lenNote(p));return p};
   const FULL=['GEMINI_V_R','GEMINI_VI','LEOplus','LEO_R','GEMINI_X'],SEMI=['GEMINI_V_SA','GEMINI_IV_SA','GEMINI_II_A'];
   const mach=machPick();const cnc=ops.includes('machine')&&['GARNET_XS4','GARNET_XS','GARNET_8000','GARNET_5X','GARNET_PORTA'].includes(mach[0]);
   if(ops.includes('cut')){
@@ -592,13 +597,13 @@ function renderSize(q){
     <p class="qh" style="margin:16px 0 8px">How do you cut it?</p>
     <div class="opts">${[['straight','Straight cuts only','90°'],['miter','Miter cuts','Angled cuts, e.g. 45° frame corners']].map(o=>`<button class="opt radio ${A.cut===o[0]?'sel':''}" data-cut="${o[0]}" aria-pressed="${A.cut===o[0]}"><span class="box"></span><span><b>${o[1]}</b><small>${o[2]}</small></span></button>`).join('')}</div>
     ${A.cut==='miter'?`<label style="margin-top:12px">Miter angle<select id="ang">${Object.entries(ANG).map(([k,l])=>`<option value="${k}" ${(A.ang||'45')===k?'selected':''}>${k==='other'?'Other angle':k+'°'}</option>`).join('')}</select></label>`:''}
-    <label style="margin-top:12px">Longest finished part, if over 179" (in, optional)<input id="plen" type="number" min="0" step="1" inputmode="decimal" value="${esc(A.plen||'')}" placeholder="e.g. 240"></label>
+    <label style="margin-top:12px">Shortest finished part (in, optional)<input id="smin" type="number" min="0" step="0.1" inputmode="decimal" value="${esc(A.smin||'')}" placeholder="e.g. 12"></label>
     <div class="qnav"><button class="btn ghost" id="back">Back</button><button class="btn" id="next">Next</button></div>
   </div><aside class="side"><h3>Your answers</h3><div class="ans">${ansList||'<div><span>Nothing yet</span></div>'}</div>
   <p class="help">Not sure of the size? Leave it blank and our sales team checks your profile drawing against the cutting diagrams.</p></aside></div>`;
   const num=v=>{const n=parseFloat(v);return n>0?String(+n.toFixed(2)):''};
-  const rd=()=>{A.pw=num($('#pw').value);A.ph=num($('#ph').value);A.plen=num($('#plen').value);if($('#ang'))A.ang=$('#ang').value;save()};
-  ['#pw','#ph','#plen'].forEach(i=>$(i).onchange=rd);if($('#ang'))$('#ang').onchange=rd;
+  const rd=()=>{A.pw=num($('#pw').value);A.ph=num($('#ph').value);A.smin=num($('#smin').value);if($('#ang'))A.ang=$('#ang').value;save()};
+  ['#pw','#ph','#smin'].forEach(i=>$(i).onchange=rd);if($('#ang'))$('#ang').onchange=rd;
   b.querySelectorAll('[data-cut]').forEach(e=>e.onclick=()=>{rd();A.cut=e.dataset.cut;A.cutSet=1;if(A.cut==='miter')A.ang=A.ang||'45';save();renderSize(q)});
   $('#back').onclick=()=>{rd();goStep(-1)};$('#next').onclick=()=>{rd();goStep(1)};
 }
