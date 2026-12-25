@@ -227,6 +227,9 @@ a.lr:hover b{text-decoration:underline}
 const SB_URL='https://lbrsglqayujvdrzmuork.supabase.co',SB_KEY='sb_publishable_ZV9IN2neqajAupBhi6GjBQ_GySCykxf';
 const LINK=(()=>{const x=location.hash+'&'+location.search.slice(1);return{t:(/[#&]type=([a-z_]+)/.exec(x)||[])[1]||'',err:(/[#&]error_code=([a-z_]+)/.exec(x)||[])[1]||(/[#&]error=([a-z_]+)/.exec(x)||[])[1]||''}})();
 let pwAsk=LINK.t==='invite'||LINK.t==='recovery'||LINK.t==='signup'?'new':LINK.t==='magiclink'?'reset':'';
+/* e-mail links open here with ?go=<type>&th=<one-time token>. The token is used only when the person presses the button:
+   company mail scanners open every link in an e-mail, and that used up the one-time invitation before the person saw it. */
+let GO=(()=>{const q=new URLSearchParams(location.search),t=q.get('go'),h=q.get('th')||'';if(!['invite','magiclink','signup','recovery','email'].includes(t)||!/^[\w-]{10,200}$/.test(h))return null;return{t,h,to:(/#[\w-]{1,120}$/.exec(q.get('to')||'')||[''])[0]}})();
 const sb=supabase.createClient(SB_URL,SB_KEY);
 const $=s=>document.querySelector(s),app=$('#app');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -313,6 +316,17 @@ function pwToggle(){document.querySelectorAll('.pwt').forEach(b=>b.onclick=()=>{
 function bindPw(){const f=$('#pf');if(!f)return;f.onsubmit=async e=>{e.preventDefault();$('#pb').disabled=true;$('#pm').textContent='';
   const {error}=await sb.auth.signInWithPassword({email:$('#pe').value.trim(),password:$('#pp').value});$('#pb').disabled=false;
   if(error)$('#pm').textContent=/invalid/i.test(error.message)?'Wrong e-mail or password. First time here or forgot it? Use the sign-in link by e-mail below.':error.message}}
+/* the page behind an e-mail link: nothing happens until the button is pressed */
+function goPage(){if($('#gof'))return;const inv=GO.t==='invite'||GO.t==='signup';$('#due').hidden=true;$('#nav').innerHTML='';$('#menu').hidden=true;$('#who').innerHTML='';
+  app.innerHTML=`<div style="max-width:440px;margin:6vh auto"><div class="rule"></div><h1>${inv?'Welcome to the Oz Machine USA portal':'Sign in to the portal'}</h1>
+   <p class="lede">${inv?'Your account is ready. Press Continue to create your password.':'Press Continue to sign in. You can then keep or change your password.'}</p>
+   <form id="gof" class="card"><div class="acts" style="margin-top:0"><button class="btn" id="gob">Continue</button></div><p class="mu sm" id="gom" aria-live="polite" style="margin-bottom:0">Questions? Write to <a href="mailto:support@ozmachineusa.com">support@ozmachineusa.com</a>.</p></form></div>`;
+  $('#gof').onsubmit=async e=>{e.preventDefault();const g=GO,b=$('#gob');b.disabled=true;b.textContent='Opening…';
+    const {error}=await sb.auth.verifyOtp({token_hash:g.h,type:g.t});
+    if(error&&(error.name==='AuthRetryableFetchError'||!error.status||error.status>=500||error.status===429)){b.disabled=false;b.textContent='Continue';$('#gom').textContent=error.status===429?'Too many tries in a short time. Wait a minute and press Continue again.':'No connection. Check your internet and press Continue again.';return}
+    GO=null;history.replaceState(null,'',location.pathname+(error?'?login':g.to));
+    if(error){LINK.err='otp_expired';await loadMe();if(user)toast('That e-mail link has expired or was already used. You are already signed in.');route();return}
+    pwAsk=g.t==='magiclink'||g.t==='email'?'reset':'new';await loadMe();route()}}
 /* first sign-in after an invitation (or after a sign-in link): create the password */
 const minPw=()=>isTeam()?10:8;
 function setPwPage(){$('#due').hidden=true;const first=!user.user_metadata?.pw_set,can=!first&&pwAsk==='reset',n=minPw();$('#nav').innerHTML='';$('#menu').hidden=true;$('#who').innerHTML=`<button class="btn ghost sm" id="out">Sign out</button>`;$('#out').onclick=async()=>{await sb.auth.signOut();user=null;me=null;pwAsk='';location.hash='';renderLogin()};
@@ -355,7 +369,7 @@ function chrome(){const L=[['home',isTeam()?'Dashboard':'My machines']];if(isTea
   $('#out').onclick=async()=>{await sb.auth.signOut();location.hash='';renderLogin('You are signed out.')};if($('#srch'))$('#srch').onclick=searchOpen}
 
 /* ---------- router ---------- */
-async function route(){if(!user){renderLogin(gone||undefined);gone='';return}if(!user.user_metadata?.pw_set||pwAsk)return setPwPage();chrome();dueBanner();const h=decodeURIComponent(location.hash.slice(1))||'home';window.scrollTo(0,0);
+async function route(){if(GO)return goPage();if(!user){renderLogin(gone||undefined);gone='';return}if(!user.user_metadata?.pw_set||pwAsk)return setPwPage();chrome();dueBanner();const h=decodeURIComponent(location.hash.slice(1))||'home';window.scrollTo(0,0);
   try{
   if(h==='home')return isTeam()?teamHome():custHome();
   if(h.startsWith('machine-'))return machinePage(h.slice(8));
@@ -1435,7 +1449,7 @@ async function usersPage(){const [us0,cs]=await Promise.all([q(sb.from('profiles
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 (async()=>{try{MODELS=await (await fetch('models.json')).json();MODELS.forEach(m=>MB[m.id]=m)}catch(e){}
   await loadMe();route();
-  sb.auth.onAuthStateChange(async(ev)=>{if(ev==='SIGNED_IN'||ev==='SIGNED_OUT'){await loadMe();route()}})})();
+  sb.auth.onAuthStateChange(async(ev)=>{if(GO)return;if(ev==='SIGNED_IN'||ev==='SIGNED_OUT'){await loadMe();route()}})})();
 }
 </script>
 </body>
