@@ -527,7 +527,9 @@ function recommend(){
   const fits=id=>{if(!PW||!PH||ANGK==='other')return null;const c=CAP[id]&&CAP[id][ANGK];if(!c)return null;return capOK(c,PW,PH)};
   // shortest part: min. cutting length [90°, 45°] in inches from the technical sheets. A saw below its minimum is left out,
   // unless it has a slicing mode (or, on ALCOR, the figure is the min. unloading length): then it stays, after the others, with a remark
-  const MINL={GEMINI_II_A:[24,24],GEMINI_IV_SA:[15.7,22],GEMINI_V_SA:[18.9,28.3],GEMINI_V_R:[18.9,28.3],GEMINI_VI:[18.9,28.3],GEMINI_X:[18.1,18.1],LEO_R:[11.8,11.8],ALCOR_I:[10.6,10.6],ALCOR_II_C:[10.6,10.6],ALCOR_II_R:[10.6,10.6],DELTA_D:[.2,.2]},SLICE=['GEMINI_V_SA','GEMINI_V_R','GEMINI_VI','GEMINI_X'];
+  const MINL={GEMINI_II_A:[24,24],GEMINI_IV_SA:[15.7,22],GEMINI_V_SA:[18.9,28.3],GEMINI_V_R:[18.9,28.3],GEMINI_VI:[18.9,28.3],GEMINI_X:[18.1,18.1],LEO_R:[11.8,11.8],ALCOR_I:[10.6,10.6],ALCOR_II_C:[10.6,10.6],ALCOR_II_R:[10.6,10.6],DELTA_D:[.2,.2]};
+  // the heads of IV SA, V SA and X tilt one way only: they slice straight cuts, but not parts with 45° / 135° ends (Adil 24.12)
+  const SLICE=['GEMINI_V_R','GEMINI_VI'].concat(A.cut==='miter'?[]:['GEMINI_IV_SA','GEMINI_V_SA','GEMINI_X']);
   const SM=+A.smin||0,minL=id=>MINL[id]?MINL[id][A.cut==='miter'?1:0]:0,isShort=id=>SM>0&&SM<minL(id),isAlcor=id=>id.startsWith('ALCOR');
   const lenOK=id=>!isShort(id)||SLICE.includes(id)||isAlcor(id);
   const lenNote=id=>!isShort(id)?(id==='LEOplus'&&SM&&SM<minL('GEMINI_V_R')?' Its slicing mode works at any angle, which suits short parts like your '+SM+'" one.':''):isAlcor(id)?' Its minimum unloading length is '+minL(id)+'"; our team will check your '+SM+'" part.':' Your '+SM+'" part is under its '+minL(id)+'" minimum for cutting both ends at once, so it is cut in slicing mode; our team will confirm.';
