@@ -222,6 +222,16 @@ header .bar{justify-content:space-between;flex-wrap:nowrap;padding-top:10px;padd
 .haspn main{padding-bottom:190px}.haspn .contact{bottom:88px}.haspn .toast{bottom:148px}}
 @media print{.haspn .pnav{display:none}.haspn body{padding-left:0}}
 </style>
+<script>
+/* Google Analytics for public visitors only: nothing loads for a signed-in portal user. Names, e-mails and answers are never sent. */
+window.track=function(){};
+(function(){try{for(var i=0;i<localStorage.length;i++)if(/^sb-.*-auth-token/.test(localStorage.key(i)))return}catch(e){}
+if(location.hostname!=='portal.ozmachineusa.com')return;
+var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-CXH13WTV9N';document.head.appendChild(g);
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-CXH13WTV9N');gtag('config','AW-482773297');
+window.track=function(n,p){try{gtag('event',n,p||{})}catch(e){}};
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="tel:"]');if(a)track('phone_click',{link_url:a.getAttribute('href'),page_path:location.pathname})})})();
+</script>
 </head>
 <body>
 <header><div class="bar">
@@ -610,7 +620,7 @@ function renderSize(q){
   $('#back').onclick=()=>{rd();goStep(-1)};$('#next').onclick=()=>{rd();goStep(1)};
 }
 function renderResult(){
-  const {out,notes}=recommend();const b=$('#advBody');
+  const {out,notes}=recommend();const b=$('#advBody');if(out.length&&!window.__trR){window.__trR=1;track('advisor_results',{steps:out.length})}
   out.forEach(s=>{if(swapped[s.op]&&s.alt){const t=s.pick;s.pick=s.alt;s.alt=t}});
   b.innerHTML=`<h2>Your recommended line</h2>
   <div class="resbar"><button class="btn" id="addAll">Add all to quote list</button><button class="btn ghost" id="cmpAll">Compare picks with alternatives</button><button class="btn ghost" id="lay">Plan the shop layout</button><button class="btn ghost" id="redo">Change answers</button></div>
@@ -749,7 +759,7 @@ function renderQuote(){
     const res=await sendReq({kind:'quote',hp:d.website||'',contact:{name:d.name,company:d.company,email:d.email,phone:d.phone,country:d.country,state:d.state},call:frm.call.checked,news:frm.news.checked,msg:d.msg,
       items:quote.map(q=>{const m=byId[q.id];return{n:m.n,s:m.s,qty:q.qty,note:q.note||''}}),answers:Q.filter(qDone).map(x=>({q:x.t.replace(/\?$/,''),a:qLab(x)}))});
     if(res.error){btn.disabled=false;btn.textContent='Send to sales team';$('#err').textContent=res.error+' You can also e-mail sales@ozmachineusa.com or call +1 833-390-0060.';return}
-    sent={email:d.email,name:String(d.name||'').trim().split(/\s+/)[0],text,conf:res.confirmation};renderQuote();window.scrollTo({top:0,behavior:'smooth'})};
+    track('advisor_quote',{machines:quote.length});sent={email:d.email,name:String(d.name||'').trim().split(/\s+/)[0],text,conf:res.confirmation};renderQuote();window.scrollTo({top:0,behavior:'smooth'})};
 }
 
 
@@ -895,7 +905,7 @@ $('#pf').onsubmit=async e=>{e.preventDefault();const f=e.target,d=Object.fromEnt
   btn.textContent='Sending…';
   const res=await sendReq({kind:'parts',hp:d.website||'',contact:{name:d.name,company:d.company,email:d.email,phone:d.phone,addr:d.addr},machine:{model:d.model,serial:d.serial,urg:d.urg},parts:rows.map(r=>({desc:r.desc,qty:r.qty,pn:r.pn})),photos});
   if(res.error){btn.disabled=false;btn.textContent='Send to service team';$('#perr').textContent=res.error+' You can also e-mail support@ozmachineusa.com or call +1 833-390-0060.';return}
-  btn.textContent='Sent';
+  btn.textContent='Sent';track('advisor_parts_request');
   /* the thank-you takes the place of the form, so it is the first thing in view on a phone as well */
   const done=document.createElement('div');f.replaceWith(done);
   done.innerHTML=`<div class="sent"><h2>Thank you, ${esc(String(d.name||'').trim().split(/\s+/)[0])}!</h2><p style="font-size:17px;line-height:1.55;margin:0 0 12px">Your spare parts request is with our service team${res.photos?`, with ${res.photos} photo${res.photos===1?'':'s'}`:''}. We will identify the exact part and get back to you with price and lead time.</p>
