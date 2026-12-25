@@ -290,28 +290,40 @@ async function signed(bucket,path,sec=300){if(!path)return'';const {data,error}=
 
 /* ---------- auth ---------- */
 function renderLogin(msg){$('#due').hidden=true;$('#nav').innerHTML='';$('#menu').hidden=true;$('#who').innerHTML='';
-  const expired=/expired|otp|access_denied/.test(LINK.err);if(expired&&!msg)msg='That e-mail link has expired or was already used. Enter your e-mail below and we will send you a new one.';LINK.err='';
+  if(/expired|otp|access_denied/.test(LINK.err)&&!msg){LINK.err='';return expiredPage('')}LINK.err='';
   app.innerHTML=`<div style="max-width:440px;margin:6vh auto"><a class="card" href="advisor/" style="display:block;margin:0 0 22px;text-decoration:none;color:inherit;border-color:var(--red)"><b style="color:#fff;font-size:18px">New to Oz Machine USA?</b><div class="mu" style="margin-top:6px">Find the right machines for your shop, see technical data and shop sets, build a floor layout and request a quote. No account needed.</div><span class="btn" style="display:inline-block;margin-top:12px">Open the machine advisor</span></a>
   <div class="rule"></div><h1>Customer &amp; service portal</h1>
   <p class="lede">Sign in with your e-mail address and password. You stay signed in on this device.</p>
   ${msg?`<div class="msg">${esc(msg)}</div>`:''}
-  <form id="pf" class="card" ${expired?'hidden':''}><label>E-mail<input id="pe" name="email" type="email" required autocomplete="username" inputmode="email" placeholder="you@company.com"></label>
+  <form id="pf" class="card"><label>E-mail<input id="pe" name="email" type="email" required autocomplete="username" inputmode="email" placeholder="you@company.com"></label>
    <label>Password<span class="pwrap"><input id="pp" name="password" type="password" required autocomplete="current-password"><button type="button" class="pwt" data-pw="pp" aria-label="Show password">Show</button></span></label>
    <div class="acts"><button class="btn" id="pb">Sign in</button></div><p class="mu sm" id="pm" aria-live="polite"></p>
    <p class="sm" style="margin:6px 0 0"><button type="button" class="lnk" id="fl">First time here or forgot your password? Get a sign-in link by e-mail</button></p></form>
-  <form id="lf" class="card" ${expired?'':'hidden'} style="margin-top:12px"><h3 style="margin-top:0">Sign-in link by e-mail</h3><p class="mu sm" style="margin-top:0">We send a one-time link to your registered e-mail address. After you open it, you create your password.</p>
+  <form id="lf" class="card" hidden style="margin-top:12px"><h3 style="margin-top:0">Sign-in link by e-mail</h3><p class="mu sm" style="margin-top:0">We send a one-time link to your registered e-mail address. After you open it, you create your password.</p>
    <label>E-mail<input id="em" type="email" required autocomplete="email" inputmode="email" placeholder="you@company.com"></label>
    <div class="acts"><button class="btn" id="lb">Send sign-in link</button><button type="button" class="btn ghost" id="lback">Back to password sign-in</button></div><p class="mu sm" id="lm" aria-live="polite"></p></form>
   <p class="mu sm">No account yet? Ask your Oz Machine USA contact or email <a href="mailto:support@ozmachineusa.com">support@ozmachineusa.com</a>.</p></div>`;
   bindPw();pwToggle();
   const swap=toLink=>{$('#pf').hidden=toLink;$('#lf').hidden=!toLink;if(toLink){if(!$('#em').value)$('#em').value=$('#pe').value;$('#em').focus()}else $('#pe').focus()};
   $('#fl').onclick=()=>swap(true);$('#lback').onclick=()=>swap(false);
-  $('#lf').onsubmit=async e=>{e.preventDefault();const em=$('#em').value.trim();if(!/^\S+@\S+\.\S+$/.test(em))return;$('#lb').disabled=true;
+  bindLink()}
+function bindLink(){$('#lf').onsubmit=async e=>{e.preventDefault();const em=$('#em').value.trim();if(!/^\S+@\S+\.\S+$/.test(em))return;$('#lb').disabled=true;
     const {error}=await sb.auth.signInWithOtp({email:em,options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname+location.hash}});
     if(error&&/not allowed|signups|not found/i.test(error.message)){let st='';try{const {data:r}=await sb.functions.invoke('resend-invite',{body:{email:em}});st=r?.state||''}catch(x){}
       $('#lb').disabled=false;if(st==='sent'||st==='recent'){$('#lm').textContent=st==='sent'?'Your invitation was still open, so we have sent it again. Check your inbox (also the spam folder); the link is valid for 24 hours.':'An e-mail with a link was sent to this address a few minutes ago. Check your inbox and the spam folder, or try again in a few minutes.';return}
       $('#lm').textContent='';reqAccess(em);return}
     $('#lb').disabled=false;$('#lm').textContent=error?(/rate limit/i.test(error.message)?'Too many sign-in e-mails in a short time. Use the link in the latest e-mail you received, or try again in about an hour.':error.message):'Check your inbox for the sign-in link (also the spam folder). Open it on this device.'}}
+/* an expired or used e-mail link: one button sends a new one. th = the old one-time token; the server finds the person by it.
+   Without it (older e-mails, or a link that was already used) the person types the e-mail address. */
+function expiredPage(th){$('#due').hidden=true;$('#nav').innerHTML='';$('#menu').hidden=true;$('#who').innerHTML='';
+  const wrap=(h,l,b)=>app.innerHTML=`<div style="max-width:440px;margin:6vh auto"><div class="rule"></div><h1>${h}</h1><p class="lede">${l}</p>${b}<p class="mu sm">Already have a password? <a href="?login">Sign in</a>. Questions? Write to <a href="mailto:support@ozmachineusa.com">support@ozmachineusa.com</a>.</p></div>`;
+  const ask=()=>{wrap('This link has expired','Links work once and for 24 hours. Type your e-mail address and we send you a new one right away.',`<form id="lf" class="card"><label>E-mail<input id="em" type="email" required autocomplete="email" inputmode="email" placeholder="you@company.com"></label><div class="acts"><button class="btn" id="lb">Send me a new link</button></div><p class="mu sm" id="lm" aria-live="polite"></p></form>`);bindLink()};
+  if(!th)return ask();
+  wrap('This link has expired','Links work once and for 24 hours. Press the button and we send a new one to your e-mail address.',`<form id="nlf" class="card"><div class="acts" style="margin-top:0"><button class="btn" id="nlb">Send me a new link</button></div><p class="mu sm" id="nlm" aria-live="polite" style="margin-bottom:0"></p></form>`);
+  $('#nlf').onsubmit=async e=>{e.preventDefault();const b=$('#nlb');b.disabled=true;b.textContent='Sending…';let r=null;try{r=(await sb.functions.invoke('resend-invite',{body:{th}})).data}catch(x){}
+    if(r?.state==='unknown')return ask();
+    if(r?.state==='sent'||r?.state==='recent'){wrap('Check your inbox',(r.state==='sent'?'We sent a new link':'We sent a new link a few minutes ago')+(r.to?' to <b>'+esc(r.to)+'</b>':'')+'. Open that e-mail and press the button in it; the link is valid for 24 hours. If you do not see it, look in the spam folder.','');return}
+    b.disabled=false;b.textContent='Send me a new link';$('#nlm').textContent='Not sent. Check your internet and try again in a minute.'}}
 function pwToggle(){document.querySelectorAll('.pwt').forEach(b=>b.onclick=()=>{const i=$('#'+b.dataset.pw),on=i.type==='password';i.type=on?'text':'password';b.textContent=on?'Hide':'Show';b.setAttribute('aria-label',on?'Hide password':'Show password')})}
 function bindPw(){const f=$('#pf');if(!f)return;f.onsubmit=async e=>{e.preventDefault();$('#pb').disabled=true;$('#pm').textContent='';
   const {error}=await sb.auth.signInWithPassword({email:$('#pe').value.trim(),password:$('#pp').value});$('#pb').disabled=false;
@@ -325,7 +337,7 @@ function goPage(){if($('#gof'))return;const inv=GO.t==='invite'||GO.t==='signup'
     const {error}=await sb.auth.verifyOtp({token_hash:g.h,type:g.t});
     if(error&&(error.name==='AuthRetryableFetchError'||!error.status||error.status>=500||error.status===429)){b.disabled=false;b.textContent='Continue';$('#gom').textContent=error.status===429?'Too many tries in a short time. Wait a minute and press Continue again.':'No connection. Check your internet and press Continue again.';return}
     GO=null;history.replaceState(null,'',location.pathname+(error?'?login':g.to));
-    if(error){LINK.err='otp_expired';await loadMe();if(user)toast('That e-mail link has expired or was already used. You are already signed in.');route();return}
+    if(error){await loadMe();if(user){toast('That e-mail link has expired or was already used. You are already signed in.');route()}else expiredPage(g.h);return}
     pwAsk=g.t==='magiclink'||g.t==='email'?'reset':'new';await loadMe();route()}}
 /* first sign-in after an invitation (or after a sign-in link): create the password */
 const minPw=()=>isTeam()?10:8;
