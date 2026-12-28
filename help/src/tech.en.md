@@ -80,6 +80,9 @@ A draft belongs to the technician of the visit. You can read a colleague's draft
 
 - **Parts used on this visit**: press **Add a part used**. Enter part number, description, quantity and machine, and whether the part came from our stock or from the customer.
 - **Spare parts requested**: press **Add a part request** for parts that must be ordered for this job, and for parts the customer asked a price for. Write a note for sales: urgency, quantity, whether you took a photo.
+- **Choose on the drawing**, next to both buttons, saves typing: pick the machine, open the assembly, tap the part and press **Add**, set the quantity, then press **Add to the report**. Part number, description, quantity and machine are filled in. Then check the source or type in the list. You can mix chosen and typed parts.
+
+! The drawings need an internet connection and show only the machines ticked under **Machines on this visit**. Without a connection, or for a machine without drawings, type the part by hand.
 
 ! When the customer signs, the request list goes to the sales team by e-mail and appears under **Requests**. You do not have to send it separately.
 

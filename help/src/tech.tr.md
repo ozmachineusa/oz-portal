@@ -80,6 +80,9 @@ Taslak, ziyaretin teknisyenine aittir. Bir arkadaşınızın taslağını okuyab
 
 - **Parts used on this visit**: **Add a part used** butonuna basın. Parça numarası, tanım, adet ve makineyi girin; parçanın bizim stoktan mı müşteriden mi geldiğini seçin.
 - **Spare parts requested**: bu iş için sipariş edilmesi gereken parçalar ve müşterinin fiyat istediği parçalar için **Add a part request** butonuna basın. Satış ekibine not yazın: aciliyet, adet, fotoğraf çekip çekmediğiniz.
+- İki butonun yanındaki **Choose on the drawing** ile parçayı yazmadan seçersiniz: makineyi seçin, montajı açın, parçaya dokunup **Add** butonuna basın, adedi ayarlayın, sonra **Add to the report** butonuna basın. Parça numarası, tanım, adet ve makine dolu gelir. Ardından listede kaynağı ya da türü kontrol edin. Çizimden seçilen ve elle yazılan parçalar aynı raporda olabilir.
+
+! Çizimler internet bağlantısı ister ve yalnız **Machines on this visit** altında işaretli makineleri gösterir. Bağlantı yoksa ya da makinenin çizimi yoksa parçayı elle yazın.
 
 ! Müşteri imzaladığında talep listesi satış ekibine e-postayla gider ve **Requests** sayfasında görünür. Ayrıca göndermeniz gerekmez.
 
