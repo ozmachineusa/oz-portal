@@ -76,7 +76,7 @@ The page has four tabs; the number under a tab says how many entries it holds.
 
 - **Manuals and documents**: the user manual and, for some machines, an operator manual.
 - **Schematics**: choose the pneumatic or the electrical schematic in the list, then press **Download**.
-- **Spare parts**: the spare-parts list with part numbers. Find the number there before you order a part.
+- **Spare parts**: the spare-parts list with part numbers. Press **Choose parts on the drawing** to pick the part on the exploded drawing.
 
 ! If a document is not there yet, press **Ask for the manual**, **Ask for a schematic** or **Request spare parts** on the same card. We send it to you.
 
@@ -85,11 +85,20 @@ The page has four tabs; the number under a tab says how many entries it holds.
 2. Choose the **Type**: Service / technical support, Spare parts, Training or Other.
 3. Choose the **Machine**.
 4. Write a short **Subject** and the **Details**: what happens, since when, any message on the screen.
-5. For spare parts, press **Add part** and enter the part number and description from the spare-parts list. If you do not know the number, describe the part.
+5. For spare parts, press **Choose parts on the drawing** (next section). To add a part by hand, press **Add part** and enter the part number and description. If you do not know the number, describe the part.
 6. Add photos of the part, the nameplate or the problem. They help us find the right part.
 7. Press **Send request**.
 
 [img: c06_newreq | A service request with one part and room for photos]
+
+### Choosing a part on the drawing
+1. Open the assembly in the list, or type a part number or name in **Find a part or assembly**.
+2. Tap the part itself, its number on the drawing, or **Add** in the list below the drawing.
+3. A small box shows the part number and name. Press **Add** to put it in your list. The chosen part turns red.
+4. To look closer, use **+**, the mouse wheel or two fingers. Drag to move the drawing.
+5. Set the quantity in **Your parts request**, press **Continue**, then **Send request**.
+
+! The list is a request for a quote. Our team answers with the price and the delivery time.
 
 Your request goes straight to our service team. Follow it under **My requests**:
 

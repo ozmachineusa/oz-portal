@@ -92,6 +92,8 @@ Talepler portala üç yoldan gelir:
 | Teknisyen servis formunda talep edilen yedek parçaları yazar | **Requests** sayfası; müşteri imzalayınca sales@ ve support@ adreslerine e-posta |
 | Bir ziyaretçi herkese açık makine danışmanını (Advisor) kullanır | **Advisor requests** sekmesi ve e-posta: teklif istekleri sales@, fotoğraflı yedek parça istekleri support@ |
 
+Talebin yanındaki parça sayısına basınca talep açılır. Müşterinin çizimden seçtiği her parça; parça numarası, adedi ve parçanın kırmızıyla işaretlendiği çizimle görünür. **Catalog, page N** PDF kataloğu o sayfada açar. **Add photo of this part** gerçek parçanın fotoğrafını parça numarasıyla birlikte ekip için saklar. **Manuals & parts** sayfasındaki **Parts drawings by model**, müşterinin gördüğü çizimleri gösterir.
+
 Çalışırken **Status** alanını güncelleyin: new, in progress, waiting customer, quoted, closed. Müşteri durumu **My requests** sayfasında görür. Müşteri talebi e-postasına ya da Advisor e-postasına verilen yanıt doğrudan gönderen kişiye gider.
 
 ! Advisor'ın ziyaretçiye gönderdiği onay e-postasında bir uzmanın genellikle bir iş günü içinde döneceği yazar.

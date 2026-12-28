@@ -76,7 +76,7 @@ Menüdeki **Manuals & parts** sayfası bütün makinelerinizin dokümanlarını 
 
 - **Manuals and documents**: kullanım kılavuzu ve bazı makinelerde operatör kılavuzu.
 - **Schematics**: listeden pnömatik ya da elektrik şemasını seçin, sonra **Download** butonuna basın.
-- **Spare parts**: parça numaralarının bulunduğu yedek parça listesi. Parça sipariş etmeden önce numarayı buradan bulun.
+- **Spare parts**: parça numaralarının bulunduğu yedek parça listesi. Parçayı patlatılmış resimden seçmek için **Choose parts on the drawing** butonuna basın.
 
 ! Bir doküman henüz yoksa aynı karttaki **Ask for the manual**, **Ask for a schematic** ya da **Request spare parts** bağlantısına basın. Size göndeririz.
 
@@ -85,11 +85,20 @@ Menüdeki **Manuals & parts** sayfası bütün makinelerinizin dokümanlarını 
 2. **Type** alanında türü seçin: Service / technical support, Spare parts, Training ya da Other.
 3. **Machine** alanında makineyi seçin.
 4. Kısa bir **Subject** (konu) ve **Details** (ayrıntı) yazın: ne oluyor, ne zamandan beri, ekranda bir mesaj var mı.
-5. Yedek parça için **Add part** butonuna basın; parça numarasını ve tanımını yedek parça listesinden girin. Numarayı bilmiyorsanız parçayı tarif edin.
+5. Yedek parça için **Choose parts on the drawing** butonuna basın (sonraki bölüm). Elle eklemek için **Add part** butonuna basın; parça numarasını ve tanımını girin. Numarayı bilmiyorsanız parçayı tarif edin.
 6. Parçanın, etiketin ya da sorunun fotoğrafını ekleyin. Doğru parçayı bulmamıza yardımcı olur.
 7. **Send request** butonuna basın.
 
 [img: c06_newreq | Bir parça satırı ve fotoğraf alanı olan servis talebi]
+
+### Parçayı çizimden seçme
+1. Listeden montajı açın ya da **Find a part or assembly** alanına parça numarası veya ad yazın.
+2. Parçanın kendisine, çizimdeki numarasına ya da çizimin altındaki listede **Add** butonuna dokunun.
+3. Küçük kutuda parça numarası ve adı görünür. Listeye eklemek için **Add** butonuna basın. Seçilen parça kırmızı olur.
+4. Yakından bakmak için **+** butonunu, fare tekerleğini ya da iki parmağınızı kullanın. Çizimi kaydırmak için sürükleyin.
+5. **Your parts request** bölümünde adedi ayarlayın, **Continue**, sonra **Send request** butonuna basın.
+
+! Bu liste bir teklif talebidir. Ekibimiz fiyat ve teslim süresiyle yanıt verir.
 
 Talebiniz doğrudan servis ekibimize ulaşır. **My requests** sayfasından takip edin:
 

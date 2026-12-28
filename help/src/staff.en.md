@@ -92,6 +92,8 @@ Requests reach the portal in three ways:
 | A technician lists spare parts requested in a service form | **Requests**, and an e-mail to sales@ and support@ when the customer signs |
 | A visitor uses the public machine advisor | The **Advisor requests** tab, and an e-mail: quote requests to sales@, spare-parts requests with photos to support@ |
 
+Press the number of parts next to a request to open it. Each part the customer chose on the drawing is shown with its part number, the quantity and the drawing with the part marked in red; **Catalog, page N** opens the PDF at that page. **Add photo of this part** keeps a photo of the real part with its part number, for the team. **Manuals & parts**, **Parts drawings by model** shows the same drawings as the customer sees.
+
 Set the **Status** as you work: new, in progress, waiting customer, quoted, closed. The customer sees it under **My requests**. A reply to a customer's request e-mail, or to an advisor e-mail, goes straight to the person who sent it.
 
 ! The confirmation the advisor sends to a visitor says that a specialist replies, usually within one business day.
