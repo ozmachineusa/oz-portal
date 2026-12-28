@@ -214,7 +214,7 @@ a.lr:hover b{text-decoration:underline}
 .wzft{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}.wzft .btn{width:auto;flex:none}
 @media(max-width:640px){.wzq,.wza{max-width:100%}.wzft{flex-direction:column}}
 /* spare parts on the drawing */
-#ppk{display:grid;grid-template-columns:230px minmax(0,1fr) 300px;gap:16px;align-items:start}#ppk>*{min-width:0}
+#ppk{display:grid;grid-template-columns:230px minmax(0,1fr) 300px;gap:16px;align-items:start}#ppk>*{min-width:0}#ppk.ro{grid-template-columns:230px minmax(0,1fr)}
 .ppside{display:grid;gap:10px}.ppside label{margin:0}
 #pplist{display:flex;flex-direction:column;gap:4px;max-height:calc(100vh - 330px);min-height:180px;overflow:auto}#pplist>*{flex:none}
 #pplist button{text-align:left;padding:8px 10px;min-height:44px;line-height:1.25;background:none;border:1px solid transparent;border-radius:8px;color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
@@ -245,7 +245,7 @@ a.lr:hover b{text-decoration:underline}
 .ppph{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.ppph img{width:84px;height:84px;object-fit:cover;border-radius:8px;display:block}
 @media(max-width:1180px){#ppk{grid-template-columns:210px minmax(0,1fr)}.ppcart{grid-column:1/-1;position:static;max-height:none}.ppgo{display:flex;position:sticky;bottom:12px;z-index:6;gap:12px;align-items:center;justify-content:space-between;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 14px;margin-top:12px;box-shadow:0 8px 24px rgba(0,0,0,.45)}.ppgo[hidden]{display:none}}
 @media(max-width:899px){.ppgo{bottom:92px}}
-@media(max-width:700px){#ppk{grid-template-columns:minmax(0,1fr)}#pplist{max-height:214px;min-height:0}.ppr{grid-template-columns:32px minmax(0,1fr) 88px;gap:2px 8px;padding:8px 2px}.ppr.ro{grid-template-columns:32px minmax(0,1fr)}.ppr .d{grid-column:2;grid-row:2}.ppr .n{grid-column:2;grid-row:1}.ppr .u{display:none}.ppr .a{grid-column:3;grid-row:1/3}.ppcard{grid-template-columns:minmax(0,1fr)}.pptx{padding:16px}}
+@media(max-width:700px){#ppk,#ppk.ro{grid-template-columns:minmax(0,1fr)}#pplist{max-height:214px;min-height:0}.ppr{grid-template-columns:32px minmax(0,1fr) 88px;gap:2px 8px;padding:8px 2px}.ppr.ro{grid-template-columns:32px minmax(0,1fr)}.ppr .d{grid-column:2;grid-row:2}.ppr .n{grid-column:2;grid-row:1}.ppr .u{display:none}.ppr .a{grid-column:3;grid-row:1/3}.ppcard{grid-template-columns:minmax(0,1fr)}.pptx{padding:16px}}
 </style>
 </head>
 <body><script>if(/[?&]ton=b/.test(location.search))document.documentElement.classList.add('tonb')</script>
@@ -1063,7 +1063,7 @@ async function partsPage(arg){
   if(!cur){app.innerHTML=`<div class="rule"></div><h1>Spare parts</h1><div class="empty">There are no parts drawings for this machine in the portal yet. ${ro?'<a href="#docs">Manuals & parts</a>':`<a href="#newreq-parts-${esc(arg)}">Request spare parts</a> and describe the part, or add a photo.`}</div>`;return}
   const mid=cur.id,F=cur.cat.folder;
   app.innerHTML=`<div class="rule"></div><h1>${ro?'Parts drawings':'Choose spare parts'}</h1><p class="lede">${ro?'What the customer sees for this model: tap a part or its number to see the part number.':'Open the assembly, tap the part on the drawing and add it. Then send the list: our team answers with a quote.'}</p>
-  <div id="ppk"><div class="ppside"><label>${ro?'Catalog':'Your machine'}<select id="ppm">${opts.map(o=>`<option value="${esc(o.id)}" ${o===cur?'selected':''}>${esc(o.t)}</option>`).join('')}</select></label><label>Find a part or assembly<input id="ppfind" type="search" placeholder="Part number or name" autocomplete="off"></label><div id="pplist"></div></div>
+  <div id="ppk" class="${ro?'ro':''}"><div class="ppside"><label>${ro?'Catalog':'Your machine'}<select id="ppm">${opts.map(o=>`<option value="${esc(o.id)}" ${o===cur?'selected':''}>${esc(o.t)}</option>`).join('')}</select></label><label>Find a part or assembly<input id="ppfind" type="search" placeholder="Part number or name" autocomplete="off"></label><div id="pplist"></div></div>
    <section><div class="ppbar"><div><h2 id="ppttl">Loading…</h2><p class="mu sm" id="ppsub" style="margin:2px 0 0"></p></div><div class="ppz"><button type="button" class="btn ghost" id="ppzo" aria-label="Zoom out">−</button><button type="button" class="btn ghost" id="ppzi" aria-label="Zoom in">+</button></div></div>
     <div class="ppwrap"><div class="ppsheet" id="ppsheet"><div class="ppdraw" id="ppdraw"></div></div><div id="pppop" role="dialog" aria-label="Parts at this point" hidden></div></div><div id="pprows"></div>${ro?'':'<div class="ppgo" id="ppgo" hidden><span></span><button type="button" class="btn sm">Review request</button></div>'}</section>
    ${ro?'':`<aside class="card ppcart" id="ppcart"><h2>Your parts request</h2><div id="ppits" style="display:grid;gap:10px"></div><a class="btn" id="ppsend" href="#newreq-parts-${mid}">Continue</a><p class="mu sm" style="margin:0">On the next page you can add a part by hand, a note and photos, then send. Prices are not shown here.</p></aside>`}</div>`;
