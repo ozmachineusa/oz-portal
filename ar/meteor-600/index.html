@@ -24,21 +24,21 @@ ol{padding-left:22px;margin:18px 0}li{margin:6px 0}
 </style>
 <script type="module" src="../model-viewer.min.js"></script>
 </head><body>
-<header><b>METEOR 600</b><span>36" wide × 48" deep × 66" high · 730 lb</span></header>
+<header><b>METEOR 600</b><span>36" wide × 48" deep × 66" high · 730 lb<br>154" long with the roller table</span></header>
 <main>
-<model-viewer id="v" src="block.glb" ios-src="block.usdz" alt="True-size block of the METEOR 600 saw, 36 by 48 by 66 inches" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor" camera-controls touch-action="pan-y" camera-orbit="28deg 76deg auto" shadow-intensity="0.6"><span slot="ar-button"></span></model-viewer>
+<model-viewer id="v" src="model.glb" ios-src="model.usdz" alt="3D model of the METEOR 600 saw" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor" camera-controls touch-action="pan-y" camera-orbit="28deg 76deg auto" shadow-intensity="0.6"><span slot="ar-button"></span></model-viewer>
 <div class="p">
 <label><input type="checkbox" id="c"><span>Show the 3.3 ft (1 m) service space around it</span></label>
 <button class="go" id="g" hidden>See it in your shop</button>
 <div id="d" hidden><img src="qr.svg" alt="QR code for this page"><span><b>Open this page on your phone.</b><br>Scan the code with the phone camera, then tap “See it in your shop”.</span></div>
 <div id="m" role="status" hidden></div>
-<ol id="s"><li>Stand where the machine will go and tap the button.</li><li>Point the camera at the floor and move the phone slowly until the block appears.</li><li>Drag to move it, turn it with two fingers, then walk around it.</li></ol>
-<p class="n">The block is the real outside size of the machine. The roller table is not included. Phone placement can be off by a few inches, so measure before you decide.</p>
+<ol id="s"><li>Stand about 8 ft back from where the machine will go and tap the button.</li><li>Point the camera at the floor and move the phone slowly until the machine appears.</li><li>Drag to move it, turn it with two fingers, then walk around it.</li></ol>
+<p class="n">Trial model with the roller table. Colors are approximate, and the blade and clamps are not shown. Phone placement can be off by a few inches, so measure before you decide.</p>
 </div>
 </main>
 <script>{
 const $=i=>document.getElementById(i),v=$('v');
-$('c').onchange=e=>{const f=e.target.checked?'block-clearance':'block';v.iosSrc=f+'.usdz';v.src=f+'.glb'};
+$('c').onchange=e=>{const f=e.target.checked?'model-clearance':'model';v.iosSrc=f+'.usdz';v.src=f+'.glb'};
 const phone=/Android|iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const say=t=>{$('m').textContent=t;$('m').hidden=!t};
 if(phone)$('g').hidden=false;else $('d').hidden=false;
