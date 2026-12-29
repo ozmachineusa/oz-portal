@@ -26,7 +26,7 @@ ol{padding-left:22px;margin:18px 0}li{margin:6px 0}
 </head><body>
 <header><b>METEOR 500</b><span>36" wide × 46" deep × 58" high · 591 lb</span></header>
 <main>
-<model-viewer id="v" src="model.glb" ios-src="model.usdz" alt="3D model of the METEOR 500 saw" ar ar-modes="scene-viewer webxr quick-look" ar-scale="fixed" ar-placement="floor" camera-controls touch-action="pan-y" camera-orbit="28deg 76deg auto" shadow-intensity="0.6"><span slot="ar-button"></span></model-viewer>
+<model-viewer id="v" src="model.glb" ios-src="model.usdz" alt="3D model of the METEOR 500 saw" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor" camera-controls touch-action="pan-y" camera-orbit="28deg 76deg auto" shadow-intensity="0.6"><span slot="ar-button"></span></model-viewer>
 <div class="p">
 <label><input type="checkbox" id="c"><span>Show the 3.3 ft (1 m) service space around it</span></label>
 <button class="go" id="g" hidden>See it in your shop</button>
@@ -44,7 +44,17 @@ const say=t=>{$('m').textContent=t;$('m').hidden=!t};
 if(phone)$('g').hidden=false;else $('d').hidden=false;
 v.addEventListener('load',()=>{if(phone&&!v.canActivateAR)say('This browser can’t open the camera view. Open the page in Safari on an iPhone or in Chrome on an Android phone.')});
 v.addEventListener('error',()=>say('The model did not load. Check your connection and reload the page.'));
-v.addEventListener('ar-status',e=>{if(e.detail.status==='failed')say('The camera view did not open. This phone may not support it.')});
-$('g').onclick=()=>{say('');if(v.canActivateAR)v.activateAR();else say('This browser can’t open the camera view. Open the page in Safari on an iPhone or in Chrome on an Android phone.')};
+const and=/Android/.test(navigator.userAgent);let why='',busy=0;
+for(const k of ['warn','error']){const f=console[k];console[k]=(...a)=>{if(busy&&!why)why=a.map(x=>x&&x.message||String(x)).join(' ').slice(0,160);f.apply(console,a)}}
+const fail=async()=>{busy=0;let x='none';try{x=navigator.xr?await navigator.xr.isSessionSupported('immersive-ar'):'none'}catch(e){x=e.name}
+  say('The camera view did not open.'+(and?' Allow the camera if Chrome asks, and make sure “Google Play Services for AR” is installed and up to date. Then tap the button again.':' Open the page in Safari and try again.')+' ');
+  if(and){const l=document.createElement('a');l.href='https://play.google.com/store/apps/details?id=com.google.ar.core';l.textContent='Open it in Google Play';$('m').append(l)}
+  const s=document.createElement('small');s.style.display='block';s.style.marginTop='8px';s.textContent='Details: AR '+x+(why?' · '+why:'');$('m').append(s)};
+v.addEventListener('ar-status',e=>{if(e.detail.status==='failed')fail();else if(e.detail.status!=='not-presenting'){busy=0;say('')}});
+addEventListener('hashchange',()=>{if(location.hash.includes('no-ar-fallback')){why=why||'Scene Viewer did not open';fail()}});
+$('g').onclick=async()=>{say('');why='';busy=1;
+  if(!v.canActivateAR){why='no AR mode';return fail()}
+  try{await v.activateAR()}catch(e){why=e.message;return fail()}
+  setTimeout(()=>{if(busy&&!document.hidden)fail()},6000)};
 }</script>
 </body></html>
