@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>METEOR 500 in your shop | OZ MACHINE</title>
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#1a1b1f;font:16px/1.5 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#1a1b1f;color:#fff;padding:16px 20px}
+header b{display:block;font-size:26px;line-height:1.15}header span{color:#c9ccd2}
+main{max-width:1000px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr)}
+model-viewer{width:100%;height:52vh;min-height:320px;background:#eceef0;--poster-color:transparent}
+.p{padding:18px 20px 32px}
+.go{display:block;width:100%;min-height:54px;border:0;border-radius:8px;background:#c8141c;color:#fff;font-family:inherit;font-weight:700;font-size:18px;cursor:pointer}
+.go:focus-visible,label:focus-within{outline:3px solid #1a1b1f;outline-offset:2px}
+label{display:flex;gap:12px;align-items:center;min-height:52px;margin:0 0 12px;cursor:pointer}
+input{width:22px;height:22px;accent-color:#c8141c;flex:none}
+ol{padding-left:22px;margin:18px 0}li{margin:6px 0}
+.n{font-size:14px;color:#565a63;margin:0}
+#d{display:flex;gap:16px;align-items:center}#d img{width:148px;height:148px;flex:none}
+#m{background:#fff3d6;padding:12px 14px;border-radius:8px;margin:12px 0 0}
+[hidden]{display:none!important}
+@media(min-width:800px){main{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}model-viewer{height:calc(100vh - 86px)}}
+</style>
+<script type="module" src="../model-viewer.min.js"></script>
+</head><body>
+<header><b>METEOR 500</b><span>36" wide × 46" deep × 58" high · 591 lb</span></header>
+<main>
+<model-viewer id="v" src="model.glb" ios-src="model.usdz" alt="3D model of the METEOR 500 saw" ar ar-modes="scene-viewer webxr quick-look" ar-scale="fixed" ar-placement="floor" camera-controls touch-action="pan-y" camera-orbit="28deg 76deg auto" shadow-intensity="0.6"><span slot="ar-button"></span></model-viewer>
+<div class="p">
+<label><input type="checkbox" id="c"><span>Show the 3.3 ft (1 m) service space around it</span></label>
+<button class="go" id="g" hidden>See it in your shop</button>
+<div id="d" hidden><img src="qr.svg" alt="QR code for this page"><span><b>Open this page on your phone.</b><br>Scan the code with the phone camera, then tap “See it in your shop”.</span></div>
+<div id="m" role="status" hidden></div>
+<ol id="s"><li>Stand where the machine will go and tap the button.</li><li>Point the camera at the floor and move the phone slowly until the machine appears.</li><li>Drag to move it, turn it with two fingers, then walk around it.</li></ol>
+<p class="n">Trial model. It is drawn about 53" high, while the datasheet height is 58", so plan with the sizes at the top. The roller table, blade and clamps are not shown. Phone placement can be off by a few inches, so measure before you decide.</p>
+</div>
+</main>
+<script>{
+const $=i=>document.getElementById(i),v=$('v');
+$('c').onchange=e=>{const f=e.target.checked?'model-clearance':'model';v.iosSrc=f+'.usdz';v.src=f+'.glb'};
+const phone=/Android|iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const say=t=>{$('m').textContent=t;$('m').hidden=!t};
+if(phone)$('g').hidden=false;else $('d').hidden=false;
+v.addEventListener('load',()=>{if(phone&&!v.canActivateAR)say('This browser can’t open the camera view. Open the page in Safari on an iPhone or in Chrome on an Android phone.')});
+v.addEventListener('error',()=>say('The model did not load. Check your connection and reload the page.'));
+v.addEventListener('ar-status',e=>{if(e.detail.status==='failed')say('The camera view did not open. This phone may not support it.')});
+$('g').onclick=()=>{say('');if(v.canActivateAR)v.activateAR();else say('This browser can’t open the camera view. Open the page in Safari on an iPhone or in Chrome on an Android phone.')};
+}</script>
+</body></html>
